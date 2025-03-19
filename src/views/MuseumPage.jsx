@@ -1,6 +1,5 @@
-// src/views/MuseumsPage.jsx
 import React from "react";
-import MuseumCard from "@/components/MuseumCard"; // Make sure the path is correct
+import MuseumCard from "@/components/MuseumCard"; 
 import { museumsData } from "../data/MuseumsData";
 import styles from "@/styles/MuseumPage.module.css";
 
@@ -11,7 +10,7 @@ const MuseumsPage = () => {
         <h1 className={styles.title}>In collaboration with</h1>
         <div className={styles.row}>
           {museumsData.map((museum, index) => (
-            <MuseumCard key={index} {...museum} /> // Spread the museum data as props
+            <MuseumCard key={index} {...museum} /> 
           ))}
         </div>
       </div>
