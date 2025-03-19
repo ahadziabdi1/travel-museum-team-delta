@@ -2,7 +2,7 @@ import React from "react";
 import { useParams } from "react-router-dom";
 
 const ExhibitionDetailPage = () => {
-  const { exhibitionName } = useParams(); // Get the exhibition name from the URL
+  const { exhibitionName } = useParams(); 
 
   return (
     <div>

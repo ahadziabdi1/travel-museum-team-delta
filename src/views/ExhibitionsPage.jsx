@@ -1,6 +1,6 @@
 import React, { useState } from "react";
-import Exhibition from "../components/Exhibition"; // Correct import
-import exhibitionsData from "../data/Exhibition"; // Correct import
+import Exhibition from "../components/Exhibition"; 
+import exhibitionsData from "../data/Exhibition";
 import styles from "../styles/ExhibitionsPage.module.css";
 
 const ExhibitionsPage = () => {
