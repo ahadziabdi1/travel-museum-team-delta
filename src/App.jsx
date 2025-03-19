@@ -1,13 +1,13 @@
-import './App.css'
-import AppRouter from './Router'
+// App.js
+import React from "react";
+import AppRouter from "./AppRouter"; 
 
-function App() {
-
+const App = () => {
   return (
-    <>
-    <AppRouter />
-    </>
-  )
-}
+    <div>
+      <AppRouter />
+    </div>
+  );
+};
 
-export default App
+export default App;

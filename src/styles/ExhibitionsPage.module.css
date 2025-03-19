@@ -1,0 +1,43 @@
+/* Container */
+.container {
+  padding: 2rem;
+}
+
+/* Filter bar */
+.filterBar {
+  display: flex;
+  justify-content: center;
+  gap: 2rem;
+  margin-top: 2rem;
+  margin-bottom: 0rem;
+}
+
+/* Individual filter item */
+.filterItem {
+  position: relative;
+  font-size: 1rem;
+  font-weight: 500;
+  color: var(--text);
+  cursor: pointer;
+  transition: color 0.3s ease;
+}
+
+.filterItem:hover {
+  color: var(--button-color);
+}
+
+/* Active state */
+.active {
+  color: var(--text);
+}
+
+.active::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -4px;
+  height: 2px;
+  background-color: var(--button-color);
+  border-radius: 1px;
+}
