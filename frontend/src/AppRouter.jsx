@@ -6,6 +6,7 @@ import ExhibitionsPage from "./views/ExhibitionsPage";
 import ExhibitionDetailPage from "./views/ExhibitionDetailPage";
 import { carouselImages } from "./data/CarouselImages";
 import MuseumPage from "./views/MuseumPage";
+import LoginPage from "./views/LoginPage";
 
 const AppRouter = () => {
   return (
@@ -21,6 +22,7 @@ const AppRouter = () => {
           path="/views/exhibitions/:exhibitionName"
           element={<ExhibitionDetailPage />}
         />
+        <Route path="/login" element={<LoginPage />} />
       </Routes>
     </Router>
   );
