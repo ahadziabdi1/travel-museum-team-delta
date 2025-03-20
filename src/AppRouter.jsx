@@ -6,6 +6,7 @@ import ExhibitionDetailPage from "./views/ExhibitionDetailPage";
 import { carouselImages } from "./data/CarouselImages";
 import MuseumPage from "./views/MuseumPage";
 import AllPaintingsPage from "./views/AllPaintingsPage";
+import PaintingDetailsPage from "./views/PaintingDetailsPage";
 
 const AppRouter = () => {
   return (
@@ -22,6 +23,7 @@ const AppRouter = () => {
           element={<ExhibitionDetailPage />}
         />
         <Route path="/all-paintings/" element={<AllPaintingsPage />} />
+        <Route path="/painting/:id" element={<PaintingDetailsPage />} />
       </Routes>
     </Router>
   );
