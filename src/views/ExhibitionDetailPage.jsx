@@ -1,8 +1,8 @@
 import React from "react";
 import { useParams } from "react-router-dom";
 import exhibitions from "../data/Exhibition";
-import Carousel from "../components/Carousel";
-import styles from "../styles/Exhibitions.module.css";
+import styles from "../styles/ExhibitionDetailsPage.module.css";
+import ExhibitionBlock from "../components/ExhibitionBlock";
 
 const ExhibitionDetailsPage = () => {
   const { id } = useParams();
@@ -16,11 +16,8 @@ const ExhibitionDetailsPage = () => {
   }
 
   return (
-    <div>
-      <h1>{exhibition.name}</h1>
-      <p><strong>Date:</strong> {exhibition.date}</p>
-      <Carousel images={exhibition.images} />
-      <p>{exhibition.description}</p>
+    <div className={styles.exhibitionsContainer}>
+      <ExhibitionBlock exhibition={exhibition} />
     </div>
   );
 };
