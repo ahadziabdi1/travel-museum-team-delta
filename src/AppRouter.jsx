@@ -16,7 +16,10 @@ const AppRouter = () => {
           element={<Carousel images={carouselImages} linkTo="/exhibitions" />}
         />
         <Route path="/exhibitions" element={<ExhibitionsPage />} />
-        <Route path="/views/exhibitions/:id" element={<ExhibitionDetailPage />} />
+        <Route
+          path="/views/exhibitions/:id"
+          element={<ExhibitionDetailPage />}
+        />
       </Routes>
     </Router>
   );

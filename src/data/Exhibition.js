@@ -1,7 +1,7 @@
 const exhibitions = [
   {
     id: "exhibition-1",
-    images: ["/images/image1.jpg", "/images/image2.jpg", "/images/image3.jpg"],
+    images: ["/images/image1.jpg", "/images/image2.jpg", "/images/image3.jpg", "/images/image1.jpg", "/images/image2.jpg", "/images/image3.jpg"],
     name: "Exhibition 1",
     date: "2025-03-01 - 2025-06-01",
     description:

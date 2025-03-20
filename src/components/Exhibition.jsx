@@ -12,7 +12,7 @@ const Exhibition = ({ images, name, date, description, id }) => {
 
   return (
     <div className={styles.exhibitionsContainer}>
-      <Carousel images={images} />
+      <Carousel images={images.slice(0, 3)} />
       <div className={styles.exhibitionBlock}>
         <div className={styles.exhibitionHeader}>
           <h2>{name}</h2>

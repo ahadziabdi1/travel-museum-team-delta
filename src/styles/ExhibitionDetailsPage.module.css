@@ -11,7 +11,7 @@
 
 /* Individual exhibition block */
 .exhibitionBlock {
-  background-color: var(--card-bg);
+  background-color: var(--text);
   padding: 2rem;
   border-radius: 8px;
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
@@ -28,19 +28,19 @@
   width: 100%;
   font-size: 1.3rem;
   font-weight: bold;
-  color: var(--text);
+  color: var(--card-bg);
 }
 
 /* Date styling */
 .exhibitionDate {
   font-size: 0.95rem;
-  color: var(--text);
+  color: var(--card-bg);
 }
 
 /* Description text */
 .exhibitionDescription {
   font-size: 1rem;
-  color: var(--text);
+  color: var(--card-bg);
   line-height: 1.6;
   margin-top: 0.8rem;
   text-align: justify;

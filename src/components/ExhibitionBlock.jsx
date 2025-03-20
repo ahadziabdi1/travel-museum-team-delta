@@ -9,7 +9,7 @@ const ExhibitionBlock = ({ exhibition }) => {
         <h1>{exhibition.name}</h1>
         <p className={styles.exhibitionDate}>{exhibition.date}</p>
       </div>
-      <Carousel images={exhibition.images} />
+      <Carousel images={exhibition.images.slice(0, 3)} />
       <p className={styles.exhibitionDescription}>{exhibition.description}</p>
     </div>
   );
