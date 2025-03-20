@@ -1,26 +1,28 @@
 import React from "react";
 import { useParams } from "react-router-dom";
-import Exhibition from "../components/Exhibition";
-import exhibitionsData from "../data/Exhibition";
+import exhibitions from "../data/Exhibition";
+import Carousel from "../components/Carousel";
+import styles from "../styles/Exhibitions.module.css";
 
-const ExhibitionDetailPage = () => {
-  const { exhibitionName } = useParams(); 
+const ExhibitionDetailsPage = () => {
+  const { id } = useParams();
+  console.log("ID from URL: ", id);
+
+  const exhibition = exhibitions.find((ex) => ex.id === id);
+  console.log("Found exhibition: ", exhibition);
+
+  if (!exhibition) {
+    return <p>Exhibition not found.</p>;
+  }
 
   return (
     <div>
-      <h1>Exhibition Details</h1>
-      <p>Details for the exhibition: {decodeURIComponent(exhibitionName)}</p>
-      {exhibitionsData.map((exhibition, index) => (
-        <Exhibition
-          key={index}
-          images={exhibition.images}
-          name={exhibition.name}
-          date={exhibition.date}
-          description={exhibition.description}
-        />
-      ))}
+      <h1>{exhibition.name}</h1>
+      <p><strong>Date:</strong> {exhibition.date}</p>
+      <Carousel images={exhibition.images} />
+      <p>{exhibition.description}</p>
     </div>
   );
 };
 
-export default ExhibitionDetailPage;
+export default ExhibitionDetailsPage;

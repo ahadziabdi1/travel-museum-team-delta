@@ -1,4 +1,3 @@
-// AppRouter.js
 import React from "react";
 import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
 import Carousel from "./components/Carousel";
@@ -17,10 +16,7 @@ const AppRouter = () => {
           element={<Carousel images={carouselImages} linkTo="/exhibitions" />}
         />
         <Route path="/exhibitions" element={<ExhibitionsPage />} />
-        <Route
-          path="/views/exhibitions/:exhibitionName"
-          element={<ExhibitionDetailPage />}
-        />
+        <Route path="/views/exhibitions/:id" element={<ExhibitionDetailPage />} />
       </Routes>
     </Router>
   );

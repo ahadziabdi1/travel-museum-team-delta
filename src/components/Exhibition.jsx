@@ -3,11 +3,11 @@ import styles from "../styles/Exhibitions.module.css";
 import Carousel from "../components/Carousel";
 import { useNavigate } from "react-router-dom";
 
-const Exhibition = ({ images, name, date, description }) => {
+const Exhibition = ({ images, name, date, description, id }) => {
   const navigate = useNavigate();
 
   const handleViewMore = () => {
-    navigate(`/views/exhibitions/${encodeURIComponent(name)}`);
+    navigate(`/views/exhibitions/${id}`);
   };
 
   return (
