@@ -10,6 +10,10 @@ const Exhibition = ({ images, name, date, description, id }) => {
     navigate(`/views/exhibitions/${id}`);
   };
 
+  const truncateText = (text, maxLength) => {
+    return text.length > maxLength ? text.slice(0, maxLength) + "..." : text;
+  };
+
   return (
     <div className={styles.exhibitionsContainer}>
       <Carousel images={images.slice(0, 3)} />
@@ -18,7 +22,9 @@ const Exhibition = ({ images, name, date, description, id }) => {
           <h2>{name}</h2>
           <p className={styles.exhibitionDate}>{date}</p>
         </div>
-        <p className={styles.exhibitionDescription}>{description}</p>
+        <p className={styles.exhibitionDescription}>
+          {truncateText(description, 100)}
+        </p>
         <div className={styles.viewMoreBtn}>
           <button onClick={handleViewMore}>View More</button>
         </div>
