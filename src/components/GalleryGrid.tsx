@@ -1,4 +1,5 @@
 import React from "react";
+import { useNavigate } from "react-router-dom";
 import styles from "../styles/GalleryGrid.module.css";
 
 interface GalleryGridProps {
@@ -10,6 +11,12 @@ interface GalleryGridProps {
 }
 
 const GalleryGrid: React.FC<GalleryGridProps> = ({ exhibition }) => {
+  const navigate = useNavigate(); 
+
+  const handleViewMore = () => {
+    navigate(`/all-paintings`);
+  };
+
   return (
     <div className={styles.container}>
       <h2 className={styles.title}>Paintings</h2>
@@ -21,7 +28,7 @@ const GalleryGrid: React.FC<GalleryGridProps> = ({ exhibition }) => {
         ))}
       </div>
       <div className={styles.viewMoreBtn}>
-      <button>View More</button>
+        <button onClick={handleViewMore}>View More</button>
       </div>
     </div>
   );

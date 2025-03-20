@@ -5,19 +5,8 @@
   margin: 0 auto;
   display: flex;
   flex-direction: column;
-  justify-content: center;
-  align-items: center;
-}
-
-/* Individual exhibition block */
-.exhibitionBlock {
+  justify-content: flex-start;
   background-color: var(--text);
-  padding: 2rem;
-  border-radius: 8px;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
-  transition: transform 0.3s ease, box-shadow 0.3s ease;
-  width: 100%;
-  max-width: 1400px;
 }
 
 /* Header styling */
@@ -28,19 +17,21 @@
   width: 100%;
   font-size: 1.3rem;
   font-weight: bold;
-  color: var(--card-bg);
+  color: var(--button-color);
+  padding: 0 1rem;
 }
 
 /* Date styling */
 .exhibitionDate {
   font-size: 0.95rem;
-  color: var(--card-bg);
+  color: var(--button-color);
+  margin-left: auto;
 }
 
 /* Description text */
 .exhibitionDescription {
   font-size: 1rem;
-  color: var(--card-bg);
+  color: var(--button-color);
   line-height: 1.6;
   margin-top: 0.8rem;
   text-align: justify;
