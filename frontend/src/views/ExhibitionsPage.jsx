@@ -27,7 +27,7 @@ const ExhibitionsPage = () => {
           </div>
         ))}
       </div>
-      {exhibitionsData.map((exhibition, index) => (
+      {exhibitionsData.map((exhibition) => (
         <Exhibition
           key={exhibition.id}
           id={exhibition.id}

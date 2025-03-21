@@ -5,7 +5,7 @@ import styles from "../styles/Carousel.module.css";
 
 const Carousel = ({ images, linkTo = "" }) => {
   // Ensure only 3 images are displayed
-  const displayedImages = images.slice(0, 3);
+  //const displayedImages = images.slice(0, 3);
 
   const [currentIndex, setCurrentIndex] = useState(0);
 

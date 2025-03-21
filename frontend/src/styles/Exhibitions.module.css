@@ -1,7 +1,7 @@
 .exhibitionsContainer {
-  padding: 1rem;
+  padding: 2vw;
   width: 100%;
-  max-width: 1400px;
+  max-width: 90vw;
   margin: 0 auto;
   display: flex;
   flex-direction: column;
@@ -12,12 +12,12 @@
 /* Individual exhibition block */
 .exhibitionBlock {
   background-color: var(--card-bg);
-  padding: 2rem;
-  border-radius: 8px;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  padding: clamp(1rem, 2vw, 2rem);
+  border-radius: 0.8vw;
+  box-shadow: 0 0.3vw 1vw rgba(0, 0, 0, 0.15);
   transition: transform 0.3s ease, box-shadow 0.3s ease;
   width: 100%;
-  max-width: 900px;
+  max-width: 65vw;
 }
 
 /* Header styling */
@@ -26,23 +26,23 @@
   justify-content: space-between;
   align-items: center;
   width: 100%;
-  font-size: 1.3rem;
+  font-size: clamp(1rem, 2vw, 1.3rem);
   font-weight: bold;
   color: var(--text);
 }
 
 /* Date styling */
 .exhibitionDate {
-  font-size: 0.95rem;
+  font-size: clamp(0.8rem, 1.5vw, 0.95rem);
   color: var(--text);
 }
 
 /* Description text */
 .exhibitionDescription {
-  font-size: 1rem;
+  font-size: clamp(0.9rem, 1.8vw, 1rem);
   color: var(--text);
   line-height: 1.6;
-  margin-top: 0.8rem;
+  margin-top: 0.8vw;
   text-align: justify;
 }
 
@@ -50,19 +50,19 @@
 .viewMoreBtn {
   display: flex;
   justify-content: flex-end;
-  margin-top: 1.2rem;
+  margin-top: 1.2vw;
 }
 
 /* Button styling */
 .viewMoreBtn button {
-  font-size: 1rem;
+  font-size: clamp(0.9rem, 1.3vw, 1.1rem);
   color: var(--text);
-  border: 1px solid var(--card-bg);
-  padding: 6px 12px;
+  border: 0.15vw solid var(--card-bg);
+  padding: 0.4vw 1vw;
   cursor: pointer;
   background: none;
   transition: all 0.3s ease;
-  border-radius: 4px;
+  border-radius: 0.4vw;
 }
 
 /* Button hover effects */
@@ -70,4 +70,31 @@
   background-color: var(--button-color);
   color: var(--text);
   text-decoration: none;
+}
+
+/* Responsive Styles */
+@media (max-width: 768px) {
+  .exhibitionBlock {
+    max-width: 90vw;
+    padding: 5vw;
+  }
+
+  .exhibitionHeader {
+    font-size: clamp(1rem, 4vw, 1.5rem);
+  }
+
+  .exhibitionDate {
+    font-size: clamp(0.8rem, 3vw, 1rem);
+  }
+
+  .exhibitionDescription {
+    font-size: clamp(0.9rem, 3vw, 1.1rem);
+    line-height: 1.8;
+  }
+
+  .viewMoreBtn button {
+    font-size: clamp(0.9rem, 2.5vw, 1.1rem);
+    padding: 0.8vw 1.5vw;
+    border-radius: 0.8vw;
+  }
 }

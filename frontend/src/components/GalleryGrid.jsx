@@ -1,7 +1,7 @@
 import React from "react";
 import { useNavigate } from "react-router-dom";
 import styles from "../styles/GalleryGrid.module.css";
-import paintings from "../data/paintings";
+import paintings from "../data/Paintings";
 
 const GalleryGrid = ({ exhibition }) => {
   const navigate = useNavigate();
