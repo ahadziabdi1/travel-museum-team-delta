@@ -1,7 +1,7 @@
 import React from "react";
 import { useNavigate } from "react-router-dom";
 import styles from "../styles/GalleryGrid.module.css";
-import paintings from "../data/paintings"; 
+import paintings from "../data/paintings"; // Import paintings data
 
 const GalleryGrid = ({ exhibition }) => {
   const navigate = useNavigate();
@@ -10,7 +10,7 @@ const GalleryGrid = ({ exhibition }) => {
     const painting = paintings.find((p) => p.image_url === imageUrl);
 
     if (painting) {
-      navigate(`/painting/${painting.painting_id}`);
+      navigate(`/painting/${painting.painting_id}`); 
     } else {
       alert("No details found for this painting.");
     }
@@ -26,11 +26,7 @@ const GalleryGrid = ({ exhibition }) => {
             className={styles.imageWrapper}
             onClick={() => handleImageClick(image)}
           >
-            <img
-              src={image}
-              alt={`Exhibition Image ${index + 1}`}
-              className={styles.image}
-            />
+            <img src={image} alt={`Exhibition Image ${index + 1}`} className={styles.image} />
           </div>
         ))}
       </div>

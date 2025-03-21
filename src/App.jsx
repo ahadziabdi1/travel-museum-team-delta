@@ -1,11 +1,31 @@
 import React from "react";
-import AppRouter from "./AppRouter"; 
+import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
+import Carousel from "./components/Carousel";
+import ExhibitionsPage from "./views/ExhibitionsPage";
+import ExhibitionDetailPage from "./views/ExhibitionDetailPage";
+import { carouselImages } from "./data/CarouselImages";
+import MuseumPage from "./views/MuseumPage";
+import AllPaintingsPage from "./views/AllPaintingsPage";
+import PaintingDetailsPage from "./views/PaintingDetailsPage";
 
 const App = () => {
   return (
-    <div>
-      <AppRouter />
-    </div>
+    <Router>
+      <Routes>
+        <Route path="/museum" element={<MuseumPage />} />
+        <Route
+          path="/"
+          element={<Carousel images={carouselImages} linkTo="/exhibitions" />}
+        />
+        <Route path="/exhibitions" element={<ExhibitionsPage />} />
+        <Route
+          path="/views/exhibitions/:id"
+          element={<ExhibitionDetailPage />}
+        />
+        <Route path="/all-paintings" element={<AllPaintingsPage />} />
+        <Route path="/painting/:id" element={<PaintingDetailsPage />} />
+      </Routes>
+    </Router>
   );
 };
 
