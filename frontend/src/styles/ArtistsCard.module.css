@@ -1,0 +1,12 @@
+.card-body {
+  width: 18rem !important;
+  background-color: var(--text) !important;
+}
+.text-color {
+  color: var(--button-color) !important;
+}
+*,
+*::after,
+*::before {
+  box-sizing: content-box !important;
+}

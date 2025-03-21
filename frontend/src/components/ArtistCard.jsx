@@ -1,38 +1,22 @@
 import React from "react";
-import Button from "react-bootstrap/Button";
 import Card from "react-bootstrap/Card";
-import { artistData } from "../data/ArtistsData";  // Import the dummy data
 
-function ArtistCard() {
+function ArtistCard({ artist }) {
   return (
-    <Card style={{ width: '18rem' }}>
-      {/* Artist Image */}
-      <Card.Img 
-        variant="top" 
-        src={artistData.imageUrl}  // Use the image URL from the dummy data
-        alt={`${artistData.name} Image`} 
+    <Card className="card-body">
+      <Card.Img
+        variant="top"
+        src={artist.imageUrl}
+        alt={`${artist.name} Image`}
+        className="m-0 p-0"
       />
-      <Card.Body>
-        {/* Artist Name */}
-        <Card.Title>{artistData.name}</Card.Title>
-        
-        {/* Birth and Death Dates */}
-        <Card.Subtitle className="mb-2 text-muted">
-          Born: {artistData.birthDate} - Died: {artistData.deathDate}
+      <Card.Body className="px-2 pr-2 text-color">
+        <Card.Title className="fw-bold">{artist.name}</Card.Title>
+        <Card.Subtitle>
+          {artist.birthDate} - {artist.deathDate}
         </Card.Subtitle>
-        
-        {/* Nationality */}
-        <Card.Text>
-          Nationality: {artistData.nationality}
-        </Card.Text>
-
-        {/* Biography */}
-        <Card.Text>
-          Biography: {artistData.biography}
-        </Card.Text>
-
-        {/* Button for more details */}
-        <Button variant="primary">Read more</Button>
+        <Card.Text>{artist.nationality}</Card.Text>
+        <Card.Text className="text-left">{artist.biography}</Card.Text>
       </Card.Body>
     </Card>
   );
