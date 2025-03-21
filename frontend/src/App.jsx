@@ -7,7 +7,8 @@ import ExhibitionDetailPage from "./views/ExhibitionDetailPage";
 import MuseumPage from "./views/MuseumPage";
 import PaintingDetailsPage from "./views/PaintingDetailsPage";
 import LoginPage from "./views/LoginPage";
-import AllPaintingsPage from "./views/AllPaintingsPage"
+import AllPaintingsPage from "./views/AllPaintingsPage";
+import ArtistPage from "./views/ArtistsPage";
 
 const App = () => {
   return (
@@ -26,6 +27,7 @@ const App = () => {
         <Route path="/all-paintings" element={<AllPaintingsPage />} />
         <Route path="/painting/:id" element={<PaintingDetailsPage />} />
         <Route path="/login" element={<LoginPage />} /> */}
+        <Route path="/artist" element={<ArtistPage />} />
       </Routes>
     </Router>
   );
