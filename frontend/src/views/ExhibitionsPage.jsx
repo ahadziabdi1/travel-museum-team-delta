@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import Exhibition from "../components/Exhibition"; 
+import Exhibition from "../components/Exhibition";
 import exhibitionsData from "../data/Exhibition";
 import styles from "../styles/ExhibitionsPage.module.css";
 
@@ -27,9 +27,10 @@ const ExhibitionsPage = () => {
           </div>
         ))}
       </div>
-      {exhibitionsData.map((exhibition, index) => (
+      {exhibitionsData.map((exhibition) => (
         <Exhibition
-          key={index}
+          key={exhibition.id}
+          id={exhibition.id}
           images={exhibition.images}
           name={exhibition.name}
           date={exhibition.date}
