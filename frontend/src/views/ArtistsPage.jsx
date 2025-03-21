@@ -6,9 +6,9 @@ function ArtistPage() {
   return (
     <div>
       <h1>Artists</h1>
-      <div className="p-3">
+      <div className="d-flex flex-row flex-wrap p-3">
         {artistData.map((artist, index) => (
-          <div key={index}>
+          <div key={index} className="m-3">
             <ArtistCard artist={artist} />
           </div>
         ))}
