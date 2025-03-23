@@ -1,5 +1,6 @@
 import React from "react";
 import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
+import LandingPage from "./views/LandingPage";
 import Carousel from "./components/Carousel";
 import ExhibitionsPage from "./views/ExhibitionsPage";
 import ExhibitionDetailPage from "./views/ExhibitionDetailPage";
@@ -13,6 +14,7 @@ const App = () => {
   return (
     <Router>
       <Routes>
+        <Route path="/" element={<LandingPage />} />
         {/* <Route path="/museum" element={<MuseumPage />} />
         <Route
           path="/"
