@@ -1,3 +1,7 @@
+@import '../styles/Header.module.css';
+
+
+
 :root {
   --danger-color: #cc2323;
   --text: #fcfbf4;
