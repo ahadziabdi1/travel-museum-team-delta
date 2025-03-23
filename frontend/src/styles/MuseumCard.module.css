@@ -1,42 +1,33 @@
 .museumCard {
-  border: 1px solid #ccc;
-  border-radius: 12px;
-  padding: 20px;
-  background-color: var(--card-bg);
-  width: 350px;
-  max-width: 350px;
-  min-height: 220px;
-  flex: 1 1 350px;
-  font-size: 1.5rem;
+  background-color: #fcfbf4 !important;
+  color: #4a4947 !important;
+  border: 1.5px solid #ccc;
+  border-radius: 16px;
+  transition: box-shadow 0.3s ease;
+  padding: 24px;
+  min-height: 280px;        /* Slightly taller */
+  width: 100%;
 }
 
 .museumCard:hover {
-  box-shadow: 0px 6px 12px rgba(0, 0, 0, 0.2);
-}
-
-.cardContact {
-  float: right;
-  font-size: 1rem;
-  font-weight: bold;
-  color: var(--text);
+  box-shadow: 0 6px 12px rgba(0, 0, 0, 0.1);
 }
 
 .cardLink {
-  color: var(--link);
-  font-weight: bold;
+  color: #4a4947;
+  font-weight: 550;
   text-decoration: none;
   font-size: 1rem;
+  transition: color 0.2s ease;
 }
 
 .cardLink:hover {
-  color: var(--link);
+  color: #8e9e89;
   text-decoration: underline;
 }
 
-.cardSubtitle {
-  font-size: 0.85rem;
-}
-
-.cardText {
-  font-size: 1.125rem;
+.cardContact {
+  font-weight: 550;
+  font-size: 1rem;
+  color: #4a4947;
 }

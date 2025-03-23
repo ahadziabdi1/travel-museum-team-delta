@@ -15,8 +15,8 @@ const App = () => {
     <Router>
       <Routes>
         <Route path="/" element={<LandingPage />} />
-        {/* <Route path="/museum" element={<MuseumPage />} />
-        <Route
+        <Route path="/museum" element={<MuseumPage />} />
+        {/* <Route
           path="/"
           element={<Carousel images={carouselImages} linkTo="/exhibitions" />}
         />
