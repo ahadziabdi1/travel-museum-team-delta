@@ -12,6 +12,7 @@ import ContactPage from "./views/ContactPage";
 import AllPaintingsPage from "./views/AllPaintingsPage"
 import AdminPage from "./views/AdminPage";
 import CuratorPage from "./views/CuratorPage";
+import RegisterPage from "./views/RegisterPage";
 const App = () => {
   return (
     <Router>
@@ -26,7 +27,8 @@ const App = () => {
         {/* <Route path="/views/exhibitions/:id" element={<ExhibitionDetailPage />} /> */}
         {/* <Route path="/all-paintings" element={<AllPaintingsPage />} /> */}
         {/* <Route path="/painting/:id" element={<PaintingDetailsPage />} /> */}
-         <Route path="/login" element={<LoginPage />} /> 
+         <Route path="/login" element={<LoginPage />} />
+         <Route path="/register" element={<RegisterPage />} /> 
       </Routes>
     </Router>
   );
