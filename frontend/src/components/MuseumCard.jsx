@@ -1,24 +1,38 @@
 import React from "react";
-import styles from "../styles/MuseumCard.module.css";
+import { Card, Stack, Row, Col, Button } from "react-bootstrap";
 
 const MuseumCard = ({ name, location, website, contact, description }) => {
   return (
-    <div className={styles.museumCard}>
-      <div className={styles.cardBody}>
-        <h5 className={styles.cardTitle}>{name}</h5>
-        <h6 className={styles.cardSubtitle}>{location}</h6>
-        <p className={styles.cardText}>{description}</p>
-        <a
-          href={website}
-          className={styles.cardLink}
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Website
-        </a>
-        <span className={styles.cardContact}>{contact}</span>
-      </div>
-    </div>
+    <Card className="museumCard h-100 p-4 border rounded-4">
+      <Card.Body as={Stack} gap={3} className="h-100 justify-content-between">
+        <Stack gap={1}>
+          <Card.Title className="fw-bold fs-5 mb-1">{name}</Card.Title>
+          <Card.Subtitle className="text-muted mb-2 small">
+            {location}
+          </Card.Subtitle>
+          <Card.Text className="mb-3">
+            {description}
+          </Card.Text>
+        </Stack>
+
+        <Row className="d-flex justify-content-between align-items-center">
+          <Col xs="auto">
+            <Button
+              variant="link"
+              href={website}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="p-0 cardLink"
+            >
+              Website
+            </Button>
+          </Col>
+          <Col xs="auto" className="text-end">
+            <span className="cardContact">{contact}</span>
+          </Col>
+        </Row>
+      </Card.Body>
+    </Card>
   );
 };
 
