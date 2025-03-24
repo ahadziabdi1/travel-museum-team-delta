@@ -1,17 +1,16 @@
 import React from "react";
 import { Card } from "react-bootstrap";
-import styles from "../styles/MuseumCard.module.css";
 
 const MuseumCard = ({ name, location, website, contact, description }) => {
   return (
-    <Card className={`${styles.museumCard} h-100`}>
+    <Card className="museumCard h-100 p-4 border rounded-4">
       <Card.Body className="d-flex flex-column justify-content-between">
         <div>
           <Card.Title className="fw-bold fs-5 mb-1">{name}</Card.Title>
-          <Card.Subtitle className="text-muted mb-2" style={{ fontSize: "0.9rem" }}>
+          <Card.Subtitle className="text-muted mb-2 small">
             {location}
           </Card.Subtitle>
-          <Card.Text className="fs-6 mb-3" style={{ fontSize: "1rem" }}>
+          <Card.Text className="mb-3">
             {description}
           </Card.Text>
         </div>
@@ -20,11 +19,11 @@ const MuseumCard = ({ name, location, website, contact, description }) => {
             href={website}
             target="_blank"
             rel="noopener noreferrer"
-            className={styles.cardLink}
+            className="cardLink"
           >
             Website
           </a>
-          <span className={styles.cardContact}>{contact}</span>
+          <span className="cardContact">{contact}</span>
         </div>
       </Card.Body>
     </Card>

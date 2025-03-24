@@ -11,7 +11,7 @@ const Sidebar = ({ role, onSelect }) => {
     { name: "Users", key: "users", icon: "bi-people" },
     {
       name: "Exhibitions", key: "exhibitions", icon: "bi-easel",
-      submenu: [{ name: "Drafts", key: "drafts", icon: "bi-file-earmark-text" }],
+        submenu: [{ name: "Drafts", key: "drafts", icon: "bi-file-earmark-text" }],
     },
     { name: "Paintings", key: "paintings", icon: "bi-brush" },
     { name: "Museums", key: "museums", icon: "bi-bank" },
@@ -20,9 +20,8 @@ const Sidebar = ({ role, onSelect }) => {
 
   const curatorLinks = [
     { name: "Profile", key: "profile", icon: "bi-person" },
-    {
-      name: "Exhibitions", key: "exhibitions", icon: "bi-easel",
-      submenu: [{ name: "Drafts", key: "drafts", icon: "bi-file-earmark-text" }],
+    { name: "Exhibitions", key: "exhibitions", icon: "bi-easel",
+        submenu: [{ name: "Drafts", key: "drafts", icon: "bi-file-earmark-text" }],
     },
     { name: "Paintings", key: "paintings", icon: "bi-brush" },
     { name: "Home", key: "home", icon: "bi-house" },
@@ -44,7 +43,7 @@ const Sidebar = ({ role, onSelect }) => {
     <Container fluid className={`min-vh-100 p-4 ${styles.sidebar}`}>
       <Row className="mb-4">
         <Link to="/" className="d-flex align-items-center">
-          <Image src={logo} style={{ height: "55px" }} alt="Logo" />
+          <Image src={logo} className="logo" alt="Logo" />
         </Link>
       </Row>
 

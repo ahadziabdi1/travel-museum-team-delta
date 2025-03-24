@@ -17,9 +17,8 @@ const App = () => {
     <Router>
       <Routes>
         {/* <Route path="/" element={<LandingPage />} /> */}
-        {/* <Route path="/contact" element={<ContactPage />} /> */}
-        {/* <Route path="/museum" element={<MuseumPage />} /> */}
-        {/* <Route path="/admin" element={<AdminPage />} /> */}
+        <Route path="/museum" element={<MuseumPage />} />
+        <Route path="/admin" element={<AdminPage />} />
         {/* <Route path="/curator" element={<CuratorPage />} /> */}
         {/* <Route path="/" element={<Carousel images={carouselImages} linkTo="/exhibitions" />} /> */}
         {/* <Route path="/exhibitions" element={<ExhibitionsPage />} /> */}
