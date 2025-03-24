@@ -1,7 +1,6 @@
 import React, { useState } from "react";
 import Exhibition from "../components/Exhibition";
 import exhibitionsData from "../data/Exhibition";
-import styles from "../styles/ExhibitionsPage.module.css";
 
 const ExhibitionsPage = () => {
   const [selectedFilter, setSelectedFilter] = useState("Ongoing");
@@ -13,14 +12,14 @@ const ExhibitionsPage = () => {
   };
 
   return (
-    <div className={styles.container}>
-      <div className={styles.filterBar}>
+    <div className="container py-4 w-100">
+      <div className="d-flex justify-content-center gap-4 mt-4 mb-0 flex-wrap w-100">
         {filters.map((filter) => (
           <div
             key={filter}
             onClick={() => handleFilterClick(filter)}
-            className={`${styles.filterItem} ${
-              selectedFilter === filter ? styles.active : ""
+            className={`position-relative fs-6 fw-medium cursor-pointer p-2 px-3 transition filterItem ${
+              selectedFilter === filter ? "active" : ""
             }`}
           >
             {filter}

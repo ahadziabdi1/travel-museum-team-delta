@@ -1,4 +1,7 @@
 @import '../styles/ArtistsCard.module.css';
+@import '../styles/Exhibition.module.css';
+@import '../styles/ExhibitionsPage.module.css';
+
 
 :root {
   --danger-color: #cc2323;

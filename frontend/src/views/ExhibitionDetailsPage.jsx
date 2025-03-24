@@ -1,7 +1,6 @@
 import React from "react";
 import { useParams } from "react-router-dom";
 import exhibitions from "../data/Exhibition";
-import styles from "../styles/ExhibitionDetailsPage.module.css";
 import ExhibitionBlock from "../components/ExhibitionBlock";
 import GalleryGrid from "../components/GalleryGrid";
 
@@ -17,7 +16,7 @@ const ExhibitionDetailsPage = () => {
   }
 
   return (
-    <div className={styles.exhibitionsContainer}>
+    <div className="styleContainer">
       <ExhibitionBlock exhibition={exhibition} />
       <GalleryGrid exhibition={exhibition} />
     </div>
