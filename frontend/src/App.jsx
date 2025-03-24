@@ -8,7 +8,6 @@ import ExhibitionDetailPage from "./views/ExhibitionDetailPage";
 import MuseumPage from "./views/MuseumPage";
 import PaintingDetailsPage from "./views/PaintingDetailsPage";
 import LoginPage from "./views/LoginPage";
-import AllPaintingsPage from "./views/AllPaintingsPage";
 import ContactPage from "./views/ContactPage";
 import AllPaintingsPage from "./views/AllPaintingsPage"
 import AdminPage from "./views/AdminPage";
