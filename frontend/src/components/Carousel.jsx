@@ -24,17 +24,9 @@ const Carousel = ({ images, linkTo = "" }) => {
     return () => clearInterval(interval);
   }, [nextSlide]);
 
-  if (!images || images.length < 1) {
-    return (
-      <div className={styles.errorMessage}>
-        <p>Error: Carousel requires at least one image.</p>
-      </div>
-    );
-  }
-
   return (
-    <div className={styles.carouselContainer}>
-      <div className={styles.carousel}>
+    <div className="position-relative w-100 max-w-90vh d-flex align-items-center justify-content-center overflow-hidden mx-auto carouselContainer">
+      <div className="position-relative d-flex align-items-center justify-content-center w-100">
         {images.map((src, index) => {
           const totalImages = images.length;
           let position = (index - currentIndex + totalImages) % totalImages;
@@ -45,7 +37,7 @@ const Carousel = ({ images, linkTo = "" }) => {
           const image = (
             <img
               src={src}
-              className={styles.carouselItem}
+              className="carouselItem "
               alt={`Slide ${index + 1}`}
               width={800}
               height={600}
