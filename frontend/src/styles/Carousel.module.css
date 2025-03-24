@@ -58,20 +58,23 @@
 
 .carousel-control-prev,
 .carousel-control-next {
-  width: auto;
+  position: absolute;
   top: 50%;
   transform: translateY(-50%);
   z-index: 1000;
-  background: none;
-  border: none;
+  width: clamp(30px, 8vw, 60px);
+  height: clamp(30px, 8vw, 60px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
 .carousel-control-prev {
-  left: 1vw;
+  left: clamp(5px, 2vw, 20px);
 }
 
 .carousel-control-next {
-  right: 1vw;
+  right: clamp(5px, 2vw, 20px);
 }
 
 .carousel-control-prev-icon,
