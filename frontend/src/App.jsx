@@ -27,6 +27,7 @@ const App = () => {
         {/* <Route path="/all-paintings" element={<AllPaintingsPage />} /> */}
         {/* <Route path="/painting/:id" element={<PaintingDetailsPage />} /> */}
         {/* <Route path="/login" element={<LoginPage />} /> */}
+
       </Routes>
     </Router>
   );
