@@ -1,44 +1,31 @@
-import React, { useState, useEffect, useCallback } from "react";
+import React, { useState, useEffect } from "react";
 import ArtistCard from "../components/ArtistCard";
 import { artistData } from "../data/ArtistsData";
-import { Row, Button, Card } from "react-bootstrap";
+import { Row, Col, Button, Card, Container } from "react-bootstrap";
 import PlainCard from "../components/PlainCard";
 
 function ArtistPage() {
   const [currentPage, setCurrentPage] = useState(0);
   const [cardsPerPage, setCardsPerPage] = useState(4);
+  const [currentCards, setCurrentCards] = useState([]);
 
-  const updateCardsPerPage = useCallback(() => {
-    let newCardsPerPage;
+  const handleResize = () => {
     const width = window.innerWidth;
-    
-    if (width < 576) {
-      newCardsPerPage = 2;
-    } else if (width < 992) {
-      newCardsPerPage = 3;
-    } else {
-      newCardsPerPage = 4;
-    }
+    const newCardsPerPage =
+      width < 850 ? 1 : width < 1150 ? 2 : width < 1500 ? 3 : 4;
+    setCardsPerPage(newCardsPerPage);
+  };
 
-    setCardsPerPage((prev) => {
-      if (prev !== newCardsPerPage) {
-        setCurrentPage(0); // Reset to first page on change
-      }
-      return newCardsPerPage;
-    });
+  useEffect(() => {
+    handleResize();
+    window.addEventListener("resize", handleResize);
+    return () => window.removeEventListener("resize", handleResize);
   }, []);
 
   useEffect(() => {
-    updateCardsPerPage();
-    
-    const handleResize = () => {
-      clearTimeout(window.resizeTimeout);
-      window.resizeTimeout = setTimeout(updateCardsPerPage, 200);
-    };
-    
-    window.addEventListener("resize", handleResize);
-    return () => window.removeEventListener("resize", handleResize);
-  }, [updateCardsPerPage]);
+    const startIndex = currentPage * cardsPerPage;
+    setCurrentCards(artistData.slice(startIndex, startIndex + cardsPerPage));
+  }, [currentPage, cardsPerPage]);
 
   const totalPages = Math.ceil(artistData.length / cardsPerPage);
 
@@ -50,43 +37,56 @@ function ArtistPage() {
     setCurrentPage((prev) => (prev === totalPages - 1 ? 0 : prev + 1));
   };
 
-  const startIndex = currentPage * cardsPerPage;
-  const currentCards = artistData.slice(startIndex, startIndex + cardsPerPage);
-
   return (
-    <PlainCard>
-      <Card.Header className="pt-5 px-5 bg-transparent border-0 text-color">
+    <Container fluid className="pt-5">
+      <Card.Header className="px-5 bg-transparent border-0 text-color">
         <Card.Title as="h1">Artists</Card.Title>
       </Card.Header>
 
-      <Row className="d-flex flex-row justify-content-center align-items-center p-3">
-        <PlainCard className="d-flex flex-row justify-content-center align-items-center">
+      {/* Responsive layout */}
+      <Row className="justify-content-center align-items-center g-3">
+        {/* Left Button */}
+        <Col
+          xs="auto"
+          className="d-flex justify-content-center order-1 order-md-0"
+        >
           <Button
             variant="outline-primary"
-            className="ms-2 btn-color chevron-button d-inline-flex justify-content-center align-items-center rounded-circle p-2 transition"
+            className="btn-color chevron-button d-flex justify-content-center align-items-center rounded-circle p-2 transition"
             onClick={handlePrev}
           >
             <i className="bi bi-chevron-left"></i>
           </Button>
+        </Col>
 
-          <PlainCard className="d-flex flex-row flex-wrap justify-content-center">
-            {currentCards.map((artist, index) => (
-              <PlainCard key={index} className="m-2">
-                <ArtistCard artist={artist} />
-              </PlainCard>
-            ))}
-          </PlainCard>
+        {/* Cards */}
+        <Col
+          xs={12}
+          md="auto"
+          className="d-flex flex-wrap justify-content-center order-0 order-md-1"
+        >
+          {currentCards.map((artist, index) => (
+            <PlainCard key={index} className="m-2">
+              <ArtistCard artist={artist} />
+            </PlainCard>
+          ))}
+        </Col>
 
+        {/* Right Button */}
+        <Col
+          xs="auto"
+          className="d-flex justify-content-center order-2 order-md-2"
+        >
           <Button
             variant="outline-primary"
-            className="ms-2 btn-color chevron-button d-inline-flex justify-content-center align-items-center rounded-circle p-2 transition"
+            className="btn-color chevron-button d-flex justify-content-center align-items-center rounded-circle p-2 transition"
             onClick={handleNext}
           >
             <i className="bi bi-chevron-right"></i>
           </Button>
-        </PlainCard>
+        </Col>
       </Row>
-    </PlainCard>
+    </Container>
   );
 }
 
