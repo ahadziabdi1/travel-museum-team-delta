@@ -12,6 +12,7 @@
 *::before {
   box-sizing: content-box !important;
 }
+
 .bio-scroll {
   overflow-y: auto;
   max-height: 150px;
@@ -25,8 +26,18 @@
   background-color: rgba(0, 0, 0, 0.2);
   border-radius: 3px;
 }
+
 .btn-color {
   border: none !important;
   background-color: transparent !important;
   color: var(--text) !important;
+}
+
+.chevron-button {
+  width: 40px;
+  height: 40px;
+}
+
+.chevron-button:hover {
+  background-color: var(--button-color) !important;
 }

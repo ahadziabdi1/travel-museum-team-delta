@@ -1,21 +1,53 @@
-import React, { useState } from "react";
+import React, { useState, useEffect, useCallback } from "react";
 import ArtistCard from "../components/ArtistCard";
 import { artistData } from "../data/ArtistsData";
-import { Container, Row, Col, Button, Card } from "react-bootstrap";
-import PlainCard from "../components/ PlainCard";
+import { Row, Button, Card } from "react-bootstrap";
+import PlainCard from "../components/PlainCard";
 
 function ArtistPage() {
   const [currentPage, setCurrentPage] = useState(0);
-  const cardsPerPage = 4;
+  const [cardsPerPage, setCardsPerPage] = useState(4);
+
+  const updateCardsPerPage = useCallback(() => {
+    let newCardsPerPage;
+    const width = window.innerWidth;
+    
+    if (width < 576) {
+      newCardsPerPage = 2;
+    } else if (width < 992) {
+      newCardsPerPage = 3;
+    } else {
+      newCardsPerPage = 4;
+    }
+
+    setCardsPerPage((prev) => {
+      if (prev !== newCardsPerPage) {
+        setCurrentPage(0); // Reset to first page on change
+      }
+      return newCardsPerPage;
+    });
+  }, []);
+
+  useEffect(() => {
+    updateCardsPerPage();
+    
+    const handleResize = () => {
+      clearTimeout(window.resizeTimeout);
+      window.resizeTimeout = setTimeout(updateCardsPerPage, 200);
+    };
+    
+    window.addEventListener("resize", handleResize);
+    return () => window.removeEventListener("resize", handleResize);
+  }, [updateCardsPerPage]);
 
   const totalPages = Math.ceil(artistData.length / cardsPerPage);
 
   const handlePrev = () => {
-    setCurrentPage(currentPage === 0 ? totalPages - 1 : currentPage - 1);
+    setCurrentPage((prev) => (prev === 0 ? totalPages - 1 : prev - 1));
   };
 
   const handleNext = () => {
-    setCurrentPage(currentPage === totalPages - 1 ? 0 : currentPage + 1);
+    setCurrentPage((prev) => (prev === totalPages - 1 ? 0 : prev + 1));
   };
 
   const startIndex = currentPage * cardsPerPage;
@@ -31,10 +63,10 @@ function ArtistPage() {
         <PlainCard className="d-flex flex-row justify-content-center align-items-center">
           <Button
             variant="outline-primary"
-            className="me-2 btn-color"
+            className="ms-2 btn-color chevron-button d-inline-flex justify-content-center align-items-center rounded-circle p-2 transition"
             onClick={handlePrev}
           >
-            <i className="bi bi-arrow-left"></i>
+            <i className="bi bi-chevron-left"></i>
           </Button>
 
           <PlainCard className="d-flex flex-row flex-wrap justify-content-center">
@@ -47,10 +79,10 @@ function ArtistPage() {
 
           <Button
             variant="outline-primary"
-            className="ms-2 btn-color"
+            className="ms-2 btn-color chevron-button d-inline-flex justify-content-center align-items-center rounded-circle p-2 transition"
             onClick={handleNext}
           >
-            <i className="bi bi-arrow-right"></i>
+            <i className="bi bi-chevron-right"></i>
           </Button>
         </PlainCard>
       </Row>
