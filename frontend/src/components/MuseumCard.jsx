@@ -1,11 +1,11 @@
 import React from "react";
-import { Card } from "react-bootstrap";
+import { Card, Stack, Row, Col, Button } from "react-bootstrap";
 
 const MuseumCard = ({ name, location, website, contact, description }) => {
   return (
     <Card className="museumCard h-100 p-4 border rounded-4">
-      <Card.Body className="d-flex flex-column justify-content-between">
-        <div>
+      <Card.Body as={Stack} gap={3} className="h-100 justify-content-between">
+        <Stack gap={1}>
           <Card.Title className="fw-bold fs-5 mb-1">{name}</Card.Title>
           <Card.Subtitle className="text-muted mb-2 small">
             {location}
@@ -13,18 +13,24 @@ const MuseumCard = ({ name, location, website, contact, description }) => {
           <Card.Text className="mb-3">
             {description}
           </Card.Text>
-        </div>
-        <div className="d-flex justify-content-between align-items-center">
-          <a
-            href={website}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="cardLink"
-          >
-            Website
-          </a>
-          <span className="cardContact">{contact}</span>
-        </div>
+        </Stack>
+
+        <Row className="d-flex justify-content-between align-items-center">
+          <Col xs="auto">
+            <Button
+              variant="link"
+              href={website}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="p-0 cardLink"
+            >
+              Website
+            </Button>
+          </Col>
+          <Col xs="auto" className="text-end">
+            <span className="cardContact">{contact}</span>
+          </Col>
+        </Row>
       </Card.Body>
     </Card>
   );
