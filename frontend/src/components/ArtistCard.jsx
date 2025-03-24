@@ -16,9 +16,9 @@ function ArtistCard({ artist }) {
           {artist.birthDate} - {artist.deathDate}
         </Card.Subtitle>
         <Card.Text>{artist.nationality}</Card.Text>
-        <div className="bio-scroll flex-grow-1 mt-2">
+        <Card.Body className="bio-scroll flex-grow-1 mt-2 p-0">
           <Card.Text className="mb-0">{artist.biography}</Card.Text>
-        </div>
+        </Card.Body>
       </Card.Body>
     </Card>
   );
