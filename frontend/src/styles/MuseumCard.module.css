@@ -5,7 +5,7 @@
   border-radius: 16px;
   transition: box-shadow 0.3s ease;
   padding: 24px;
-  min-height: 280px;        /* Slightly taller */
+  min-height: 280px;
   width: 100%;
 }
 
