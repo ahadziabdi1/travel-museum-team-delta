@@ -1,16 +1,21 @@
-import React, { useState } from 'react';
-import Sidebar from '../components/Sidebar';
+import React, { useState } from "react";
+import { Container, Row, Col } from "react-bootstrap";
+import Sidebar from "../components/Sidebar";
 
 const AdminPage = () => {
   const [selected, setSelected] = useState("profile");
 
   return (
-    <div className="d-flex">
-      <Sidebar role="admin" onSelect={setSelected} />
-      <div className="p-4 flex-grow-1">
-        <h2>Admin Page - Selected: {selected}</h2>
-      </div>
-    </div>
+    <Container fluid className="min-vh-100 gx-0">
+      <Row className="flex-nowrap h-100">
+        <Col xs="auto" className="sidebar-wrapper">
+          <Sidebar role="admin" onSelect={setSelected} />
+        </Col>
+        <Col className="p-3">
+          <h2>Admin Page - Selected: {selected}</h2>
+        </Col>
+      </Row>
+    </Container>
   );
 };
 

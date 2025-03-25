@@ -1,91 +1,79 @@
 import React, { useState } from "react";
 import { Container, Row, Nav, Image } from "react-bootstrap";
 import { Link } from "react-router-dom";
+import SidebarItem from "./common/SidebarItem";
+import SidebarSubItem from "./common/SidebarSubItem";
+import ChevronIcon from "./common/ChevronIcon";
+import useToggleMenu from "./hooks/UseToggleMenu";
 import logo from "/images/logo.png";
-import styles from "../styles/Sidebar.module.css";
-import "bootstrap-icons/font/bootstrap-icons.css";
 
 const Sidebar = ({ role, onSelect }) => {
   const adminLinks = [
-    { name: "Profile", key: "profile", icon: "bi-person" },
     { name: "Users", key: "users", icon: "bi-people" },
     {
       name: "Exhibitions", key: "exhibitions", icon: "bi-easel",
-        submenu: [{ name: "Drafts", key: "drafts", icon: "bi-file-earmark-text" }],
+      submenu: [{ name: "Drafts", key: "drafts", icon: "bi-file-earmark-text" }],
     },
     { name: "Paintings", key: "paintings", icon: "bi-brush" },
+    { name: "Logistics", key: "logistics", icon: "bi-truck" },
     { name: "Museums", key: "museums", icon: "bi-bank" },
+    { name: "Edit", key: "edit", icon: "bi-pencil-square" },
     { name: "Home", key: "home", icon: "bi-house" },
   ];
 
   const curatorLinks = [
-    { name: "Profile", key: "profile", icon: "bi-person" },
-    { name: "Exhibitions", key: "exhibitions", icon: "bi-easel",
-        submenu: [{ name: "Drafts", key: "drafts", icon: "bi-file-earmark-text" }],
+    {
+      name: "Exhibitions", key: "exhibitions", icon: "bi-easel",
+      submenu: [{ name: "Drafts", key: "drafts", icon: "bi-file-earmark-text" }],
     },
     { name: "Paintings", key: "paintings", icon: "bi-brush" },
+    { name: "Logistics", key: "logistics", icon: "bi-truck" },
     { name: "Home", key: "home", icon: "bi-house" },
   ];
 
   const links = role === "admin" ? adminLinks : curatorLinks;
+
   const [active, setActive] = useState("home");
-  const [openSubmenu, setOpenSubmenu] = useState(null);
+  const { toggleMenu, isOpen } = useToggleMenu();
 
   const handleClick = (key, hasSubmenu) => {
     setActive(key);
     onSelect?.(key);
-    if (hasSubmenu) {
-      setOpenSubmenu((prev) => (prev === key ? null : key));
-    }
+    if (hasSubmenu) toggleMenu(key);
+  };
+
+  const handleSubClick = (key) => {
+    setActive(key);
+    onSelect?.(key);
   };
 
   return (
-    <Container fluid className={`min-vh-100 p-4 ${styles.sidebar}`}>
+    <Container fluid className="min-vh-100 p-4 sidebar">
       <Row className="mb-4">
         <Link to="/" className="d-flex align-items-center">
-          <Image src={logo} className="logo" alt="Logo" />
+          <Image src={logo} alt="Logo" height={55} />
         </Link>
       </Row>
 
       <Nav className="flex-column">
         {links.map((item) => (
           <React.Fragment key={item.key}>
-            <Nav.Link
-              href="#"
-              className={`${styles.navItem} ${active === item.key ? styles.active : ""}`}
-              onClick={(e) => {
-                e.preventDefault();
-                handleClick(item.key, !!item.submenu);
-              }}
-            >
-              <i className={`bi ${item.icon}`}></i>
-              <span>{item.name}</span>
-              {item.submenu && (
-                <i
-                  className={`bi bi-chevron-${openSubmenu === item.key ? "up" : "down"} ms-auto`}
-                ></i>
-              )}
-            </Nav.Link>
-
-            {item.submenu && openSubmenu === item.key && (
-              <div className="ms-3">
-                {item.submenu.map((sub) => (
-                  <Nav.Link
-                    key={sub.key}
-                    href="#"
-                    className={`${styles.navItem} ${active === sub.key ? styles.active : ""}`}
-                    onClick={(e) => {
-                      e.preventDefault();
-                      setActive(sub.key);
-                      onSelect?.(sub.key);
-                    }}
-                  >
-                    <i className={`bi ${sub.icon}`}></i>
-                    <span>{sub.name}</span>
-                  </Nav.Link>
-                ))}
-              </div>
-            )}
+            <SidebarItem
+              item={item}
+              isActive={active === item.key}
+              onClick={handleClick}
+              hasSubmenu={!!item.submenu}
+              isOpen={isOpen(item.key)}
+              ChevronIcon={ChevronIcon}
+            />
+            {item.submenu && isOpen(item.key) && item.submenu.map((sub) => (
+              <SidebarSubItem
+                key={sub.key}
+                sub={sub}
+                isActive={active === sub.key}
+                onClick={handleSubClick}
+              />
+            ))}
           </React.Fragment>
         ))}
       </Nav>
