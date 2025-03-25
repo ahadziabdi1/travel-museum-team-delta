@@ -2,6 +2,7 @@
 @import '../styles/Exhibition.module.css';
 @import '../styles/ExhibitionsPage.module.css';
 @import '../styles/Carousel.module.css';
+@import '../styles/GalleryGrid.module.css';
 
 
 :root {

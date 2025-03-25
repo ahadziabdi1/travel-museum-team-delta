@@ -27,6 +27,19 @@ const Carousel = ({ images, linkTo = "" }) => {
   return (
     <div className="position-relative w-100 max-w-90vh d-flex align-items-center justify-content-center overflow-hidden mx-auto carouselContainer">
       <div className="position-relative d-flex align-items-center justify-content-center w-100">
+        <div>
+          <button
+            className="carousel-control-prev"
+            type="button"
+            onClick={prevSlide}
+          >
+            <span
+              className={`carousel-control-prev-icon ${styles.customArrow}`}
+              aria-hidden="true"
+            ></span>
+            <span className="visually-hidden">Previous</span>
+          </button>
+        </div>
         {images.map((src, index) => {
           const totalImages = images.length;
           let position = (index - currentIndex + totalImages) % totalImages;
@@ -54,32 +67,19 @@ const Carousel = ({ images, linkTo = "" }) => {
             </div>
           );
         })}
-      </div>
-      <div>
-        <button
-          className="carousel-control-prev"
-          type="button"
-          onClick={prevSlide}
-        >
-          <span
-            className={`carousel-control-prev-icon ${styles.customArrow}`}
-            aria-hidden="true"
-          ></span>
-          <span className="visually-hidden">Previous</span>
-        </button>
-      </div>
-      <div>
-        <button
-          className="carousel-control-next"
-          type="button"
-          onClick={nextSlide}
-        >
-          <span
-            className={`carousel-control-next-icon ${styles.customArrow}`}
-            aria-hidden="true"
-          ></span>
-          <span className="visually-hidden">Next</span>
-        </button>
+        <div>
+          <button
+            className="carousel-control-next"
+            type="button"
+            onClick={nextSlide}
+          >
+            <span
+              className={`carousel-control-next-icon ${styles.customArrow}`}
+              aria-hidden="true"
+            ></span>
+            <span className="visually-hidden">Next</span>
+          </button>
+        </div>
       </div>
     </div>
   );

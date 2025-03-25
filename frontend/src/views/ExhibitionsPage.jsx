@@ -13,22 +13,24 @@ const ExhibitionsPage = () => {
   };
 
   return (
-    <Container className="py-4 w-100">
-      <Row className="justify-content-center gap-4 mt-4 mb-0 w-100">
-        <ButtonGroup>
-          {filters.map((filter) => (
-            <Button
-              key={filter}
-              onClick={() => handleFilterClick(filter)}
-              variant="custom"
-              className={`fw-medium p-2 border-0 transition filterItem cursor-pointer ${
-                selectedFilter === filter ? "active" : ""
-              }`}
-            >
-              {filter}
-            </Button>
-          ))}
-        </ButtonGroup>
+    <Container className="w-100">
+      <Row className="justify-content-center mt-4 mb-0 w-100">
+        <Col xs="auto" className="d-flex justify-content-center">
+          <ButtonGroup className="d-flex">
+            {filters.map((filter) => (
+              <Button
+                key={filter}
+                onClick={() => handleFilterClick(filter)}
+                variant="custom"
+                className={`fw-medium p-2 border-0 transition filterItem cursor-pointer flex-grow-1 position-relative flex-grow-1 text-center min-w-120 ${
+                  selectedFilter === filter ? "active" : ""
+                }`}
+              >
+                {filter}
+              </Button>
+            ))}
+          </ButtonGroup>
+        </Col>
       </Row>
       {exhibitionsData.map((exhibition) => (
         <Exhibition

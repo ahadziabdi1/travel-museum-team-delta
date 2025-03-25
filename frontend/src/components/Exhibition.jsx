@@ -20,7 +20,7 @@ const Exhibition = ({ images, name, date, description, id }) => {
       className="d-flex flex-column justify-content-center align-items-center"
     >
       <Carousel images={images.slice(0, 3)} />
-      <Card.Body className="p-3 rounded shadow-lg w-100 exhibitionBlock">
+      <Card.Body className="p-3 rounded shadow-lg w-100">
         <Card.Body className="d-flex justify-content-between align-items-center w-100 fw-bold text-color">
           <Card.Title className="text-color">{name}</Card.Title>
           <Card.Subtitle className="text-color">{date}</Card.Subtitle>

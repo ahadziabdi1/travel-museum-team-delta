@@ -15,7 +15,6 @@
   color: var(--text) !important;
 }
 
-.painting {
-  width: 100% !important;
-  height: 100% !important;
+.min-w-120 {
+  min-width: 120px !important;
 }
