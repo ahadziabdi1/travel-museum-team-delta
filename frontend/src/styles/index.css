@@ -10,6 +10,7 @@
 @import '../styles/MuseumCard.module.css';
 /* @import '../styles/PaintingDetailsPage.module.css'; */
 @import '../styles/Sidebar.module.css'; 
+@import '../styles/Footer.module.css';
 
 
 :root {

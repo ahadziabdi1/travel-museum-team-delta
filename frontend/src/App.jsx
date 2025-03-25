@@ -13,6 +13,7 @@ import ContactPage from "./views/ContactPage";
 import AllPaintingsPage from "./views/AllPaintingsPage"
 import AdminPage from "./views/AdminPage";
 import CuratorPage from "./views/CuratorPage";
+
 const App = () => {
   return (
     <Router>
