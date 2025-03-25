@@ -42,10 +42,7 @@ function ArtistPage() {
       <Card.Header className="px-5 bg-transparent border-0 text-color">
         <Card.Title as="h1">Artists</Card.Title>
       </Card.Header>
-
-      {/* Responsive layout */}
       <Row className="justify-content-center align-items-center g-3">
-        {/* Left Button */}
         <Col
           xs="auto"
           className="d-flex justify-content-center order-1 order-md-0"
@@ -58,8 +55,6 @@ function ArtistPage() {
             <i className="bi bi-chevron-left"></i>
           </Button>
         </Col>
-
-        {/* Cards */}
         <Col
           xs={12}
           md="auto"
@@ -71,8 +66,6 @@ function ArtistPage() {
             </PlainCard>
           ))}
         </Col>
-
-        {/* Right Button */}
         <Col
           xs="auto"
           className="d-flex justify-content-center order-2 order-md-2"
