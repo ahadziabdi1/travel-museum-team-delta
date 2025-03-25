@@ -1,23 +1,8 @@
-.styleContainer {
-  max-width: 90vw;
-  margin: 0 auto;
-  background-color: var(--text) !important;
-}
-
 .exhibitionBlock {
   background-color: var(--text) !important;
-  max-width: 65vw;
 }
 
-.titleHeader {
-  color: var(--button-color) !important;
-}
-
-.exhibitionDate {
-  color: var(--button-color) !important;
-}
-
-.exhibitionDescription {
+.text-color {
   color: var(--button-color) !important;
 }
 
@@ -30,9 +15,7 @@
   color: var(--text) !important;
 }
 
-/* Responsive Styles */
-@media (max-width: 768px) {
-  .exhibitionBlock {
-    max-width: 90vw;
-  }
+.painting {
+  width: 100% !important;
+  height: 100% !important;
 }

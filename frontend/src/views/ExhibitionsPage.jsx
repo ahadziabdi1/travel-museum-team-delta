@@ -1,6 +1,7 @@
 import React, { useState } from "react";
 import Exhibition from "../components/Exhibition";
 import exhibitionsData from "../data/Exhibition";
+import { Button, ButtonGroup, Row, Col, Container } from "react-bootstrap";
 
 const ExhibitionsPage = () => {
   const [selectedFilter, setSelectedFilter] = useState("Ongoing");
@@ -12,20 +13,23 @@ const ExhibitionsPage = () => {
   };
 
   return (
-    <div className="container py-4 w-100">
-      <div className="d-flex justify-content-center gap-4 mt-4 mb-0 flex-wrap w-100">
-        {filters.map((filter) => (
-          <div
-            key={filter}
-            onClick={() => handleFilterClick(filter)}
-            className={`position-relative fs-6 fw-medium cursor-pointer p-2 px-3 transition filterItem ${
-              selectedFilter === filter ? "active" : ""
-            }`}
-          >
-            {filter}
-          </div>
-        ))}
-      </div>
+    <Container className="py-4 w-100">
+      <Row className="justify-content-center gap-4 mt-4 mb-0 w-100">
+        <ButtonGroup>
+          {filters.map((filter) => (
+            <Button
+              key={filter}
+              onClick={() => handleFilterClick(filter)}
+              variant="custom"
+              className={`fw-medium p-2 border-0 transition filterItem cursor-pointer ${
+                selectedFilter === filter ? "active" : ""
+              }`}
+            >
+              {filter}
+            </Button>
+          ))}
+        </ButtonGroup>
+      </Row>
       {exhibitionsData.map((exhibition) => (
         <Exhibition
           key={exhibition.id}
@@ -36,7 +40,7 @@ const ExhibitionsPage = () => {
           description={exhibition.description}
         />
       ))}
-    </div>
+    </Container>
   );
 };
 

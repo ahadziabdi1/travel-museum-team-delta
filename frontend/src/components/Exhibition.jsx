@@ -1,6 +1,7 @@
 import React from "react";
 import Carousel from "../components/Carousel";
 import { useNavigate } from "react-router-dom";
+import { Container, Card, Button } from "react-bootstrap";
 
 const Exhibition = ({ images, name, date, description, id }) => {
   const navigate = useNavigate();
@@ -14,23 +15,30 @@ const Exhibition = ({ images, name, date, description, id }) => {
   };
 
   return (
-    <div className="container-fluid px-4 d-flex flex-column justify-content-center align-items-center">
+    <Container
+      fluid
+      className="d-flex flex-column justify-content-center align-items-center"
+    >
       <Carousel images={images.slice(0, 3)} />
-      <div className="p-3 rounded shadow-lg w-100 exhibitionBlock">
-        <div className="d-flex justify-content-between align-items-center w-100 fw-bold titleHeader">
-          <h2>{name}</h2>
-          <h6 className="exhibitionDate">{date}</h6>
-        </div>
-        <p className="mt-2 text-justify exhibitionDescription">
-          {truncateText(description, 100)}
-        </p>
-        <div className="d-flex justify-content-end mt-3">
-          <button className="btn viewMoreBtn" onClick={handleViewMore}>
+      <Card.Body className="p-3 rounded shadow-lg w-100 exhibitionBlock">
+        <Card.Body className="d-flex justify-content-between align-items-center w-100 fw-bold text-color">
+          <Card.Title className="text-color">{name}</Card.Title>
+          <Card.Subtitle className="text-color">{date}</Card.Subtitle>
+        </Card.Body>
+        <Card.Text className="mt-2 text-justify text-color">
+          {truncateText(description, 180)}
+        </Card.Text>
+        <div className="ml-auto d-flex justify-content-end">
+          <Button
+            className="viewMoreBtn"
+            onClick={handleViewMore}
+            variant="custom"
+          >
             View More
-          </button>
+          </Button>
         </div>
-      </div>
-    </div>
+      </Card.Body>
+    </Container>
   );
 };
 
