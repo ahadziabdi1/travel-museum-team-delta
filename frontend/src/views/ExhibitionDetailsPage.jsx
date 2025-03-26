@@ -1,7 +1,7 @@
 import React from "react";
 import { useParams } from "react-router-dom";
+import { Container, Row, Col, Alert } from "react-bootstrap";
 import exhibitions from "../data/Exhibition";
-import styles from "../styles/ExhibitionDetailsPage.module.css";
 import ExhibitionBlock from "../components/ExhibitionBlock";
 import GalleryGrid from "../components/GalleryGrid";
 
@@ -13,14 +13,24 @@ const ExhibitionDetailsPage = () => {
   console.log("Found exhibition: ", exhibition);
 
   if (!exhibition) {
-    return <p>Exhibition not found.</p>;
+    return (
+      <Container className="mt-4">
+        <Alert variant="danger">Exhibition not found.</Alert>
+      </Container>
+    );
   }
 
   return (
-    <div className={styles.exhibitionsContainer}>
-      <ExhibitionBlock exhibition={exhibition} />
-      <GalleryGrid exhibition={exhibition} />
-    </div>
+    <Container className="exhibitionBlock">
+      <Row>
+        <Col>
+          <ExhibitionBlock exhibition={exhibition} />
+        </Col>
+      </Row>
+      <Row>
+        <GalleryGrid exhibition={exhibition} />
+      </Row>
+    </Container>
   );
 };
 
