@@ -3,7 +3,7 @@ import Card from "react-bootstrap/Card";
 
 function ArtistCard({ artist }) {
   return (
-    <Card className="h-100 d-flex flex-column card-body rounded shadow-lg">
+    <Card className="h-100 d-flex flex-column custom-card-body rounded shadow-lg">
       <Card.Img
         variant="top"
         src={artist.imageUrl}
@@ -11,7 +11,7 @@ function ArtistCard({ artist }) {
         className="m-0 p-0 h-50"
       />
       <Card.Body className="d-flex flex-column px-2 text-color">
-        <Card.Title className="fw-bold">{artist.name}</Card.Title>
+        <Card.Title className="fw-bolder">{artist.name}</Card.Title>
         <Card.Subtitle className="mb-1">
           {artist.birthDate} - {artist.deathDate}
         </Card.Subtitle>

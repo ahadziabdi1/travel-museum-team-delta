@@ -1,6 +1,6 @@
 import React from "react";
-import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
-import 'bootstrap-icons/font/bootstrap-icons.css';
+import { BrowserRouter as Router, Routes } from "react-router-dom";
+import "bootstrap-icons/font/bootstrap-icons.css";
 import LandingPage from "./views/LandingPage";
 import Carousel from "./components/CarouselFade";
 import ExhibitionsPage from "./views/ExhibitionsPage";
@@ -20,7 +20,7 @@ const App = () => {
     <Router>
       <Routes>
         {/* <Route path="/" element={<LandingPage />} /> */}
-        {/* <Route path="/museum" element={<MuseumPage />} /> */} 
+        {/* <Route path="/museum" element={<MuseumPage />} /> */}
         {/* <Route path="/admin" element={<AdminPage />} /> */}
         {/* <Route path="/curator" element={<CuratorPage />} /> */}
         {/* <Route path="/" element={<Carousel images={carouselImages} linkTo="/exhibitions" />} /> */}
@@ -29,7 +29,7 @@ const App = () => {
         {/* <Route path="/all-paintings" element={<AllPaintingsPage />} /> */}
         {/* <Route path="/painting/:id" element={<PaintingDetailsPage />} /> */}
         {/* {/* <Route path="/login" element={<LoginPage />} /> */}
-        <Route path="/artists" element={<ArtistPage />} />
+        {/* <Route path="/artists" element={<ArtistPage />} /> */}
       </Routes>
     </Router>
   );

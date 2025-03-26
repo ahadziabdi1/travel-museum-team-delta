@@ -1,4 +1,4 @@
-.card-body {
+.custom-card-body {
   width: 18rem !important;
   background-color: var(--text) !important;
 }
@@ -34,14 +34,4 @@
 
 .chevron-button:hover {
   background-color: var(--button-color) !important;
-}
-
-/* Apply box-sizing only to elements where needed */
-.card-body-wrapper {
-  box-sizing: content-box; /* This will override the global box-sizing if you want */
-}
-
-/* You can also apply box-sizing directly to Card.Body if required */
-.card-body-wrapper .card-body {
-  box-sizing: content-box; /* This applies box-sizing specifically to Card.Body */
 }
