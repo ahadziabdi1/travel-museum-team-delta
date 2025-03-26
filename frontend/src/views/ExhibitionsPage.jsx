@@ -13,7 +13,7 @@ const ExhibitionsPage = () => {
   };
 
   return (
-    <Container className="w-100">
+    <Container className="d-flex flex-column align-items-center justify-content-center">
       <Row className="justify-content-center mt-4 mb-0 w-100">
         <Col xs="auto" className="d-flex justify-content-center">
           <ButtonGroup className="d-flex">
@@ -22,8 +22,8 @@ const ExhibitionsPage = () => {
                 key={filter}
                 onClick={() => handleFilterClick(filter)}
                 variant="custom"
-                className={`fw-medium p-2 border-0 transition filterItem cursor-pointer flex-grow-1 position-relative flex-grow-1 text-center min-w-120 ${
-                  selectedFilter === filter ? "active" : ""
+                className={`fw-medium border-0 transition filterItem cursor-pointer flex-grow-1 position-relative flex-grow-1 text-center min-w-120 ${
+                  selectedFilter === filter ? "filterActive" : ""
                 }`}
               >
                 {filter}

@@ -1,10 +1,9 @@
 /* @import '../styles/AllPaintingsPage.module.css'; */
-@import '../styles/Carousel.module.css';
+@import '../styles/CarouselFade.module.css';
 @import '../styles/ContactForm.module.css';
-/* @import '../styles/ExhibitionDetailsPage.module.css'; */
-/* @import '../styles/Exhibitions.module.css'; */
-/* @import '../styles/ExhibitionsPage.module.css'; */
-/* @import '../styles/GalleryGrid.module.css'; */
+@import '../styles/Exhibition.module.css';
+@import '../styles/ExhibitionsPage.module.css';
+@import '../styles/GalleryGrid.module.css';
 @import '../styles/Header.module.css';
 @import '../styles/Login.module.css';
 @import '../styles/MuseumCard.module.css';

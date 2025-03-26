@@ -6,17 +6,9 @@
   color: var(--button-color) !important;
 }
 
-.active {
+.filterActive {
   color: var(--text) !important;
-}
-
-.active::after {
-  content: "";
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: -4px;
-  height: 2px;
-  background-color: var(--button-color) !important;
+  border-bottom: 2px solid var(--button-color) !important;
   border-radius: 1px;
+  padding-bottom: 4px;
 }

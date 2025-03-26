@@ -1,5 +1,5 @@
 import React from "react";
-import Carousel from "./Carousel";
+import Carousel from "./CarouselFade";
 import { Container, Card } from "react-bootstrap";
 
 const ExhibitionBlock = ({ exhibition }) => {

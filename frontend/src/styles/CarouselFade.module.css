@@ -1,0 +1,7 @@
+.carousel-container {
+  max-width: 600px;
+}
+
+.carousel-image {
+  aspect-ratio: 3 / 2;
+}
