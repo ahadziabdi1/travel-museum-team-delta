@@ -1,6 +1,6 @@
 import React from 'react';
 import Header from '../components/Header';
-import MusemInNumbers from '../components/MuseumInNumbers';
+import MusemInNumbers from '../components/StatsSection';
 import Footer from '../components/Footer';
 
 
