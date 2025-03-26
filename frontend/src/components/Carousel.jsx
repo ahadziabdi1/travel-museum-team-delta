@@ -24,17 +24,22 @@ const Carousel = ({ images, linkTo = "" }) => {
     return () => clearInterval(interval);
   }, [nextSlide]);
 
-  if (!images || images.length < 1) {
-    return (
-      <div className={styles.errorMessage}>
-        <p>Error: Carousel requires at least one image.</p>
-      </div>
-    );
-  }
-
   return (
-    <div className={styles.carouselContainer}>
-      <div className={styles.carousel}>
+    <div className="position-relative w-100 max-w-90vh d-flex align-items-center justify-content-center overflow-hidden mx-auto carouselContainer">
+      <div className="position-relative d-flex align-items-center justify-content-center w-100">
+        <div>
+          <button
+            className="carousel-control-prev"
+            type="button"
+            onClick={prevSlide}
+          >
+            <span
+              className={`carousel-control-prev-icon ${styles.customArrow}`}
+              aria-hidden="true"
+            ></span>
+            <span className="visually-hidden">Previous</span>
+          </button>
+        </div>
         {images.map((src, index) => {
           const totalImages = images.length;
           let position = (index - currentIndex + totalImages) % totalImages;
@@ -45,7 +50,7 @@ const Carousel = ({ images, linkTo = "" }) => {
           const image = (
             <img
               src={src}
-              className={styles.carouselItem}
+              className="carouselItem "
               alt={`Slide ${index + 1}`}
               width={800}
               height={600}
@@ -62,29 +67,20 @@ const Carousel = ({ images, linkTo = "" }) => {
             </div>
           );
         })}
+        <div>
+          <button
+            className="carousel-control-next"
+            type="button"
+            onClick={nextSlide}
+          >
+            <span
+              className={`carousel-control-next-icon ${styles.customArrow}`}
+              aria-hidden="true"
+            ></span>
+            <span className="visually-hidden">Next</span>
+          </button>
+        </div>
       </div>
-      <button
-        className="carousel-control-prev"
-        type="button"
-        onClick={prevSlide}
-      >
-        <span
-          className={`carousel-control-prev-icon ${styles.customArrow}`}
-          aria-hidden="true"
-        ></span>
-        <span className="visually-hidden">Previous</span>
-      </button>
-      <button
-        className="carousel-control-next"
-        type="button"
-        onClick={nextSlide}
-      >
-        <span
-          className={`carousel-control-next-icon ${styles.customArrow}`}
-          aria-hidden="true"
-        ></span>
-        <span className="visually-hidden">Next</span>
-      </button>
     </div>
   );
 };

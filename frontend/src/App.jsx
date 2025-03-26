@@ -4,13 +4,14 @@ import 'bootstrap-icons/font/bootstrap-icons.css';
 import LandingPage from "./views/LandingPage";
 import Carousel from "./components/Carousel";
 import ExhibitionsPage from "./views/ExhibitionsPage";
-import ExhibitionDetailPage from "./views/ExhibitionDetailPage";
+import ExhibitionDetailPage from "./views/ExhibitionDetailsPage";
 //import { carouselImages } from "./data/CarouselImages";
 import MuseumPage from "./views/MuseumPage";
 import PaintingDetailsPage from "./views/PaintingDetailsPage";
 import LoginPage from "./views/LoginPage";
 import ContactPage from "./views/ContactPage";
-import AllPaintingsPage from "./views/AllPaintingsPage"
+import AllPaintingsPage from "./views/AllPaintingsPage";
+import ArtistPage from "./views/ArtistsPage";
 import AdminPage from "./views/AdminPage";
 import CuratorPage from "./views/CuratorPage";
 import RegisterPage from "./views/RegisterPage"
@@ -28,6 +29,7 @@ const App = () => {
         {/* <Route path="/views/exhibitions/:id" element={<ExhibitionDetailPage />} /> */}
         {/* <Route path="/all-paintings" element={<AllPaintingsPage />} /> */}
         {/* <Route path="/painting/:id" element={<PaintingDetailsPage />} /> */}
+        {/* <Route path="/artists" element={<ArtistPage />} /> */}
         {/* <Route path="/login" element={<LoginPage />} /> */}
         {/* <Route path="/register" element={<RegisterPage />}/> */}
       </Routes>
