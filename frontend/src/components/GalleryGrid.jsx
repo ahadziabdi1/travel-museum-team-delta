@@ -14,7 +14,7 @@ const GalleryGrid = ({ exhibition }) => {
   };
 
   return (
-    <Container className="d-flex justify-content-center flex-column">
+    <Container className="d-flex justify-content-center ">
       <Card.Body className="p-4 w-100 exhibitionBlock">
         <Card.Body className="d-flex justify-content-between align-items-center w-100 fw-bold text-color">
           <Card.Title>Paintings</Card.Title>{" "}
