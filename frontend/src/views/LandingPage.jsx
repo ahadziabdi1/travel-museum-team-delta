@@ -1,15 +1,15 @@
 import React from 'react';
 import Header from '../components/Header';
-import styles from '../styles/Header.module.css';
+import StatsSection from '../components/StatsSection';
 import Footer from '../components/Footer';
+
 
 function LandingPage() {
   return (
-    <div className={styles.landingWrapper}>
-
+    <div>
       {/* <Header /> */}
+      {/* <StatsSection /> */}
       {/* <Footer /> */}
-
     </div>
   );
 }
