@@ -8,7 +8,7 @@ function LandingPage() {
   return (
     <div>
       {/* <Header /> */}
-      <MusemInNumbers />
+      {/* <StatsSection /> */}
       {/* <Footer /> */}
     </div>
   );
