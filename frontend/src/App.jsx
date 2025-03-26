@@ -19,8 +19,8 @@ const App = () => {
   return (
     <Router>
       <Routes>
-        {/* <Route path="/" element={<LandingPage />} /> */}
-        {/* <Route path="/museum" element={<MuseumPage />} /> */} 
+        <Route path="/" element={<LandingPage />} />
+        {/* <Route path="/museum" element={<MuseumPage />} /> */}
         {/* <Route path="/admin" element={<AdminPage />} /> */}
         {/* <Route path="/curator" element={<CuratorPage />} /> */}
         {/* <Route path="/" element={<Carousel images={carouselImages} linkTo="/exhibitions" />} /> */}
@@ -28,9 +28,9 @@ const App = () => {
         {/* <Route path="/views/exhibitions/:id" element={<ExhibitionDetailPage />} /> */}
         {/* <Route path="/all-paintings" element={<AllPaintingsPage />} /> */}
         {/* <Route path="/painting/:id" element={<PaintingDetailsPage />} /> */}
-        {/* {/* <Route path="/login" element={<LoginPage />} /> */}
-
         {/* <Route path="/artists" element={<ArtistPage />} /> */}
+        {/* <Route path="/login" element={<LoginPage />} /> */}
+        {/* <Route path="/register" element={<RegisterPage />}/> */}
       </Routes>
     </Router>
   );
