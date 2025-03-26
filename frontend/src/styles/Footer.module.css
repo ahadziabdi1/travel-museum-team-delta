@@ -1,0 +1,32 @@
+.fw-bold {
+  text-align: center !important;
+}
+
+.contact-text p {
+  line-height: 30px;
+  color: var(--navbar-bg);
+}
+
+.footer-bottom {
+  background-color: var(--navbar-bg);
+  color: var(--text);
+}
+
+.visit-links a {
+  color: var(--navbar-bg);
+  line-height: 30px;
+  text-decoration: none;
+}
+
+.visit-links a:hover {
+  text-decoration: underline;
+}
+
+.footer-section {
+  background-color: var(--text);
+}
+
+.footer-logo {
+  max-width: 60%;
+  height: auto;
+}

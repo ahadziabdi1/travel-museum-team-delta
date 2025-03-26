@@ -1,20 +1,21 @@
+// pages/MuseumsPage.jsx
 import React from "react";
-import MuseumCard from "@/components/MuseumCard"; 
+import { Container, Row, Col } from "react-bootstrap";
+import MuseumCard from "@/components/MuseumCard";
 import { museumsData } from "../data/MuseumsData";
-import styles from "@/styles/MuseumPage.module.css";
 
 const MuseumsPage = () => {
   return (
-    <div className={styles.museumPage}>
-      <div className={styles.container}>
-        <h1 className={styles.title}>In collaboration with</h1>
-        <div className={styles.row}>
-          {museumsData.map((museum, index) => (
-            <MuseumCard key={index} {...museum} /> 
-          ))}
-        </div>
-      </div>
-    </div>
+    <Container className="my-5">
+      <h2 className="text-center mb-4 fw-bold">In collaboration with</h2>
+      <Row className="g-4 justify-content-center">
+        {museumsData.map((museum, index) => (
+          <Col key={index} xs={12} sm={6} md={4} lg={4} xl={4}>
+            <MuseumCard {...museum} />
+          </Col>
+        ))}
+      </Row>
+    </Container>
   );
 };
 

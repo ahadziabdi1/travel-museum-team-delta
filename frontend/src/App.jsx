@@ -1,10 +1,11 @@
 import React from "react";
 import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
+import 'bootstrap-icons/font/bootstrap-icons.css';
 import LandingPage from "./views/LandingPage";
 import Carousel from "./components/Carousel";
 import ExhibitionsPage from "./views/ExhibitionsPage";
 import ExhibitionDetailPage from "./views/ExhibitionDetailPage";
-import { carouselImages } from "./data/CarouselImages";
+//import { carouselImages } from "./data/CarouselImages";
 import MuseumPage from "./views/MuseumPage";
 import PaintingDetailsPage from "./views/PaintingDetailsPage";
 import LoginPage from "./views/LoginPage";
@@ -12,7 +13,6 @@ import ContactPage from "./views/ContactPage";
 import AllPaintingsPage from "./views/AllPaintingsPage"
 import AdminPage from "./views/AdminPage";
 import CuratorPage from "./views/CuratorPage";
-import RegisterPage from "./views/RegisterPage";
 
 const App = () => {
   return (
@@ -28,8 +28,6 @@ const App = () => {
         {/* <Route path="/all-paintings" element={<AllPaintingsPage />} /> */}
         {/* <Route path="/painting/:id" element={<PaintingDetailsPage />} /> */}
         {/* <Route path="/login" element={<LoginPage />} /> */}
-         {/* <Route path="/register" element={<RegisterPage />} /> */}
-
 
       </Routes>
     </Router>

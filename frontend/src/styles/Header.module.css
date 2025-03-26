@@ -1,5 +1,14 @@
+.header-logo {
+  height: 40px;
+}
+@media (min-width: 992px) {
+  .header-logo {
+    height: 55px;
+  }
+}
+
 .navbar-collapse {
-    justify-content: flex-end;
+  justify-content: flex-end;
 }
 
 .bg-body-tertiary {
