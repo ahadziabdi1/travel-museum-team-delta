@@ -4,7 +4,7 @@ import LandingPage from "./views/LandingPage";
 import Carousel from "./components/Carousel";
 import ExhibitionsPage from "./views/ExhibitionsPage";
 import ExhibitionDetailPage from "./views/ExhibitionDetailPage";
-//import { carouselImages } from "./data/CarouselImages";
+import { carouselImages } from "./data/CarouselImages";
 import MuseumPage from "./views/MuseumPage";
 import PaintingDetailsPage from "./views/PaintingDetailsPage";
 import LoginPage from "./views/LoginPage";
@@ -13,22 +13,24 @@ import AllPaintingsPage from "./views/AllPaintingsPage"
 import AdminPage from "./views/AdminPage";
 import CuratorPage from "./views/CuratorPage";
 import RegisterPage from "./views/RegisterPage";
+
 const App = () => {
   return (
     <Router>
       <Routes>
-        <Route path="/" element={<LandingPage />} /> 
-        {/* <Route path="/contact" element={<ContactPage />} /> */}
-        {/* <Route path="/museum" element={<MuseumPage />} />  */}
-        {/* <Route path="/admin" element={<AdminPage />} />  */}
+        <Route path="/" element={<LandingPage />} />
+        {/* <Route path="/museum" element={<MuseumPage />} /> */}
+        {/* <Route path="/admin" element={<AdminPage />} /> */}
         {/* <Route path="/curator" element={<CuratorPage />} /> */}
         {/* <Route path="/" element={<Carousel images={carouselImages} linkTo="/exhibitions" />} /> */}
         {/* <Route path="/exhibitions" element={<ExhibitionsPage />} /> */}
         {/* <Route path="/views/exhibitions/:id" element={<ExhibitionDetailPage />} /> */}
         {/* <Route path="/all-paintings" element={<AllPaintingsPage />} /> */}
         {/* <Route path="/painting/:id" element={<PaintingDetailsPage />} /> */}
-         <Route path="/login" element={<LoginPage />} />
-         <Route path="/register" element={<RegisterPage />} /> 
+        {/* <Route path="/login" element={<LoginPage />} /> */}
+         {/* <Route path="/register" element={<RegisterPage />} /> */}
+
+
       </Routes>
     </Router>
   );

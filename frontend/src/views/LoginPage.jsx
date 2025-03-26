@@ -3,7 +3,7 @@ import React from 'react';
 import 'bootstrap/dist/css/bootstrap.min.css';
 import { Container, Row, Col } from 'react-bootstrap';
 import LoginForm from '../components/LoginForm';
-import styles from '../styles/Login.module.css'; 
+import styles from '../styles/Login.module.css';
 
 const LoginPage = () => {
   return (

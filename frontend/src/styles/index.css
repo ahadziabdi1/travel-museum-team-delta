@@ -14,7 +14,9 @@
 @import '../styles/Sidebar.module.css'; 
 
 @import '../styles/Sidebar.module.css'; 
-@import '../styles/RegisterForm.module.css'; 
+@import '../styles/Login&RegisterForm.module.css'; 
+
+
 :root {
   --danger-color: #cc2323;
   --text: #fcfbf4;

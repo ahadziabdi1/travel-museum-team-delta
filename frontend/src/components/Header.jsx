@@ -17,7 +17,7 @@ function Header() {
                         {user.role == "user" || user.role == "visitor" ? (<Nav.Link href="#Artists">Artists</Nav.Link>) : null}
                         {user.role == "admin" ? (<Nav.Link href="#Dashboard">Dashboard</Nav.Link>) : null}
                         {user.role == "user" || user.role == "visitor" ? (<Nav.Link href="#Contact">Contact</Nav.Link>) : null}
-                        {user.role == "visitor" ? (<Nav.Link href="#SignIn">Sign In</Nav.Link>) : null}
+                        {user.role == "visitor" ? (<Nav.Link href="/register">Sign In</Nav.Link>) : null}
                         {user.role == "user" || user.role == "admin" ? (
                             <Dropdown>
                                 <Dropdown.Toggle variant="link" id="dropdown-profile" className="nav-link">
