@@ -6,16 +6,3 @@
 .painting {
   height: 300px !important;
 }
-
-.paintingText {
-  color: var(--text) !important;
-}
-
-.viewMoreBtnPainting {
-  color: var(--text) !important;
-}
-
-.viewMoreBtnPainting:hover {
-  background-color: var(--text) !important;
-  color: var(--button-color) !important;
-}

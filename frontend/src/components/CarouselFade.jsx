@@ -20,10 +20,9 @@ const CustomCarousel = ({ images, linkTo = "" }) => {
   }, [nextSlide]);
 
   return (
-    <Container className="p-3 mx-auto">
+    <Container className="py-3 px-0">
       <Row className="justify-content-center">
-        <Col xs={12} lg={10} xl={8}>
-          {" "}
+        <Col>
           <Carousel
             activeIndex={index}
             onSelect={handleSelect}
