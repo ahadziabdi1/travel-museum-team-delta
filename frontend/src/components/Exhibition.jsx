@@ -2,7 +2,6 @@ import React from "react";
 import Carousel from "../components/CarouselFade";
 import { useNavigate } from "react-router-dom";
 import { Container, Card, Button } from "react-bootstrap";
-import { Container, Card, Button } from "react-bootstrap";
 
 const Exhibition = ({ images, name, date, description, id }) => {
   const navigate = useNavigate();
@@ -16,10 +15,6 @@ const Exhibition = ({ images, name, date, description, id }) => {
   };
 
   return (
-    <Container
-      fluid
-      className="d-flex flex-column justify-content-center align-items-center"
-    >
     <Container
       fluid
       className="d-flex flex-column justify-content-center align-items-center"
