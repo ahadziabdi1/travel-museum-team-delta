@@ -139,3 +139,8 @@ form .password-toggle {
 .collaborate_text {
   color: var(--navbar-bg);
 }
+.map_picture {
+  max-width: 150px;
+  border-radius: 10px;
+  border-radius: 100px;
+}

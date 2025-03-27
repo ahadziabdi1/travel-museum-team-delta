@@ -1,0 +1,7 @@
+.collaborate_text {
+  color: #8E9E89;
+}
+.form-control::placeholder {
+  color: #c9c1c1;
+  opacity: 1;
+}

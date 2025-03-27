@@ -15,6 +15,7 @@
 
 @import '../styles/Sidebar.module.css'; 
 @import '../styles/Login&RegisterForm.module.css'; 
+@import '../styles/MuseumContact.module.css';
 
 
 :root {

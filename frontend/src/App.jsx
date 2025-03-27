@@ -16,7 +16,7 @@ import AdminPage from "./views/AdminPage";
 import CuratorPage from "./views/CuratorPage";
 import RegisterPage from "./views/RegisterPage"
 
-import MuseumContact from "./components/MuseumContact";
+import MuseumContactForm from "./components/MuseumContactForm";
 
 const App = () => {
   return (
@@ -34,7 +34,7 @@ const App = () => {
         {/* <Route path="/artists" element={<ArtistPage />} /> */}
         {/* <Route path="/login" element={<LoginPage />} /> */}
         {/* <Route path="/register" element={<RegisterPage />}/> */}
-        <Route path="/museum_contact" element={<MuseumContact />} />
+        <Route path="/museum_contact" element={<MuseumContactForm />} />
       </Routes>
     </Router>
   );
