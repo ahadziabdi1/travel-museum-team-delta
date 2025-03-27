@@ -20,6 +20,7 @@
 @import '../styles/Sidebar.module.css'; 
 @import '../styles/Login&RegisterForm.module.css'; 
 @import '../styles/MuseumContact.module.css';
+@import '../styles/LandingPageIcons.module.css';
 
 :root {
   --danger-color: #cc2323;
