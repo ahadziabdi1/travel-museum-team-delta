@@ -135,3 +135,7 @@ form .password-toggle {
 .signUpLink {
   color: #9A948F;
 }
+
+.collaborate_text {
+  color: var(--navbar-bg);
+}
