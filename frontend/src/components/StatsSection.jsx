@@ -2,7 +2,7 @@ import React from 'react';
 import { Container, Row, Col } from 'react-bootstrap';
 import TitleText from './common/SectionTitle'; 
 import StatNumber from './common/StatNumber';
-import StatLabel from './common/StatLabel';
+import StatLabel from './common/Label';
 
 const StatsSection = () => {
   return (
