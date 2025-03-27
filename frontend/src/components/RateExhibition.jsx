@@ -71,7 +71,7 @@ const RateExhibition = () => {
                       key={star}
                       size={24}
                       className="mx-1 cursor-pointer"
-                      color={star <= (hover || rating) ? "#ffc107" : "#e4e5e9"}
+                      color={star <= (hover || rating) ? "#ffc107" : "#fcfbf4"}
                       onMouseEnter={() => setHover(star)}
                       onMouseLeave={() => setHover(0)}
                       onClick={() => setRating(star)}
@@ -103,7 +103,7 @@ const RateExhibition = () => {
       </Card>
 
       {message && (
-        <Alert className="mt-3 successMessage" variant="success">
+        <Alert className="mt-3" variant="success">
           {message}
         </Alert>
       )}

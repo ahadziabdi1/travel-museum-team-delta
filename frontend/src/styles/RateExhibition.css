@@ -14,8 +14,3 @@
 #comment:focus {
   border-color: var(--card-bg) !important;
 }
-
-.successMessage {
-  background-color: var(--card-bg) !important;
-  color: var(--button-color) !important;
-}
