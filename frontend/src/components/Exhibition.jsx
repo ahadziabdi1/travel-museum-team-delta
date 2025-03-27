@@ -1,5 +1,5 @@
 import React from "react";
-import Carousel from "../components/CarouselFadeFade";
+import Carousel from "../components/CarouselFade";
 import { useNavigate } from "react-router-dom";
 import { Container, Card, Button } from "react-bootstrap";
 
