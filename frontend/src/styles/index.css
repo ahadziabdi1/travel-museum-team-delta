@@ -11,13 +11,11 @@
 /* @import '../styles/PaintingDetailsPage.module.css'; */
 @import '../styles/Sidebar.module.css'; 
 @import '../styles/Footer.module.css';
-<<<<<<< HEAD
+
 /*@import '../styles/ArtistsCard.module.css';*/
 
-=======
 @import '../styles/StatsSection.css';
-@import '../styles/ArtistsCard.module.css';
->>>>>>> 1d32aab7079523674839f8c816e5d71ca5bb1604
+/* @import '../styles/ArtistsCard.module.css'; */
 @import '../styles/Sidebar.module.css'; 
 @import '../styles/Login&RegisterForm.module.css'; 
 @import '../styles/MuseumContact.module.css';
