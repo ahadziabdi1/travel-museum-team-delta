@@ -26,7 +26,7 @@ function Header() {
                         )}
 
                         {!user.is_logged ? (
-                            <Nav.Link as={Link} to="/signin">Sign In</Nav.Link>
+                            <Nav.Link as={Link} to="/register">Sign In</Nav.Link>
                         ) : (
                             <Dropdown>
                                 <Dropdown.Toggle variant="link" id="dropdown-profile" className="nav-link">

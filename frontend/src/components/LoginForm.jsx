@@ -1,13 +1,13 @@
 import React, { useState } from 'react';
 import { Form, Button } from 'react-bootstrap';
 import { Eye, EyeSlash } from 'react-bootstrap-icons';
-import styles from '../styles/Login.module.css';  
 import { validateEmail } from '../data/ValidateEmail.js';
 
 const LoginForm = () => {
   const [email, setEmail] = useState('');
   const [emailError, setEmailError] = useState('');
   const [passwordVisible, setPasswordVisible] = useState(false);
+  const [password, setPassword] = useState('');
 
   const handleSubmit = (e) => {
     e.preventDefault();
@@ -15,36 +15,37 @@ const LoginForm = () => {
     setEmailError(error);
 
     if (!error) {
-      console.log("Form submitted with:", { email });
+      console.log("Form submitted with:", { email, password });
     }
   };
 
   return (
     <Form onSubmit={handleSubmit} className="w-100">
       <Form.Group controlId="formEmail" className="mb-3">
-        <Form.Label className={styles.formLabel}>Email</Form.Label>
+        <Form.Label>Email</Form.Label>
         <Form.Control 
           type="email" 
           placeholder="Enter your email" 
-          className={styles.formControlCustom} 
+          className="form-control-custom"
           value={email} 
           onChange={(e) => setEmail(e.target.value)} 
-          isInvalid={!!emailError}
         />
-        <Form.Control.Feedback type="invalid">{emailError}</Form.Control.Feedback>
+        {emailError && <p className="text-danger">{emailError}</p>}
       </Form.Group>
 
       <Form.Group controlId="formPassword" className="mb-3 position-relative">
-        <Form.Label className={styles.formLabel}>Password</Form.Label>
+        <Form.Label>Password</Form.Label>
         <div className="d-flex align-items-center position-relative">
           <Form.Control 
             type={passwordVisible ? "text" : "password"} 
             placeholder="Enter your password" 
-            className={styles.formControlCustom}
+            className="form-control-custom"
+            value={password}
+            onChange={(e) => setPassword(e.target.value)}
           />
           <Button 
             variant="link" 
-            className={`position-absolute end-0 me-2 ${styles.passwordToggle}`} 
+            className="position-absolute end-0 me-2 password-toggle" 
             onClick={() => setPasswordVisible(!passwordVisible)}
           >
             {passwordVisible ? <EyeSlash size={20} /> : <Eye size={20} />}
@@ -56,15 +57,15 @@ const LoginForm = () => {
         <Form.Check 
           type="checkbox" 
           label="Remember me" 
-          className={styles.formCheckLabel} 
+          className='remember_me'
         />
-        <a href="#" className={`text-decoration-none ${styles.forgotPassword}`}>Forgot password?</a>
+        <a href="#" className="text-decoration-none forgPassword" >Forgot password?</a>
       </Form.Group>
 
-      <Button type="submit" className={`w-100 ${styles.loginButton}`}>Log in</Button>
+      <Button type="submit" className="w-100">Log in</Button>
 
-      <p className={`text-center mt-3 ${styles.signUpText}`}>
-        Don't have an account? <a href="#" className={`text-decoration-none ${styles.signUpLink}`}>Sign up</a>
+      <p className="text-center mt-3 dont_have_account">
+        Don't have an account? <a href="/register" className="text-decoration-none signUpLink">Sign up</a>
       </p>
     </Form>
   );

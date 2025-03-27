@@ -7,8 +7,8 @@ const user = {
     "profilePic_url": "nekaslika.jpg",
     "museum_id": 101,
     "is_verified": true,
-    "is_blocked": false,
-    "is_logged": false,
+    "is_blocked": true,
+    "is_logged": true,
     "activity": "2025-03-22T16:00:00Z"
 }
 
