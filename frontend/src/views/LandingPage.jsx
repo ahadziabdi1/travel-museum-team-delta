@@ -8,7 +8,7 @@ import { carouselImages } from '../data/CarouselImages';
 function LandingPage() {
   return (
     <div>
-      {/* <Header /> */}
+      <Header />
       {/* <StatsSection /> */}
       <Carousel images={carouselImages} linkTo="/exhibitions" />
       {/* <Footer /> */}
