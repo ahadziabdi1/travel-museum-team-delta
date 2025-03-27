@@ -17,7 +17,7 @@ const Exhibition = ({ images, name, date, description, id }) => {
   return (
     <Container
       fluid
-      className="d-flex flex-column justify-content-center align-items-center"
+      className="d-flex flex-column justify-content-center align-items-center mb-5"
     >
       <Carousel images={images.slice(0, 3)} />
       <Card className="p-3 rounded shadow-lg w-100 exhibitionBlock">

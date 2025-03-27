@@ -35,14 +35,14 @@ const CustomCarousel = ({ images, linkTo = "" }) => {
                   <Link to={linkTo}>
                     <img
                       src={src}
-                      className="w-100 object-fit-cover carousel-image"
+                      className="w-100 object-fit-cover carousel-image rounded shadow-lg"
                       alt={`Slide ${idx + 1}`}
                     />
                   </Link>
                 ) : (
                   <img
                     src={src}
-                    className="w-100 object-fit-cover carousel-image"
+                    className="w-100 object-fit-cover carousel-image rounded shadow-lg"
                     alt={`Slide ${idx + 1}`}
                   />
                 )}
