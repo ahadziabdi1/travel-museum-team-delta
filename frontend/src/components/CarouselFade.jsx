@@ -1,6 +1,6 @@
 import React, { useEffect, useState, useCallback } from "react";
 import "bootstrap/dist/css/bootstrap.min.css";
-import { Carousel, Container } from "react-bootstrap"; // Import Container from react-bootstrap
+import { Carousel, Container } from "react-bootstrap";
 import { Link } from "react-router-dom";
 
 const CustomCarousel = ({ images, linkTo = "" }) => {
