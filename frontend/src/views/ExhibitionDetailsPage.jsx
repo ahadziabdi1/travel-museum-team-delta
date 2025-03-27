@@ -22,7 +22,7 @@ const ExhibitionDetailsPage = () => {
   }
 
   return (
-    <Container className="exhibitionBlock">
+    <Container className="exhibitionBlock p-3">
       <Row>
         <Col>
           <ExhibitionBlock exhibition={exhibition} />

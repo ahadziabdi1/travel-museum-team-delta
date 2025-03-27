@@ -1,22 +1,29 @@
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import { Form, Button, Container, Card, Alert, Spinner } from "react-bootstrap";
 import { FaStar } from "react-icons/fa";
 import "bootstrap/dist/css/bootstrap.min.css";
 import { dummyUser } from "../data/RateExhibitionData";
 import { submitRatingToDatabase } from "../utils/mockApi";
+import ReviewList from "./ReviewList";
 
 const RateExhibition = () => {
-  const [user] = useState(dummyUser); //setUser
+  const [user] = useState(dummyUser);
   const [rating, setRating] = useState(0);
   const [hover, setHover] = useState(0);
   const [comment, setComment] = useState("");
-  // const [submittedRatings, setSubmittedRatings] = useState([]);
+  const [submittedRatings, setSubmittedRatings] = useState([]);
   const [loading, setLoading] = useState(false);
   const [message, setMessage] = useState("");
 
+  useEffect(() => {
+    const storedRatings = localStorage.getItem("submittedRatings");
+    if (storedRatings) {
+      setSubmittedRatings(JSON.parse(storedRatings));
+    }
+  }, []);
+
   const handleSubmit = async (e) => {
     e.preventDefault();
-
     if (!user) return;
 
     const ratingData = {
@@ -35,9 +42,12 @@ const RateExhibition = () => {
         throw new Error("Invalid response from API");
       }
 
-      // setSubmittedRatings((prevRatings) => [...prevRatings, ratingData]);
-      setMessage(response.message);
+      const updatedRatings = [ratingData, ...submittedRatings];
+      setSubmittedRatings(updatedRatings);
 
+      localStorage.setItem("submittedRatings", JSON.stringify(updatedRatings));
+
+      setMessage(response.message);
       setRating(0);
       setComment("");
     } catch (error) {
@@ -49,9 +59,9 @@ const RateExhibition = () => {
   };
 
   return (
-    <Container className="d-flex flex-column align-items-center justify-content-center p-3">
+    <Container className="d-flex flex-column align-items-center justify-content-center">
       <Card.Body className="text-center fw-bold mb-2 text-color">
-        <Card.Title className="fs-4 p-3">Rate an exhibition</Card.Title>
+        <Card.Title>Rate an exhibition</Card.Title>{" "}
       </Card.Body>
       <Card
         className="p-4 shadow rounded rateCard"
@@ -108,27 +118,7 @@ const RateExhibition = () => {
         </Alert>
       )}
 
-      {/* <Button
-        className="mt-3"
-        variant="secondary"
-        onClick={() => setUser(user ? null : dummyUser)}
-      >
-        {user ? "Logout (Simulate Guest)" : "Login (Simulate User)"}
-      </Button> */}
-
-      {/* Show Submitted Ratings */}
-      {/* <Card className="mt-4 p-3 shadow" style={{ width: "400px" }}>
-        <Card.Title className="text-center">Submitted Ratings</Card.Title>
-        {submittedRatings.length === 0 ? (
-          <p className="text-muted text-center">No ratings submitted yet.</p>
-        ) : (
-          submittedRatings.map((r, index) => (
-            <Alert key={index} variant="light">
-              <strong>{r.userName}</strong>: {r.rating} ★ - "{r.comment}"
-            </Alert>
-          ))
-        )}
-      </Card> */}
+      <ReviewList submittedRatings={submittedRatings} />
     </Container>
   );
 };

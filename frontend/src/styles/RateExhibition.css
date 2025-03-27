@@ -14,3 +14,8 @@
 #comment:focus {
   border-color: var(--card-bg) !important;
 }
+
+.commentForm {
+  background-color: var(--text) !important;
+  border-color: var(--card-bg) !important;
+}
