@@ -21,6 +21,7 @@
 @import '../styles/Login&RegisterForm.module.css'; 
 @import '../styles/MuseumContact.module.css';
 @import '../styles/LandingPageIcons.module.css';
+@import '../styles/TextImage.module.css';
 
 :root {
   --danger-color: #cc2323;
