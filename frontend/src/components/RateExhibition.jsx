@@ -6,7 +6,7 @@ import { dummyUser } from "../data/RateExhibitionData";
 import { submitRatingToDatabase } from "../utils/mockApi";
 
 const RateExhibition = () => {
-  const [user, setUser] = useState(dummyUser);
+  const [user] = useState(dummyUser); //setUser
   const [rating, setRating] = useState(0);
   const [hover, setHover] = useState(0);
   const [comment, setComment] = useState("");
@@ -49,14 +49,12 @@ const RateExhibition = () => {
   };
 
   return (
-    <Container className="d-flex flex-column align-items-center justify-content-center">
+    <Container className="d-flex flex-column align-items-center justify-content-center p-3">
       <Card.Body className="text-center fw-bold mb-2 text-color">
-        <Card.Title className="fs-4 p-3">
-          Rate an exhibition
-        </Card.Title>
+        <Card.Title className="fs-4 p-3">Rate an exhibition</Card.Title>
       </Card.Body>
       <Card
-        className="p-4 shadow rounded"
+        className="p-4 shadow rounded rateCard"
         style={{ width: "400px", textAlign: "center" }}
       >
         <Card.Body>
@@ -66,50 +64,34 @@ const RateExhibition = () => {
             </Alert>
           ) : (
             <Form onSubmit={handleSubmit}>
-<Form.Group className="mb-3 text-color">
-  <Form.Control
-    type="text"
-    className="text-color"
-    value={user?.name || ""}
-    disabled
-    style={{
-      border: "none",  
-      backgroundColor: "transparent",  
-      boxShadow: "none", 
-    }}
-  />
-</Form.Group>
-
               <Form.Group className="mb-3">
                 <div className="d-flex justify-content-center">
                   {[1, 2, 3, 4, 5].map((star) => (
                     <FaStar
                       key={star}
                       size={24}
-                      className="mx-1"
+                      className="mx-1 cursor-pointer"
                       color={star <= (hover || rating) ? "#ffc107" : "#e4e5e9"}
                       onMouseEnter={() => setHover(star)}
                       onMouseLeave={() => setHover(0)}
                       onClick={() => setRating(star)}
-                      style={{ cursor: "pointer" }}
                     />
                   ))}
                 </div>
               </Form.Group>
-
-              <Form.Group className="mb-3 text-color" controlId="comment">
-                <Form.Label className="fw-bold">Comment</Form.Label>
+              <Form.Group className="mb-3" controlId="comment">
+                <Form.Label className="text-color">Comment</Form.Label>
                 <Form.Control
                   as="textarea"
                   rows={4}
+                  id="comment"
                   value={comment}
                   onChange={(e) => setComment(e.target.value)}
                 />
               </Form.Group>
-
               <Button
-                variant="dark"
-                className="w-100"
+                variant="custom"
+                className="w-100 rateBtn bg-transparent border-0"
                 type="submit"
                 disabled={loading}
               >
@@ -121,18 +103,18 @@ const RateExhibition = () => {
       </Card>
 
       {message && (
-        <Alert className="mt-3" variant="success">
+        <Alert className="mt-3 successMessage" variant="success">
           {message}
         </Alert>
       )}
 
-      <Button
+      {/* <Button
         className="mt-3"
         variant="secondary"
         onClick={() => setUser(user ? null : dummyUser)}
       >
         {user ? "Logout (Simulate Guest)" : "Login (Simulate User)"}
-      </Button>
+      </Button> */}
 
       {/* Show Submitted Ratings */}
       {/* <Card className="mt-4 p-3 shadow" style={{ width: "400px" }}>
