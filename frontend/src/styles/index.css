@@ -9,14 +9,17 @@
 @import '../styles/MuseumCard.module.css';
 /* @import '../styles/PaintingDetailsPage.module.css'; */
 @import '../styles/Sidebar.module.css'; 
+@import '../styles/Table.module.css'; 
 @import '../styles/Footer.module.css';
+
+/*@import '../styles/ArtistsCard.module.css';*/
+
 @import '../styles/StatsSection.css';
-@import '../styles/ArtistsCard.module.css';
+
 @import '../styles/Sidebar.module.css'; 
 @import '../styles/Login&RegisterForm.module.css'; 
 @import "../styles/RateExhibition.css";
-
-
+@import '../styles/MuseumContact.module.css';
 
 :root {
   --danger-color: #cc2323;
