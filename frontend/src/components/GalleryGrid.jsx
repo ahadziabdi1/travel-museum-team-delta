@@ -15,8 +15,8 @@ const GalleryGrid = ({ exhibition }) => {
 
   return (
     <Container className="d-flex justify-content-center ">
-      <Card.Body className="p-4 w-100 exhibitionBlock">
-        <Card.Body className="d-flex justify-content-between align-items-center w-100 fw-bold text-color">
+      <Card.Body className="p-3 w-100 greenBg">
+        <Card.Body className="d-flex justify-content-between align-items-center w-100 fw-bold paintingText">
           <Card.Title>Paintings</Card.Title>{" "}
         </Card.Body>
         <Row className="py-3 justify-content-center">
@@ -39,7 +39,7 @@ const GalleryGrid = ({ exhibition }) => {
         <Col className="d-flex justify-content-end mt-3 pb-3">
           <Button
             variant="custom"
-            className="mt-3 viewMoreBtn"
+            className="mt-3 viewMoreBtnPainting"
             onClick={() => navigate(`/all-paintings`)}
           >
             View More
