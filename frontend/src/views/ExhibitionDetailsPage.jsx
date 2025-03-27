@@ -4,6 +4,7 @@ import { Container, Row, Col, Alert } from "react-bootstrap";
 import exhibitions from "../data/Exhibition";
 import ExhibitionBlock from "../components/ExhibitionBlock";
 import GalleryGrid from "../components/GalleryGrid";
+import RateExhibition from "../components/RateExhibition";
 
 const ExhibitionDetailsPage = () => {
   const { id } = useParams();
@@ -29,6 +30,9 @@ const ExhibitionDetailsPage = () => {
       </Row>
       <Row>
         <GalleryGrid exhibition={exhibition} />
+      </Row>
+      <Row>
+        <RateExhibition />
       </Row>
     </Container>
   );
