@@ -1,6 +1,6 @@
 import { useState } from "react";
 
-const useToggleMenu = () => {
+export default function useToggleMenu() {
   const [openMenu, setOpenMenu] = useState(null);
 
   const toggleMenu = (key) => {
@@ -10,6 +10,4 @@ const useToggleMenu = () => {
   const isOpen = (key) => openMenu === key;
 
   return { toggleMenu, isOpen };
-};
-
-export default useToggleMenu;
+}

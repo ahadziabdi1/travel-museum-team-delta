@@ -1,17 +1,39 @@
-import React, { useState } from 'react';
-import Sidebar from '../components/Sidebar';
+import React, { useState } from "react";
+import { Container, Row, Col } from "react-bootstrap";
+import Sidebar from "../components/Sidebar";
+import Table from "../components/Table";
+import { exhibitionsData, usersData } from "../data/TableData";
 
-const CuratorPage = () => {
-  const [selected, setSelected] = useState("profile");
+const AdminPage = () => {
+  const [selected, setSelected] = useState("exhibitions");
+
+  // user
+  const user = {
+    id: 2,
+    museumId: 2,
+    role: "curator" // ili curator
+  };
+
+  const rawData = {
+    exhibitions: exhibitionsData,
+    users: usersData
+  };
 
   return (
-    <div className="d-flex">
-      <Sidebar role="curator" onSelect={setSelected} />
-      <div className="p-4 flex-grow-1">
-        <h2>Curator Page - Selected: {selected}</h2>
-      </div>
-    </div>
+    <Container fluid className="gx-0 min-vh-100">
+      <Row className="flex-lg-nowrap flex-wrap h-100">
+        <Col xs="12" lg="auto" className="p-0">
+          <Sidebar role="curator" onSelect={setSelected} />
+        </Col>
+        <Col className="p-4 bg-page">
+          <h3 className="mb-4 text-capitalize">{selected}</h3>
+          <Table flag={selected} data={rawData[selected]} role={user.role} user={user} />
+        </Col>
+      </Row>
+
+    </Container>
+
   );
 };
 
-export default CuratorPage;
+export default AdminPage;
