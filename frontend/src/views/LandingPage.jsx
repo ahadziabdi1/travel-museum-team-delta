@@ -10,9 +10,9 @@ function LandingPage() {
   return (
     <div>
       <Header />
+      <Carousel images={carouselImages} linkTo="/exhibitions" />
       <LandingPageIcons/>
       <StatsSection />
-      <Carousel images={carouselImages} linkTo="/exhibitions" />
       <Footer />
     </div>
   );

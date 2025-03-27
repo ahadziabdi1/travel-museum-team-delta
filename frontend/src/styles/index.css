@@ -12,7 +12,7 @@
 @import '../styles/Table.module.css'; 
 @import '../styles/Footer.module.css';
 
-/*@import '../styles/ArtistsCard.module.css';*/
+@import '../styles/ArtistsCard.module.css';
 
 @import '../styles/StatsSection.css';
 
