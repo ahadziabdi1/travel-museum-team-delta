@@ -21,11 +21,9 @@ const ExhibitionDetailsPage = () => {
   }
 
   return (
-    <Container className="exhibitionBlock">
+    <Container>
       <Row>
-        <Col>
           <ExhibitionBlock exhibition={exhibition} />
-        </Col>
       </Row>
       <Row>
         <GalleryGrid exhibition={exhibition} />

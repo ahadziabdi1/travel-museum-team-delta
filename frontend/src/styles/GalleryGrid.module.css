@@ -6,9 +6,3 @@
 .painting {
   height: 300px !important;
 }
-
-*,
-*::after,
-*::before {
-  box-sizing: border-box !important;
-}
