@@ -1,16 +1,14 @@
 import React, { useState } from "react";
 import { Form, Button, Container, Card, Alert, Spinner } from "react-bootstrap";
 import { FaStar } from "react-icons/fa";
-import "bootstrap/dist/css/bootstrap.min.css";
 import { dummyUser } from "../data/RateExhibitionData";
 import { submitRatingToDatabase } from "../utils/mockApi";
 
 const RateExhibition = () => {
-  const [user] = useState(dummyUser); //setUser
+  const [user] = useState(dummyUser);
   const [rating, setRating] = useState(0);
   const [hover, setHover] = useState(0);
   const [comment, setComment] = useState("");
-  // const [submittedRatings, setSubmittedRatings] = useState([]);
   const [loading, setLoading] = useState(false);
   const [message, setMessage] = useState("");
 
@@ -35,7 +33,6 @@ const RateExhibition = () => {
         throw new Error("Invalid response from API");
       }
 
-      // setSubmittedRatings((prevRatings) => [...prevRatings, ratingData]);
       setMessage(response.message);
 
       setRating(0);
@@ -66,17 +63,21 @@ const RateExhibition = () => {
             <Form onSubmit={handleSubmit}>
               <Form.Group className="mb-3">
                 <div className="d-flex justify-content-center">
-                  {[1, 2, 3, 4, 5].map((star) => (
-                    <FaStar
-                      key={star}
-                      size={24}
-                      className="mx-1 cursor-pointer"
-                      color={star <= (hover || rating) ? "#ffc107" : "#fcfbf4"}
-                      onMouseEnter={() => setHover(star)}
-                      onMouseLeave={() => setHover(0)}
-                      onClick={() => setRating(star)}
-                    />
-                  ))}
+                  {[1, 2, 3, 4, 5].map((star) => {
+                    const starFillColor =
+                      star <= (hover || rating) ? "#ffc107" : "#fcfbf4";
+                    return (
+                      <FaStar
+                        key={star}
+                        size={24}
+                        className="mx-1 cursor-pointer"
+                        color={starFillColor}
+                        onMouseEnter={() => setHover(star)}
+                        onMouseLeave={() => setHover(0)}
+                        onClick={() => setRating(star)}
+                      />
+                    );
+                  })}
                 </div>
               </Form.Group>
               <Form.Group className="mb-3" controlId="comment">
@@ -107,28 +108,6 @@ const RateExhibition = () => {
           {message}
         </Alert>
       )}
-
-      {/* <Button
-        className="mt-3"
-        variant="secondary"
-        onClick={() => setUser(user ? null : dummyUser)}
-      >
-        {user ? "Logout (Simulate Guest)" : "Login (Simulate User)"}
-      </Button> */}
-
-      {/* Show Submitted Ratings */}
-      {/* <Card className="mt-4 p-3 shadow" style={{ width: "400px" }}>
-        <Card.Title className="text-center">Submitted Ratings</Card.Title>
-        {submittedRatings.length === 0 ? (
-          <p className="text-muted text-center">No ratings submitted yet.</p>
-        ) : (
-          submittedRatings.map((r, index) => (
-            <Alert key={index} variant="light">
-              <strong>{r.userName}</strong>: {r.rating} ★ - "{r.comment}"
-            </Alert>
-          ))
-        )}
-      </Card> */}
     </Container>
   );
 };
