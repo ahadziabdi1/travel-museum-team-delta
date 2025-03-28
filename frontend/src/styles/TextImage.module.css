@@ -1,7 +1,7 @@
 .row-item:not(:first-child) {
-    margin-top: 1.5rem; 
-  }
-  
+  margin-top: 2rem;
+}
+
 .section-card {
   background-color: var(--text);
   padding: 2rem;
@@ -9,10 +9,10 @@
 }
 
 .heading-edit {
-    color: var(--navbar-bg);
+  color: var(--navbar-bg);
 }
 
 .description-edit {
-    color: var(--navbar-bg);
-    text-align: justify;
+  color: var(--navbar-bg);
+  text-align: justify;
 }
