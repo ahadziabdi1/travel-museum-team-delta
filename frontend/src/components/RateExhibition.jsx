@@ -6,9 +6,9 @@ import {
   Card,
   Spinner,
   Pagination,
+  Badge,
 } from "react-bootstrap";
 import { FaStar, FaRegStar } from "react-icons/fa";
-import "bootstrap/dist/css/bootstrap.min.css";
 import { dummyUser } from "../data/RateExhibitionData";
 import { submitRatingToDatabase } from "../utils/mockApi";
 import ReviewList from "./ReviewList";
@@ -23,7 +23,8 @@ const RateExhibition = () => {
   const [attemptedSubmit, setAttemptedSubmit] = useState(false);
   const [currentPage, setCurrentPage] = useState(1);
   const reviewsPerPage = 5;
-  const maxCommentChars = 250; 
+  const maxCommentChars = 250;
+  const starBorderColor = attemptedSubmit && rating === 0 ? "red" : "#fcfbf4";
 
   useEffect(() => {
     const storedRatings = localStorage.getItem("submittedRatings");
@@ -112,12 +113,7 @@ const RateExhibition = () => {
                       {star <= (hover || rating) ? (
                         <FaStar size={24} color="#ffc107" />
                       ) : (
-                        <FaRegStar
-                          size={24}
-                          color={
-                            attemptedSubmit && rating === 0 ? "red" : "#fcfbf4"
-                          }
-                        />
+                        <FaRegStar size={24} color={starBorderColor} />
                       )}
                     </div>
                   ))}
@@ -131,17 +127,18 @@ const RateExhibition = () => {
                     rows={4}
                     value={comment}
                     onChange={handleCommentChange}
-                    className={
+                    className={`form-control no-resize ${
                       attemptedSubmit && comment.trim() === ""
                         ? "border border-danger"
                         : ""
-                    }
+                    }`}
                   />
-                  <span
-                    className="position-absolute bottom-0 end-0 me-2 text-muted custom-font-size"
+                  <Badge
+                    bg="none"
+                    className="position-absolute bottom-0 end-0 me-2 custom-font-size text-color"
                   >
                     {comment.length}/{maxCommentChars}
-                  </span>
+                  </Badge>
                 </div>
                 {attemptedSubmit && comment.trim() === "" && (
                   <Form.Control.Feedback type="invalid">

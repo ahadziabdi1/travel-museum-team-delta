@@ -48,3 +48,8 @@
 .custom-font-size {
   font-size: 0.875rem !important;
 }
+
+.no-resize {
+  resize: none;
+  min-height: 200px !important;
+}
