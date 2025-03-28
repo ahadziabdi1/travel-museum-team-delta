@@ -12,7 +12,7 @@ import AllPaintingsPage from "./views/AllPaintingsPage";
 import ArtistPage from "./views/ArtistsPage";
 import AdminPage from "./views/AdminPage";
 import CuratorPage from "./views/CuratorPage";
-import RegisterPage from "./views/RegisterPage"
+import RegisterPage from "./views/RegisterPage";
 
 import MuseumContactForm from "./components/MuseumContactForm";
 
@@ -31,8 +31,8 @@ const App = () => {
         <Route path="/login" element={<LoginPage />} />
         <Route path="/artists" element={<ArtistPage />} />
         {/* <Route path="/login" element={<LoginPage />} /> */}
-        <Route path="/register" element={<RegisterPage />}/>
-        <Route path="/museum_contact" element={<MuseumContactForm />} />
+        {/* <Route path="/register" element={<RegisterPage />}/> */}
+        {/* <Route path="/museum_contact" element={<MuseumContactForm />} /> */}
       </Routes>
     </Router>
   );

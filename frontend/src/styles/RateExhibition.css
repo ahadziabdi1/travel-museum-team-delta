@@ -1,0 +1,16 @@
+.rateCard {
+  background-color: var(--page-bg) !important;
+}
+
+.rateBtn {
+  color: var(--button-color) !important;
+}
+
+.rateBtn:hover {
+  background-color: var(--card-bg) !important;
+  color: var(--text) !important;
+}
+
+#comment:focus {
+  border-color: var(--card-bg) !important;
+}
