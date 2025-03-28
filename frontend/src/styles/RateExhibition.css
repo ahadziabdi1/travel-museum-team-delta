@@ -44,3 +44,7 @@
 .paginationBtn .page-item.disabled .page-link {
   opacity: 0.5;
 }
+
+.custom-font-size {
+  font-size: 0.875rem !important;
+}

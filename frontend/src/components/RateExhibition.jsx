@@ -23,6 +23,7 @@ const RateExhibition = () => {
   const [attemptedSubmit, setAttemptedSubmit] = useState(false);
   const [currentPage, setCurrentPage] = useState(1);
   const reviewsPerPage = 5;
+  const maxCommentChars = 250; 
 
   useEffect(() => {
     const storedRatings = localStorage.getItem("submittedRatings");
@@ -36,7 +37,7 @@ const RateExhibition = () => {
 
     setAttemptedSubmit(true);
 
-    if (rating === 0) {
+    if (rating === 0 || comment.trim() === "") {
       return;
     }
 
@@ -67,6 +68,13 @@ const RateExhibition = () => {
       setComment("");
       setLoading(false);
       setAttemptedSubmit(false);
+    }
+  };
+
+  const handleCommentChange = (e) => {
+    const input = e.target.value;
+    if (input.length <= maxCommentChars) {
+      setComment(input);
     }
   };
 
@@ -107,9 +115,7 @@ const RateExhibition = () => {
                         <FaRegStar
                           size={24}
                           color={
-                            attemptedSubmit && rating === 0
-                              ? "red"
-                              : "#fcfbf4"
+                            attemptedSubmit && rating === 0 ? "red" : "#fcfbf4"
                           }
                         />
                       )}
@@ -119,12 +125,35 @@ const RateExhibition = () => {
               </Form.Group>
               <Form.Group className="mb-3" controlId="comment">
                 <Form.Label className="text-color">Comment</Form.Label>
-                <Form.Control
-                  as="textarea"
-                  rows={4}
-                  value={comment}
-                  onChange={(e) => setComment(e.target.value)}
-                />
+                <div className="position-relative">
+                  <Form.Control
+                    as="textarea"
+                    rows={4}
+                    value={comment}
+                    onChange={handleCommentChange}
+                    className={
+                      attemptedSubmit && comment.trim() === ""
+                        ? "border border-danger"
+                        : ""
+                    }
+                  />
+                  <span
+                    className="position-absolute bottom-0 end-0 me-2 text-muted custom-font-size"
+                  >
+                    {comment.length}/{maxCommentChars}
+                  </span>
+                </div>
+                {attemptedSubmit && comment.trim() === "" && (
+                  <Form.Control.Feedback type="invalid">
+                    Comment is required.
+                  </Form.Control.Feedback>
+                )}
+                {comment.length > maxCommentChars && (
+                  <Form.Text className="text-danger">
+                    Comment is too long. Maximum {maxCommentChars} characters
+                    allowed.
+                  </Form.Text>
+                )}
               </Form.Group>
               <Button
                 variant="custom"
