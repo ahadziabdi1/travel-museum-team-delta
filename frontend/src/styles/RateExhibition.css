@@ -1,5 +1,6 @@
 .rateCard {
   background-color: var(--page-bg) !important;
+  max-width: 400px;
 }
 
 .rateBtn {
@@ -17,5 +18,29 @@
 
 .commentForm {
   background-color: var(--text) !important;
-  border-color: var(--card-bg) !important;
+  border-color: var(--button-color) !important;
+}
+
+.alertMessage {
+  background-color: var(--text) !important;
+  color: var(--button-color) !important;
+}
+
+.paginationBtn .page-item .page-link {
+  color: var(--button-color) !important;
+  border-color: var(--button-color) !important;
+}
+
+.paginationBtn .page-item .page-link:hover {
+  background-color: var(--card-bg) !important;
+  color: var(--text) !important;
+}
+
+.paginationBtn .page-item.active .page-link {
+  background-color: var(--button-color) !important;
+  color: var(--text) !important;
+}
+
+.paginationBtn .page-item.disabled .page-link {
+  opacity: 0.5;
 }
