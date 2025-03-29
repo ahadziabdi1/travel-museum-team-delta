@@ -1,9 +1,9 @@
 import React from 'react';
 
-const StatLabel = ({ children }) => {
+const Label = ({ children }) => {
   return (
     <div className="fs-5">{children}</div>
   );
 };
 
-export default StatLabel;
+export default Label;
