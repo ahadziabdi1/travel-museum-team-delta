@@ -5,15 +5,17 @@ import Footer from '../components/Footer';
 import LandingPageIcons from '../components/LandingPageIcons';
 import Carousel from '../components/CarouselFade';
 import { carouselImages } from '../data/CarouselImages';
+import TextImage from '../components/TextImage';
 
 function LandingPage() {
   return (
     <div>
-      <Header />
-      <Carousel images={carouselImages} linkTo="/exhibitions" />
-      <LandingPageIcons/>
-      <StatsSection />
-      <Footer />
+      {/* <Header /> */}
+      {/* <Carousel images={carouselImages} linkTo="/exhibitions" /> */}
+      {/* <LandingPageIcons/> */}
+      {/* <TextImage /> */}
+      {/* <StatsSection /> */}
+      {/* <Footer /> */}
     </div>
   );
 }
