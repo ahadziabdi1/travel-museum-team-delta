@@ -17,15 +17,15 @@ const Exhibition = ({ images, name, date, description, id }) => {
   return (
     <Container
       fluid
-      className="d-flex flex-column justify-content-center align-items-center"
+      className="d-flex flex-column justify-content-center align-items-center mb-5"
     >
       <Carousel images={images.slice(0, 3)} />
-      <Card className="p-3 rounded shadow-lg w-75 exhibitionBlock">
+      <Card className="p-3 rounded shadow-lg w-100 exhibitionBlock">
         <Card.Header className="d-flex justify-content-between align-items-center p-0 fw-bold text-color bg-transparent border-0">
           <Card.Title className="m-0">{name}</Card.Title>
           <Card.Subtitle className="m-0">{date}</Card.Subtitle>
         </Card.Header>
-        <Card.Text className="mt-2 text-justify text-color">
+        <Card.Text className="w-100 mt-2 text-justify text-color">
           {truncateText(description, 120)}
         </Card.Text>
         <div className="ml-auto d-flex justify-content-end">

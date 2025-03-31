@@ -16,7 +16,7 @@ const ExhibitionsPage = () => {
     <Container className="d-flex flex-column align-items-center justify-content-center">
       <Row className="justify-content-center mt-4 mb-0 w-100">
         <Col xs="auto" className="d-flex justify-content-center">
-          <ButtonGroup className="d-flex">
+          <ButtonGroup className="d-flex p-3">
             {filters.map((filter) => (
               <Button
                 key={filter}
