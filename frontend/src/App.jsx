@@ -32,15 +32,11 @@ const App = () => {
         <Route path="/views/exhibitions/:id" element={<ExhibitionDetailPage />} />
         <Route path="/all-paintings" element={<AllPaintingsPage />} />
         {/* <Route path="/painting/:id" element={<PaintingDetailsPage />} /> */}
-        {/* <Route path="/login" element={<LoginPage />} /> */}
         <Route path="/artists" element={<ArtistPage />} />
-        {/* <Route path="/login" element={<LoginPage />} /> */}
-        <Route path="/register" element={<RegisterPage />} />
+        <Route path="/signin" element={<LoginPage />} />
+        <Route path="/signup" element={<RegisterPage />} />
         <Route path="/museum_contact" element={<MuseumContactForm />} />
         <Route path="/paintings" element={<PaintingPage />} />
-        {/* <Route path="/register" element={<RegisterPage />}/> */}
-        {/* <Route path="/museum_contact" element={<MuseumContactForm />} /> */}
-        <Route path="/museum_contact" element={<MuseumContactForm />} />
         <Route path="/profile" element={<ProfilePage />} />
       </Routes>
     </Router>

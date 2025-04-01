@@ -92,8 +92,8 @@ const RegisterForm = () => {
 
       <p className="text-center mt-3 login-text">
         Already have an account?{' '}
-        <a href="/login" className="text-decoration-none login-link">
-          Log in
+        <a href="/signin" className="text-decoration-none login-link">
+          Sign in
         </a>
       </p>
     </Form>

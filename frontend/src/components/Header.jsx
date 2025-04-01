@@ -15,6 +15,7 @@ function Header() {
                     <Nav className="d-flex gap-4">
                         <Nav.Link as={Link} to="/exhibitions">Exhibitions</Nav.Link>
                         <Nav.Link as={Link} to="/paintings">Paintings</Nav.Link>
+                        <Nav.Link as={Link} to="/museums">Museums</Nav.Link>
                         {!user.is_logged || user.role !== "admin" ? (
                             <Nav.Link as={Link} to="/artists">Artists</Nav.Link>
                         ) : null}
@@ -26,7 +27,7 @@ function Header() {
                         )}
 
                         {!user.is_logged ? (
-                            <Nav.Link as={Link} to="/register">Sign In</Nav.Link>
+                            <Nav.Link as={Link} to="/signin">Sign In</Nav.Link>
                         ) : (
                             <Dropdown>
                                 <Dropdown.Toggle variant="link" id="dropdown-profile" className="nav-link">

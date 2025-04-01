@@ -3,7 +3,7 @@ import { Form, Button } from 'react-bootstrap';
 import { Eye, EyeSlash } from 'react-bootstrap-icons';
 import { validateEmail } from '../data/ValidateEmail.js';
 
-const LoginForm = () => {
+const SignInForm = () => {
   const [email, setEmail] = useState('');
   const [emailError, setEmailError] = useState('');
   const [passwordVisible, setPasswordVisible] = useState(false);
@@ -62,13 +62,13 @@ const LoginForm = () => {
         <a href="#" className="text-decoration-none forgPassword" >Forgot password?</a>
       </Form.Group>
 
-      <Button type="submit" className="w-100">Log in</Button>
+      <Button type="submit" className="w-100">Sign in</Button>
 
       <p className="text-center mt-3 dont_have_account">
-        Don't have an account? <a href="/register" className="text-decoration-none signUpLink">Sign up</a>
+        Don't have an account? <a href="/signup" className="text-decoration-none signUpLink">Sign up</a>
       </p>
     </Form>
   );
 };
 
-export default LoginForm;
+export default SignInForm;
