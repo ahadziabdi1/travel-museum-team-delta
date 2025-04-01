@@ -1,20 +1,12 @@
 import React, { useState, useEffect } from "react";
-import {
-  Form,
-  Button,
-  Container,
-  Card,
-  Spinner,
-  Pagination,
-  Badge,
-} from "react-bootstrap";
+import { Form, Button, Container, Card, Spinner, Pagination, Badge } from "react-bootstrap";
 import { FaStar, FaRegStar } from "react-icons/fa";
-import { dummyUser } from "../data/RateExhibitionData";
 import { submitRatingToDatabase } from "../utils/mockApi";
 import ReviewList from "./ReviewList";
+import user from '../data/User';
 
 const RateExhibition = () => {
-  const [user] = useState(dummyUser);
+  const [currentUser] = useState(user);
   const [rating, setRating] = useState(0);
   const [hover, setHover] = useState(0);
   const [comment, setComment] = useState("");
@@ -37,16 +29,12 @@ const RateExhibition = () => {
     e.preventDefault();
 
     setAttemptedSubmit(true);
-
-    if (rating === 0 || comment.trim() === "") {
-      return;
-    }
-
-    if (!user) return;
+    if (rating === 0 || comment.trim() === "") return;
+    if (!currentUser) return;
 
     const ratingData = {
-      userId: user.id,
-      userName: user.name,
+      userId: currentUser.user_id,
+      userName: currentUser.name,
       rating,
       comment,
     };
@@ -81,142 +69,79 @@ const RateExhibition = () => {
 
   const indexOfLastReview = currentPage * reviewsPerPage;
   const indexOfFirstReview = indexOfLastReview - reviewsPerPage;
-  const currentReviews = submittedRatings.slice(
-    indexOfFirstReview,
-    indexOfLastReview
-  );
+  const currentReviews = submittedRatings.slice(indexOfFirstReview, indexOfLastReview);
   const totalPages = Math.ceil(submittedRatings.length / reviewsPerPage);
 
   return (
     <Container className="d-flex flex-column align-items-center justify-content-center">
-      <Card.Body className="text-center fw-bold mb-2 text-color">
-        <Card.Title>Rate an exhibition</Card.Title>
-      </Card.Body>
-      <Card className="p-4 shadow rounded rateCard w-100 text-center">
-        <Card.Body>
-          {!user ? (
-            <div className="alert alert-warning">
-              You must be logged in to rate the exhibition.
-            </div>
-          ) : (
-            <Form onSubmit={handleSubmit}>
-              <Form.Group className="mb-3">
-                <div className="d-flex justify-content-center">
-                  {[1, 2, 3, 4, 5].map((star) => (
-                    <div
-                      key={star}
-                      className="mx-1 cursor-pointer"
-                      onClick={() => setRating(star)}
-                      onMouseEnter={() => setHover(star)}
-                      onMouseLeave={() => setHover(0)}
-                    >
-                      {star <= (hover || rating) ? (
-                        <FaStar size={24} color="#ffc107" />
-                      ) : (
-                        <FaRegStar size={24} color={starBorderColor} />
-                      )}
-                    </div>
-                  ))}
-                </div>
-              </Form.Group>
-              <Form.Group className="mb-3" controlId="comment">
-                <Form.Label className="text-color">Comment</Form.Label>
-                <div className="position-relative">
-                  <Form.Control
-                    as="textarea"
-                    rows={4}
-                    value={comment}
-                    onChange={handleCommentChange}
-                    className={`form-control no-resize ${
-                      attemptedSubmit && comment.trim() === ""
-                        ? "border border-danger"
-                        : ""
-                    }`}
-                  />
-                  <Badge
-                    bg="none"
-                    className="position-absolute bottom-0 end-0 me-2 custom-font-size text-color"
-                  >
-                    {comment.length}/{maxCommentChars}
-                  </Badge>
-                </div>
-                {attemptedSubmit && comment.trim() === "" && (
-                  <Form.Control.Feedback type="invalid">
-                    Comment is required.
-                  </Form.Control.Feedback>
-                )}
-                {comment.length > maxCommentChars && (
-                  <Form.Text className="text-danger">
-                    Comment is too long. Maximum {maxCommentChars} characters
-                    allowed.
-                  </Form.Text>
-                )}
-              </Form.Group>
-              <Button
-                variant="custom"
-                className="w-100 rateBtn bg-transparent border-0"
-                type="submit"
-                disabled={loading}
-              >
-                {loading ? <Spinner animation="border" size="sm" /> : "Rate"}
-              </Button>
-            </Form>
-          )}
-        </Card.Body>
-      </Card>
+      {currentUser?.is_logged && currentUser?.role !== "admin" && currentUser?.role !== "curator" && !currentUser?.is_blocked && (
+        <>
+          <Card.Body className="text-center fw-bold mb-2 text-color">
+            <Card.Title>Rate an exhibition</Card.Title>
+          </Card.Body>
+
+          <Card className="p-4 shadow rounded rateCard w-100 text-center">
+            <Card.Body>
+              <Form onSubmit={handleSubmit}>
+                <Form.Group className="mb-3">
+                  <div className="d-flex justify-content-center">
+                    {[1, 2, 3, 4, 5].map((star) => (
+                      <div
+                        key={star}
+                        className="mx-1 cursor-pointer"
+                        onClick={() => setRating(star)}
+                        onMouseEnter={() => setHover(star)}
+                        onMouseLeave={() => setHover(0)}
+                      >
+                        {star <= (hover || rating) ? (
+                          <FaStar size={24} color="#ffc107" />
+                        ) : (
+                          <FaRegStar size={24} color={starBorderColor} />
+                        )}
+                      </div>
+                    ))}
+                  </div>
+                </Form.Group>
+                <Form.Group className="mb-3" controlId="comment">
+                  <Form.Label className="text-color">Comment</Form.Label>
+                  <div className="position-relative">
+                    <Form.Control
+                      as="textarea"
+                      rows={4}
+                      value={comment}
+                      onChange={handleCommentChange}
+                      className={`form-control no-resize ${attemptedSubmit && comment.trim() === "" ? "border border-danger" : ""}`}
+                    />
+                    <Badge bg="none" className="position-absolute bottom-0 end-0 me-2 custom-font-size text-color">
+                      {comment.length}/{maxCommentChars}
+                    </Badge>
+                  </div>
+                  {attemptedSubmit && comment.trim() === "" && (
+                    <Form.Control.Feedback type="invalid">
+                      Comment is required.
+                    </Form.Control.Feedback>
+                  )}
+                </Form.Group>
+                <Button variant="custom" className="w-100 rateBtn bg-transparent border-0" type="submit" disabled={loading}>
+                  {loading ? <Spinner animation="border" size="sm" /> : "Rate"}
+                </Button>
+              </Form>
+            </Card.Body>
+          </Card>
+        </>
+      )}
 
       <ReviewList submittedRatings={currentReviews} />
 
       {totalPages > 1 && (
         <Pagination className="mt-3 paginationBtn">
-          <Pagination.Prev
-            disabled={currentPage === 1}
-            onClick={() => setCurrentPage((prev) => Math.max(prev - 1, 1))}
-          />
-          <Pagination.Item
-            active={currentPage === 1}
-            onClick={() => setCurrentPage(1)}
-          >
-            1
-          </Pagination.Item>
-
-          {currentPage > 3 && <Pagination.Ellipsis disabled />}
-
-          {Array.from({ length: totalPages }, (_, index) => index + 1)
-            .filter(
-              (page) =>
-                page !== 1 &&
-                page !== totalPages &&
-                page >= currentPage - 1 &&
-                page <= currentPage + 1
-            )
-            .map((page) => (
-              <Pagination.Item
-                key={page}
-                active={page === currentPage}
-                onClick={() => setCurrentPage(page)}
-              >
-                {page}
-              </Pagination.Item>
-            ))}
-
-          {currentPage < totalPages - 2 && <Pagination.Ellipsis disabled />}
-
-          {totalPages > 1 && (
-            <Pagination.Item
-              active={currentPage === totalPages}
-              onClick={() => setCurrentPage(totalPages)}
-            >
-              {totalPages}
+          <Pagination.Prev disabled={currentPage === 1} onClick={() => setCurrentPage((prev) => Math.max(prev - 1, 1))} />
+          {Array.from({ length: totalPages }, (_, index) => index + 1).map((page) => (
+            <Pagination.Item key={page} active={page === currentPage} onClick={() => setCurrentPage(page)}>
+              {page}
             </Pagination.Item>
-          )}
-
-          <Pagination.Next
-            disabled={currentPage === totalPages}
-            onClick={() =>
-              setCurrentPage((prev) => Math.min(prev + 1, totalPages))
-            }
-          />
+          ))}
+          <Pagination.Next disabled={currentPage === totalPages} onClick={() => setCurrentPage((prev) => Math.min(prev + 1, totalPages))} />
         </Pagination>
       )}
     </Container>
