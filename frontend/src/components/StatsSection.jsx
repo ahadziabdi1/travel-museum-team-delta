@@ -2,7 +2,7 @@ import React from 'react';
 import { Container, Row, Col } from 'react-bootstrap';
 import TitleText from './common/SectionTitle'; 
 import StatNumber from './common/StatNumber';
-import StatLabel from './common/Label';
+import Label from './common/Label';
 
 const StatsSection = () => {
   return (
@@ -24,7 +24,7 @@ const StatsSection = () => {
           <Col key={idx} md={2}>
             <div className="stats-bar mx-auto mb-2" />
             <StatNumber>{item.number}</StatNumber>
-            <StatLabel>{item.label}</StatLabel>
+            <Label>{item.label}</Label>
           </Col>
         ))}
       </Row>
