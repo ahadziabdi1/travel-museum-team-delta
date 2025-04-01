@@ -1,6 +1,6 @@
 import React from "react";
 import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
-import "bootstrap-icons/font/bootstrap-icons.css";
+import 'bootstrap-icons/font/bootstrap-icons.css';
 import LandingPage from "./views/LandingPage";
 import ExhibitionsPage from "./views/ExhibitionsPage";
 import ExhibitionDetailPage from "./views/ExhibitionDetailsPage";
@@ -14,6 +14,11 @@ import AdminPage from "./views/AdminPage";
 import CuratorPage from "./views/CuratorPage";
 import RegisterPage from "./views/RegisterPage";;
 import MuseumContactForm from "./components/MuseumContactForm";
+
+import PaintingPage from "./views/PaintingPage";
+
+import ProfilePage from "./views/ProfilePage";
+
 
 const App = () => {
   return (
@@ -30,11 +35,17 @@ const App = () => {
         {/* <Route path="/login" element={<LoginPage />} /> */}
         <Route path="/artists" element={<ArtistPage />} />
         {/* <Route path="/login" element={<LoginPage />} /> */}
+        <Route path="/register" element={<RegisterPage />} />
+        <Route path="/museum_contact" element={<MuseumContactForm />} />
+        <Route path="/paintings" element={<PaintingPage />} />
         {/* <Route path="/register" element={<RegisterPage />}/> */}
         {/* <Route path="/museum_contact" element={<MuseumContactForm />} /> */}
+        <Route path="/museum_contact" element={<MuseumContactForm />} />
+        <Route path="/profile" element={<ProfilePage />} />
       </Routes>
     </Router>
   );
 };
+
 export default App;
 
