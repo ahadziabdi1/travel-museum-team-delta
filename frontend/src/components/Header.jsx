@@ -33,9 +33,11 @@ function Header() {
                                     Profile
                                 </Dropdown.Toggle>
                                 <Dropdown.Menu>
+                                    <Dropdown.Item as={Link} to="/profile">My Profile</Dropdown.Item>
                                     <Dropdown.Item as={Link} to="/favorites">Favorites</Dropdown.Item>
                                     <Dropdown.Item as={Link} to="/signout">Sign Out</Dropdown.Item>
                                 </Dropdown.Menu>
+
                             </Dropdown>
                         )}
                     </Nav>

@@ -23,7 +23,6 @@ const LandingPageIcons = () => {
             md={2}
             className="mb-4"
             onClick={() => navigate(item.path)}
-            style={{ cursor: "pointer" }}
           >
             <div className="fs-1 mb-3">
               <IconImage iconClass={item.icon} />

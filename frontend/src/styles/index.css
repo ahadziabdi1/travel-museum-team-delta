@@ -8,15 +8,17 @@
 @import '../styles/Login.module.css';
 @import '../styles/MuseumCard.module.css';
 /* @import '../styles/PaintingDetailsPage.module.css'; */
-@import '../styles/Sidebar.module.css'; 
-@import '../styles/Table.module.css'; 
+@import '../styles/Table.module.css';
 @import '../styles/Footer.module.css';
 @import '../styles/StatsSection.css';
-
 @import '../styles/ArtistsCard.module.css';
-
 @import '../styles/StatsSection.css';
-
+@import '../styles/Sidebar.module.css';
+@import '../styles/Login&RegisterForm.module.css';
+@import '../styles/MuseumContact.module.css';
+@import '../styles/LandingPageIcons.module.css';
+@import '../styles/UserProfile.module.css';
+@import '../styles/ProfileReview.module.css';
 @import '../styles/Sidebar.module.css'; 
 @import '../styles/Login&RegisterForm.module.css'; 
 @import "../styles/RateExhibition.css";
@@ -24,6 +26,7 @@
 @import '../styles/LandingPageIcons.module.css';
 @import '../styles/TextImage.module.css';
 @import '../styles/AboutMuseum.module.css';
+
 
 :root {
   --danger-color: #cc2323;
@@ -39,6 +42,25 @@
 }
 
 body {
-  background-color: var(--page-bg) !important;
+  /* background-color: var(--page-bg) !important; */
+  background-image: url('/public/images/pozadina.png');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-attachment: fixed; 
+  min-height: 100vh;
+
   color: var(--text) !important;
+  /* font-family: 'Playfair Display', serif !important; 
+  margin: 0; */
+
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background: rgba(255, 255, 255, 0.25);
+  z-index: -1;
+  pointer-events: none;
 }
