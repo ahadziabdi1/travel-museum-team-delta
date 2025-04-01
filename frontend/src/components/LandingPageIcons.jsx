@@ -15,7 +15,7 @@ const LandingPageIcons = () => {
   const navigate = useNavigate();
 
   return (
-    <Container className="my-5 py-5 border-top border-bottom">
+    <Container className="my-5 py-3">
       <Row className="custom-edit text-center justify-content-around">
         {iconData.map((item, idx) => (
           <Col

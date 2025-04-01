@@ -1,5 +1,5 @@
 .collaborate_text {
-  color: #8E9E89;
+  color: var(--navbar-bg);
 }
 .form-control::placeholder {
   color: #c9c1c1;

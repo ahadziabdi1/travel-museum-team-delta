@@ -26,12 +26,12 @@ const MuseumContactForm = () => {
                 className="w-100 h-100 object-fit-cover rounded"
             />
         </Container>
-        <Container className="d-flex justify-content-center align-items-center">
-            <div className="card p-4 shadow-sm w-100">
+        <Container className="my-5 d-flex justify-content-center align-items-center">
+            <div className="card p-5 shadow-sm w-100">
                 <h4 className="text-center mb-3 collaborate_text">Wanna collaborate?</h4>
                 <Form onSubmit={handleSubmit}>
                     <Form.Group className="mb-3" controlId="formMessage">
-                        <Form.Label>Message</Form.Label>
+                        <Form.Label className="collaborate_text">Message</Form.Label>
                         <Form.Control
                             name="message"
                             as="textarea"
@@ -45,7 +45,7 @@ const MuseumContactForm = () => {
                     </Form.Group>
                     <div className="d-flex gap-3">
                         <Form.Group className="w-50" controlId="formName">
-                            <Form.Label>Name</Form.Label>
+                            <Form.Label className="collaborate_text">Name</Form.Label>
                             <Form.Control
                                 name="name"
                                 type="text"
@@ -57,7 +57,7 @@ const MuseumContactForm = () => {
                             />
                         </Form.Group>
                         <Form.Group className="w-50" controlId="formEmail">
-                            <Form.Label>Email</Form.Label>
+                            <Form.Label className="collaborate_text">Email</Form.Label>
                             <Form.Control
                                 name="email"
                                 type="email"

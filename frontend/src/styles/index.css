@@ -24,6 +24,7 @@
 @import '../styles/LandingPageIcons.module.css';
 @import '../styles/TextImage.module.css';
 @import '../styles/AboutMuseum.module.css';
+@import url('https://fonts.googleapis.com/css2?family=Caudex:ital,wght@0,400;0,700;1,400;1,700&display=swap');
 
 :root {
   --danger-color: #cc2323;
@@ -41,4 +42,5 @@
 body {
   background-color: var(--page-bg) !important;
   color: var(--text) !important;
+  font-family: "Caudex", serif !important;
 }
