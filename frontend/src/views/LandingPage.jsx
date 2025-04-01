@@ -13,7 +13,7 @@ function LandingPage() {
     <div>
       {/* <Header /> */}
       {/* <Carousel images={carouselImages} linkTo="/exhibitions" /> */}
-      {<AboutMuseum />}
+      {/* {<AboutMuseum />} */}
       {/* <LandingPageIcons/> */}
       {/* <TextImage /> */}
       {/* <StatsSection /> */}
