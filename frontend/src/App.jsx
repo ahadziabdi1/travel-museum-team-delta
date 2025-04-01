@@ -5,7 +5,6 @@ import LandingPage from "./views/LandingPage";
 import ExhibitionsPage from "./views/ExhibitionsPage";
 import ExhibitionDetailPage from "./views/ExhibitionDetailsPage";
 import MuseumPage from "./views/MuseumPage";
-import PaintingDetailsPage from "./views/PaintingDetailsPage";
 import LoginPage from "./views/LoginPage";
 import ContactPage from "./views/ContactPage";
 import AllPaintingsPage from "./views/AllPaintingsPage";
@@ -26,7 +25,6 @@ const App = () => {
         <Route path="/exhibitions" element={<ExhibitionsPage />} />
         <Route path="/views/exhibitions/:id" element={<ExhibitionDetailPage />} />
         <Route path="/all-paintings" element={<AllPaintingsPage />} />
-        {/* <Route path="/painting/:id" element={<PaintingDetailsPage />} /> */}
         {/* <Route path="/login" element={<LoginPage />} /> */}
         <Route path="/artists" element={<ArtistPage />} />
         {/* <Route path="/login" element={<LoginPage />} /> */}
