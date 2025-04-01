@@ -4,20 +4,20 @@ import StatsSection from '../components/StatsSection';
 import Footer from '../components/Footer';
 import LandingPageIcons from '../components/LandingPageIcons';
 import Carousel from '../components/CarouselFade';
-//import { carouselImages } from '../data/CarouselImages';
+import { carouselImages } from '../data/CarouselImages';
 import TextImage from '../components/TextImage';
 import AboutMuseum from '../components/AboutMuseum';
 
 function LandingPage() {
   return (
     <div>
-      {/* <Header /> */}
-      {/* <Carousel images={carouselImages} linkTo="/exhibitions" /> */}
-      {/* {<AboutMuseum />} */}
-      {/* <LandingPageIcons/> */}
-      {/* <TextImage /> */}
-      {/* <StatsSection /> */}
-      {/* <Footer /> */}
+      <Header />
+      <Carousel images={carouselImages} linkTo="/exhibitions" />
+      <AboutMuseum />
+      <LandingPageIcons />
+      <TextImage />
+      <StatsSection />
+      <Footer />
     </div>
   );
 }
