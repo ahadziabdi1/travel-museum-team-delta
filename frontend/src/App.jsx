@@ -13,7 +13,7 @@ import ArtistPage from "./views/ArtistsPage";
 import AdminPage from "./views/AdminPage";
 import CuratorPage from "./views/CuratorPage";
 import RegisterPage from "./views/RegisterPage";;
-import MuseumContactForm from "./components/MuseumContactForm";
+import MuseumContactForm from "./components/landingSections/MuseumContactForm";
 
 import PaintingPage from "./views/PaintingPage";
 

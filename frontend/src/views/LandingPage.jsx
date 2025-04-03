@@ -7,7 +7,7 @@ import Carousel from '../components/CarouselFade';
 import { carouselImages } from '../data/CarouselImages';
 import TextImage from '../components/TextImage';
 import AboutMuseum from '../components/AboutMuseum';
-import MuseumContactForm from '../components/MuseumContactForm';
+import MuseumContactForm from '../components/landingSections/MuseumContactForm';
 
 function LandingPage() {
   return (
