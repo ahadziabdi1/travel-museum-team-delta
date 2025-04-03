@@ -4,8 +4,8 @@ import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
 import 'bootstrap-icons/font/bootstrap-icons.css';
 
 // import 'bootstrap-icons/font/bootstrap-icons.css';
+import LandingPage from "./views/landingPage/LandingPage";
 
-// import LandingPage from "./views/LandingPage";
 // import ExhibitionsPage from "./views/ExhibitionsPage";
 // import ExhibitionDetailPage from "./views/ExhibitionDetailsPage";
 // import MuseumPage from "./views/MuseumPage";
