@@ -1,7 +1,14 @@
+import image1 from "@/assets/images/image1.jpg";
+import image2 from "@/assets/images/image2.jpg";
+import image3 from "@/assets/images/image3.jpg";
+import image4 from "@/assets/images/image4.jpg";
+import image5 from "@/assets/images/image5.jpg";
+import image6 from "@/assets/images/image6.jpg";
+
 const exhibitions = [
   {
     id: "exhibition-1",
-    images: ["/images/image1.jpg", "/images/image2.jpg", "/images/image3.jpg"],
+    images: [image1, image2, image3],
     name: "Exhibition 1",
     date: "2025-03-01 - 2025-06-01",
     description:
@@ -9,7 +16,7 @@ const exhibitions = [
   },
   {
     id: "exhibition-2",
-    images: ["/images/image4.jpg", "/images/image5.jpg", "/images/image6.jpg"],
+    images: [image4, image5, image6],
     name: "Exhibition 2",
     date: "2025-06-15 - 2025-09-15",
     description:

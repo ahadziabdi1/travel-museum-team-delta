@@ -2,7 +2,8 @@ import React from "react";
 import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
 import 'bootstrap-icons/font/bootstrap-icons.css';
 import LandingPage from "./views/LandingPage";
-// import ExhibitionDetailPage from "./views/ExhibitionDetailsPage";
+import ExhibitionsPage from "./views/exhibitions/ExhibitionsPage";
+import ExhibitionDetailPage from "./views/ExhibitionDetailsPage";
 // import MuseumPage from "./views/MuseumPage";
 // import LoginPage from "./views/LoginPage";
 // import ContactPage from "./views/ContactPage";
@@ -27,7 +28,7 @@ const App = () => {
         {/* <Route path="/admin" element={<AdminPage />} /> */}
         {/* <Route path="/curator" element={<CuratorPage />} /> */}
         <Route path="/exhibitions" element={<ExhibitionsPage />} />
-        {/* <Route path="/views/exhibitions/:id" element={<ExhibitionDetailPage />} /> */}
+        <Route path="/exhibitions/:id" element={<ExhibitionDetailPage />} />
         {/* <Route path="/all-paintings" element={<AllPaintingsPage />} /> */}
         {/* <Route path="/artists" element={<ArtistPage />} /> */}
         {/* <Route path="/signin" element={<LoginPage />} /> */}

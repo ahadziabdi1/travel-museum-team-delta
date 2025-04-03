@@ -1,13 +1,13 @@
 import React from "react";
-import Carousel from "../components/common/carouselFade";
+import Carousel from "../../common/CarouselFade";
 import { useNavigate } from "react-router-dom";
 import { Container, Card, Button } from "react-bootstrap";
 
-const Exhibition = ({ images, name, date, description, id }) => {
+const ExhibitionBlock = ({ images, name, date, description, id }) => {
   const navigate = useNavigate();
 
   const handleViewMore = () => {
-    navigate(`/views/exhibitions/${id}`);
+    navigate(`/exhibitions/${id}`);
   };
 
   const truncateText = (text, maxLength) => {
@@ -42,4 +42,4 @@ const Exhibition = ({ images, name, date, description, id }) => {
   );
 };
 
-export default Exhibition;
+export default ExhibitionBlock;
