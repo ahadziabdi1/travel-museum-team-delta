@@ -1,9 +1,10 @@
-
+@import '../components/common/common.module.css';
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;700&display=swap');
 
 
 
 /* @import '../styles/AllPaintingsPage.module.css'; */
-/* @import '../styles/CarouselFade.module.css';
+/* 
 @import '../styles/ContactForm.module.css';
 @import '../styles/Exhibition.module.css';
 @import '../styles/ExhibitionsPage.module.css';
@@ -34,7 +35,6 @@
 @import '../styles/PaintingsPage.module.css';
 @import '../styles/TextImage.module.css';
 @import '../styles/AboutMuseum.module.css'; */
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;700&display=swap');
 
 
 :root {

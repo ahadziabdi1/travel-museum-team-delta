@@ -13,7 +13,7 @@ function LandingPage() {
   return (
     <div>
       {/* <Header /> */}
-      <CustomCarousel images={carouselImages} />
+      <CustomCarousel images={carouselImages} linkTo="/exhibitions" />
       {/* <AboutMuseum /> */}
       {/* <LandingPageIcons /> */}
       {/* <TextImage /> */}

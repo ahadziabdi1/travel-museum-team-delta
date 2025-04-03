@@ -1,6 +1,6 @@
 import React, { useState } from "react";
-import Exhibition from "../components/Exhibition";
-import exhibitionsData from "../data/Exhibition";
+import Exhibition from "../../components/Exhibition";
+import exhibitionsData from "../../data/Exhibition";
 import { Button, ButtonGroup, Row, Col, Container } from "react-bootstrap";
 
 const ExhibitionsPage = () => {
