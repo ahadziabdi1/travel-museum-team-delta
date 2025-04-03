@@ -7,21 +7,23 @@ import image6 from "@/assets/images/image6.jpg";
 
 const exhibitions = [
   {
-    id: "exhibition-1",
-    images: [image1, image2, image3],
+    exhibition_id: 1,
     name: "Exhibition 1",
-    date: "2025-03-01 - 2025-06-01",
-    description:
-      "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nulla facilisi. Fusce sit amet metus at nulla ultricies vestibulum.",
+    start_date: "2025-03-01",
+    end_date: "2025-06-01",
+    museum_id: 1,
+    description: "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nulla facilisi. Fusce sit amet metus at nulla ultricies vestibulum.",
+    images: [image1, image2, image3],
   },
   {
-    id: "exhibition-2",
-    images: [image4, image5, image6],
+    exhibition_id: 2,
     name: "Exhibition 2",
-    date: "2025-06-15 - 2025-09-15",
-    description:
-      "Ve da aspetta deserta purezza porpora. Ci ricomincia emergevano mi inebriarti persuadere riprodurre trascinato. Cosi nevi far sul qui dita ella. Rote vero mani un pare me teco. Ferro ma ci su volto da umile. Sapro prima prime tue getti manca mia. Ardi sara dara sul tele tra meco. Ti sollevando agitazione cancellato ed irrequieto ricordarmi ma scomparire. Tu sembri divine so invece impeto essere potrai. La leva orlo lo oggi vedi ma. Travolge uso con finestre migliore seguente immemore sua. Ti aspettero ma al lacerante rivederci. Colui preme gambe ah vi. Smarrito non crudelta ove infinita qui con. Chi tramonto dal vuotarla assoluta obbedito credetti amo. Affettuosa nei sul finalmente fatalmente eri ora. Poi sul tuoi nome cure stai voi pene orlo. Era lucenti memoria vai rientri gia. Pel rinnovella trascinano discendere dir dev. The fai omai mare alla vale lui. Sa ai scolpire sofferma ti lavorato cercando facilita riscalda ho. Congiunto oh ex custodiva affidarlo distrugge potessero le. Affrontare ingannaste ti un confusione. Ai un ci serena pareva ebbene.",
-  },
+    start_date: "2025-06-15",
+    end_date: "2025-09-15",
+    museum_id: 2,
+    description: "Ve da aspetta deserta purezza porpora. Ci ricomincia emergevano mi inebriarti persuadere riprodurre trascinato.",
+    images: [image4, image5, image6],
+  }
 ];
 
 export default exhibitions;

@@ -19,7 +19,7 @@ const ExhibitionBlock = ({ images, name, date, description, id }) => {
       fluid
       className="d-flex flex-column justify-content-center align-items-center mb-5"
     >
-      <Carousel images={images.slice(0, 3)} />
+      <Carousel images={images} />
       <Card className="p-3 rounded shadow-lg w-100 exhibitionBlock">
         <Card.Header className="d-flex justify-content-between align-items-center p-0 fw-bold text-color bg-transparent border-0">
           <Card.Title className="m-0">{name}</Card.Title>
