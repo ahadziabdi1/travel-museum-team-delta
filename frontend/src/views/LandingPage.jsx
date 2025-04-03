@@ -3,7 +3,7 @@ import React from 'react';
 // import StatsSection from '../components/StatsSection';
 // import Footer from '../components/Footer';
 // import LandingPageIcons from '../components/LandingPageIcons';
-import CustomCarousel from '../components/common/CarouselFade';
+import CustomCarousel from '../components/common/carouselFade/CarouselFade';
 import { carouselImages } from '../data/carouselImages'
 // import TextImage from '../components/TextImage';
 // import AboutMuseum from '../components/AboutMuseum';

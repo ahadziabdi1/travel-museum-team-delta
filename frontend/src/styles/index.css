@@ -1,4 +1,5 @@
-@import '../components/common/common.module.css';
+@import '../components/common/carouselFade//CarouselFade.module.css';
+@import '../components/common/searchBar/SearchBar.module.css';
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;700&display=swap');
 
 
@@ -52,10 +53,14 @@ body {
   font-family: 'Inter', sans-serif !important;
 }
 
-button {
+/* button {
   background-color: var(--button-bg);
 }
 
-a:hover {
+button:not(.dropdown-toggle) {
+  background-color: var(--button-bg);
+} */
+
+/* a:hover {
   color: var(--highlight-color) !important;
-}
+} */

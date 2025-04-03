@@ -1,7 +1,7 @@
 import ExhibitionDetails from "../../components/exhibition/exhibitionBlock/ExhibitionBlock";
 import exhibitionsData from "../../data/exhibitions";
 import { Row, Col, Container } from "react-bootstrap";
-import SearchBar from "../../components/common/SearchBar";
+import SearchBar from "../../components/common/searchBar/SearchBar";
 
 const ExhibitionsPage = () => {
   return (
