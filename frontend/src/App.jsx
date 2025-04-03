@@ -24,20 +24,20 @@ const App = () => {
   return (
     <Router>
       <Routes>
-        <Route path="/" element={<LandingPage />} />
-        <Route path="/museums" element={<MuseumPage />} />
-        <Route path="/admin" element={<AdminPage />} />
-        <Route path="/curator" element={<CuratorPage />} />
-        <Route path="/exhibitions" element={<ExhibitionsPage />} />
-        <Route path="/views/exhibitions/:id" element={<ExhibitionDetailPage />} />
-        <Route path="/all-paintings" element={<AllPaintingsPage />} />
+        {/* <Route path="/" element={<LandingPage />} /> */}
+        {/* <Route path="/museums" element={<MuseumPage />} /> */}
+        {/* <Route path="/admin" element={<AdminPage />} /> */}
+        {/* <Route path="/curator" element={<CuratorPage />} /> */}
+        {/* <Route path="/exhibitions" element={<ExhibitionsPage />} /> */}
+        {/* <Route path="/views/exhibitions/:id" element={<ExhibitionDetailPage />} /> */}
+        {/* <Route path="/all-paintings" element={<AllPaintingsPage />} /> */}
         {/* <Route path="/painting/:id" element={<PaintingDetailsPage />} /> */}
-        <Route path="/artists" element={<ArtistPage />} />
-        <Route path="/signin" element={<LoginPage />} />
-        <Route path="/signup" element={<RegisterPage />} />
-        <Route path="/museum_contact" element={<MuseumContactForm />} />
-        <Route path="/paintings" element={<PaintingPage />} />
-        <Route path="/profile" element={<ProfilePage />} />
+        {/* <Route path="/artists" element={<ArtistPage />} /> */}
+        {/* <Route path="/signin" element={<LoginPage />} /> */}
+        {/* <Route path="/signup" element={<RegisterPage />} /> */}
+        {/* <Route path="/museum_contact" element={<MuseumContactForm />} /> */}
+        {/* <Route path="/paintings" element={<PaintingPage />} /> */}
+        {/* <Route path="/profile" element={<ProfilePage />} /> */}
       </Routes>
     </Router>
   );
