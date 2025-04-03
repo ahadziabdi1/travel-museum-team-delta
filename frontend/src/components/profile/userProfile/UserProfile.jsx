@@ -1,10 +1,10 @@
 import React from 'react';
 import { Container, Row, Col, Image, Card } from 'react-bootstrap';
-import user from '../data/User';
+import user from '../../../data/User';
 import profileImage from '../assets/Profile.jpg';
-import ProfileField from './common/ProfileField';
-import Button from './common/Button';
-import Title from './common/Title';
+import ProfileField from '../../common/ProfileField';
+import Button from '../../common/Button';
+import Title from '../../common/Title';
 
 const UserProfile = () => {
   return (

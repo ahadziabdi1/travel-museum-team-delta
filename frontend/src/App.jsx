@@ -1,10 +1,13 @@
 import React from "react";
 import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
 import 'bootstrap-icons/font/bootstrap-icons.css';
-import LandingPage from "./views/LandingPage";
-import ExhibitionsPage from "./views/exhibitions/ExhibitionsPage";
-import ExhibitionDetailPage from "./views/exhibitions/ExhibitionDetailsPage";
+
+import LandingPage from "./views/landingPage/LandingPage";
+
+// import ExhibitionsPage from "./views/ExhibitionsPage";
+// import ExhibitionDetailPage from "./views/ExhibitionDetailsPage";
 // import MuseumPage from "./views/MuseumPage";
+// import PaintingDetailsPage from "./views/PaintingDetailsPage";
 // import LoginPage from "./views/LoginPage";
 // import ContactPage from "./views/ContactPage";
 // import AllPaintingsPage from "./views/AllPaintingsPage";
@@ -13,7 +16,7 @@ import ExhibitionDetailPage from "./views/exhibitions/ExhibitionDetailsPage";
 // import CuratorPage from "./views/CuratorPage";
 // import RegisterPage from "./views/RegisterPage";;
 // import MuseumContactForm from "./components/landingSections/MuseumContactForm";
-
+// import PaintingPage from "./views/paintings/PaintingPage";
 // import PaintingPage from "./views/PaintingPage";
 
 // import ProfilePage from "./views/ProfilePage";
@@ -27,8 +30,8 @@ const App = () => {
         {/* <Route path="/museums" element={<MuseumPage />} /> */}
         {/* <Route path="/admin" element={<AdminPage />} /> */}
         {/* <Route path="/curator" element={<CuratorPage />} /> */}
-        <Route path="/exhibitions" element={<ExhibitionsPage />} />
-        <Route path="/exhibitions/:id" element={<ExhibitionDetailPage />} />
+        {/* <Route path="/exhibitions" element={<ExhibitionsPage />} /> */}
+        {/* <Route path="/exhibitions/:id" element={<ExhibitionDetailPage />} /> */}
         {/* <Route path="/all-paintings" element={<AllPaintingsPage />} /> */}
         {/* <Route path="/artists" element={<ArtistPage />} /> */}
         {/* <Route path="/signin" element={<LoginPage />} /> */}

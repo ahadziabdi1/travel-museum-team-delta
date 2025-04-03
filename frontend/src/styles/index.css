@@ -30,12 +30,15 @@
 @import "../styles/RateExhibition.css";
 @import '../styles/MuseumContact.module.css';
 @import '../styles/LandingPageIcons.module.css';
-@import '../styles/PaintingsPage.module.css';
 @import '../styles/TextImage.module.css';
 @import '../styles/AboutMuseum.module.css';
 @import '../styles/PaintingsPage.module.css';
 @import '../styles/TextImage.module.css';
 @import '../styles/AboutMuseum.module.css'; */
+
+
+@import '@/components/paintings/paintingsCard.module.css';
+@import '@/views/paintings/paintingsPage.module.css';
 
 
 :root {
