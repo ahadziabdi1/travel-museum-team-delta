@@ -1,0 +1,27 @@
+import React from 'react';
+// import Header from '../components/Header';
+// import StatsSection from '../components/StatsSection';
+// import Footer from '../components/Footer';
+// import LandingPageIcons from '../components/LandingPageIcons';
+import CustomCarousel from '../../components/common/carouselFade';
+import { carouselImages } from '../../data/carouselImages'
+// import TextImage from '../components/TextImage';
+// import AboutMuseum from '../components/AboutMuseum';
+// import MuseumContactForm from '../components/landingSections/MuseumContactForm';
+
+function LandingPage() {
+  return (
+    <div>
+      {/* <Header /> */}
+      <CustomCarousel images={carouselImages} />
+      {/* <AboutMuseum /> */}
+      {/* <LandingPageIcons /> */}
+      {/* <TextImage /> */}
+      {/* <StatsSection /> */}
+      {/* <MuseumContactForm /> */}
+      {/* <Footer /> */}
+    </div>
+  );
+}
+
+export default LandingPage;

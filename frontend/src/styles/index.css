@@ -1,33 +1,64 @@
+
+
+
+
 /* @import '../styles/AllPaintingsPage.module.css'; */
-@import '../styles/Carousel.module.css';
+/* @import '../styles/CarouselFade.module.css';
 @import '../styles/ContactForm.module.css';
-/* @import '../styles/ExhibitionDetailsPage.module.css'; */
-/* @import '../styles/Exhibitions.module.css'; */
-/* @import '../styles/ExhibitionsPage.module.css'; */
-/* @import '../styles/GalleryGrid.module.css'; */
+@import '../styles/Exhibition.module.css';
+@import '../styles/ExhibitionsPage.module.css';
+@import '../styles/GalleryGrid.module.css';
 @import '../styles/Header.module.css';
-@import '../styles/Layout.module.css';
 @import '../styles/Login.module.css';
-@import '../styles/MuseumCard.module.css';
-/* @import '../styles/MuseumPage.module.css'; */
+@import '../styles/MuseumCard.module.css'; */
 /* @import '../styles/PaintingDetailsPage.module.css'; */
-@import '../styles/Sidebar.module.css'; 
+/* @import '../styles/Table.module.css';
+@import '../styles/Footer.module.css';
+@import '../styles/StatsSection.css';
+@import '../styles/ArtistsCard.module.css';
+@import '../styles/StatsSection.css';
+@import '../styles/Sidebar.module.css';
+@import '../styles/Login&RegisterForm.module.css';
+@import '../styles/MuseumContact.module.css';
+@import '../styles/LandingPageIcons.module.css';
+@import '../styles/UserProfile.module.css';
+@import '../styles/ProfileReview.module.css';
+@import '../styles/Sidebar.module.css';
+@import '../styles/Login&RegisterForm.module.css';
+@import "../styles/RateExhibition.css";
+@import '../styles/MuseumContact.module.css';
+@import '../styles/LandingPageIcons.module.css';
+@import '../styles/TextImage.module.css';
+@import '../styles/AboutMuseum.module.css';
+@import '../styles/PaintingsPage.module.css';
+@import '../styles/TextImage.module.css';
+@import '../styles/AboutMuseum.module.css'; */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;700&display=swap');
+
+
+@import '@/components/paintings/paintingsCard.module.css';
+@import '@/views/paintings/paintingsPage.module.css';
 
 
 :root {
-  --danger-color: #cc2323;
-  --text: #fcfbf4;
-  --success-color: #33b249;
-  --button-color: #4a4947;
-  --page-bg: #c8ae96;
-  --navbar-bg: #4a4947;
-  --link-color: #1e32eb;
-  --secondary-gray: #9a948f;
-  --card-bg: #8e9e89;
-  --link: #e6e1c5;
+  --primary-background: #6a8fbf;
+  --primary-text: #0f0f0f;
+  --button-bg: #9b1c31;
+  --text-light: #ffffff;
+  --accent-dark-blue: #1f3a5e;
+  --highlight-color: #ffcb45;
 }
 
 body {
-  background-color: var(--page-bg) !important;
-  color: var(--text) !important;
+  background-color: var(--primary-background) !important;
+  color: var(--primary-text);
+  font-family: 'Inter', sans-serif !important;
+}
+
+button {
+  background-color: var(--button-bg);
+}
+
+a:hover {
+  color: var(--highlight-color) !important;
 }

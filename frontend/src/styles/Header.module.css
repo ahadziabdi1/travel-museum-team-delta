@@ -1,5 +1,14 @@
+.header-logo {
+  height: 40px;
+}
+@media (min-width: 992px) {
+  .header-logo {
+    height: 55px;
+  }
+}
+
 .navbar-collapse {
-    justify-content: flex-end;
+  justify-content: flex-end;
 }
 
 .bg-body-tertiary {
@@ -7,7 +16,7 @@
 }
 
 .nav-link {
-    color: #4A4947;
+    color: #b28915;
     font-weight: 550;
     transition: border 0.3s ease, color 0.3s ease;
     border: 2px solid transparent;

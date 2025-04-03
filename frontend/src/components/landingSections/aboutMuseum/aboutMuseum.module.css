@@ -1,0 +1,11 @@
+.headd {
+    color: var(--navbar-bg);
+    font-size: x-large;
+    border-bottom: solid var(--navbar-bg) !important;
+}
+
+
+.desc {
+    text-align: justify;
+    color: var(--navbar-bg);
+}

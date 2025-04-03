@@ -1,7 +1,7 @@
 import React from "react";
-import styles from "../styles/Exhibitions.module.css";
-import Carousel from "../components/Carousel";
+import Carousel from "../components/CarouselFade";
 import { useNavigate } from "react-router-dom";
+import { Container, Card, Button } from "react-bootstrap";
 
 const Exhibition = ({ images, name, date, description, id }) => {
   const navigate = useNavigate();
@@ -15,21 +15,30 @@ const Exhibition = ({ images, name, date, description, id }) => {
   };
 
   return (
-    <div className={styles.exhibitionsContainer}>
+    <Container
+      fluid
+      className="d-flex flex-column justify-content-center align-items-center mb-5"
+    >
       <Carousel images={images.slice(0, 3)} />
-      <div className={styles.exhibitionBlock}>
-        <div className={styles.exhibitionHeader}>
-          <h2>{name}</h2>
-          <p className={styles.exhibitionDate}>{date}</p>
+      <Card className="p-3 rounded shadow-lg w-100 exhibitionBlock">
+        <Card.Header className="d-flex justify-content-between align-items-center p-0 fw-bold text-color bg-transparent border-0">
+          <Card.Title className="m-0">{name}</Card.Title>
+          <Card.Subtitle className="m-0">{date}</Card.Subtitle>
+        </Card.Header>
+        <Card.Text className="w-100 mt-2 text-justify text-color">
+          {truncateText(description, 120)}
+        </Card.Text>
+        <div className="ml-auto d-flex justify-content-end">
+          <Button
+            className="viewMoreBtn"
+            onClick={handleViewMore}
+            variant="custom"
+          >
+            View More
+          </Button>
         </div>
-        <p className={styles.exhibitionDescription}>
-          {truncateText(description, 100)}
-        </p>
-        <div className={styles.viewMoreBtn}>
-          <button onClick={handleViewMore}>View More</button>
-        </div>
-      </div>
-    </div>
+      </Card>
+    </Container>
   );
 };
 

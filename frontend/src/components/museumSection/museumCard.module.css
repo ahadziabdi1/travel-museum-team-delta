@@ -1,0 +1,24 @@
+.museumCard {
+  background-color: #fcfbf4 !important;
+  color: #4a4947 !important;
+  transition: box-shadow 0.3s ease;
+  min-height: 280px;
+}
+
+.museumCard:hover {
+  box-shadow: 0 6px 12px rgba(0, 0, 0, 0.1);
+}
+
+.cardLink {
+  color: #4a4947;
+  font-weight: 500;
+  text-decoration: none;
+  font-size: 1rem;
+  transition: color 0.2s ease;
+}
+
+.cardLink:hover {
+  color: #8e9e89;
+  text-decoration: underline;
+}
+
