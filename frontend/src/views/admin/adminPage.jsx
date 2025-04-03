@@ -1,8 +1,8 @@
 import React, { useState } from "react";
 import { Container, Row, Col } from "react-bootstrap";
-import Sidebar from "../components/Sidebar";
-import Table from "../components/Table";
-import { exhibitionsData, usersData } from "../data/TableData";
+import Sidebar from "../../components/Sidebar";
+import Table from "../../components/Table";
+import { exhibitionsData, usersData } from "../../data/TableData";
 
 const CuratorPage = () => {
   const [selected, setSelected] = useState("exhibitions");
