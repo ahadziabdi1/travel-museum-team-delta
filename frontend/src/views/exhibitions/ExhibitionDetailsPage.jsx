@@ -1,8 +1,8 @@
 import React from "react";
 import { useParams } from "react-router-dom";
-import { Container, Row, Col, Alert } from "react-bootstrap";
-import exhibitions from "../data/exhibitions";
-import ExhibitionDetails from "../components/exhibition/exhibitionDetails/ExhibitionDetails";
+import { Container, Row, Alert } from "react-bootstrap";
+import exhibitions from "../../data/exhibitions";
+// import ExhibitionDetails from "../../components/exhibition/exhibitionDetails";
 
 // import GalleryGrid from "../components/GalleryGrid";
 // import RateExhibition from "../components/RateExhibition";

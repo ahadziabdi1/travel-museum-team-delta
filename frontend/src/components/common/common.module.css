@@ -6,3 +6,26 @@
     aspect-ratio: 3 / 2;
     max-height: 600px;
 }
+
+.search-bar {
+    background-color: var(--text-light) !important;
+}
+/* 
+style={{
+    padding: "5px 10px",
+    maxWidth: "800px",
+    margin: "20px auto",
+    display: "flex",
+    alignItems: "center",
+    border: "1px solid #ccc",
+    boxShadow: "0px 4px 12px rgba(0, 0, 0, 0.1)",
+  }} */
+
+  /* :root {
+    --primary-background: #6a8fbf;
+    --primary-text: #0f0f0f;
+    --button-bg: #9b1c31;
+    --text-light: #ffffff;
+    --accent-dark-blue: #1f3a5e;
+    --highlight-color: #ffcb45;
+  } */

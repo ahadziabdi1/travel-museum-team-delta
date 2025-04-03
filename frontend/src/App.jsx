@@ -3,7 +3,7 @@ import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
 import 'bootstrap-icons/font/bootstrap-icons.css';
 import LandingPage from "./views/LandingPage";
 import ExhibitionsPage from "./views/exhibitions/ExhibitionsPage";
-import ExhibitionDetailPage from "./views/ExhibitionDetailsPage";
+import ExhibitionDetailPage from "./views/exhibitions/ExhibitionDetailsPage";
 // import MuseumPage from "./views/MuseumPage";
 // import LoginPage from "./views/LoginPage";
 // import ContactPage from "./views/ContactPage";
