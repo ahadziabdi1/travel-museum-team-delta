@@ -28,30 +28,10 @@ const SearchBar = () => {
                 placeholder="Search exhibitions"
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                className="form-search border-0 text-dark p-2 fs-6 fw-medium shadow-none"
-                // style={{
-                //     border: "none",
-                //     backgroundColor: "transparent",
-                //     color: "#333",
-                //     padding: "10px",
-                //     fontSize: "16px",
-                //     fontWeight: "500",
-                //     outline: "none",
-                //     boxShadow: "none",
-                // }}
+                className="form-search border-0 text-dark p-2 fs-6 fw-medium shadow-none mx-2"
             />
             <InputGroup.Text
-                style={{
-                    backgroundColor: "#9b1c31",
-                    color: "#ffffff",
-                    cursor: "pointer",
-                    borderRadius: "50px",
-                    padding: "10px 15px",
-                    display: "flex",
-                    alignItems: "center",
-                    justifyContent: "center",
-                    transition: "background-color 0.3s",
-                }}
+                class="search-icon rounded-pill px-3 py-2 d-flex align-items-center justify-content-center transition"
             >
                 <FaSearch />
             </InputGroup.Text>

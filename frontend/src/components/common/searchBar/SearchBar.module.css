@@ -14,3 +14,8 @@
 .form-search {
     background-color: var(--text-light) !important;
 }
+
+.search-icon {
+    background-color: var(--button-bg) !important;
+    color: var(--text-light) !important;
+}
