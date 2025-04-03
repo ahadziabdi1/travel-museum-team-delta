@@ -1,23 +1,22 @@
 import React from "react";
 import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
-import 'bootstrap-icons/font/bootstrap-icons.css';
-import LandingPage from "./views/LandingPage";
-import ExhibitionsPage from "./views/ExhibitionsPage";
-import ExhibitionDetailPage from "./views/ExhibitionDetailsPage";
-import MuseumPage from "./views/MuseumPage";
-import PaintingDetailsPage from "./views/PaintingDetailsPage";
-import LoginPage from "./views/LoginPage";
-import ContactPage from "./views/ContactPage";
-import AllPaintingsPage from "./views/AllPaintingsPage";
-import ArtistPage from "./views/ArtistsPage";
-import AdminPage from "./views/AdminPage";
-import CuratorPage from "./views/CuratorPage";
-import RegisterPage from "./views/RegisterPage";;
-import MuseumContactForm from "./components/landingSections/MuseumContactForm";
+// import 'bootstrap-icons/font/bootstrap-icons.css';
+// import LandingPage from "./views/LandingPage";
+// import ExhibitionsPage from "./views/ExhibitionsPage";
+// import ExhibitionDetailPage from "./views/ExhibitionDetailsPage";
+// import MuseumPage from "./views/MuseumPage";
+// import LoginPage from "./views/LoginPage";
+// import ContactPage from "./views/ContactPage";
+// import AllPaintingsPage from "./views/AllPaintingsPage";
+// import ArtistPage from "./views/ArtistsPage";
+// import AdminPage from "./views/AdminPage";
+// import CuratorPage from "./views/CuratorPage";
+// import RegisterPage from "./views/RegisterPage";;
+// import MuseumContactForm from "./components/landingSections/MuseumContactForm";
 
-import PaintingPage from "./views/PaintingPage";
+// import PaintingPage from "./views/PaintingPage";
 
-import ProfilePage from "./views/ProfilePage";
+// import ProfilePage from "./views/ProfilePage";
 
 
 const App = () => {
