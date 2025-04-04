@@ -1,12 +1,12 @@
 import { Container, Dropdown, Image, Nav, Navbar } from 'react-bootstrap';
 import { Link } from 'react-router-dom';
-import logo from '../../public/images/logo.png';
-import user from '../data/User';
+import logo from '../../../assets/images/logo.png';
+import user from '../../../data/User';
 
 function Header() {
     return (
         <Navbar collapseOnSelect expand="lg" className="bg-body-tertiary">
-            <Container className="d-flex justify-content-center align-items-center">
+            <Container fluid className="px-5">
                 <Navbar.Brand as={Link} to="/" className="d-flex align-items-center">
                     <Image src={logo} className="img-fluid header-logo" />
                 </Navbar.Brand>
@@ -38,7 +38,6 @@ function Header() {
                                     <Dropdown.Item as={Link} to="/favorites">Favorites</Dropdown.Item>
                                     <Dropdown.Item as={Link} to="/signout">Sign Out</Dropdown.Item>
                                 </Dropdown.Menu>
-
                             </Dropdown>
                         )}
                     </Nav>

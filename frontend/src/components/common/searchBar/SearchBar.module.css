@@ -7,7 +7,7 @@
     color: var(--primary-accent) !important;
 }
 
-/* .search-icon {
-    background-color: var(--button-bg) !important;
-    color: var(--accent-dark-blue) !important;
-} */
+.search-icon {
+    background-color: var(--primary-light) !important;
+    color: var(--primary-accent) !important;
+}

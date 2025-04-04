@@ -1,5 +1,6 @@
 import React from 'react';
-// import Header from '../components/Header';
+// import Header from '../../components/common/header/Header';
+
 // import StatsSection from '../components/StatsSection';
 // import Footer from '../components/Footer';
 // import LandingPageIcons from '../components/LandingPageIcons';

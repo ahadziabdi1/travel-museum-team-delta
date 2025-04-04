@@ -19,7 +19,6 @@ const CustomCarousel = ({ images, linkTo = "", fullWidth = false }) => {
     return () => clearInterval(interval);
   }, [nextSlide]);
 
-  // Show only 3 images on the landing page, otherwise show 10
   const filteredImages = fullWidth ? images.slice(0, 3) : images.slice(0, 10);
 
   return (
