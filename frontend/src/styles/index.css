@@ -1,9 +1,11 @@
-
+@import '../components/common/carouselFade//CarouselFade.module.css';
+@import '../components/common/searchBar/SearchBar.module.css';
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;700&display=swap');
 
 
 
 /* @import '../styles/AllPaintingsPage.module.css'; */
-/* @import '../styles/CarouselFade.module.css';
+/* 
 @import '../styles/ContactForm.module.css';
 @import '../styles/Exhibition.module.css';
 @import '../styles/ExhibitionsPage.module.css';
@@ -33,7 +35,6 @@
 @import '../styles/PaintingsPage.module.css';
 @import '../styles/TextImage.module.css';
 @import '../styles/AboutMuseum.module.css'; */
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;700&display=swap');
 
 
 @import '@/components/paintings/paintingsCard.module.css';
@@ -41,10 +42,10 @@
 
 
 :root {
-  --primary-background: #6a8fbf;
-  --primary-text: #0f0f0f;
-  --button-bg: #9b1c31;
-  --text-light: #ffffff;
+  --primary-background:#6a8fbf;
+  --primary-dark: #0f0f0f;
+  --primary-accent: #9b1c31;
+  --primary-light: #ffffff;
   --accent-dark-blue: #1f3a5e;
   --highlight-color: #ffcb45;
 }
@@ -53,12 +54,4 @@ body {
   background-color: var(--primary-background) !important;
   color: var(--primary-text);
   font-family: 'Inter', sans-serif !important;
-}
-
-button {
-  background-color: var(--button-bg);
-}
-
-a:hover {
-  color: var(--highlight-color) !important;
 }

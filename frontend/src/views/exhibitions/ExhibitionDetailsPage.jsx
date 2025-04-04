@@ -1,10 +1,11 @@
 import React from "react";
 import { useParams } from "react-router-dom";
-import { Container, Row, Col, Alert } from "react-bootstrap";
-import exhibitions from "../data/Exhibition";
-import ExhibitionBlock from "../components/ExhibitionBlock";
-import GalleryGrid from "../components/GalleryGrid";
-import RateExhibition from "../components/RateExhibition";
+import { Container, Row, Alert } from "react-bootstrap";
+import exhibitions from "../../data/exhibitions";
+// import ExhibitionDetails from "../../components/exhibition/exhibitionDetails";
+
+// import GalleryGrid from "../components/GalleryGrid";
+// import RateExhibition from "../components/RateExhibition";
 
 const ExhibitionDetailsPage = () => {
   const { id } = useParams();
@@ -24,13 +25,13 @@ const ExhibitionDetailsPage = () => {
   return (
     <Container className="exhibitionBlock p-3">
       <Row>
-          <ExhibitionBlock exhibition={exhibition} />
+          <ExhibitionDetails exhibition={exhibition} />
       </Row>
       <Row>
-        <GalleryGrid exhibition={exhibition} />
+        {/* <GalleryGrid exhibition={exhibition} /> */}
       </Row>
       <Row>
-        <RateExhibition />
+        {/* <RateExhibition /> */}
       </Row>
     </Container>
   );
