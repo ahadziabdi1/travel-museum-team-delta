@@ -2,21 +2,14 @@
 @import '../components/common/carouselFade//CarouselFade.module.css';
 @import '../components/common/searchBar/SearchBar.module.css';
 @import '../views/exhibitions/exhibitionsPage/ExhibitionsPage.module.css';
-<<<<<<< HEAD
 @import '../components/exhibition/Exhibition.module.css';
-=======
->>>>>>> origin/dev
+@import '../components/common/paginationComponent/PaginationComponent.module.css';
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;700&display=swap');
 
 
 /* @import '../styles/AllPaintingsPage.module.css'; */
 /* 
-/* 
 @import '../styles/ContactForm.module.css';
-<<<<<<< HEAD
-=======
-@import '../styles/Exhibition.module.css';
->>>>>>> origin/dev
 @import '../styles/GalleryGrid.module.css';
 @import '../styles/Login.module.css';
 @import '../styles/MuseumCard.module.css'; */
@@ -60,6 +53,7 @@
   --accent-dark-blue: #1f3a5e;
   --highlight-color: #ffcb45;
 }
+
 body {
   background-color: var(--primary-background) !important;
   color: var(--primary-text);

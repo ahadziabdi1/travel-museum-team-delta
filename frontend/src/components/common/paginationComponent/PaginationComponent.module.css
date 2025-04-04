@@ -1,0 +1,39 @@
+.paginationBtn .page-item .page-link {
+    color: var(--primary-light) !important;
+    border-color: var(--primary-background) !important;
+    background-color: var(--primary-background);
+    border-radius: 6px !important;
+}
+
+.btn-custom {
+    padding: 5px;
+}
+
+.paginationBtn .page-item .page-link:hover {
+    color: var(--primary-light) !important;
+    border-color: var(--primary-light) !important;
+}
+
+.paginationBtn .page-item.active .page-link {
+    background-color: var(--primary-accent) !important;
+    color: var(--primary-light) !important;
+}
+
+.paginationBtn .page-item.disabled .page-link {
+    opacity: 0.5;
+}
+
+.paginationBtn .page-item:first-child .page-link,
+.paginationBtn .page-item:last-child .page-link {
+    background-color: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+    color: var(--primary-light) !important;
+}
+
+.paginationBtn .page-item:first-child .page-link:focus,
+.paginationBtn .page-item:last-child .page-link:focus {
+    outline: none !important;
+    box-shadow: none !important;
+    border: none !important;
+}

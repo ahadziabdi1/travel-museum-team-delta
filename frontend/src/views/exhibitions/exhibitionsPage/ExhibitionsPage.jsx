@@ -3,15 +3,19 @@ import ExhibitionBlock from "../../../components/exhibition/exhibitionBlock/Exhi
 import exhibitionsData from "../../../data/Exhibitions";
 import { Button, ButtonGroup, Row, Col, Container } from "react-bootstrap";
 import SearchBar from "../../../components/common/searchBar/SearchBar";
+import PaginationComponent from "../../../components/common/paginationComponent/PaginationComponent";
 
 const ExhibitionsPage = () => {
   const [selectedFilter, setSelectedFilter] = useState("All");
   const [searchQuery, setSearchQuery] = useState("");
+  const [currentPage, setCurrentPage] = useState(1);
 
   const filters = ["All", "Past", "Ongoing", "Upcoming"];
+  const exhibitionsPerPage = 5;
 
   const handleFilterClick = (filter) => {
     setSelectedFilter(filter);
+    setCurrentPage(1);
   };
 
   const today = new Date();
@@ -34,12 +38,17 @@ const ExhibitionsPage = () => {
       case "Upcoming":
         filterMatches = startDate > today;
         break;
-      default: // "All"
+      default:
         filterMatches = true;
     }
 
     return nameMatches && filterMatches;
   });
+
+  const totalPages = Math.ceil(filteredExhibitions.length / exhibitionsPerPage);
+  const indexOfLastExhibition = currentPage * exhibitionsPerPage;
+  const indexOfFirstExhibition = indexOfLastExhibition - exhibitionsPerPage;
+  const currentExhibitions = filteredExhibitions.slice(indexOfFirstExhibition, indexOfLastExhibition);
 
   return (
     <Container className="d-flex flex-column align-items-center justify-content-center">
@@ -60,13 +69,19 @@ const ExhibitionsPage = () => {
           </ButtonGroup>
         </Col>
         <Col xs={12} md={6} lg={4} className="p-3 mb-3 mb-md-0">
-          <SearchBar className="w-100" onSearch={(query) => setSearchQuery(query)}
-            onChange={(query) => setSearchQuery(query)} />
+          <SearchBar
+            className="w-100"
+            onSearch={(query) => {
+              setSearchQuery(query);
+              setCurrentPage(1);
+            }}
+            onChange={(query) => setSearchQuery(query)}
+          />
         </Col>
       </Row>
 
-      {filteredExhibitions.length > 0 ? (
-        filteredExhibitions.map((exhibition) => (
+      {currentExhibitions.length > 0 ? (
+        currentExhibitions.map((exhibition) => (
           <ExhibitionBlock
             key={exhibition.exhibition_id}
             id={exhibition.exhibition_id}
@@ -77,9 +92,17 @@ const ExhibitionsPage = () => {
           />
         ))
       ) : (
-        <div className="no-matching text-center my-5 text-muted fs-5 ">
+        <div className="no-matching text-center my-5 text-muted fs-5">
           No exhibitions found.
         </div>
+      )}
+
+      {totalPages > 1 && (
+        <PaginationComponent
+          totalPages={totalPages}
+          currentPage={currentPage}
+          setCurrentPage={setCurrentPage}
+        />
       )}
     </Container>
   );
