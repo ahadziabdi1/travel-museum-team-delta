@@ -2,10 +2,6 @@
   color: var(--primary-light) !important;
 }
 
-.filterItem:hover {
-  color: var(--accent-dark-blue) !important;
-}
-
 .filterActive {
   color: var(--primary-light) !important;
   border-bottom: 2px solid var(--primary-accent) !important;
