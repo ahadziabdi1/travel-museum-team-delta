@@ -25,6 +25,12 @@ const SearchBar = ({ onSearch, onChange }) => {
 
     return (
         <InputGroup className="search-bar w-100 p-2 px-3 mx-auto d-flex align-items-center border shadow-sm rounded-3">
+            <InputGroup.Text
+                role="button"
+                className="search-icon rounded-pill border-0 px-3 py-2 d-flex align-items-center justify-content-center transition"
+            >
+                <FaSearch />
+            </InputGroup.Text>
             <FormControl
                 placeholder="Search exhibitions"
                 value={searchQuery}
@@ -44,14 +50,6 @@ const SearchBar = ({ onSearch, onChange }) => {
                     <FaTimes />
                 </InputGroup.Text>
             )}
-            {/* Optional: Uncomment for search button */}
-            {/* <InputGroup.Text
-                role="button"
-                onClick={handleSearch}
-                className="search-icon rounded-pill px-3 py-2 d-flex align-items-center justify-content-center transition"
-            >
-                <FaSearch />
-            </InputGroup.Text> */}
         </InputGroup>
     );
 };
