@@ -1,0 +1,16 @@
+.filterItem {
+  color: var(--text-light) !important;
+}
+
+.filterItem:hover {
+  color: var(--accent-dark-blue) !important;
+}
+
+.filterActive {
+  color: var(--text-light) !important;
+  border-bottom: 2px solid var(--button-bg) !important;
+}
+
+.no-matching {
+  color: var(--text-light) !important
+}

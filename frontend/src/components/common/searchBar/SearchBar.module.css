@@ -2,17 +2,9 @@
     background-color: var(--text-light) !important;
 }
 
-.custom-dropdown {
-    background-color: var(--button-bg) !important;
-}
-
-.custom-dropdown a:hover {
-    color: var(--highlight-color) !important;
-    background-color: var(--hover-bg) !important;
-}
-
 .form-search {
     background-color: var(--text-light) !important;
+    color: var(--button-bg) !important;
 }
 
 .search-icon {
