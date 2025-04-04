@@ -6,6 +6,8 @@ import Header from '../../components/common/header/Header';
 // import LandingPageIcons from '../components/LandingPageIcons';
 import CustomCarousel from '../../components/common/carouselFade/CarouselFade';
 import { carouselImages } from '../../data/CarouselImages'
+import CustomCarousel from '../../components/common/carouselFade/CarouselFade';
+import { carouselImages } from '../../data/CarouselImages'
 // import TextImage from '../components/TextImage';
 // import AboutMuseum from '../components/AboutMuseum';
 // import MuseumContactForm from '../components/landingSections/MuseumContactForm';

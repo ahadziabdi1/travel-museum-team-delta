@@ -2,3 +2,23 @@
     background-color: var(--text-light) !important;
 }
 
+<<<<<<< HEAD
+=======
+.custom-dropdown {
+    background-color: var(--button-bg) !important;
+}
+
+.custom-dropdown a:hover {
+    color: var(--highlight-color) !important;
+    background-color: var(--hover-bg) !important;
+}
+
+.form-search {
+    background-color: var(--text-light) !important;
+}
+
+.search-icon {
+    background-color: var(--button-bg) !important;
+    color: var(--text-light) !important;
+}
+>>>>>>> db8bc5c8f1048d37238fac80bf3df59b91276fd6

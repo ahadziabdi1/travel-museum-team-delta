@@ -7,6 +7,7 @@
 
 /* @import '../styles/AllPaintingsPage.module.css'; */
 /* 
+/* 
 @import '../styles/ContactForm.module.css';
 @import '../styles/Exhibition.module.css';
 @import '../styles/ExhibitionsPage.module.css';
@@ -42,6 +43,10 @@
 
 
 :root {
+  --primary-background:#6a8fbf;
+  --primary-dark: #0f0f0f;
+  --primary-accent: #9b1c31;
+  --primary-light: #ffffff;
   --primary-background:#6a8fbf;
   --primary-dark: #0f0f0f;
   --primary-accent: #9b1c31;

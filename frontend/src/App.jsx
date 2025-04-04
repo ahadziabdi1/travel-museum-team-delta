@@ -4,7 +4,7 @@ import 'bootstrap-icons/font/bootstrap-icons.css';
 
 import LandingPage from "./views/landingPage/LandingPage";
 
-// import ExhibitionsPage from "./views/ExhibitionsPage";
+// import ExhibitionsPage from "./views/exhibitions/ExhibitionsPage";
 // import ExhibitionDetailPage from "./views/ExhibitionDetailsPage";
 // import MuseumPage from "./views/MuseumPage";
 // import PaintingDetailsPage from "./views/PaintingDetailsPage";
