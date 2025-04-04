@@ -10,36 +10,36 @@ const CustomCarousel = ({ images, linkTo = "", fullWidth = false }) => {
     setIndex(selectedIndex);
   };
 
-  const filteredImages = fullWidth ? images.slice(0, 3) : images.slice(0, 10);
-
-  const handleNextSlide = useCallback(() => {
-    setIndex((prevIndex) => (prevIndex + 1) % filteredImages.length);
-  }, [filteredImages.length]);
+  const nextSlide = useCallback(() => {
+    setIndex((prevIndex) => (prevIndex + 1) % images.length);
+  }, [images.length]);
 
   useEffect(() => {
-    const interval = setInterval(handleNextSlide, 4000);
+    const interval = setInterval(nextSlide, 4000);
     return () => clearInterval(interval);
-  }, [handleNextSlide]);
+  }, [nextSlide]);
+
+  const filteredImages = fullWidth ? images.slice(0, 3) : images.slice(0, 10);
 
   return (
     <Container fluid={fullWidth} className={fullWidth ? "p-0" : "py-3 px-0"}>
       <Row className="justify-content-center">
         <Col className={fullWidth ? "p-0" : ""}>
-          <Carousel activeIndex={index} onSelect={handleSelect} fade interval={null} className={fullWidth ? "full-height" : ""}>
+          <Carousel activeIndex={index} onSelect={handleSelect} fade interval={null}>
             {filteredImages.map((src, idx) => (
               <Carousel.Item key={idx}>
                 {linkTo ? (
                   <Link to={linkTo}>
                     <img
                       src={src}
-                      className={`w-100 object-fit-cover carousel-image ${fullWidth ? "full-height" : ""}`}
+                      className="w-100 object-fit-cover carousel-image"
                       alt={`Slide ${idx + 1}`}
                     />
                   </Link>
                 ) : (
                   <img
                     src={src}
-                    className={`w-100 object-fit-cover carousel-image ${fullWidth ? "full-height" : ""}`}
+                    className="w-100 object-fit-cover carousel-image"
                     alt={`Slide ${idx + 1}`}
                   />
                 )}
