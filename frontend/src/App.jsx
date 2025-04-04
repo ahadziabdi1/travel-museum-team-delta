@@ -4,7 +4,7 @@ import 'bootstrap-icons/font/bootstrap-icons.css';
 
 import LandingPage from "./views/landingPage/LandingPage";
 
-// import ExhibitionsPage from "./views/exhibitions/ExhibitionsPage";
+import ExhibitionsPage from "./views/exhibitions/exhibitionsPage/ExhibitionsPage";
 // import ExhibitionDetailPage from "./views/ExhibitionDetailsPage";
 // import MuseumPage from "./views/MuseumPage";
 // import PaintingDetailsPage from "./views/PaintingDetailsPage";
@@ -30,7 +30,7 @@ const App = () => {
         {/* <Route path="/museums" element={<MuseumPage />} /> */}
         {/* <Route path="/admin" element={<AdminPage />} /> */}
         {/* <Route path="/curator" element={<CuratorPage />} /> */}
-        {/* <Route path="/exhibitions" element={<ExhibitionsPage />} /> */}
+        <Route path="/exhibitions" element={<ExhibitionsPage />} />
         {/* <Route path="/exhibitions/:id" element={<ExhibitionDetailPage />} /> */}
         {/* <Route path="/all-paintings" element={<AllPaintingsPage />} /> */}
         {/* <Route path="/artists" element={<ArtistPage />} /> */}

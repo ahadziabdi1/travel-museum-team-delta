@@ -1,6 +1,7 @@
 @import '../components/common/header/Header.module.css';
 @import '../components/common/carouselFade//CarouselFade.module.css';
 @import '../components/common/searchBar/SearchBar.module.css';
+@import '../views/exhibitions/exhibitionsPage/ExhibitionsPage.module.css';
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;700&display=swap');
 
 
@@ -10,7 +11,6 @@
 /* 
 @import '../styles/ContactForm.module.css';
 @import '../styles/Exhibition.module.css';
-@import '../styles/ExhibitionsPage.module.css';
 @import '../styles/GalleryGrid.module.css';
 @import '../styles/Login.module.css';
 @import '../styles/MuseumCard.module.css'; */
@@ -38,8 +38,8 @@
 @import '../styles/AboutMuseum.module.css'; */
 
 
-@import '@/components/paintings/paintingsCard.module.css';
-@import '@/views/paintings/paintingsPage.module.css';
+/* @import '@/components/paintings/paintingsCard.module.css'; */
+/* @import '@/views/paintings/paintingsPage.module.css'; */
 
 
 :root {
