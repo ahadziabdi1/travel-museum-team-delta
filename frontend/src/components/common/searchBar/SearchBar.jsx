@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from "react";
+import React, { useState } from "react"; //useEffect
 import { FormControl, InputGroup } from "react-bootstrap";
 import { FaSearch, FaTimes } from "react-icons/fa";
 

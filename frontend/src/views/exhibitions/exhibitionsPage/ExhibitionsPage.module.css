@@ -1,5 +1,5 @@
 .filterItem {
-  color: var(--text-light) !important;
+  color: var(--primary-light) !important;
 }
 
 .filterItem:hover {
@@ -7,10 +7,10 @@
 }
 
 .filterActive {
-  color: var(--text-light) !important;
-  border-bottom: 2px solid var(--button-bg) !important;
+  color: var(--primary-light) !important;
+  border-bottom: 2px solid var(--primary-accent) !important;
 }
 
 .no-matching {
-  color: var(--text-light) !important
+  color: var(--primary-light) !important
 }

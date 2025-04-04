@@ -1,13 +1,13 @@
 .search-bar {
-    background-color: var(--text-light) !important;
+    background-color: var(--primary-light) !important;
 }
 
 .form-search {
-    background-color: var(--text-light) !important;
-    color: var(--button-bg) !important;
+    background-color: var(--primary-light) !important;
+    color: var(--primary-accent) !important;
 }
 
-.search-icon {
+/* .search-icon {
     background-color: var(--button-bg) !important;
-    color: var(--text-light) !important;
-}
+    color: var(--accent-dark-blue) !important;
+} */
