@@ -14,16 +14,7 @@ const SearchBar = () => {
         <InputGroup
             className="search-bar p-2 px-3 mx-auto d-flex align-items-center border shadow-sm w-100 h-100 rounded-3"
         >
-            <DropdownButton
-                title={selectedFilter}
-                onSelect={handleSelect}
-                className=".custom-dropdown border-0 fw-bold text-dark"
-            >
-                <Dropdown.Item eventKey="All">All</Dropdown.Item>
-                <Dropdown.Item eventKey="Past">Past</Dropdown.Item>
-                <Dropdown.Item eventKey="Ongoing">Ongoing</Dropdown.Item>
-                <Dropdown.Item eventKey="Upcoming">Upcoming</Dropdown.Item>
-            </DropdownButton>
+
             <FormControl
                 placeholder="Search exhibitions"
                 value={searchQuery}

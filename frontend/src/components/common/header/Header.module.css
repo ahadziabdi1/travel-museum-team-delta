@@ -1,0 +1,40 @@
+.header-logo {
+  height: 40px;
+}
+
+@media (min-width: 992px) {
+  .header-logo {
+    height: 55px;
+  }
+}
+
+.navbar-collapse {
+  justify-content: flex-end;
+}
+
+.bg-body-tertiary {
+  background-color: var(--primary-light) !important;
+}
+
+.nav-link {
+  background-color: var(--primary-light) !important;
+  color: var(--primary-dark);
+  font-weight: 550;
+  transition: border 0.3s ease, color 0.3s ease;
+  border: 2px solid transparent;
+  font-size: 18px;
+}
+
+.nav-link:hover {
+  border-bottom-color: var(--primary-accent);
+}
+
+.dropdown-menu {
+  background-color: #FCFBF4 !important;
+}
+
+.dropdown-item {
+  background-color: var(--primary-light) !important;
+  color: var(--primary-dark);
+  font-weight: 550;
+}
