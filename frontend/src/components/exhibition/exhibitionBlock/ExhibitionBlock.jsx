@@ -27,7 +27,7 @@ const ExhibitionBlock = ({ images, name, date, description, id }) => {
           <Card.Subtitle className="m-0">{date}</Card.Subtitle>
         </Card.Header>
         <Card.Text className="w-100 mt-2 text-justify text-color">
-          {truncateText(description, 120)}
+          {truncateText(description, 160)}
         </Card.Text>
         <div className="ml-auto d-flex justify-content-end">
           <Button

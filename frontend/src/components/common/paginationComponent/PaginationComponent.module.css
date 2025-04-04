@@ -1,12 +1,12 @@
+.btn-custom {
+    padding: 5px;
+}
+
 .paginationBtn .page-item .page-link {
     color: var(--primary-light) !important;
     border-color: var(--primary-background) !important;
     background-color: var(--primary-background);
     border-radius: 6px !important;
-}
-
-.btn-custom {
-    padding: 5px;
 }
 
 .paginationBtn .page-item .page-link:hover {

@@ -26,13 +26,12 @@ const PaginationComponent = ({ totalPages, currentPage, setCurrentPage }) => {
         );
     };
 
-    // If total pages <= maxPagesToShow, show all
     if (totalPages <= maxPagesToShow) {
         for (let i = 1; i <= totalPages; i++) {
             addPage(i);
         }
     } else {
-        addPage(1); // First page always
+        addPage(1);
 
         if (currentPage > 3) {
             addEllipsis("start-ellipsis");
@@ -49,7 +48,7 @@ const PaginationComponent = ({ totalPages, currentPage, setCurrentPage }) => {
             addEllipsis("end-ellipsis");
         }
 
-        addPage(totalPages); // Last page always
+        addPage(totalPages);
     }
 
     return (
