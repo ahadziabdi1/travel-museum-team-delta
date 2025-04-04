@@ -37,12 +37,12 @@
 @import '../styles/AboutMuseum.module.css'; */
 
 
-@import '@/components/paintings/paintingsCard.module.css';
-@import '@/views/paintings/paintingsPage.module.css';
+/* @import '@/components/paintings/paintingsCard.module.css'; */
+/* @import '@/views/paintings/paintingsPage.module.css'; */
 
 
 :root {
-  --primary-background: #6a8fbf;
+  --primary-background:#6a8fbf;
   --primary-dark: #0f0f0f;
   --primary-accent: #9b1c31;
   --primary-light: #ffffff;
