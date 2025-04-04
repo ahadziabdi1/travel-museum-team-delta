@@ -1,14 +1,13 @@
 @import '../components/common/carouselFade//CarouselFade.module.css';
 @import '../components/common/searchBar/SearchBar.module.css';
 @import '../views/exhibitions/exhibitionsPage/ExhibitionsPage.module.css';
+@import '../components/exhibition/Exhibition.module.css';
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;700&display=swap');
-
 
 
 /* @import '../styles/AllPaintingsPage.module.css'; */
 /* 
 @import '../styles/ContactForm.module.css';
-@import '../styles/Exhibition.module.css';
 @import '../styles/GalleryGrid.module.css';
 @import '../styles/Header.module.css';
 @import '../styles/Login.module.css';
@@ -54,4 +53,13 @@ body {
   background-color: var(--primary-background) !important;
   color: var(--primary-text);
   font-family: 'Inter', sans-serif !important;
+}
+
+.viewMoreBtn {
+  color: var(--primary-dark) !important;
+}
+
+.viewMoreBtn:hover {
+  background-color: var(--primary-accent) !important;
+  color: var(--primary-light) !important;
 }

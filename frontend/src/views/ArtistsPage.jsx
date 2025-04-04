@@ -2,7 +2,7 @@ import React, { useState, useEffect } from "react";
 import ArtistCard from "../components/ArtistCard";
 import { artistData } from "../data/ArtistsData";
 import { Row, Col, Button, Card, Container } from "react-bootstrap";
-import PlainCard from "../components/PlainCard";
+import PlainCard from "../components/common/PlainCard";
 
 function ArtistPage() {
   const [currentPage, setCurrentPage] = useState(0);

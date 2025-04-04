@@ -2,6 +2,7 @@ import React from "react";
 import Carousel from "../../common/carouselFade/CarouselFade";
 import { useNavigate } from "react-router-dom";
 import { Container, Card, Button } from "react-bootstrap";
+import PlainCard from "../../common/PlainCard";
 
 const ExhibitionBlock = ({ images, name, date, description, id }) => {
   const navigate = useNavigate();
@@ -17,10 +18,10 @@ const ExhibitionBlock = ({ images, name, date, description, id }) => {
   return (
     <Container
       fluid
-      className="d-flex flex-column justify-content-center align-items-center mb-5"
+      className="d-flex flex-column justify-content-center align-items-center mb-5 exhibitionBlock rounded shadow-lg"
     >
       <Carousel images={images} />
-      <Card className="p-3 rounded shadow-lg w-100 exhibitionBlock">
+      <PlainCard className="p-3 w-100">
         <Card.Header className="d-flex justify-content-between align-items-center p-0 fw-bold text-color bg-transparent border-0">
           <Card.Title className="m-0">{name}</Card.Title>
           <Card.Subtitle className="m-0">{date}</Card.Subtitle>
@@ -37,7 +38,7 @@ const ExhibitionBlock = ({ images, name, date, description, id }) => {
             View More
           </Button>
         </div>
-      </Card>
+      </PlainCard>
     </Container>
   );
 };
