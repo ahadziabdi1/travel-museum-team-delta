@@ -42,10 +42,10 @@
 
 
 :root {
-  --primary-background: #6a8fbf;
-  --primary-text: #0f0f0f;
-  --button-bg: #9b1c31;
-  --text-light: #ffffff;
+  --primary-background:#6a8fbf;
+  --primary-dark: #0f0f0f;
+  --primary-accent: #9b1c31;
+  --primary-light: #ffffff;
   --accent-dark-blue: #1f3a5e;
   --highlight-color: #ffcb45;
 }
@@ -55,15 +55,3 @@ body {
   color: var(--primary-text);
   font-family: 'Inter', sans-serif !important;
 }
-
-/* button {
-  background-color: var(--button-bg);
-}
-
-button:not(.dropdown-toggle) {
-  background-color: var(--button-bg);
-} */
-
-/* a:hover {
-  color: var(--highlight-color) !important;
-} */

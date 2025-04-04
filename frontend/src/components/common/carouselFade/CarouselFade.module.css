@@ -4,5 +4,10 @@
 
 .carousel-image {
     aspect-ratio: 3 / 2;
-    max-height: 600px;
+    /* max-height: 600px; */
+    object-fit: cover;
+}
+
+.full-height {
+    height: 100vh; 
 }
