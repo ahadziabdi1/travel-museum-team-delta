@@ -1,20 +1,21 @@
 import React from "react";
-import Carousel from "../../common/CarouselFade";
+import CustomCarousel from "../../common/carouselFade/CarouselFade";
 import { Container, Card } from "react-bootstrap";
+import PlainCard from "../../common/PlainCard";
 
 const ExhibitionBlock = ({ exhibition }) => {
   return (
     <Container className="d-flex justify-content-center">
-      <Card.Body className="p-3 w-100 exhibitionBlock">
-        <Card.Header className="d-flex justify-content-between align-items-center p-0 fw-bold text-color bg-transparent border-0">
-          <Card.Title className="m-0">{exhibition.name}</Card.Title>
-          <Card.Subtitle className="m-0">{exhibition.date}</Card.Subtitle>
+      <PlainCard className="p-3 w-100 exhibitionBlock rounded-0">
+        <Card.Header className="d-flex justify-content-between align-items-center text-color border-0 exhibitionBlock ">
+          <Card.Title >{exhibition.name}</Card.Title>
+          <Card.Subtitle className="small">{`${exhibition.start_date} - ${exhibition.end_date}`}</Card.Subtitle>
         </Card.Header>
-        <Carousel images={exhibition.images.slice(0, 3)} />
+        <CustomCarousel images={exhibition.images} />
         <Card.Text className="mt-2 text-justify text-color">
           {exhibition.description}
         </Card.Text>
-      </Card.Body>
+      </PlainCard>
     </Container>
   );
 };

@@ -1,6 +1,6 @@
 import React from "react";
 import { useNavigate } from "react-router-dom";
-import paintings from "../data/Paintings";
+import paintings from "../../data/Paintings";
 import { Container, Row, Col, Button, Image, Card } from "react-bootstrap";
 
 const GalleryGrid = ({ exhibition }) => {
@@ -15,12 +15,12 @@ const GalleryGrid = ({ exhibition }) => {
 
   return (
     <Container className="d-flex justify-content-center">
-      <Card.Body className="p-3 w-100 exhibitionBlock">
-        <Card.Body className="d-flex justify-content-between align-items-center w-100 fw-bold text-color">
+      <Card.Body className="p-3 w-100 gallery-bg">
+        <Card.Body className="d-flex align-items-center w-100 text-color">
           <Card.Title>Paintings</Card.Title>{" "}
         </Card.Body>
         <Row className="py-3 justify-content-center">
-          {exhibition.images.map((image, index) => (
+          {exhibition.images.slice(0, 8).map((image, index) => (
             <Col
               key={index}
               className="px-2 py-2 d-flex justify-content-center painting-col"
@@ -36,7 +36,7 @@ const GalleryGrid = ({ exhibition }) => {
             </Col>
           ))}
         </Row>
-        <Col className="d-flex justify-content-end mt-3 pb-3">
+        <Col className="d-flex justify-content-end">
           <Button
             variant="custom"
             className="mt-3 viewMoreBtn"

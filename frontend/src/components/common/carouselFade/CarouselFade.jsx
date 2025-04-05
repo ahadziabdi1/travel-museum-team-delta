@@ -1,33 +1,53 @@
-import React, { useEffect, useState, useCallback } from "react";
-import "bootstrap/dist/css/bootstrap.min.css";
+import React, { useEffect, useState, useRef, useCallback } from "react";
 import { Carousel, Container, Row, Col } from "react-bootstrap";
 import { Link } from "react-router-dom";
 
 const CustomCarousel = ({ images, linkTo = "", fullWidth = false }) => {
   const [index, setIndex] = useState(0);
+  const intervalRef = useRef(null); // Store interval in a ref
+
+  const filteredImages = fullWidth ? images.slice(0, 3) : images.slice(0, 10);
+
+  const startInterval = useCallback(() => {
+    intervalRef.current = setInterval(() => {
+      setIndex((prevIndex) => (prevIndex + 1) % filteredImages.length);
+    }, 4000);
+  }, [filteredImages.length]);
+  
+  useEffect(() => {
+    startInterval(); 
+  
+    return () => {
+      if (intervalRef.current) {
+        clearInterval(intervalRef.current); 
+      }
+    };
+  }, [startInterval]); // Now it's safe to include in dependencies
+  
+  useEffect(() => {
+    if (index === 0) {
+      clearInterval(intervalRef.current);
+      startInterval();
+    }
+  }, [index, startInterval]);
 
   const handleSelect = (selectedIndex) => {
     setIndex(selectedIndex);
   };
 
-  const nextSlide = useCallback(() => {
-    setIndex((prevIndex) => (prevIndex + 1) % images.length);
-  }, [images.length]);
-
-  useEffect(() => {
-    const interval = setInterval(nextSlide, 4000);
-    return () => clearInterval(interval);
-  }, [nextSlide]);
-
-  const filteredImages = fullWidth ? images.slice(0, 3) : images.slice(0, 10);
-
   return (
     <Container fluid={fullWidth} className={fullWidth ? "p-0" : "py-3 px-0"}>
       <Row className="justify-content-center">
         <Col className={fullWidth ? "p-0" : ""}>
-          <Carousel activeIndex={index} onSelect={handleSelect} fade interval={null}>
+          <Carousel
+            activeIndex={index}
+            onSelect={handleSelect}
+            interval={null}
+            controls={filteredImages.length > 1}
+            indicators={filteredImages.length > 1}
+          >
             {filteredImages.map((src, idx) => (
-              <Carousel.Item key={idx}>
+              <Carousel.Item key={`${src}-${idx}`}>
                 {linkTo ? (
                   <Link to={linkTo}>
                     <img

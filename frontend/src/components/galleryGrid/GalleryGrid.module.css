@@ -6,3 +6,7 @@
 .painting {
   height: 300px !important;
 }
+
+.gallery-bg {
+  background-color: var(--highlight-color);
+}

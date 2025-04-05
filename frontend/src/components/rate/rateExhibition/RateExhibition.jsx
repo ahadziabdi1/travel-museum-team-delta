@@ -1,9 +1,9 @@
 import React, { useState, useEffect } from "react";
 import { Form, Button, Container, Card, Spinner, Pagination, Badge } from "react-bootstrap";
 import { FaStar, FaRegStar } from "react-icons/fa";
-import { submitRatingToDatabase } from "../utils/mockApi";
-import ReviewList from "./ReviewList";
-import user from '../data/User';
+import { submitRatingToDatabase } from "../../../utils/mockApi";
+import ReviewList from "../reviewlist/ReviewList";
+import user from '../../../data/User';
 
 const RateExhibition = () => {
   const [currentUser] = useState(user);
