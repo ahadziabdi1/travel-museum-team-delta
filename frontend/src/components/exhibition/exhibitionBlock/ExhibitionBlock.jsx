@@ -24,7 +24,7 @@ const ExhibitionBlock = ({ images, name, date, description, id }) => {
       <PlainCard className="p-3 w-100">
         <Card.Header className="d-flex justify-content-between align-items-center p-0 fw-bold text-color bg-transparent border-0">
           <Card.Title className="m-0">{name}</Card.Title>
-          <Card.Subtitle className="m-0">{date}</Card.Subtitle>
+          <Card.Subtitle className="m-0 small">{date}</Card.Subtitle>
         </Card.Header>
         <Card.Text className="w-100 mt-2 text-justify text-color">
           {truncateText(description, 160)}
