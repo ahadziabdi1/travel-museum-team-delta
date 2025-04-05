@@ -1,16 +1,33 @@
-.rate-bg {
-  background-color: var(--accent-dark-blue);
-}
-
 .rate-text {
   color: var(--primary-light);
 }
 
 .rateCard {
-  background-color: var(--primary-light) !important;
+  background-color: var(--accent-dark-blue) !important;
   max-width: 400px;
 }
 
+.no-resize {
+  resize: none;
+  min-height: 200px !important;
+}
+
+.comment-text {
+  color: var(--primary-light) !important;
+}
+
+.rateBtn {
+  color: var(--primary-light) !important;
+}
+
+.count-text {
+  color: var(--primary-dark);
+}
+
+.rateBtn:hover {
+  background-color: var(--primary-accent) !important;
+  color: var(--primary-light) !important;
+}
 
 
 /* :root {
@@ -22,14 +39,6 @@
   --highlight-color: #ffcb45;
 } */
 
-.rateBtn {
-  color: var(--button-color) !important;
-}
-
-.rateBtn:hover {
-  background-color: var(--card-bg) !important;
-  color: var(--text) !important;
-}
 
 #comment:focus {
   border-color: var(--card-bg) !important;
@@ -62,13 +71,4 @@
 
 .paginationBtn .page-item.disabled .page-link {
   opacity: 0.5;
-}
-
-.custom-font-size {
-  font-size: 0.875rem !important;
-}
-
-.no-resize {
-  resize: none;
-  min-height: 200px !important;
 }
