@@ -1,7 +1,26 @@
+.rate-bg {
+  background-color: var(--accent-dark-blue);
+}
+
+.rate-text {
+  color: var(--primary-light);
+}
+
 .rateCard {
-  background-color: var(--page-bg) !important;
+  background-color: var(--primary-light) !important;
   max-width: 400px;
 }
+
+
+
+/* :root {
+  --primary-background:#6a8fbf;
+  --primary-dark: #0f0f0f;
+  --primary-accent: #9b1c31;
+  --primary-light: #ffffff;
+  --accent-dark-blue: #1f3a5e;
+  --highlight-color: #ffcb45;
+} */
 
 .rateBtn {
   color: var(--button-color) !important;
