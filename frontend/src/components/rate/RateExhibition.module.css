@@ -29,46 +29,21 @@
   color: var(--primary-light) !important;
 }
 
+.average-grade {
+  background-color: var(--primary-light) !important;
+  color: var(--primary-dark) !important;
+}
 
-/* :root {
-  --primary-background:#6a8fbf;
-  --primary-dark: #0f0f0f;
-  --primary-accent: #9b1c31;
-  --primary-light: #ffffff;
-  --accent-dark-blue: #1f3a5e;
-  --highlight-color: #ffcb45;
-} */
-
-
-#comment:focus {
-  border-color: var(--card-bg) !important;
+.review-list {
+  color: var(--primary-light);
 }
 
 .commentForm {
-  background-color: var(--text) !important;
-  border-color: var(--button-color) !important;
+  background-color: var(--primary-light) !important;
+  border-color: var(--primary-light) !important;
 }
 
-.alertMessage {
-  background-color: var(--text) !important;
-  color: var(--button-color) !important;
-}
-
-.paginationBtn .page-item .page-link {
-  color: var(--button-color) !important;
-  border-color: var(--button-color) !important;
-}
-
-.paginationBtn .page-item .page-link:hover {
-  background-color: var(--card-bg) !important;
-  color: var(--text) !important;
-}
-
-.paginationBtn .page-item.active .page-link {
-  background-color: var(--button-color) !important;
-  color: var(--text) !important;
-}
-
-.paginationBtn .page-item.disabled .page-link {
-  opacity: 0.5;
+.comment-card {
+  border-color: var(--primary-dark) !important;
+  color: var(--primary-dark);
 }

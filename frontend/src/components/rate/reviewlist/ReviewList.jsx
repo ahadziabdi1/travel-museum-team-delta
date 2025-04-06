@@ -4,13 +4,13 @@ import { FaStar } from "react-icons/fa";
 
 const ReviewList = ({ submittedRatings }) => {
   return (
-    <Container className="d-flex flex-column align-items-start p-3 pt-5 w-100 text-color">
-      <Card.Body className="d-flex justify-content-between align-items-center w-100 fw-bold mb-3">
+    <Container className="d-flex flex-column align-items-start p-2 w-100">
+      <Card.Body className="d-flex justify-content-between align-items-center w-100 fw-bold mb-3 review-list">
         <Card.Title className="pt-3">Previous Reviews</Card.Title>
       </Card.Body>
-      <ListGroup variant="flush" className="w-100">
+      <ListGroup variant="flush" className="w-100 commentForm rounded-3 p-3">
         {submittedRatings.length === 0 ? (
-          <ListGroup.Item className="p-4 text-start">
+          <ListGroup.Item className="p-3 comment-card">
             No reviews available.
           </ListGroup.Item>
         ) : (
@@ -29,9 +29,11 @@ const ReviewList = ({ submittedRatings }) => {
                     })}
                   </Col>
                 </Row>
-                <Card className="p-3 border rounded commentForm">
-                  <Card.Text className="text-muted">{review.comment}</Card.Text>
-                </Card>
+                {review.comment && (
+                  <Card className="p-3 border rounded comment-card">
+                    <Card.Text>{review.comment}</Card.Text>
+                  </Card>
+                )}
               </Col>
             </Row>
           ))

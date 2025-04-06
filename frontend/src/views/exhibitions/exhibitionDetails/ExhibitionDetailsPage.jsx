@@ -30,7 +30,7 @@ const ExhibitionDetailsPage = () => {
         <GalleryGrid exhibition={exhibition} />
       </Row>
       <Row>
-        <RateExhibition />
+        <RateExhibition exhibition={exhibition} />
       </Row>
     </Container>
   );

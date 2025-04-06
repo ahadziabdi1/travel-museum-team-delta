@@ -1,65 +1,62 @@
-import React, { useState, useEffect } from "react";
+import React, { useState } from "react";
 import { Form, Button, Container, Card, Spinner, Badge } from "react-bootstrap";
 import { FaStar, FaRegStar } from "react-icons/fa";
 import { submitRatingToDatabase } from "../../../utils/mockApi";
 import ReviewList from "../reviewlist/ReviewList";
 import user from '../../../data/User';
 import PaginationComponent from "../../common/paginationComponent/PaginationComponent";
+import { useRatings } from "../../../hooks/useRatings";
 
-const RateExhibition = () => {
+const RateExhibition = ({ exhibition }) => {
   const [currentUser] = useState(user);
   const [rating, setRating] = useState(0);
   const [hover, setHover] = useState(0);
   const [comment, setComment] = useState("");
-  const [submittedRatings, setSubmittedRatings] = useState([]);
   const [loading, setLoading] = useState(false);
   const [attemptedSubmit, setAttemptedSubmit] = useState(false);
   const [currentPage, setCurrentPage] = useState(1);
+
   const reviewsPerPage = 5;
   const maxCommentChars = 250;
-  const starBorderColor = attemptedSubmit && rating === 0 ? "red" : "#fcfbf4";
-  const starFillColor = (star) => (star <= (hover || rating) ? "#ffc107" : "#0f0f0f");
 
-  useEffect(() => {
-    const storedRatings = localStorage.getItem("submittedRatings");
-    if (storedRatings) {
-      setSubmittedRatings(JSON.parse(storedRatings));
-    }
-  }, []);
+  const {
+    ratings: submittedRatings,
+    addRating,
+    average
+  } = useRatings(exhibition.exhibition_id);
+
+  const starBorderColor = attemptedSubmit && rating === 0 ? "#9b1c31" : "#ffffff";
+  const starFillColor = (star) => (star <= (hover || rating) ? "#ffc107" : "#0f0f0f");
 
   const handleSubmit = async (e) => {
     e.preventDefault();
-
     setAttemptedSubmit(true);
     if (rating === 0) return;
-
     if (!currentUser) return;
 
     const ratingData = {
+      exhibition_id: exhibition.exhibition_id,
       userId: currentUser.user_id,
       userName: currentUser.name,
       rating,
       comment,
+      date: new Date().toISOString(),
     };
-
     setLoading(true);
 
     try {
       const response = await submitRatingToDatabase(ratingData);
-      if (!response || !response.message) {
-        throw new Error("Invalid response from API");
-      }
+      if (!response?.message) throw new Error("Invalid response from API");
 
-      const updatedRatings = [ratingData, ...submittedRatings];
-      setSubmittedRatings(updatedRatings);
-      localStorage.setItem("submittedRatings", JSON.stringify(updatedRatings));
+      addRating(ratingData);
+
+      setRating(0);
+      setComment("");
+      setAttemptedSubmit(false);
     } catch (error) {
       console.error("Error submitting rating:", error);
     } finally {
-      setRating(0);
-      setComment("");
       setLoading(false);
-      setAttemptedSubmit(false);
     }
   };
 
@@ -91,7 +88,7 @@ const RateExhibition = () => {
                     {[1, 2, 3, 4, 5].map((star) => (
                       <div
                         key={star}
-                        className="mx-1 cursor-pointer"
+                        className="mx-1 cursor-pointer star-container"
                         onClick={() => setRating(star)}
                         onMouseEnter={() => setHover(star)}
                         onMouseLeave={() => setHover(0)}
@@ -128,6 +125,15 @@ const RateExhibition = () => {
           </Card>
         </>
       )}
+
+      <div className="mt-3 d-flex align-items-center">
+        {average > 0 && (
+          <Badge className="d-flex align-items-center fs-6 average-grade py-2 px-3 rounded-3 shadow-lg">
+            <FaStar className="text-warning me-1" />
+            {average} ({submittedRatings.length} reviews)
+          </Badge>
+        )}
+      </div>
 
       <ReviewList submittedRatings={currentReviews} />
 
