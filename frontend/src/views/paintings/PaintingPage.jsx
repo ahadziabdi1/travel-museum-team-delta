@@ -1,74 +1,44 @@
-import React from "react";
+import React, { useState } from "react";
 import { Container } from "react-bootstrap";
 import PaintingsCard from "@/components/paintings/PaintingsCard";
 import CustomHr from "@/components/common/HR";
 import PageTitle from "@/components/common/PageTitle";
-import image1 from "@/assets/images/image13.jpg";
-import image2 from "@/assets/images/image14.jpg";
-import image3 from "@/assets/images/image15.jpg";
+import SearchBar from "@/components/common/CustomSearchBar";
+import paintingsData from "@/data/paintingsData";
+import { BsPalette } from "react-icons/bs";
+
 
 const PaintingsPage = () => {
-    // Array of paintings
-    const paintings = [
-        {
-            imageSrc: image1,
-            title: "The Isle of the Dead (1880)",
-            artist: "Arnold Böcklin",
-            description: "The Isle of the Dead is a hauntingly atmospheric painting that depicts a small rowboat carrying a coffin toward a dark, isolated island...",
-            location: "Louvre Museum (Paris, France)"
-        },
-        {
-            imageSrc: image2,
-            title: "Christina’s World (1948)",
-            artist: "Andrew Wyeth",
-            description: "Christina’s World is an emotionally charged painting that depicts a woman lying in a vast field, gazing toward a distant farmhouse...",
-            location: "British Museum (London, United Kingdom)"
-        },
-        {
-            imageSrc: image3,
-            title: "The Ninth Wave (1850)",
-            artist: "Ivan Aivazovsky",
-            description: "The Ninth Wave is a breathtaking seascape painting that captures the terrifying power and beauty of the ocean...",
-            location: "Prado Museum (Madrid, Spain)"
-        },
-        {
-            imageSrc: image3,
-            title: "The Ninth Wave (1850)",
-            artist: "Ivan Aivazovsky",
-            description: "The Ninth Wave is a breathtaking seascape painting that captures the terrifying power and beauty of the ocean...",
-            location: "Prado Museum (Madrid, Spain)"
-        },{
-            imageSrc: image1,
-            title: "The Isle of the Dead (1880)",
-            artist: "Arnold Böcklin",
-            description: "The Isle of the Dead is a hauntingly atmospheric painting that depicts a small rowboat carrying a coffin toward a dark, isolated island...",
-            location: "Louvre Museum (Paris, France)"
-        },
+    const [searchQuery, setSearchQuery] = useState("");
 
-        {
-            imageSrc: image3,
-            title: "The Ninth Wave (1850)",
-            artist: "Ivan Aivazovsky",
-            description: "The Ninth Wave is a breathtaking seascape painting that captures the terrifying power and beauty of the ocean...",
-            location: "Prado Museum (Madrid, Spain)"
-        }
-    ];
+    // Filter paintings based on search query
+    const filteredPaintings = paintingsData.filter((painting) =>
+        painting.title.toLowerCase().includes(searchQuery.toLowerCase())
+    );
 
-    // Apply "multiple" class if there are 9 or more paintings
-    const containerClass = paintings.length >= 9 ? "paintings-container multiple" : "paintings-container";
+    // Determine the grid layout based on the number of paintings
+    const containerClass = filteredPaintings.length >= 9 ? "paintings-container multiple" : "paintings-container";
 
     return (
         <>
             <Container className="mt-5">
-                <PageTitle>Paintings</PageTitle>
-                <CustomHr /> 
+                <div className="title-search-wrapper">
+                    <h2 className="page-title">
+                        <BsPalette className="title-icon" /> Paintings
+                    </h2>
+                    <SearchBar searchQuery={searchQuery} setSearchQuery={setSearchQuery} />
+                </div>
+                <CustomHr />
             </Container>
+
             <Container className={`mt-5 ${containerClass}`}>
-                {/* <PageTitle>Paintings</PageTitle> */}
-                {/* <CustomHr /> */}
-                {paintings.map((painting, index) => (
-                    <PaintingsCard key={index} {...painting} />
-                ))}
+                {filteredPaintings.length > 0 ? (
+                    filteredPaintings.map((painting, index) => (
+                        <PaintingsCard key={index} {...painting} />
+                    ))
+                ) : (
+                    <p className="text-center mt-4">No paintings found.</p>
+                )}
                 <CustomHr />
             </Container>
         </>

@@ -1,19 +1,45 @@
-.paintings-container {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr); 
-    gap: 20px; 
-    justify-items: center;
-    padding: 20px;
+.title-search-wrapper {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 1rem;
+    margin-bottom: 2rem;
 }
 
-@media (max-width: 992px) {
-    .paintings-container {
-        grid-template-columns: repeat(2, 1fr); /* 2 columns for tablets */
-    }
+.page-title {
+    margin: 0;
+    font-size: 2rem;
+    font-weight: bold;
 }
 
-@media (max-width: 600px) {
-    .paintings-container {
-        grid-template-columns: 1fr; /* 1 column for mobile */
-    }
+.search-bar-wrapper {
+    flex: 1;
+    max-width: 300px;
+}
+
+.search-bar-container {
+    width: 100%;
+}
+
+.search-icon {
+    background-color: #f0f0f0;
+    border-right: none;
+}
+
+.search-bar {
+    border-left: none;
+}
+.page-title {
+    display: flex;
+    align-items: center;
+    font-size: 2rem;
+    font-weight: bold;
+    margin: 0;
+    gap: 0.5rem;
+}
+
+.title-icon {
+    font-size: 1.8rem;
+    color: #c7b31d; /* Nice vibrant color */
 }
