@@ -1,14 +1,30 @@
+<<<<<<< HEAD
 
+=======
+@import '../components/common/header/Header.module.css';
+@import '../components/common/carouselFade//CarouselFade.module.css';
+@import '../components/common/searchBar/SearchBar.module.css';
+@import '../views/exhibitions/exhibitionsPage/ExhibitionsPage.module.css';
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;700&display=swap');
+>>>>>>> 408c4ae9775e693e3a9878eee53c121ca5522680
 
 
 
 /* @import '../styles/AllPaintingsPage.module.css'; */
+<<<<<<< HEAD
 /* @import '../styles/CarouselFade.module.css';
 @import '../styles/ContactForm.module.css';
 @import '../styles/Exhibition.module.css';
 @import '../styles/ExhibitionsPage.module.css';
 @import '../styles/GalleryGrid.module.css';
 @import '../styles/Header.module.css';
+=======
+/* 
+/* 
+@import '../styles/ContactForm.module.css';
+@import '../styles/Exhibition.module.css';
+@import '../styles/GalleryGrid.module.css';
+>>>>>>> 408c4ae9775e693e3a9878eee53c121ca5522680
 @import '../styles/Login.module.css';
 @import '../styles/MuseumCard.module.css'; */
 /* @import '../styles/PaintingDetailsPage.module.css'; */
@@ -33,6 +49,7 @@
 @import '../styles/PaintingsPage.module.css';
 @import '../styles/TextImage.module.css';
 @import '../styles/AboutMuseum.module.css'; */
+<<<<<<< HEAD
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;700&display=swap');
 
 
@@ -45,10 +62,26 @@
   --primary-text: #0f0f0f;
   --button-bg: #9b1c31;
   --text-light: #ffffff;
+=======
+
+
+/* @import '@/components/paintings/paintingsCard.module.css'; */
+/* @import '@/views/paintings/paintingsPage.module.css'; */
+
+
+:root {
+  --primary-background:#6a8fbf;
+  --primary-dark: #0f0f0f;
+  --primary-accent: #9b1c31;
+  --primary-light: #ffffff;
+  --primary-background:#6a8fbf;
+  --primary-dark: #0f0f0f;
+  --primary-accent: #9b1c31;
+  --primary-light: #ffffff;
+>>>>>>> 408c4ae9775e693e3a9878eee53c121ca5522680
   --accent-dark-blue: #1f3a5e;
   --highlight-color: #ffcb45;
 }
-
 body {
   background-color: var(--primary-background) !important;
   color: var(--primary-text);

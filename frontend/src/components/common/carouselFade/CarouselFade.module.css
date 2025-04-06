@@ -1,0 +1,12 @@
+.carousel-container {
+    max-width: 600px;
+}
+
+.carousel-image {
+    aspect-ratio: 3 / 2;
+    object-fit: cover;
+}
+
+.full-height {
+    height: 100vh; 
+}
