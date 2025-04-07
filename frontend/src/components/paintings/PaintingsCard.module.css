@@ -1,25 +1,10 @@
-/* Default layout with 1 column (3x1 grid) */
-.paintings-container {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr); /* Initially 1 column */
-  gap: 30px; /* Space between items */
-  justify-items: center;
-  padding: 20px;
-}
+/* ===== PAINTINGS CARD STYLES ===== */
 
-/* When there are 9 or more paintings, switch to a 3x3 grid */
-@media (min-width: 992px) {
-  .paintings-container.multiple {
-      grid-template-columns: repeat(3, 1fr); /* 3 columns */
-  }
-}
-
-/* Style for individual painting cards */
+/* Card container */
 .painting_card {
-
-  width: 100%; /* Make it take full grid cell width */
-  max-width: 400px; /* Prevents oversized cards */
-  height: 100%; /* Make it take full grid cell height */
+  width: 100%;
+  max-width: 400px;
+  height: 100%;
   position: relative;
   overflow: hidden;
   display: flex;
@@ -28,22 +13,27 @@
   text-align: center;
 }
 
+/* Inner content wrapper */
 .painting_card_inner {
   width: 100%;
   height: 100%;
   position: relative;
 }
 
+/* Painting image */
 .painting_picture {
   width: 100%;
   height: 590px;
   transition: filter 0.3s ease-in-out;
+  object-fit: cover;
 }
 
+/* Blur on hover */
 .painting_card:hover .painting_picture {
   filter: blur(4px);
 }
 
+/* Overlay button positioning */
 .overlay {
   position: absolute;
   top: 50%;
@@ -53,10 +43,12 @@
   transition: opacity 0.3s ease-in-out;
 }
 
+/* Show overlay on hover */
 .painting_card:hover .overlay {
   opacity: 1;
 }
 
+/* Button inside overlay */
 .view-details-btn {
   background-color: rgba(0, 0, 0, 0.7);
   color: white;
@@ -64,69 +56,56 @@
   padding: 10px 15px;
   cursor: pointer;
 }
-.page_title {
-  margin: 0;
-  font-size: 2rem;
-  text-align: start;
-  /* margin-bottom: 3px; */
-  font-family: 'Space Grotesk', sans-serif; 
-  color: var(--primary-button) !important;
+
+
+/* ===== FILTER HEADER DROPDOWN STYLES ===== */
+.filter-dropdowns {
+  width: 100px;
+  margin-right: 0;   /* Ensure no margin on the right */
+  padding-right: 0;  /* Ensure no padding either */
 }
 
-
-/* Default: Search bar is aligned to the right */
-.search-bar-container {
-  display: flex;
-  justify-content: flex-end;
-  margin-bottom: 20px;
+/* Ensure dropdown toggle fills the full width */
+.filter-dropdowns .dropdown-toggle {
   width: 100%;
-  max-width: 400px;
-}
-
-/* Search bar styling */
-.search-bar {
-  width: 100%;
-  max-width: 400px;
+  background-color: #fff;
+  color: #000;
+  border: 1px solid #000;
+  border-radius: 8px;
   padding: 10px 15px;
   font-size: 16px;
-  border: 1px solid #ddd;
+  text-align: left;
+  margin: 0; /* Clear any Bootstrap default margin */
+}
+
+
+/* Dropdown menu */
+.filter-dropdowns .dropdown-menu {
+  width: 100%;
+  background-color: #000;
+  border: 1px solid #000;
   border-radius: 8px;
-  outline: none;
-  transition: all 0.3s ease-in-out;
-  box-shadow: 0px 2px 5px rgba(0, 0, 0, 0.1);
-  float: right;
-  /* margin-right: 250px; */
+  padding: 0;
+  overflow: hidden;
 }
 
-/* Search bar focus effect */
-.search-bar:focus {
-  border-color: #333;
-  box-shadow: 0px 3px 8px rgba(0, 0, 0, 0.15);
-}
-/* Search icon styling */
-.search-icon {
-  background-color: white;
-  border: 1px solid #ddd;
-  border-right: none;
-  padding: 10px;
-  border-radius: 8px 0 0 8px;
-  color: #666;
+/* Dropdown item */
+.filter-dropdowns .dropdown-item {
+  color: var(--primary-accent) !important;
+  padding: 10px 15px;
+  font-size: 16px;
+  font-weight: 400; /* 👈 makes text less bold */
+  transition: background-color 0.2s ease-in-out;
 }
 
-.search-bar:focus {
-  border-color: #333;
-  box-shadow: 0px 3px 8px rgba(0, 0, 0, 0.15);
-}
 
-/* Responsive adjustments */
-@media (max-width: 992px) {
-  .search-bar-container {
-    justify-content: center; /* Center search bar on tablets */
-  }
+/* Hover and active item */
+.filter-dropdowns .dropdown-item:focus,
+.filter-dropdowns .dropdown-item.active {
+  background-color: #f1c40f; /* Vibrant yellow */
+  color: y;
 }
-
-@media (max-width: 600px) {
-  .search-bar {
-    max-width: 100%; /* Make search bar full width on mobile */
-  }
+.filter-dropdowns:hover .dropdown-item:hover {
+  color: var(--primary-light) !important;
+  background-color: var(--primary-accent) !important;
 }

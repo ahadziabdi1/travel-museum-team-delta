@@ -1,45 +1,151 @@
+/* ===== PAINTINGS PAGE STYLES ===== */
+
+/* Page title */
+.page_title {
+    margin: 0;
+    font-size: 2rem;
+    text-align: start;
+    font-family: 'Space Grotesk', sans-serif;
+    color: var(--primary-button) !important;
+    display: flex;
+    align-items: center;
+    font-weight: bold;
+    gap: 0.5rem;
+}
+
+/* Icon beside title */
+.title-icon {
+    font-size: 1.8rem;
+    color: #c7b31d;
+}
+
+/* Title and search bar wrapper */
 .title-search-wrapper {
     display: flex;
     align-items: center;
     justify-content: space-between;
     flex-wrap: wrap;
-    gap: 1rem;
+    gap: 0;
     margin-bottom: 2rem;
 }
 
-.page-title {
-    margin: 0;
-    font-size: 2rem;
-    font-weight: bold;
+/* Filters section */
+.filter-header {
+    width: 100px;
+    display: flex;
+    justify-content: center;
+    gap: 0;
+    /* margin: 0 0 0 auto; */
 }
 
+/* Search bar wrapper */
 .search-bar-wrapper {
-    flex: 1;
-    max-width: 300px;
+    width: 100%;
+    max-width: 400px;
+    margin: 0 10px 0 auto; /* push to right */
+    display: flex;
+    justify-content: flex-end;
 }
-
+/* Search bar container */
 .search-bar-container {
     width: 100%;
+    display: flex;
+    justify-content: flex-end;
+    /* color: red; */
+}  
+
+
+/* Search bar input */
+.search-bar {
+    width: 100%;
+    max-width: 400px;
+    padding: 10px 15px;
+    font-size: 16px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    outline: none;
+    transition: all 0.3s ease-in-out;
+    box-shadow: 0px 2px 5px rgba(0, 0, 0, 0.1);
+    border-left: none;
+    color: var(--primary-accent) !important;
 }
 
+/* Search icon styling */
 .search-icon {
     background-color: #f0f0f0;
+    border: 1px solid #ddd;
     border-right: none;
+    padding: 10px;
+    border-radius: 8px 0 0 8px;
+    color: #666;
 }
 
-.search-bar {
-    border-left: none;
+/* Focus effect */
+.search-bar:focus {
+    border-color: #333;
+    box-shadow: 0px 3px 8px rgba(0, 0, 0, 0.15);
 }
-.page-title {
+
+/* Default grid layout: 3 columns */
+.paintings-container {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 30px;
+    justify-items: center;
+    padding: 20px;
+}
+
+/* When 9 or more paintings are shown: still 3 columns */
+@media (min-width: 992px) {
+    .paintings-container.multiple {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+/* Tablet breakpoint: center search bar */
+@media (max-width: 992px) {
+    .search-bar-container {
+        justify-content: center;
+    }
+}
+
+/* Mobile: 1 column layout */
+@media (max-width: 600px) {
+    .paintings-container {
+        grid-template-columns: 1fr;
+    }
+
+    .search-bar {
+        max-width: 100%;
+    }
+}
+
+/* Mobile: title and search stack */
+@media (max-width: 576px) {
+    .title-search-wrapper {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .search-bar-wrapper {
+        width: 100%;
+        max-width: 100%;
+    }
+}
+/* New row to align search and filter */
+.filter-controls-row {
     display: flex;
     align-items: center;
-    font-size: 2rem;
-    font-weight: bold;
-    margin: 0;
-    gap: 0.5rem;
+    gap: 10px;
+    flex-wrap: wrap;
+    width: 100%;
+    justify-content: flex-end;
 }
 
-.title-icon {
-    font-size: 1.8rem;
-    color: #c7b31d; /* Nice vibrant color */
+/* Optional: make it responsive on small screens */
+@media (max-width: 576px) {
+    .filter-controls-row {
+        flex-direction: column;
+        align-items: stretch;
+    }
 }
