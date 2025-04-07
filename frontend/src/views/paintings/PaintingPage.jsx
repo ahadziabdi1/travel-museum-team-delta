@@ -1,72 +1,99 @@
 import React, { useState } from "react";
-import { Container, Dropdown, ButtonGroup } from "react-bootstrap";
+import { Container, Row, Col, Dropdown, ButtonGroup } from "react-bootstrap";
 import PaintingsCard from "@/components/paintings/PaintingsCard";
 import CustomHr from "@/components/common/HR";
-import SearchBar from "@/components/common/CustomSearchBar";
 import paintingsData from "@/data/paintingsData";
-import { BsPalette } from "react-icons/bs";
 import FilterHeader from "@/components/paintings/FilterHeader";
-
+import PageTitle from "@/components/common/PageTitle";
+import SearchBarPaintings from "@/components/common/searchBarPaintings/SearchBarPaintings";
+import { BsPalette } from "react-icons/bs";
 
 const PaintingsPage = () => {
-    const [searchQuery, setSearchQuery] = useState(""); // Search query state
-    const [activeStyle, setActiveStyle] = useState("All"); // Active style for filtering
+    const [searchQuery, setSearchQuery] = useState("");
+    const [activeStyle, setActiveStyle] = useState("All");
 
-    // Filter paintings based on search query and selected style
     const filteredPaintings = paintingsData.filter((painting) => {
         const matchesTitle = painting.title.toLowerCase().includes(searchQuery.toLowerCase());
         const matchesStyle = activeStyle === "All" || painting.style === activeStyle;
         return matchesTitle && matchesStyle;
     });
 
-    // Grid layout for the paintings based on the number of items
-    const containerClass = filteredPaintings.length >= 9 ? "paintings-container multiple" : "paintings-container";
+    const containerClass =
+        filteredPaintings.length >= 9 ? "paintings-container multiple" : "paintings-container";
 
     return (
         <>
             <Container className="mt-5">
-                <div className="title-search-wrapper">
-                    <h2 className="page_title">
-                        <BsPalette className="title-icon" /> Paintings
-                    </h2>
-                    <SearchBar searchQuery={searchQuery} setSearchQuery={setSearchQuery} />
+                <Row className="align-items-center mb-4">
+                    <Col xs={12} md={6}>
+                        <PageTitle>
+                            <BsPalette className="title-icon me-2" />
+                            Paintings
+                        </PageTitle>
+                    </Col>
+                    <Col xs={12} md={6}>
+                        <Row className="justify-content-end">
+                            <Col xs={12} sm="auto" className="d-flex align-items-center gap-3 justify-content-end">
+                                <SearchBarPaintings
+                                    searchQuery={searchQuery}
+                                    setSearchQuery={setSearchQuery}
+                                />
+                                <FilterHeader>
+                                    <div className="filter-dropdowns d-flex align-items-center">
+                                        <Dropdown as={ButtonGroup}>
+                                            <Dropdown.Toggle
+                                                variant="outline-secondary"
+                                                id="dropdown-style"
+                                                className="h-100"
+                                            >
+                                                {activeStyle}
+                                            </Dropdown.Toggle>
+                                            <Dropdown.Menu>
+                                                {["All", "Abstract", "Realism", "Portrait"].map(
+                                                    (style) => (
+                                                        <Dropdown.Item
+                                                            key={style}
+                                                            active={activeStyle === style}
+                                                            onClick={() => setActiveStyle(style)}
+                                                        >
+                                                            {style}
+                                                        </Dropdown.Item>
+                                                    )
+                                                )}
+                                            </Dropdown.Menu>
+                                        </Dropdown>
+                                    </div>
+                                </FilterHeader>
+                            </Col>
+                        </Row>
 
-                    <FilterHeader>
-                        {/* <SearchBar searchQuery={searchQuery} setSearchQuery={setSearchQuery} /> */}
-                        <div className="filter-dropdowns">
-                            <Dropdown as={ButtonGroup}>
-                                <Dropdown.Toggle variant="outline-secondary" id="dropdown-style">
-                                    {activeStyle}
-                                </Dropdown.Toggle>
-                                <Dropdown.Menu>
-                                    {["All", "Abstract", "Realism", "Portrait"].map((style) => (
-                                        <Dropdown.Item
-                                            key={style}
-                                            active={activeStyle === style}
-                                            onClick={() => setActiveStyle(style)}
-                                        >
-                                            {style}
-                                        </Dropdown.Item>
-                                    ))}
-                                </Dropdown.Menu>
-                            </Dropdown>
-                        </div>
-                    </FilterHeader>
+                    </Col>
+                </Row>
 
-                </div>
                 <CustomHr />
             </Container>
 
             <Container className={`mt-5 ${containerClass}`}>
                 {filteredPaintings.length > 0 ? (
-                    filteredPaintings.map((painting, index) => (
-                        <PaintingsCard key={index} {...painting} />
-                    ))
+                    <Row className="g-4">
+                        {filteredPaintings.map((painting, index) => (
+                            <Col key={index} xs={12} sm={6} md={4}>
+                                <div className="p-3">
+                                    <PaintingsCard {...painting} />
+                                </div>
+                            </Col>
+                        ))}
+                    </Row>
                 ) : (
-                    <p className="text-center mt-4">No paintings found.</p>
+                    <Row>
+                        <Col className="text-center mt-4">
+                            No paintings found.
+                        </Col>
+                    </Row>
                 )}
                 <CustomHr />
             </Container>
+
         </>
     );
 };

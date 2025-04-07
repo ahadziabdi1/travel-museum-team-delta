@@ -1,11 +1,7 @@
 import React from "react";
 import { BsPalette } from "react-icons/bs";
 
-const FilterHeader = ({
-    title = "Paintings",
-    icon: Icon = BsPalette,
-    children, 
-}) => {
+const FilterHeader = ({ children }) => {
     return (
         <div className="filter-header">
             <div className="filter-controls-row">
@@ -14,5 +10,6 @@ const FilterHeader = ({
         </div>
     );
 };
+
 
 export default FilterHeader;

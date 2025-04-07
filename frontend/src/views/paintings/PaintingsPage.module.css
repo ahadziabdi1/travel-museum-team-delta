@@ -1,12 +1,9 @@
-/* ===== PAINTINGS PAGE STYLES ===== */
-
-/* Page title */
 .page_title {
     margin: 0;
     font-size: 2rem;
     text-align: start;
     font-family: 'Space Grotesk', sans-serif;
-    color: var(--primary-button) !important;
+    color: var(--primary-light) !important;
     display: flex;
     align-items: center;
     font-weight: bold;
@@ -16,84 +13,9 @@
 /* Icon beside title */
 .title-icon {
     font-size: 1.8rem;
-    color: #c7b31d;
+    color:var(--primary-accent) !important;
 }
 
-/* Title and search bar wrapper */
-.title-search-wrapper {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    flex-wrap: wrap;
-    gap: 0;
-    margin-bottom: 2rem;
-}
-
-/* Filters section */
-.filter-header {
-    width: 100px;
-    display: flex;
-    justify-content: center;
-    gap: 0;
-    /* margin: 0 0 0 auto; */
-}
-
-/* Search bar wrapper */
-.search-bar-wrapper {
-    width: 100%;
-    max-width: 400px;
-    margin: 0 10px 0 auto; /* push to right */
-    display: flex;
-    justify-content: flex-end;
-}
-/* Search bar container */
-.search-bar-container {
-    width: 100%;
-    display: flex;
-    justify-content: flex-end;
-    /* color: red; */
-}  
-
-
-/* Search bar input */
-.search-bar {
-    width: 100%;
-    max-width: 400px;
-    padding: 10px 15px;
-    font-size: 16px;
-    border: 1px solid #ddd;
-    border-radius: 8px;
-    outline: none;
-    transition: all 0.3s ease-in-out;
-    box-shadow: 0px 2px 5px rgba(0, 0, 0, 0.1);
-    border-left: none;
-    color: var(--primary-accent) !important;
-}
-
-/* Search icon styling */
-.search-icon {
-    background-color: #f0f0f0;
-    border: 1px solid #ddd;
-    border-right: none;
-    padding: 10px;
-    border-radius: 8px 0 0 8px;
-    color: #666;
-}
-
-/* Focus effect */
-.search-bar:focus {
-    border-color: #333;
-    box-shadow: 0px 3px 8px rgba(0, 0, 0, 0.15);
-}
-
-/* Default grid layout: 3 columns */
-.paintings-container {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 30px;
-    justify-items: center;
-    padding: 20px;
-}
 
 /* When 9 or more paintings are shown: still 3 columns */
 @media (min-width: 992px) {
@@ -132,16 +54,6 @@
         max-width: 100%;
     }
 }
-/* New row to align search and filter */
-.filter-controls-row {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    flex-wrap: wrap;
-    width: 100%;
-    justify-content: flex-end;
-}
-
 /* Optional: make it responsive on small screens */
 @media (max-width: 576px) {
     .filter-controls-row {

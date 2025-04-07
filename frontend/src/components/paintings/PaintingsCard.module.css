@@ -50,8 +50,8 @@
 
 /* Button inside overlay */
 .view-details-btn {
-  background-color: rgba(0, 0, 0, 0.7);
-  color: white;
+  background-color: var(--primary-accent) !important;
+  color: var(--primary-light) !important;
   border: none;
   padding: 10px 15px;
   cursor: pointer;

@@ -4,23 +4,34 @@
 @import '../views/exhibitions/exhibitionsPage/ExhibitionsPage.module.css';
 @import '../views/paintings/PaintingsPage.module.css';
 @import '../components/paintings/PaintingsCard.module.css';
+@import "./Login&RegisterForm.module.css";
+@import "./Login.module.css";
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;700&display=swap');
 
 :root {
-  --primary-background:#6a8fbf;
+  --primary-background: #E4C59E;
   --primary-dark: #0f0f0f;
-  --primary-accent: #9b1c31;
+  --primary-accent: #803D3B;
   --primary-light: #ffffff;
-  --primary-background:#6a8fbf;
-  --primary-dark: #0f0f0f;
-  --primary-accent: #9b1c31;
-  --primary-light: #ffffff;
-  --accent-dark-blue: #1f3a5e;
-  --highlight-color: #ffcb45;
-  --primary-button: #FCFBF4;
-}
-body {
+  --accent-dark: #322C2B;
+  --second-background: #AF8260;
+  }
+  
+  body {
   background-color: var(--primary-background) !important;
   color: var(--primary-text);
   font-family: 'Inter', sans-serif !important;
-}
+  }
+  
+  .light-text {
+  color: var(--primary-light) !important;
+  }
+  
+  .dark-text {
+  columns: var(--primary-dark);
+  }
+  
+  .viewMoreBtn:hover {
+  background-color: var(--primary-accent) !important;
+  color: var(--primary-light) !important;
+  }
