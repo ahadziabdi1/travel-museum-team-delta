@@ -12,8 +12,9 @@ const exhibitions = [
     start_date: "2025-03-01",
     end_date: "2025-03-11",
     museum_id: 1,
-    description: "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nulla facilisi. Fusce sit amet metus at nulla ultricies vestibulum. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nulla facilisi. Fusce sit amet metus at nulla ultricies vestibulum.Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nulla facilisi. Fusce sit amet metus at nulla ultricies vestibulum.Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nulla facilisi. Fusce sit amet metus at nulla ultricies vestibulum.Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nulla facilisi. Fusce sit amet metus at nulla ultricies vestibulum.Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nulla facilisi. Fusce sit amet metus at nulla ultricies vestibulum.Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nulla facilisi. Fusce sit amet metus at nulla ultricies vestibulum.Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nulla facilisi. Fusce sit amet metus at nulla ultricies vestibulum.Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nulla facilisi. Fusce sit amet metus at nulla ultricies vestibulum.",
+    description: "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nulla facilisi. Fusce sit amet metus at nulla ultricies vestibulum. Nulla facilisi. Fusce sit amet metus at nulla ultricies vestibulum.Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nulla facilisi. Fusce sit amet metus at nulla ultricies vestibulum.Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nulla facilisi. Fusce sit amet metus at nulla ultricies vestibulum.Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nulla facilisi. Fusce sit amet metus at nulla ultricies vestibulum.Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nulla facilisi. Fusce sit amet metus at nulla ultricies vestibulum.Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nulla facilisi. Fusce sit amet metus at nul vestibulum. Fusce sit amet metus at nulla ultricies vestibulum.Lorem ipsum dolor sit amet, consectetur adipisc.",
     images: [image1, image2, image3],
+    city: "Zagreb"
   },
   {
     exhibition_id: 2,
@@ -23,6 +24,7 @@ const exhibitions = [
     museum_id: 2,
     description: "Ve da aspetta deserta purezza porpora. Ci ricomincia emergevano mi inebriarti persuadere riprodurre trascinato.",
     images: [image4, image5, image6],
+    city: "Zagreb"
   },
   {
     exhibition_id: 3,
@@ -32,6 +34,7 @@ const exhibitions = [
     museum_id: 1,
     description: "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nulla facilisi. Fusce sit amet metus at nulla ultricies vestibulum.",
     images: [image1, image2, image3],
+    city: "Zagreb"
   },
   {
     exhibition_id: 4,
@@ -41,6 +44,7 @@ const exhibitions = [
     museum_id: 2,
     description: "Ve da aspetta deserta purezza porpora. Ci ricomincia emergevano mi inebriarti persuadere riprodurre trascinato.",
     images: [image4, image5, image6],
+    city: "Zagreb"
   },
   {
     exhibition_id: 5,
@@ -50,6 +54,7 @@ const exhibitions = [
     museum_id: 1,
     description: "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nulla facilisi. Fusce sit amet metus at nulla ultricies vestibulum.",
     images: [image1, image2, image3],
+    city: "Zagreb"
   },
   {
     exhibition_id: 6,
@@ -59,6 +64,7 @@ const exhibitions = [
     museum_id: 2,
     description: "Ve da aspetta deserta purezza porpora. Ci ricomincia emergevano mi inebriarti persuadere riprodurre trascinato.",
     images: [image4, image5, image6],
+    city: "Zagreb"
   },
   {
     exhibition_id: 7,
@@ -68,6 +74,7 @@ const exhibitions = [
     museum_id: 1,
     description: "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nulla facilisi. Fusce sit amet metus at nulla ultricies vestibulum.",
     images: [image1, image2, image3],
+    city: "Zagreb"
   },
   {
     exhibition_id: 8,
@@ -77,6 +84,7 @@ const exhibitions = [
     museum_id: 2,
     description: "Ve da aspetta deserta purezza porpora. Ci ricomincia emergevano mi inebriarti persuadere riprodurre trascinato.",
     images: [image4, image5, image6],
+    city: "Zagreb"
   },
   {
     exhibition_id: 9,
@@ -84,8 +92,9 @@ const exhibitions = [
     start_date: "2025-04-01",
     end_date: "2025-04-17",
     museum_id: 1,
-    description: "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nulla facilisi. Fusce sit amet metus at nulla ultricies vestibulum.",
+    description: "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nulla facilisi. Fusce sit amet metus at nulla ultricies vestibulum. Nulla facilisi. Fusce sit amet metus at nulla ultricies vestibulum.Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nulla facilisi. Fusce sit amet metus at nulla ultricies vestibulum.Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nulla facilisi. Fusce sit amet metus at nulla ultricies vestibulum.Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nulla facilisi. Fusce sit amet metus at nulla ultricies vestibulum.Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nulla facilisi. Fusce sit amet metus at nulla ultricies vestibulum.Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nulla facilisi. Fusce sit amet metus at nul vestibulum. Fusce sit amet metus at nulla ultricies vestibulum.Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nulla facilisi. Fusce sit amet metus at nulla ultricies vestibulum.Lorem ipsum dolor sit a.",
     images: [image1, image2, image3],
+    city: "Zagreb"
   },
   {
     exhibition_id: 10,
@@ -95,6 +104,7 @@ const exhibitions = [
     museum_id: 2,
     description: "Ve da aspetta deserta purezza porpora. Ci ricomincia emergevano mi inebriarti persuadere riprodurre trascinato.",
     images: [image4, image5, image6],
+    city: "Zagreb"
   },
   // {
   //   exhibition_id: 1,

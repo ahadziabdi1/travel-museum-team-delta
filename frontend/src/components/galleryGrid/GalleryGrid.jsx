@@ -15,9 +15,9 @@ const GalleryGrid = ({ exhibition }) => {
 
   return (
     <Container className="d-flex justify-content-center">
-      <Card.Body className="p-3 w-100 gallery-bg">
-        <Card.Body className="d-flex align-items-center w-100 text-color">
-          <Card.Title>Paintings</Card.Title>{" "}
+      <Card.Body className="p-3 w-100 gallery-bg rounded-bottom">
+        <Card.Body className="d-flex align-items-center w-100 dark-text">
+          <Card.Title className="fw-bold">Paintings</Card.Title>{" "}
         </Card.Body>
         <Row className="py-3 justify-content-center">
           {exhibition.images.slice(0, 8).map((image, index) => (
@@ -39,7 +39,7 @@ const GalleryGrid = ({ exhibition }) => {
         <Col className="d-flex justify-content-end">
           <Button
             variant="custom"
-            className="mt-3 viewMoreBtn"
+            className="mt-3 viewMoreBtn dark-text"
             onClick={() => navigate(`/all-paintings`)}
           >
             View More

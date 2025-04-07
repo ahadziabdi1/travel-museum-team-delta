@@ -1,9 +1,27 @@
-import React, { useState } from "react"; //useEffect
+import React, { useState, useEffect } from "react"; //useEffect
 import { FormControl, InputGroup } from "react-bootstrap";
 import { FaSearch, FaTimes } from "react-icons/fa";
 
 const SearchBar = ({ onSearch, onChange }) => {
     const [searchQuery, setSearchQuery] = useState("");
+    const [placeholder, setPlaceholder] = useState(getPlaceholder());
+
+    function getPlaceholder() {
+        const width = window.innerWidth;
+        if (width >= 768 && width < 1024) {
+            return "Search...";
+        }
+        return "Search exhibitions";
+    }
+
+    const handleResize = () => {
+        setPlaceholder(getPlaceholder());
+    };
+
+    useEffect(() => {
+        window.addEventListener("resize", handleResize);
+        return () => window.removeEventListener("resize", handleResize);
+    }, []);
 
     const handleSearch = () => {
         if (searchQuery.trim() !== "") {
@@ -32,7 +50,7 @@ const SearchBar = ({ onSearch, onChange }) => {
                 <FaSearch />
             </InputGroup.Text>
             <FormControl
-                placeholder="Search exhibitions"
+                placeholder={placeholder}
                 value={searchQuery}
                 onChange={(e) => {
                     setSearchQuery(e.target.value);

@@ -1,7 +1,7 @@
 import React from "react";
 import Carousel from "../../common/carouselFade/CarouselFade";
 import { useNavigate } from "react-router-dom";
-import { Container, Card, Button } from "react-bootstrap";
+import { Card, Button } from "react-bootstrap";
 import PlainCard from "../../common/PlainCard";
 
 const ExhibitionBlock = ({ images, name, date, description, id }) => {
@@ -16,30 +16,32 @@ const ExhibitionBlock = ({ images, name, date, description, id }) => {
   };
 
   return (
-    <Container
-      fluid
-      className="d-flex flex-column justify-content-center align-items-center mb-5 exhibitionBlock rounded shadow-lg"
-    >
-      <Carousel images={images} />
-      <PlainCard className="p-3 w-100">
-        <Card.Header className="d-flex justify-content-between align-items-center p-0 fw-bold text-color bg-transparent border-0">
-          <Card.Title className="m-0">{name}</Card.Title>
-          <Card.Subtitle className="m-0 small">{date}</Card.Subtitle>
-        </Card.Header>
-        <Card.Text className="w-100 mt-2 text-justify text-color">
-          {truncateText(description, 160)}
-        </Card.Text>
-        <div className="ml-auto d-flex justify-content-end">
-          <Button
-            className="viewMoreBtn"
-            onClick={handleViewMore}
-            variant="custom"
-          >
-            View More
-          </Button>
+    <div className="w-100 d-flex flex-column align-items-center mb-5">
+      <div className="w-100 d-flex flex-column align-items-center rounded shadow-lg p-3 gap-3 exhibitionBlock carousel-size">
+        <div className="w-100">
+          <Carousel images={images} />
         </div>
-      </PlainCard>
-    </Container>
+
+        <PlainCard className="w-100 p-3">
+          <Card.Header className="d-flex flex-column flex-sm-row justify-content-between align-items-start align-items-sm-center p-0 fw-bold dark-text bg-transparent border-0 mb-2">
+            <Card.Title className="m-0 fs-5">{name}</Card.Title>
+            <Card.Subtitle className="m-0 small dark-text">{date}</Card.Subtitle>
+          </Card.Header>
+          <Card.Text className="text-justify dark-text mb-3">
+            {truncateText(description, 140)}
+          </Card.Text>
+          <div className="d-flex justify-content-end">
+            <Button
+              className="viewMoreBtn px-3 py-2"
+              onClick={handleViewMore}
+              variant="custom"
+            >
+              View More
+            </Button>
+          </div>
+        </PlainCard>
+      </div>
+    </div>
   );
 };
 

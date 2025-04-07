@@ -1,23 +1,11 @@
-.rate-text {
-  color: var(--primary-light);
-}
-
 .rateCard {
-  background-color: var(--accent-dark-blue) !important;
-  max-width: 400px;
+  background-color: var(--second-background) !important;
+  max-width: 800px;
 }
 
 .no-resize {
   resize: none;
-  min-height: 200px !important;
-}
-
-.comment-text {
-  color: var(--primary-light) !important;
-}
-
-.rateBtn {
-  color: var(--primary-light) !important;
+  min-height: 100px !important;
 }
 
 .count-text {
@@ -32,10 +20,7 @@
 .average-grade {
   background-color: var(--primary-light) !important;
   color: var(--primary-dark) !important;
-}
-
-.review-list {
-  color: var(--primary-light);
+  font-weight: normal !important;
 }
 
 .commentForm {
