@@ -65,10 +65,12 @@
   cursor: pointer;
 }
 .page_title {
+  margin: 0;
   font-size: 2rem;
   text-align: start;
   /* margin-bottom: 3px; */
   font-family: 'Space Grotesk', sans-serif; 
+  color: var(--primary-button) !important;
 }
 
 

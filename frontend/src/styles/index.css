@@ -17,6 +17,7 @@
   --primary-light: #ffffff;
   --accent-dark-blue: #1f3a5e;
   --highlight-color: #ffcb45;
+  --primary-button: #FCFBF4;
 }
 body {
   background-color: var(--primary-background) !important;

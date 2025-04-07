@@ -2,7 +2,6 @@ import React, { useState } from "react";
 import { Container } from "react-bootstrap";
 import PaintingsCard from "@/components/paintings/PaintingsCard";
 import CustomHr from "@/components/common/HR";
-import PageTitle from "@/components/common/PageTitle";
 import SearchBar from "@/components/common/CustomSearchBar";
 import paintingsData from "@/data/paintingsData";
 import { BsPalette } from "react-icons/bs";
@@ -23,7 +22,7 @@ const PaintingsPage = () => {
         <>
             <Container className="mt-5">
                 <div className="title-search-wrapper">
-                    <h2 className="page-title">
+                    <h2 className="page_title">
                         <BsPalette className="title-icon" /> Paintings
                     </h2>
                     <SearchBar searchQuery={searchQuery} setSearchQuery={setSearchQuery} />
