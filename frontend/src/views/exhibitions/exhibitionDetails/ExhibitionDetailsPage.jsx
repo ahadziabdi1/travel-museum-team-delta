@@ -25,12 +25,10 @@ const ExhibitionDetailsPage = () => {
   return (
     <Container className="p-3">
       <Row>
-        <Col>
-          <ExhibitionDetails exhibition={exhibition} />
-        </Col>
+        <ExhibitionDetails exhibition={exhibition} />
       </Row>
       <Row>
-        {/* <GalleryGrid exhibition={exhibition} /> */}
+        <GalleryGrid exhibition={exhibition} />
       </Row>
     </Container>
   );

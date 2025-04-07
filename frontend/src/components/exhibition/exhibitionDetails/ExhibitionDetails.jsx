@@ -14,7 +14,7 @@ const ExhibitionBlock = ({ exhibition }) => {
   };
 
   return (
-    <Container className="border-0">
+    <Container className="border-0 pb-3">
       <Card.Body className="p-3 w-100 exhibitionBlock rounded-3 shadow-lg">
         <Row className="flex-column flex-md-row">
           <Col xs={12} md={12} lg={12} xl={6} className="pe-lg-3 mb-3 mb-md-0">

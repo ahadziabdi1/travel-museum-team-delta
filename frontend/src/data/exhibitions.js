@@ -13,7 +13,7 @@ const exhibitions = [
     end_date: "2025-03-11",
     museum_id: 1,
     description: "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nulla facilisi. Fusce sit amet metus at nulla ultricies vestibulum. Nulla facilisi. Fusce sit amet metus at nulla ultricies vestibulum.Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nulla facilisi. Fusce sit amet metus at nulla ultricies vestibulum.Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nulla facilisi. Fusce sit amet metus at nulla ultricies vestibulum.Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nulla facilisi. Fusce sit amet metus at nulla ultricies vestibulum.Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nulla facilisi. Fusce sit amet metus at nulla ultricies vestibulum.Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nulla facilisi. Fusce sit amet metus at nul vestibulum. Fusce sit amet metus at nulla ultricies vestibulum.Lorem ipsum dolor sit amet, consectetur adipisc.",
-    images: [image1, image2, image3],
+    images: [image1, image2, image3, image1, image4, image5, image6, image2, image3, image1, image4, image5, image6, image2, image3, image1, image2, image3, image4, image5, image6],
     city: "Zagreb"
   },
   {
