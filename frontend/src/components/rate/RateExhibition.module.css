@@ -1,11 +1,11 @@
 .rateCard {
   background-color: var(--second-background) !important;
-  max-width: 800px;
+  max-width: 600px;
 }
 
 .no-resize {
   resize: none;
-  min-height: 100px !important;
+  min-height: 200px !important;
 }
 
 .count-text {
@@ -15,12 +15,6 @@
 .rateBtn:hover {
   background-color: var(--primary-accent) !important;
   color: var(--primary-light) !important;
-}
-
-.average-grade {
-  background-color: var(--primary-light) !important;
-  color: var(--primary-dark) !important;
-  font-weight: normal !important;
 }
 
 .commentForm {

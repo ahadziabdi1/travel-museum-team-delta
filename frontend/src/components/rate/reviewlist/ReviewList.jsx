@@ -4,8 +4,9 @@ import { FaStar } from "react-icons/fa";
 
 const ReviewList = ({ submittedRatings }) => {
   return (
-    <Container className="d-flex flex-column align-items-start p-2 w-100">
-      <Card.Body className="d-flex justify-content-between align-items-center w-100 fw-bold mb-3 dark-text">
+    <Container> 
+      {/* className="d-flex flex-column align-items-start p-2" */}
+      <Card.Body className="d-flex justify-content-between align-items-center fw-bold mb-3 dark-text">
         <Card.Title className="pt-3">Previous Reviews</Card.Title>
       </Card.Body>
       <ListGroup variant="flush" className="w-100 commentForm rounded-3 p-3">
