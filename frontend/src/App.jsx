@@ -5,12 +5,13 @@ import ProtectedRoute from "@/router/ProtectedRoute";
 import LandingPage from "./views/landingPage/LandingPage";
 import ExhibitionsPage from "./views/exhibitions/exhibitionsPage/ExhibitionsPage";
 import ExhibitionDetailPage from "./views/exhibitions/exhibitionDetails/ExhibitionDetailsPage";
+import ArtistPage from "./views/artistsPage/ArtistsPage";
+
 // import MuseumPage from "./views/MuseumPage";
 // import PaintingDetailsPage from "./views/PaintingDetailsPage";
 // import LoginPage from "./views/LoginPage";
 // import ContactPage from "./views/ContactPage";
 // import AllPaintingsPage from "./views/AllPaintingsPage";
-// import ArtistPage from "./views/ArtistsPage";
 // import AdminPage from "./views/AdminPage";
 // import CuratorPage from "./views/CuratorPage";
 // import RegisterPage from "./views/RegisterPage";;
@@ -37,7 +38,7 @@ const App = () => {
         <Route path="/exhibitions" element={<ExhibitionsPage />} />
         <Route path="/exhibitions/:id" element={<ExhibitionDetailPage />} />
         {/* <Route path="/all-paintings" element={<AllPaintingsPage />} /> */}
-        {/* <Route path="/artists" element={<ArtistPage />} /> */}
+        <Route path="/artists" element={<ArtistPage />} />
         {/* <Route path="/signin" element={<LoginPage />} /> */}
         {/* <Route path="/signup" element={<RegisterPage />} /> */}
         {/* <Route path="/museum_contact" element={<MuseumContactForm />} /> */}
