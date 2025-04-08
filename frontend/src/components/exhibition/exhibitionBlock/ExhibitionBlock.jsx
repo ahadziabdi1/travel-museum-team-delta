@@ -19,7 +19,7 @@ const ExhibitionBlock = ({ images, name, date, description, id }) => {
     <div className="w-100 d-flex flex-column align-items-center mb-5">
       <div className="w-100 d-flex flex-column align-items-center rounded shadow-lg p-3 gap-3 exhibitionBlock carousel-size">
         <div className="w-100">
-          <Carousel images={images} />
+          <Carousel className="rounded-3" images={images} />
         </div>
 
         <PlainCard className="w-100 p-3">

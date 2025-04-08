@@ -110,6 +110,14 @@ const ExhibitionsPage = () => {
           />
         </div>
       )}
+
+      {totalPages > 1 && (
+        <PaginationComponent
+          totalPages={totalPages}
+          currentPage={currentPage}
+          setCurrentPage={setCurrentPage}
+        />
+      )}
     </Container>
   );
 };

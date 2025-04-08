@@ -14,7 +14,7 @@ function LandingPage() {
   return (
     <div>
       <Header />
-      <CustomCarousel images={carouselImages} linkTo="/exhibitions" fullWidth={true}/>
+      <CustomCarousel images={carouselImages} linkTo="/exhibitions" fullWidth={true} />
       {/* <AboutMuseum /> */}
       {/* <LandingPageIcons /> */}
       {/* <TextImage /> */}

@@ -1,3 +1,4 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;700&display=swap');
 @import '../components/common/header/Header.module.css';
 @import '../components/common/carouselFade//CarouselFade.module.css';
 @import '../components/common/searchBar/SearchBar.module.css';
@@ -7,8 +8,12 @@
 @import '../components/rate/RateExhibition.module.css';
 @import '../components/common/paginationComponent/PaginationComponent.module.css';
 @import '../components/exhibition/exhibitionDetails/ExhibitionDetails.module.css';
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;700&display=swap');
-
+@import '../components/dashboard/sideBar/SideBar.module.css';
+@import '../components/dashboard/workspace/Workspace.module.css';
+@import '../components/dashboard/workspace/table/Table.module.css';
+@import '../views/dashboardPage/DashboardPage.module.css';
+@import '../components/exhibition/Exhibition.module.css';
+@import '../components/common/paginationComponent/PaginationComponent.module.css';
 
 /* @import '../styles/AllPaintingsPage.module.css'; */
 /* 
@@ -30,8 +35,6 @@
 @import '../styles/TextImage.module.css';
 @import '../styles/AboutMuseum.module.css';
 @import '../styles/PaintingsPage.module.css';
-@import '../styles/TextImage.module.css';
-@import '../styles/AboutMuseum.module.css'; */
 
 
 /* @import '@/components/paintings/paintingsCard.module.css'; */

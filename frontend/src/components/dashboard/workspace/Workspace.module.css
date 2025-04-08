@@ -1,0 +1,11 @@
+.wrapper {
+    padding: 2rem 3rem;  /* fiksna margina za sve unutar workspace */
+    width: 100%;
+  }
+  
+  @media (max-width: 768px) {
+    .wrapper {
+      padding: 1rem;
+    }
+  }
+  

@@ -1,0 +1,91 @@
+.sidebar {
+  min-width: 250px;
+  height: 100vh;
+  background-color: var(--primary-light);
+}
+
+.navItem {
+
+  font-size: 18px; 
+  font-weight: 400;
+  color: var(--accent-dark);
+  margin-bottom: 6px;
+  transition: color 0.3s ease;
+}
+
+.navItem:hover,
+.navItem.active {
+  color: var(--primary-accent);
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 2px;
+}
+
+.mobile-dropdown {
+  background-color: var(--primary-light);
+  width: 100%;
+  overflow: hidden;
+  border-top: 1px solid #ccc;
+  animation: rollDown 0.4s ease-out forwards;
+}
+
+.mobile-dropdown.slideUp {
+  animation: slideUp 0.4s ease-out forwards;
+}
+
+@keyframes rollDown {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+    max-height: 0;
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+    max-height: 500px;
+  }
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 1;
+    transform: translateY(0);
+    max-height: 500px;
+  }
+  to {
+    opacity: 0;
+    transform: translateY(-10px);
+    max-height: 0;
+  }
+}
+
+.mobile-header {
+  height: 100%;
+  background-color: var(--primary-light);
+}
+
+.mobile-logo {
+  height: 56px;
+}
+
+.mobile-icon-button {
+  border: 1.5px solid #ccc;
+  border-radius: 12px;
+  background-color: transparent;
+  padding: 5px 14px;
+  display: flex;
+}
+
+.mobile-icon-button:hover,
+.mobile-icon-button:focus,
+.mobile-icon-button:active {
+  background-color: transparent;
+  border-color: #ccc;
+  outline: none;
+  box-shadow: none;
+}
+
+.mobile-burger-icon {
+  font-size: 36px;
+  color: var(--accent-dark);
+}

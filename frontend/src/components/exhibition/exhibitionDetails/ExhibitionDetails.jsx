@@ -34,7 +34,7 @@ const ExhibitionBlock = ({ exhibition }) => {
       <Card.Body className="p-3 w-100 exhibitionBlock rounded-3 shadow-lg">
         <Row className="flex-column flex-md-row">
           <Col xs={12} md={12} lg={12} xl={6} className="pe-lg-3 mb-3 mb-md-0">
-            <CustomCarousel images={exhibition.images} />
+            <CustomCarousel className="rounded-3" images={exhibition.images} />
           </Col>
           <Col xs={12} md={12} lg={12} xl={6} className="ps-md-3">
             <Card.Header className="dark-text border-0 p-0 mb-3 mt-3">

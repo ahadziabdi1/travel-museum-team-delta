@@ -32,7 +32,6 @@ const GalleryGrid = ({ exhibition }) => {
     setIsLoading(true);
     console.log("Loading more images...");
 
-    // Added 1.5 second delay to make loading visible
     setTimeout(() => {
       setVisibleCount(prev => Math.min(prev + 4, exhibition.images.length));
       setIsLoading(false);
@@ -98,15 +97,6 @@ const GalleryGrid = ({ exhibition }) => {
             </Col>
           ))}
         </Row>
-        {/* {isLoading && (
-          <div className="text-center py-2" style={{
-            fontSize: '1.2rem',
-            color: '#666',
-            animation: 'pulse 1.5s infinite'
-          }}>
-            Loading more paintings...
-          </div>
-        )} */}
       </Card.Body>
     </Container>
   );
