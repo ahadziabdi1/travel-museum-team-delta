@@ -1,73 +1,73 @@
 .filter-dropdowns {
-    width: 100%;
-    max-width: 100px;
-    margin: 0 auto;
-    padding-right: 0;  
+  width: 100%;
+  max-width: 100px;
+  margin: 0 auto;
+  padding-right: 0;
+}
+
+
+.filter-dropdowns .dropdown-toggle {
+  width: 100%;
+  background-color: var(--primary-light) !important;
+  color: var(--primary-dark) !important;
+  border-radius: 8px;
+  padding: 10px 15px;
+  font-size: 16px;
+  text-align: left;
+  margin: 0;
+}
+
+.filter-dropdowns .dropdown-menu {
+  width: 100%;
+  border-radius: 8px;
+  padding: 0;
+  overflow: hidden;
+}
+
+.filter-dropdowns .dropdown-item {
+  color: var(--primary-accent) !important;
+  padding: 10px 15px;
+  font-size: 16px;
+  font-weight: 400;
+  transition: background-color 0.8s ease-in-out;
+}
+
+.filter-dropdowns:hover .dropdown-item:hover {
+  color: var(--primary-light) !important;
+  background-color: var(--primary-accent) !important;
+}
+
+/* Responsive tweaks */
+@media (max-width: 768px) {
+  .filter-dropdowns {
+    max-width: 100%;
+    /* margin-bottom: 10px; */
   }
-  
-  
+
   .filter-dropdowns .dropdown-toggle {
-    width: 100%;
-    background-color: var(--primary-light) !important;
-    color: var(--primary-dark) !important;
-    border-radius: 8px;
-    padding: 10px 15px;
-    font-size: 16px;
-    text-align: left;
-    margin: 0;
+    font-size: 14px;
+    padding: 8px 12px;
   }
-  
-  .filter-dropdowns .dropdown-menu {
-    width: 100%;
-    border-radius: 8px;
-    padding: 0;
-    overflow: hidden;
-  }
-  
+
   .filter-dropdowns .dropdown-item {
-    color: var(--primary-accent) !important;
-    padding: 10px 15px;
-    font-size: 16px;
-    font-weight: 400; 
-    transition: background-color 0.8s ease-in-out;
+    font-size: 14px;
+    padding: 8px 12px;
   }
-  
-  .filter-dropdowns:hover .dropdown-item:hover {
-    color: var(--primary-light) !important;
-    background-color: var(--primary-accent) !important;
+}
+
+@media (max-width: 480px) {
+  .filter-dropdowns {
+    max-width: 100%;
+    margin-bottom: 10px;
   }
-  
-  /* Responsive tweaks */
-  @media (max-width: 768px) {
-    .filter-dropdowns {
-      max-width: 100%;
-      /* margin-bottom: 10px; */
-    }
-  
-    .filter-dropdowns .dropdown-toggle {
-      font-size: 14px;
-      padding: 8px 12px;
-    }
-  
-    .filter-dropdowns .dropdown-item {
-      font-size: 14px;
-      padding: 8px 12px;
-    }
+
+  .filter-dropdowns .dropdown-toggle {
+    font-size: 13px;
+    padding: 6px 10px;
   }
-  
-  @media (max-width: 480px) {
-    .filter-dropdowns {
-        max-width: 100%;
-        margin-bottom: 10px;
-      }
-    .filter-dropdowns .dropdown-toggle {
-      font-size: 13px;
-      padding: 6px 10px;
-    }
-  
-    .filter-dropdowns .dropdown-item {
-      font-size: 13px;
-      padding: 6px 10px;
-    }
+
+  .filter-dropdowns .dropdown-item {
+    font-size: 13px;
+    padding: 6px 10px;
   }
-  
+}
