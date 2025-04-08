@@ -1,10 +1,14 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;700&display=swap');
 @import '../components/common/header/Header.module.css';
 @import '../components/common/carouselFade//CarouselFade.module.css';
 @import '../components/common/searchBar/SearchBar.module.css';
 @import '../views/exhibitions/exhibitionsPage/ExhibitionsPage.module.css';
+@import '../components/dashboard/sideBar/SideBar.module.css';
+@import '../components/dashboard/workspace/Workspace.module.css';
+@import '../components/dashboard/workspace/table/Table.module.css';
+@import '../views/dashboardPage/DashboardPage.module.css';
 @import '../components/exhibition/Exhibition.module.css';
 @import '../components/common/paginationComponent/PaginationComponent.module.css';
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;700&display=swap');
 
 
 /* @import '../styles/AllPaintingsPage.module.css'; */
@@ -42,16 +46,13 @@
 
 
 :root {
-  --primary-background:#6a8fbf;
-  --primary-dark: #0f0f0f;
-  --primary-accent: #9b1c31;
+  --primary-background: #E4C59E;
+  /* --primary-dark: #0f0f0f; */
+  --primary-dark: #020403; 
+  --primary-accent: #803D3B;
   --primary-light: #ffffff;
-  --primary-background:#6a8fbf;
-  --primary-dark: #0f0f0f;
-  --primary-accent: #9b1c31;
-  --primary-light: #ffffff;
-  --accent-dark-blue: #1f3a5e;
-  --highlight-color: #ffcb45;
+  --accent-dark: #322C2B;
+  --second-background: #AF8260;
 }
 
 body {
@@ -60,8 +61,13 @@ body {
   font-family: 'Inter', sans-serif !important;
 }
 
-.viewMoreBtn {
-  color: var(--primary-dark) !important;
+
+.light-text {
+  color: var(--primary-light) !important;
+}
+
+.dark-text {
+  columns: var(--primary-dark);
 }
 
 .viewMoreBtn:hover {

@@ -1,0 +1,19 @@
+{
+  "compilerOptions": {
+    "baseUrl": "./",
+    "paths": {
+      "@/*": ["src/*"],
+      "@components/*": ["src/components/*"],
+      "@common/*": ["src/components/common/*"],
+      "@assets/*": ["src/assets/*"],
+      "@router/*": ["src/components/router/*"],
+      "@hooks/*": ["src/hooks/*"],
+      "@helper/*": ["src/helper/*"],
+      "@utils/*": ["src/utils/*"],
+      "@store/*": ["src/store/*"],
+      "@features/*": ["src/features/*"],
+      "@data/*": ["src/data/*"],
+    }
+  },
+  "include": ["src"]
+}
