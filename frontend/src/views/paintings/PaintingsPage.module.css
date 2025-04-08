@@ -15,3 +15,11 @@
     font-size: 1.8rem;
     color:var(--primary-accent) !important;
 }
+@media (max-width: 768px) {
+    .page_title {
+      margin-top: -10px !important;
+      margin-bottom: 10px !important;
+      justify-content: center;
+    }
+  }
+  

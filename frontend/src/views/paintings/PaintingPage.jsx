@@ -34,7 +34,7 @@ const PaintingsPage = () => {
                     <Col xs={12} md={6}>
                         <Row className="justify-content-end">
                             <Col xs={12} className="d-flex justify-content-end">
-                                <div className="d-flex w-100 gap-3" style={{ maxWidth: "600px" }}>
+                                <div className="d-flex w-100 gap-3">
                                     <div className="flex-fill">
                                         <SearchBarPaintings
                                             searchQuery={searchQuery}
@@ -79,7 +79,7 @@ const PaintingsPage = () => {
                 {filteredPaintings.length > 0 ? (
                     <Row className="g-4">
                         {filteredPaintings.map((painting, index) => (
-                            <Col key={index} xs={12} sm={6} md={4}>
+                            <Col key={index} xs={12} sm={6} md={6} lg={4}>
                                 <div className="p-3">
                                     <PaintingsCard {...painting} />
                                 </div>

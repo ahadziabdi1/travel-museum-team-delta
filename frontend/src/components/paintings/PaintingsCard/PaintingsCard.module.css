@@ -42,4 +42,10 @@
   padding: 10px 15px;
   cursor: pointer;
 }
+@media (max-width: 768px) {
+  .painting_card {
+    margin-top: -30px !important;
+  }
+}
+
 

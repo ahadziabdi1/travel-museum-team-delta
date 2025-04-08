@@ -31,7 +31,7 @@ const paintingsData = [
     },
     {
         imageSrc: image1,
-        title: "Colorful Dreams",
+        title: "Colorful Dreams (1956)",
         artist: "Modern Artist",
         description: "An abstract painting full of vibrant hues and swirling patterns, evoking a sense of wonder.",
         location: "Museum of Modern Art (New York, USA)",
@@ -39,7 +39,7 @@ const paintingsData = [
     },
     {
         imageSrc: image2,
-        title: "Faces of Time",
+        title: "Faces of Time (1990)",
         artist: "Contemporary Artist",
         description: "A bold portrait showcasing fragmented expressions and brushstrokes that transcend time.",
         location: "Tate Modern (London, UK)",
@@ -47,7 +47,7 @@ const paintingsData = [
     },
     {
         imageSrc: image3,
-        title: "Mind Maze",
+        title: "Mind Maze (2021)",
         artist: "Experimental Artist",
         description: "A chaotic yet mesmerizing abstract work exploring the labyrinth of human thought.",
         location: "Centre Pompidou (Paris, France)",
