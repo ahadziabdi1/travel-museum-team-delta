@@ -9,27 +9,23 @@
 
 :root {
   --primary-background: #E4C59E;
-  --primary-dark: #0f0f0f;
+  --primary-dark: #0F0F0F;
   --primary-accent: #803D3B;
-  --primary-light: #ffffff;
+  --primary-light: #FFFFFF;
   --accent-dark: #322C2B;
   --second-background: #AF8260;
   }
-  
   body {
   background-color: var(--primary-background) !important;
   color: var(--primary-text);
   font-family: 'Inter', sans-serif !important;
   }
-  
   .light-text {
   color: var(--primary-light) !important;
   }
-  
   .dark-text {
   columns: var(--primary-dark);
   }
-  
   .viewMoreBtn:hover {
   background-color: var(--primary-accent) !important;
   color: var(--primary-light) !important;
