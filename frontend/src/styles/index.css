@@ -6,9 +6,10 @@
 @import '../components/dashboard/sideBar/SideBar.module.css';
 @import '../components/dashboard/workspace/Workspace.module.css';
 @import '../components/dashboard/workspace/table/Table.module.css';
-@import '../views/dashboardPage/DashboardPage.module.css';
+/* @import '../views/dashboardPage/DashboardPage.module.css'; */
 @import '../components/exhibition/Exhibition.module.css';
 @import '../components/common/paginationComponent/PaginationComponent.module.css';
+@import '../components/signin/Signin.module.css';
 
 
 /* @import '../styles/AllPaintingsPage.module.css'; */
@@ -51,8 +52,10 @@
   --primary-dark: #020403; 
   --primary-accent: #803D3B;
   --primary-light: #ffffff;
-  --accent-dark: #322C2B;
+  --accent-dark: #752a1d;
   --second-background: #AF8260;
+  --secondary-accent: #a2807c;
+  --primary-placeholder: #76716c;
 }
 
 body {

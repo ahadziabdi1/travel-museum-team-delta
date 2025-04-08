@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { Form, Button } from 'react-bootstrap';
 import { Eye, EyeSlash } from 'react-bootstrap-icons';
-import { validateEmail } from '../data/ValidateEmail.js';
+import { validateEmail } from '@/data/ValidateEmail.js';
 
 const SignInForm = () => {
   const [email, setEmail] = useState('');
@@ -62,7 +62,7 @@ const SignInForm = () => {
         <a href="#" className="text-decoration-none forgPassword" >Forgot password?</a>
       </Form.Group>
 
-      <Button type="submit" className="w-100">Sign in</Button>
+      <Button type="submit" className="w-100 sign_in">Sign in</Button>
 
       <p className="text-center mt-3 dont_have_account">
         Don't have an account? <a href="/signup" className="text-decoration-none signUpLink">Sign up</a>
