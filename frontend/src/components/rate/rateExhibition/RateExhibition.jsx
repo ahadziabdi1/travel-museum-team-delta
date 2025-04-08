@@ -146,7 +146,7 @@ const RateExhibition = ({ exhibition, submittedRatings, addRating }) => {
 
           <Col xs={12} md={6} lg={6} className="ps-md-3 d-flex flex-column">
             <div className="flex-grow-1 d-flex flex-column justify-content-between">
-              <div className="flex-grow-1 overflow-auto">
+              <div className="flex-grow-1 overflow-auto mt-2">
                 <ReviewList submittedRatings={currentReviews} />
               </div>
               {totalPages > 1 && (
