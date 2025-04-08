@@ -3,9 +3,8 @@
 @import '../components/common/searchBar/SearchBar.module.css';
 @import '../views/exhibitions/exhibitionsPage/ExhibitionsPage.module.css';
 @import '../views/paintings/PaintingsPage.module.css';
-@import '../components/paintings/PaintingsCard.module.css';
-@import "./Login&RegisterForm.module.css";
-@import "./Login.module.css";
+@import '../components/paintings/PaintingsCard/PaintingsCard.module.css';
+@import '../components/paintings/FilterHeader/FilterHeader.module.css';
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;700&display=swap');
 
 :root {

@@ -1,9 +1,9 @@
 import React, { useState } from "react";
 import { Container, Row, Col, Dropdown, ButtonGroup } from "react-bootstrap";
-import PaintingsCard from "@/components/paintings/PaintingsCard";
+import PaintingsCard from "@/components/paintings/PaintingsCard/PaintingsCard";
 import CustomHr from "@/components/common/HR";
 import paintingsData from "@/data/paintingsData";
-import FilterHeader from "@/components/paintings/FilterHeader";
+import FilterHeader from "@/components/paintings/FilterHeader/FilterHeader";
 import PageTitle from "@/components/common/PageTitle";
 import SearchBarPaintings from "@/components/common/searchBarPaintings/SearchBarPaintings";
 import { BsPalette } from "react-icons/bs";
