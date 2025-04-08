@@ -4,14 +4,30 @@ import { Container, Card, Row, Col, Button, Badge } from "react-bootstrap";
 import RateExhibition from "../../rate/rateExhibition/RateExhibition";
 import { useRatings } from "../../../hooks/useRatings";
 import { FaStar } from "react-icons/fa";
+import user from "../../../data/User";
 
 const ExhibitionBlock = ({ exhibition }) => {
   const [showRating, setShowRating] = useState(false);
   const { ratings, average, addRating } = useRatings(exhibition.exhibition_id);
+  const [currentUser] = useState(user);
 
   const toggleRating = () => {
     setShowRating((prev) => !prev);
   };
+
+  const isCustomer =
+    currentUser?.is_logged &&
+    currentUser?.role !== "admin" &&
+    currentUser?.role !== "curator" &&
+    !currentUser?.is_blocked;
+
+  const toggleButtonLabel = showRating
+    ? isCustomer
+      ? "Hide Rating Section"
+      : "Hide Previous Reviews"
+    : isCustomer
+      ? "Rate This Exhibition"
+      : "Show Previous Reviews";
 
   return (
     <Container className="border-0 pb-3">
@@ -43,7 +59,7 @@ const ExhibitionBlock = ({ exhibition }) => {
               onClick={toggleRating}
               className="viewMoreBtn dark-text fs-6"
             >
-              {showRating ? "Hide Rating Section" : "Rate This Exhibition"}
+              {toggleButtonLabel}
             </Button>
           </Col>
 

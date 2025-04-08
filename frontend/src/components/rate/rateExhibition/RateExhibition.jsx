@@ -67,10 +67,12 @@ const RateExhibition = ({ exhibition, submittedRatings, average, addRating }) =>
 
   return (
     <Container className="d-flex flex-column text-center">
-      {currentUser?.is_logged && currentUser?.role !== "admin" && currentUser?.role !== "curator" && !currentUser?.is_blocked && (
-        <Row className="flex-column flex-md-row">
-          <Col xs={12} md={12} lg={12} xl={12} className="pe-lg-3 mb-3 mb-md-0">
-            <PlainCard className="rateCard w-100">
+      {currentUser?.is_logged && currentUser?.role !== "admin" && currentUser?.role !== "curator" && !currentUser?.is_blocked ? (
+
+        <Row className="d-flex">
+          {/* Rating Form - Left Side */}
+          <Col xs={12} md={6} className="pe-md-3">
+            <PlainCard className="rateCard w-100 h-100">
               <Card.Body>
                 <Form onSubmit={handleSubmit}>
                   <Form.Group className="mb-3">
@@ -91,7 +93,12 @@ const RateExhibition = ({ exhibition, submittedRatings, average, addRating }) =>
                         </div>
                       ))}
                     </div>
+                    {attemptedSubmit && rating === 0 && (
+                      <div className="text-danger small mt-1">Please select a rating</div>
+                    )}
                   </Form.Group>
+
+                  {/* Comment Input */}
                   <Form.Group className="mb-3" controlId="comment">
                     <Form.Label className="light-text">Comment</Form.Label>
                     <div className="position-relative">
@@ -101,35 +108,48 @@ const RateExhibition = ({ exhibition, submittedRatings, average, addRating }) =>
                         value={comment}
                         onChange={handleCommentChange}
                         className="form-control no-resize"
+                        placeholder="Share your thoughts about this exhibition..."
                       />
                       <Badge bg="none" className="position-absolute bottom-0 end-0 count-text">
                         {comment.length}/{maxCommentChars}
                       </Badge>
                     </div>
                   </Form.Group>
-                  <Button variant="custom" className="w-100 light-text  rateBtn border-0" type="submit" disabled={loading}>
+
+                  <Button
+                    variant="custom"
+                    className="w-100 light-text rateBtn border-0"
+                    type="submit"
+                    disabled={loading}
+                  >
                     {loading ? <Spinner animation="border" size="sm" /> : "Rate"}
                   </Button>
                 </Form>
               </Card.Body>
             </PlainCard>
           </Col>
-          <Col xs={12} md={12} lg={12} xl={12} className="ps-md-3">
+
+          <Col xs={12} md={6} className="ps-md-3">
             <ReviewList submittedRatings={currentReviews} />
           </Col>
         </Row>
-
+      ) : (
+        <Row>
+          <Col xs={12}>
+            <ReviewList submittedRatings={currentReviews} />
+          </Col>
+        </Row>
       )}
 
-
-
-
+      {/* Pagination - shown only when needed */}
       {/* {totalPages > 1 && (
-        <PaginationComponent
-          totalPages={totalPages}
-          currentPage={currentPage}
-          setCurrentPage={setCurrentPage}
-        />
+        <div className="mt-4">
+          <PaginationComponent
+            totalPages={totalPages}
+            currentPage={currentPage}
+            setCurrentPage={setCurrentPage}
+          />
+        </div>
       )} */}
     </Container>
   );
