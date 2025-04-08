@@ -3,7 +3,7 @@
     font-size: 2rem;
     text-align: start;
     font-family: 'Space Grotesk', sans-serif;
-    color: var(--primary-light) !important;
+    color: var(--primary-dark) !important;
     display: flex;
     align-items: center;
     font-weight: bold;
@@ -14,50 +14,4 @@
 .title-icon {
     font-size: 1.8rem;
     color:var(--primary-accent) !important;
-}
-
-
-/* When 9 or more paintings are shown: still 3 columns */
-@media (min-width: 992px) {
-    .paintings-container.multiple {
-        grid-template-columns: repeat(3, 1fr);
-    }
-}
-
-/* Tablet breakpoint: center search bar */
-@media (max-width: 992px) {
-    .search-bar-container {
-        justify-content: center;
-    }
-}
-
-/* Mobile: 1 column layout */
-@media (max-width: 600px) {
-    .paintings-container {
-        grid-template-columns: 1fr;
-    }
-
-    .search-bar {
-        max-width: 100%;
-    }
-}
-
-/* Mobile: title and search stack */
-@media (max-width: 576px) {
-    .title-search-wrapper {
-        flex-direction: column;
-        align-items: flex-start;
-    }
-
-    .search-bar-wrapper {
-        width: 100%;
-        max-width: 100%;
-    }
-}
-/* Optional: make it responsive on small screens */
-@media (max-width: 576px) {
-    .filter-controls-row {
-        flex-direction: column;
-        align-items: stretch;
-    }
 }

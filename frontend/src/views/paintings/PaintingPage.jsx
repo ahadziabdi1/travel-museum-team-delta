@@ -33,40 +33,42 @@ const PaintingsPage = () => {
                     </Col>
                     <Col xs={12} md={6}>
                         <Row className="justify-content-end">
-                            <Col xs={12} sm="auto" className="d-flex align-items-center gap-3 justify-content-end">
-                                <SearchBarPaintings
-                                    searchQuery={searchQuery}
-                                    setSearchQuery={setSearchQuery}
-                                />
-                                <FilterHeader>
-                                    <div className="filter-dropdowns d-flex align-items-center">
-                                        <Dropdown as={ButtonGroup}>
-                                            <Dropdown.Toggle
-                                                variant="outline-secondary"
-                                                id="dropdown-style"
-                                                className="h-100"
-                                            >
-                                                {activeStyle}
-                                            </Dropdown.Toggle>
-                                            <Dropdown.Menu>
-                                                {["All", "Abstract", "Realism", "Portrait"].map(
-                                                    (style) => (
+                            <Col xs={12} className="d-flex justify-content-end">
+                                <div className="d-flex w-100 gap-3" style={{ maxWidth: "600px" }}>
+                                    <div className="flex-fill">
+                                        <SearchBarPaintings
+                                            searchQuery={searchQuery}
+                                            setSearchQuery={setSearchQuery}
+                                            className="w-100 h-100"
+                                        />
+                                    </div>
+                                    <div className="flex-fill">
+                                        <FilterHeader>
+                                            <Dropdown as={ButtonGroup} className="filter-dropdowns w-100">
+                                                <Dropdown.Toggle
+                                                    id="dropdown-style"
+                                                    className="dropdown-toggle"
+                                                >
+                                                    {activeStyle}
+                                                </Dropdown.Toggle>
+                                                <Dropdown.Menu className="dropdown-menu">
+                                                    {["All", "Abstract", "Realism", "Portrait"].map((style) => (
                                                         <Dropdown.Item
                                                             key={style}
                                                             active={activeStyle === style}
                                                             onClick={() => setActiveStyle(style)}
+                                                            className="dropdown-item"
                                                         >
                                                             {style}
                                                         </Dropdown.Item>
-                                                    )
-                                                )}
-                                            </Dropdown.Menu>
-                                        </Dropdown>
+                                                    ))}
+                                                </Dropdown.Menu>
+                                            </Dropdown>
+                                        </FilterHeader>
                                     </div>
-                                </FilterHeader>
+                                </div>
                             </Col>
                         </Row>
-
                     </Col>
                 </Row>
 
@@ -86,14 +88,11 @@ const PaintingsPage = () => {
                     </Row>
                 ) : (
                     <Row>
-                        <Col className="text-center mt-4">
-                            No paintings found.
-                        </Col>
+                        <Col className="text-center mt-4">No paintings found.</Col>
                     </Row>
                 )}
                 <CustomHr />
             </Container>
-
         </>
     );
 };
