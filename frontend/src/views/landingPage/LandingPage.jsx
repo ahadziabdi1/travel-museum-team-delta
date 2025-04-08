@@ -1,5 +1,5 @@
 import React from 'react';
-// import Header from '../../components/common/header/Header';
+import Header from '../../components/common/header/Header';
 
 // import StatsSection from '../components/StatsSection';
 // import Footer from '../components/Footer';
@@ -13,7 +13,7 @@ import { carouselImages } from '../../data/CarouselImages'
 function LandingPage() {
   return (
     <div>
-      {/* <Header /> */}
+      <Header />
       <CustomCarousel images={carouselImages} linkTo="/exhibitions" fullWidth={true}/>
       {/* <AboutMuseum /> */}
       {/* <LandingPageIcons /> */}

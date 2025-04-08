@@ -4,9 +4,8 @@
 
 .carousel-image {
     aspect-ratio: 3 / 2;
-    object-fit: cover;
 }
 
 .full-height {
-    height: 100vh; 
+    height: 50vh !important; 
 }

@@ -5,7 +5,7 @@ import { submitRatingToDatabase } from "../../../utils/mockApi";
 import ReviewList from "../reviewlist/ReviewList";
 import user from '../../../data/User';
 import PaginationComponent from "../../common/paginationComponent/PaginationComponent";
-import PlainCard from "../../common/PlainCard";
+import PlainCard from "../../common/plainCard/PlainCard";
 
 const RateExhibition = ({ exhibition, submittedRatings, average, addRating }) => {
   const [currentUser] = useState(user);
@@ -16,8 +16,8 @@ const RateExhibition = ({ exhibition, submittedRatings, average, addRating }) =>
   const [attemptedSubmit, setAttemptedSubmit] = useState(false);
   const [currentPage, setCurrentPage] = useState(1);
 
-  const reviewsPerPage = 5;
-  const maxCommentChars = 250;
+  const reviewsPerPage = 3;
+  const maxCommentChars = 100;
 
   const starBorderColor = attemptedSubmit && rating === 0 ? "red" : "#ffffff";
 
@@ -68,11 +68,9 @@ const RateExhibition = ({ exhibition, submittedRatings, average, addRating }) =>
   return (
     <Container className="d-flex flex-column text-center">
       {currentUser?.is_logged && currentUser?.role !== "admin" && currentUser?.role !== "curator" && !currentUser?.is_blocked ? (
-
         <Row className="d-flex">
-          {/* Rating Form - Left Side */}
-          <Col xs={12} md={6} className="pe-md-3">
-            <PlainCard className="rateCard w-100 h-100">
+          <Col className="pe-md-3 pt-3">
+            <PlainCard className="rateCard">
               <Card.Body>
                 <Form onSubmit={handleSubmit}>
                   <Form.Group className="mb-3">
@@ -98,7 +96,6 @@ const RateExhibition = ({ exhibition, submittedRatings, average, addRating }) =>
                     )}
                   </Form.Group>
 
-                  {/* Comment Input */}
                   <Form.Group className="mb-3" controlId="comment">
                     <Form.Label className="light-text">Comment</Form.Label>
                     <div className="position-relative">
@@ -129,28 +126,36 @@ const RateExhibition = ({ exhibition, submittedRatings, average, addRating }) =>
             </PlainCard>
           </Col>
 
-          <Col xs={12} md={6} className="ps-md-3">
+          <Col xs={12} md={6} lg={6} className="ps-md-3">
             <ReviewList submittedRatings={currentReviews} />
+            {totalPages > 1 && (
+              <div className="d-flex justify-content-center mt-4">
+                <PaginationComponent
+                  totalPages={totalPages}
+                  currentPage={currentPage}
+                  setCurrentPage={setCurrentPage}
+                />
+              </div>
+            )}
+
           </Col>
         </Row>
       ) : (
         <Row>
           <Col xs={12}>
             <ReviewList submittedRatings={currentReviews} />
+            {totalPages > 1 && (
+              <div className="d-flex justify-content-center mt-4">
+                <PaginationComponent
+                  totalPages={totalPages}
+                  currentPage={currentPage}
+                  setCurrentPage={setCurrentPage}
+                />
+              </div>
+            )}
           </Col>
         </Row>
       )}
-
-      {/* Pagination - shown only when needed */}
-      {/* {totalPages > 1 && (
-        <div className="mt-4">
-          <PaginationComponent
-            totalPages={totalPages}
-            currentPage={currentPage}
-            setCurrentPage={setCurrentPage}
-          />
-        </div>
-      )} */}
     </Container>
   );
 };
