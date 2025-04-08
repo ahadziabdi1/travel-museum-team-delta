@@ -7,7 +7,7 @@ import user from '../../../data/User';
 import PaginationComponent from "../../common/paginationComponent/PaginationComponent";
 import PlainCard from "../../common/plainCard/PlainCard";
 
-const RateExhibition = ({ exhibition, submittedRatings, average, addRating }) => {
+const RateExhibition = ({ exhibition, submittedRatings, addRating }) => {
   const [currentUser] = useState(user);
   const [rating, setRating] = useState(0);
   const [hover, setHover] = useState(0);
@@ -16,8 +16,7 @@ const RateExhibition = ({ exhibition, submittedRatings, average, addRating }) =>
   const [attemptedSubmit, setAttemptedSubmit] = useState(false);
   const [currentPage, setCurrentPage] = useState(1);
 
-  const reviewsPerPage = 3;
-  const maxCommentChars = 100;
+  const maxCommentChars = 50;
 
   const starBorderColor = attemptedSubmit && rating === 0 ? "red" : "#ffffff";
 
@@ -60,15 +59,37 @@ const RateExhibition = ({ exhibition, submittedRatings, average, addRating }) =>
     }
   };
 
-  const indexOfLastReview = currentPage * reviewsPerPage;
-  const indexOfFirstReview = indexOfLastReview - reviewsPerPage;
-  const currentReviews = submittedRatings.slice(indexOfFirstReview, indexOfLastReview);
-  const totalPages = Math.ceil(submittedRatings.length / reviewsPerPage);
+  const getPaginatedReviews = () => {
+    const pages = [];
+    let page = [];
+    let currentWeight = 0;
+
+    for (let i = 0; i < submittedRatings.length; i++) {
+      const review = submittedRatings[i];
+      const weight = review.comment?.trim() ? 2 : 1;
+
+      if (currentWeight + weight > 6) {
+        pages.push(page);
+        page = [];
+        currentWeight = 0;
+      }
+
+      page.push(review);
+      currentWeight += weight;
+    }
+
+    if (page.length > 0) pages.push(page);
+    return pages;
+  };
+
+  const paginatedReviews = getPaginatedReviews();
+  const totalPages = paginatedReviews.length;
+  const currentReviews = paginatedReviews[currentPage - 1] || [];
 
   return (
     <Container className="d-flex flex-column text-center">
       {currentUser?.is_logged && currentUser?.role !== "admin" && currentUser?.role !== "curator" && !currentUser?.is_blocked ? (
-        <Row className="d-flex">
+        <Row className="flex-grow-1">
           <Col className="pe-md-3 pt-3">
             <PlainCard className="rateCard">
               <Card.Body>
@@ -91,9 +112,6 @@ const RateExhibition = ({ exhibition, submittedRatings, average, addRating }) =>
                         </div>
                       ))}
                     </div>
-                    {attemptedSubmit && rating === 0 && (
-                      <div className="text-danger small mt-1">Please select a rating</div>
-                    )}
                   </Form.Group>
 
                   <Form.Group className="mb-3" controlId="comment">
@@ -126,33 +144,40 @@ const RateExhibition = ({ exhibition, submittedRatings, average, addRating }) =>
             </PlainCard>
           </Col>
 
-          <Col xs={12} md={6} lg={6} className="ps-md-3">
-            <ReviewList submittedRatings={currentReviews} />
-            {totalPages > 1 && (
-              <div className="d-flex justify-content-center mt-4">
-                <PaginationComponent
-                  totalPages={totalPages}
-                  currentPage={currentPage}
-                  setCurrentPage={setCurrentPage}
-                />
+          <Col xs={12} md={6} lg={6} className="ps-md-3 d-flex flex-column">
+            <div className="flex-grow-1 d-flex flex-column justify-content-between">
+              <div className="flex-grow-1 overflow-auto">
+                <ReviewList submittedRatings={currentReviews} />
               </div>
-            )}
-
+              {totalPages > 1 && (
+                <div className="pt-3 d-flex justify-content-center">
+                  <PaginationComponent
+                    totalPages={totalPages}
+                    currentPage={currentPage}
+                    setCurrentPage={setCurrentPage}
+                  />
+                </div>
+              )}
+            </div>
           </Col>
         </Row>
       ) : (
-        <Row>
-          <Col xs={12}>
-            <ReviewList submittedRatings={currentReviews} />
-            {totalPages > 1 && (
-              <div className="d-flex justify-content-center mt-4">
-                <PaginationComponent
-                  totalPages={totalPages}
-                  currentPage={currentPage}
-                  setCurrentPage={setCurrentPage}
-                />
+        <Row className="flex-grow-1">
+          <Col xs={12} md={6} lg={6} className="ps-md-3 d-flex flex-column">
+            <div className="flex-grow-1 d-flex flex-column justify-content-between">
+              <div className="flex-grow-1 overflow-auto">
+                <ReviewList submittedRatings={currentReviews} />
               </div>
-            )}
+              {totalPages > 1 && (
+                <div className="pt-3 d-flex justify-content-center">
+                  <PaginationComponent
+                    totalPages={totalPages}
+                    currentPage={currentPage}
+                    setCurrentPage={setCurrentPage}
+                  />
+                </div>
+              )}
+            </div>
           </Col>
         </Row>
       )}
