@@ -1,33 +1,40 @@
-import React, { useState } from "react";
+import React from "react";
 import { Navbar, Nav, Container, Image, Button } from "react-bootstrap";
 import { Link } from "react-router-dom";
-import ChevronIcon from "../../common/ChevronIcon";
-import IconImage from "../../common/IconImage";
-import SidebarItem from "../../common/SidebarItem";
-import SidebarSubItem from "../../common/SidebarSubItem";
-import useIsMobile from "../../hooks/UseIsMobile";
-import useToggleMenu from "../../hooks/UseToggleMenu";
-import logo from "/images/logo.png";
-import { getSidebarLinks } from "../../../helper/GetSidebarLinks";
+import { useSelector, useDispatch } from "react-redux";
 
-export default function Sidebar({ role, onSelect }) {
-  const [active, setActive] = useState("home");
-  const [showMobile, setShowMobile] = useState(false);
-  const [closing, setClosing] = useState(false);
+import SidebarItem from "@common/SidebarItem";
+import SidebarSubItem from "@common/SidebarSubItem";
+
+import useIsMobile from "@/hooks/useIsMobile";
+import useToggleMenu from "@/hooks/UseToggleMenu";
+import { getSidebarLinks } from "@helper/GetSidebarLinks";
+import logo from "@assets/images/logo.png";
+
+import { setSelectedTab } from "@features/ui/UISlice";
+import { selectSelectedTab } from "@features/ui/UISelectors";
+import { selectUserRole } from "@features/auth/AuthSelectors";
+
+
+
+export default function Sidebar() {
+  const dispatch = useDispatch();
+  const active = useSelector(selectSelectedTab);
+  const role = useSelector(selectUserRole); 
   const isMobile = useIsMobile();
   const { toggleMenu, isOpen } = useToggleMenu();
+  const [showMobile, setShowMobile] = React.useState(false);
+  const [closing, setClosing] = React.useState(false);
 
-  const links = getSidebarLinks(role);
+  const { mainLinks, bottomLinks } = getSidebarLinks(role);
 
   const handleItemClick = (key, hasSubmenu) => {
-    setActive(key);
-    onSelect?.(key);
+    dispatch(setSelectedTab(key));
     hasSubmenu ? toggleMenu(key) : setShowMobile(false);
   };
 
   const handleSubItemClick = (key) => {
-    setActive(key);
-    onSelect?.(key);
+    dispatch(setSelectedTab(key));
     setShowMobile(false);
   };
 
@@ -37,14 +44,14 @@ export default function Sidebar({ role, onSelect }) {
       setTimeout(() => {
         setShowMobile(false);
         setClosing(false);
-      }, 400); // match animation duration
+      }, 400);
     } else {
       setShowMobile(true);
     }
   };
 
-  const renderLinks = () =>
-    links.map((item) => {
+  const renderLinks = (linkList) =>
+    linkList.map((item) => {
       const hasSubmenu = !!item.submenu;
       return (
         <React.Fragment key={item.key}>
@@ -54,7 +61,6 @@ export default function Sidebar({ role, onSelect }) {
             onClick={handleItemClick}
             hasSubmenu={hasSubmenu}
             isOpen={isOpen(item.key)}
-            isDesktop={!isMobile}
           />
           {hasSubmenu &&
             isOpen(item.key) &&
@@ -64,49 +70,51 @@ export default function Sidebar({ role, onSelect }) {
                 sub={sub}
                 isActive={active === sub.key}
                 onClick={handleSubItemClick}
-                isDesktop={!isMobile}
               />
             ))}
         </React.Fragment>
       );
     });
 
-  return (
-    <>
-      {isMobile ? (
-        <Navbar expand="lg" className="bg-sidebar d-lg-none justify-content-center">
-          <Container
-            fluid
-            className="mobile-header d-flex align-items-center justify-content-center pt-3 pb-2"
-          >
-            <Image src={logo} alt="Travel Museum Logo" className="mobile-logo" />
-            <Button
-              variant="link"
-              onClick={handleToggle}
-              className="mobile-icon-button ms-3"
-              aria-label="Toggle menu"
-            >
-              <i className="bi bi-list mobile-burger-icon" />
-            </Button>
-          </Container>
-
-          {(showMobile || closing) && (
-            <div
-              className={`mobile-dropdown bg-sidebar py-3 d-flex justify-content-center ${closing ? "slideUp" : "slideDown"
-                }`}
-            >
-              <Nav className="flex-column text-start w-100 px-4">{renderLinks()}</Nav>
-            </div>
-          )}
-        </Navbar>
-      ) : (
-        <div className="sidebar d-flex flex-column px-4 py-4 bg-sidebar">
-          <Link to="/" className="mb-4 text-center">
-            <Image src={logo} height={55} alt="Logo" />
-          </Link>
-          <Nav className="flex-column">{renderLinks()}</Nav>
+  return isMobile ? (
+    <Navbar expand="lg" className="bg-sidebar p-0 d-lg-none justify-content-center">
+      <Container
+        fluid
+        className="mobile-header d-flex align-items-center justify-content-center pt-3 pb-2"
+      >
+        <Image src={logo} alt="Logo" className="mobile-logo" />
+        <Button
+          variant="link"
+          onClick={handleToggle}
+          className="mobile-icon-button ms-3"
+          aria-label="Toggle menu"
+        >
+          <i className="bi bi-list mobile-burger-icon" />
+        </Button>
+      </Container>
+      {(showMobile || closing) && (
+        <div
+          className={`mobile-dropdown bg-sidebar py-3 d-flex justify-content-center ${
+            closing ? "slideUp" : "slideDown"
+          }`}
+        >
+          <Nav className="flex-column text-start w-100 px-4">
+            {renderLinks(mainLinks.concat(bottomLinks))}
+          </Nav>
         </div>
       )}
-    </>
+    </Navbar>
+  ) : (
+    <Container fluid className="sidebar d-flex flex-column px-4 py-4">
+      <Link to="/" className="mb-4 text-center d-block">
+        <Image src={logo} height={55} alt="Logo" />
+      </Link>
+
+      <Nav className="flex-column flex-grow-1">{renderLinks(mainLinks)}</Nav>
+
+      <div className="mt-auto pt-4">
+        <Nav className="flex-column">{renderLinks(bottomLinks)}</Nav>
+      </div>
+    </Container>
   );
 }

@@ -1,7 +1,7 @@
 import React from "react";
 import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
 import 'bootstrap-icons/font/bootstrap-icons.css';
-
+import ProtectedRoute from "@/router/ProtectedRoute";
 import LandingPage from "./views/landingPage/LandingPage";
 
 import ExhibitionsPage from "./views/exhibitions/exhibitionsPage/ExhibitionsPage";
@@ -19,8 +19,10 @@ import PaintingsPage from "./views/paintings/PaintingPage";
 // import MuseumContactForm from "./components/landingSections/MuseumContactForm";
 // import PaintingPage from "./views/paintings/PaintingPage";
 // import PaintingPage from "./views/PaintingPage";
+import { DashboardPage } from './views';
 
 // import ProfilePage from "./views/ProfilePage";
+
 
 
 const App = () => {
@@ -28,6 +30,9 @@ const App = () => {
     <Router>
       <Routes>
         <Route path="/" element={<LandingPage />} />
+        <Route element={<ProtectedRoute allowedRoles={["admin", "curator"]} />}>
+          <Route path="/dashboard" element={<DashboardPage />} />
+        </Route>
         {/* <Route path="/museums" element={<MuseumPage />} /> */}
         {/* <Route path="/admin" element={<AdminPage />} /> */}
         {/* <Route path="/curator" element={<CuratorPage />} /> */}

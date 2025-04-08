@@ -1,3 +1,4 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;700&display=swap');
 @import '../components/common/header/Header.module.css';
 @import '../components/common/carouselFade//CarouselFade.module.css';
 @import '../components/common/searchBar/SearchBar.module.css';
@@ -5,7 +6,13 @@
 @import '../views/paintings/PaintingsPage.module.css';
 @import '../components/paintings/PaintingsCard/PaintingsCard.module.css';
 @import '../components/paintings/FilterHeader/FilterHeader.module.css';
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;700&display=swap');
+@import '../components/dashboard/sideBar/SideBar.module.css';
+@import '../components/dashboard/workspace/Workspace.module.css';
+@import '../components/dashboard/workspace/table/Table.module.css';
+@import '../views/dashboardPage/DashboardPage.module.css';
+@import '../components/exhibition/Exhibition.module.css';
+@import '../components/common/paginationComponent/PaginationComponent.module.css';
+
 
 :root {
   --primary-background: #E4C59E;
@@ -30,3 +37,5 @@
   background-color: var(--primary-accent) !important;
   color: var(--primary-light) !important;
   }
+
+

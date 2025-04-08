@@ -1,0 +1,7 @@
+.exhibitionBlock {
+  background-color: var(--primary-light) !important;
+}
+
+.text-color {
+  color: var(--primary-dark) !important;
+}
