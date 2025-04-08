@@ -83,11 +83,12 @@ const GalleryGrid = ({ exhibition }) => {
           {exhibition.images.slice(0, visibleCount).map((image, index) => (
             <Col
               key={index}
-              xs={6} md={4} lg={3}
+              xs={12} md={4} lg={3}
               className="painting-col d-flex justify-content-center p-1 p-md-2"
               onClick={() => handleImageClick(image)}
             >
               <Image
+                loading="lazy"
                 src={image}
                 alt={`Painting ${index + 1}`}
                 fluid
