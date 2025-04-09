@@ -24,40 +24,28 @@ const ArtistDetails = () => {
     return (
         <Container className="py-5">
             <Card className="shadow-lg mb-4 p-3">
-                <Row className="g-4">
-                    <Col xs={12} md={5}>
-                        <Card.Body className="p-0">
-                            <div className="ratio ratio-1x1 overflow-hidden">
-                                <Image
-                                    src={artist.imageUrl}
-                                    alt={artist.name}
-                                    fluid
-                                    className="object-fit-cover rounded-3"
-                                />
-                            </div>
-                        </Card.Body>
-                    </Col>
-                    <Col xs={12} md={7} className="ps-md-3">
-                        <Card.Title className="fs-4 fw-bold mb-3">{artist.name}</Card.Title>
-                        <Card.Text className="text-muted small">
-                            Born: {`${artist.birthDate}`}
-                        </Card.Text>
+            <Row className="g-4">
+    <Col xs={12} lg={5}>
+        <div className="ratio ratio-1x1 overflow-hidden rounded-3">
+            <Image
+                src={artist.imageUrl}
+                alt={artist.name}
+                fluid
+                className="w-100 h-100 object-fit-cover"
+            />
+        </div>
+    </Col>
+    <Col xs={12} lg={7}>
+        <Card.Title className="fs-4 fw-bold mb-3">{artist.name}</Card.Title>
+        <Card.Text className="text-muted small">Born: {artist.birthDate}</Card.Text>
+        {artist.deathDate && (
+            <Card.Text className="text-muted small">Death: {artist.deathDate}</Card.Text>
+        )}
+        <Card.Text className="dark-text">Nationality: {artist.nationality}</Card.Text>
+        <Card.Text className="dark-text">{artist.biography}</Card.Text>
+    </Col>
+</Row>
 
-                        {artist.deathDate && (
-                            <Card.Text className="text-muted small">
-                                Death: {`${artist.deathDate}`}
-                            </Card.Text>
-                        )}
-
-                        <Card.Text className="dark-text">
-                            Nationality: {`${artist.nationality}`}
-                        </Card.Text>
-
-                        <Card.Text className="dark-text">
-                  {artist.biography}
-                        </Card.Text>
-                    </Col>
-                </Row>
             </Card>
 
             {/* Notable Works */}
