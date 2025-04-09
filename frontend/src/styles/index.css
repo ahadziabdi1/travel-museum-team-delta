@@ -3,6 +3,9 @@
 @import '../components/common/carouselFade//CarouselFade.module.css';
 @import '../components/common/searchBar/SearchBar.module.css';
 @import '../views/exhibitions/exhibitionsPage/ExhibitionsPage.module.css';
+@import '../views/paintings/PaintingsPage.module.css';
+@import '../components/paintings/PaintingsCard/PaintingsCard.module.css';
+@import '../components/paintings/FilterHeader/FilterHeader.module.css';
 @import '../components/dashboard/sideBar/SideBar.module.css';
 @import '../components/dashboard/workspace/Workspace.module.css';
 @import '../components/dashboard/workspace/table/Table.module.css';
@@ -12,66 +15,33 @@
 @import '../components/signin/Signin.module.css';
 
 
-/* @import '../styles/AllPaintingsPage.module.css'; */
-/* 
-@import '../styles/ContactForm.module.css';
-@import '../styles/GalleryGrid.module.css';
-@import '../styles/Login.module.css';
-@import '../styles/MuseumCard.module.css'; */
-/* @import '../styles/PaintingDetailsPage.module.css'; */
-/* @import '../styles/Table.module.css';
-@import '../styles/Footer.module.css';
-@import '../styles/StatsSection.css';
-@import '../styles/ArtistsCard.module.css';
-@import '../styles/StatsSection.css';
-@import '../styles/Sidebar.module.css';
-@import '../styles/Login&RegisterForm.module.css';
-@import '../styles/MuseumContact.module.css';
-@import '../styles/LandingPageIcons.module.css';
-@import '../styles/UserProfile.module.css';
-@import '../styles/ProfileReview.module.css';
-@import '../styles/Sidebar.module.css';
-@import '../styles/Login&RegisterForm.module.css';
-@import "../styles/RateExhibition.css";
-@import '../styles/MuseumContact.module.css';
-@import '../styles/LandingPageIcons.module.css';
-@import '../styles/TextImage.module.css';
-@import '../styles/AboutMuseum.module.css';
-@import '../styles/PaintingsPage.module.css';
-@import '../styles/TextImage.module.css';
-@import '../styles/AboutMuseum.module.css'; */
-
-
-/* @import '@/components/paintings/paintingsCard.module.css'; */
-/* @import '@/views/paintings/paintingsPage.module.css'; */
-
-
 :root {
   --primary-background: #E4C59E;
-  /* --primary-dark: #0f0f0f; */
-  --primary-dark: #020403; 
+  --primary-dark: #0F0F0F;
   --primary-accent: #803D3B;
+<<<<<<< HEAD
   --primary-light: #ffffff;
   --accent-dark: #752a1d;
+=======
+  --primary-light: #FFFFFF;
+  --accent-dark: #322C2B;
+>>>>>>> 6cb6f560170af20c294951f1ac48ce82eac11900
   --second-background: #AF8260;
-}
-
-body {
+  }
+  body {
   background-color: var(--primary-background) !important;
   color: var(--primary-text);
   font-family: 'Inter', sans-serif !important;
-}
-
-
-.light-text {
+  }
+  .light-text {
   color: var(--primary-light) !important;
-}
-
-.dark-text {
+  }
+  .dark-text {
   columns: var(--primary-dark);
-}
-
-.viewMoreBtn:hover {
+  }
+  .viewMoreBtn:hover {
   background-color: var(--primary-accent) !important;
   color: var(--primary-light) !important;
-}
+  }
+
+

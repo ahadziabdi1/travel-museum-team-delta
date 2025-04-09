@@ -7,3 +7,4 @@ import image6 from '../assets/images/image3.jpg';
 
 export const carouselImages = [image1, image2, image3, image4, image5, image6];
 
+

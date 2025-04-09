@@ -1,0 +1,31 @@
+.filter-dropdowns {
+  width: 100%;
+  margin: 0 auto;
+  padding-right: 0;
+}
+
+
+.filter-dropdowns .dropdown-toggle {
+  width: 100%;
+  background-color: var(--primary-light) !important;
+  color: var(--primary-dark) !important;
+  border-radius: 8px;
+  font-size: 16px;
+  text-align: center;
+  margin: 0;
+  border-color: var(--second-background) !important;
+}
+
+.filter-dropdowns .dropdown-item {
+  color: var(--primary-accent) !important;
+  padding: 10px 15px;
+  font-size: 16px;
+  font-weight: 400;
+  transition: background-color 0.4s ease-in-out;
+}
+
+.filter-dropdowns:hover .dropdown-item:hover {
+  color: var(--primary-light) !important;
+  background-color: var(--primary-accent) !important;
+}
+
