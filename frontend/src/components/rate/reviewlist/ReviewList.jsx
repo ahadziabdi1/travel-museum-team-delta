@@ -1,5 +1,5 @@
 import React from "react";
-import { Card, Container, ListGroup, Row, Col } from "react-bootstrap";
+import { Card, ListGroup, Row, Col } from "react-bootstrap";
 import { FaStar } from "react-icons/fa";
 
 const ReviewList = ({ submittedRatings }) => {

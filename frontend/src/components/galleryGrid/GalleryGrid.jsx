@@ -1,6 +1,6 @@
 import React, { useState, useEffect, useCallback, useRef } from "react";
 import { useNavigate } from "react-router-dom";
-import paintings from "../../data/Paintings";
+import paintings from "@data/Paintings";
 import { Container, Row, Col, Image, Card } from "react-bootstrap";
 
 const GalleryGrid = ({ exhibition }) => {

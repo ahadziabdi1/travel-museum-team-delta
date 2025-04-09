@@ -1,11 +1,11 @@
 import React, { useState } from "react";
 import { Form, Button, Container, Card, Spinner, Badge, Row, Col } from "react-bootstrap";
 import { FaStar, FaRegStar } from "react-icons/fa";
-import { submitRatingToDatabase } from "../../../utils/mockApi";
-import ReviewList from "../reviewlist/ReviewList";
-import user from '../../../data/User';
-import PaginationComponent from "../../common/paginationComponent/PaginationComponent";
-import PlainCard from "../../common/plainCard/PlainCard";
+import { submitRatingToDatabase } from "@utils/mockApi";
+import ReviewList from "@components/rate/reviewlist/ReviewList";
+import user from '@data/User';
+import PaginationComponent from "@common/paginationComponent/PaginationComponent";
+import PlainCard from "@common/plainCard/PlainCard";
 
 const RateExhibition = ({ exhibition, submittedRatings, addRating }) => {
   const [currentUser] = useState(user);

@@ -17,26 +17,33 @@ export const artistData = [
     birthDate: "1853/03/30",
     deathDate: "1890/07/29",
     nationality: "Dutch",
-    biography:
-      "Vincent van Gogh was a Dutch Post-Impressionist painter, widely recognized as one of the most influential figures in the history of Western art. His work, characterized by bold color and dramatic, expressive brushwork, has had a significant impact on the development of modern art. Vincent van Gogh was a Dutch Post-Impressionist painter, widely recognized as one of the most influential figures in the history of Western art. His work, characterized by bold color and dramatic, expressive brushwork, has had a significant impact on the development of modern art.Vincent van Gogh was a Dutch Post-Impressionist painter, widely recognized as one of the most influential figures in the history of Western art. His work, characterized by bold color and dramatic, expressive brushwork, has had a significant impact on the development of modern art.Vincent van Gogh was a Dutch Post-Impressionist painter, widely recognized as one of the most influential figures in the history of Western art. His work, characterized by bold color and dramatic, expressive brushwork, has had a significant impact on the development of modern art.Vincent van Gogh was a Dutch Post-Impressionist painter, widely recognized as one of the most influential figures in the history of Western art. His work, characterized by bold color and dramatic, expressive brushwork, has had a significant impact on the development of modern",
+    biography: "Vincent van Gogh was a Dutch Post-Impressionist painter known for his expressive brushwork and bold colors.",
     imageUrl: image8,
     paintings: [
-      {
-        id: 1,
-        imageUrl: image1,
-      },
-      {
-        id: 2,
-        imageUrl: image2,
-      },
-      {
-        id: 3,
-        imageUrl: image5,
-      },
-      {
-        id: 4,
-        imageUrl: image6,
-      }
+      { id: 1, imageUrl: image1 },
+      { id: 2, imageUrl: image2 },
+      { id: 3, imageUrl: image5 },
+      { id: 4, imageUrl: image6 },
+      { id: 5, imageUrl: image1 },
+      { id: 6, imageUrl: image2 },
+      { id: 7, imageUrl: image5 },
+      { id: 8, imageUrl: image6 },
+      { id: 1, imageUrl: image1 },
+      { id: 2, imageUrl: image2 },
+      { id: 3, imageUrl: image5 },
+      { id: 4, imageUrl: image6 },
+      { id: 5, imageUrl: image1 },
+      { id: 6, imageUrl: image2 },
+      { id: 7, imageUrl: image5 },
+      { id: 8, imageUrl: image6 },
+      { id: 1, imageUrl: image1 },
+      { id: 2, imageUrl: image2 },
+      { id: 3, imageUrl: image5 },
+      { id: 4, imageUrl: image6 },
+      { id: 5, imageUrl: image1 },
+      { id: 6, imageUrl: image2 },
+      { id: 7, imageUrl: image5 },
+      { id: 8, imageUrl: image6 },
     ]
   },
   {
@@ -45,18 +52,11 @@ export const artistData = [
     birthDate: "1881/10/25",
     deathDate: "1973/04/08",
     nationality: "Spanish",
-    biography:
-      "Pablo Picasso was a Spanish painter, sculptor, printmaker, and one of the most influential artists of the 20th century. He co-founded the Cubist movement and developed a wide range of styles throughout his life, revolutionizing European painting and sculpture.",
+    biography: "Pablo Picasso was a Spanish painter and sculptor, co-founder of Cubism and a pioneer of modern art.",
     imageUrl: image9,
     paintings: [
-      {
-        id: 1,
-        imageUrl: image3,
-      },
-      {
-        id: 2,
-        imageUrl: image4,
-      }
+      { id: 1, imageUrl: image3 },
+      { id: 2, imageUrl: image4 },
     ]
   },
   {
@@ -65,9 +65,8 @@ export const artistData = [
     birthDate: "1907/07/06",
     deathDate: "1954/07/13",
     nationality: "Mexican",
-    biography:
-      "Frida Kahlo was a Mexican painter known for her deeply personal and often surreal works that explored themes of identity, postcolonialism, gender, class, and race. Her art was influenced by Mexican popular culture, and she is often associated with Surrealism, though she denied this label.",
-    imageUrl: [image10],
+    biography: "Frida Kahlo was a Mexican painter known for her personal, surreal, and symbolic artworks.",
+    imageUrl: image10,
   },
   {
     artist_id: 4,

@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from "react";
-import ArtistCard from "../../../components/artistCard/ArtistCard";
-import { artistData } from "../../../data/ArtistsData";
+import ArtistCard from "@/components/artistCard/ArtistCard";
+import { artistData } from "@data/ArtistsData";
 import { Row, Col, Container } from "react-bootstrap";
 
 function ArtistPage() {

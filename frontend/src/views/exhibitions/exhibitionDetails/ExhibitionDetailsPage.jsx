@@ -1,9 +1,9 @@
 import React from "react";
 import { useParams } from "react-router-dom";
 import { Container, Row, Alert } from "react-bootstrap";
-import exhibitions from "../../../data/Exhibitions";
-import ExhibitionDetails from "../../../components/exhibition/exhibitionDetails/ExhibitionDetails";
-import GalleryGrid from "../../../components/galleryGrid/GalleryGrid";
+import exhibitions from "@data/Exhibitions";
+import ExhibitionDetails from "@components/exhibition/exhibitionDetails/ExhibitionDetails";
+import GalleryGrid from "@components/galleryGrid/GalleryGrid";
 
 
 const ExhibitionDetailsPage = () => {
