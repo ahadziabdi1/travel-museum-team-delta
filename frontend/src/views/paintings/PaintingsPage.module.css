@@ -1,19 +1,25 @@
-.paintings-container {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr); 
-    gap: 20px; 
-    justify-items: center;
-    padding: 20px;
+.page_title {
+    margin: 0;
+    font-size: 2rem;
+    text-align: start;
+    font-family: 'Space Grotesk', sans-serif;
+    color: var(--primary-dark) !important;
+    display: flex;
+    align-items: center;
+    font-weight: bold;
+    gap: 0.5rem;
 }
 
-@media (max-width: 992px) {
-    .paintings-container {
-        grid-template-columns: repeat(2, 1fr); /* 2 columns for tablets */
-    }
+/* Icon beside title */
+.title-icon {
+    font-size: 1.8rem;
+    color:var(--primary-accent) !important;
 }
-
-@media (max-width: 600px) {
-    .paintings-container {
-        grid-template-columns: 1fr; /* 1 column for mobile */
+@media (max-width: 768px) {
+    .page_title {
+      margin-top: -10px !important;
+      margin-bottom: 10px !important;
+      justify-content: center;
     }
-}
+  }
+  
