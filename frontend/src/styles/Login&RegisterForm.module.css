@@ -131,9 +131,7 @@ form .password-toggle {
 .dont_have_account {
   color: #8a918a;
 }
-.signUpLink {
-  color: #9A948F;
-}
+
 
 .collaborate_text {
   color: var(--navbar-bg);

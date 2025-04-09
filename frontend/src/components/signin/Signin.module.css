@@ -1,0 +1,114 @@
+.loginContainer {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 1rem;
+}
+
+.loginBox {
+  width: 60%;
+  max-width: 900px;
+  background-color: white;
+  border-radius: 8px;
+}
+
+@media (max-width: 991px) {
+  .loginBox {
+    width: 80%;
+  }
+}
+
+@media (max-width: 576px) {
+  .loginBox {
+    width: 100%;
+    padding: 1rem !important;
+  }
+
+  .imagePlaceholder {
+    display: none;
+  }
+}
+
+.imagePlaceholder {
+  max-width: 100%;
+  border-radius: 8px;
+  object-fit: cover;
+}
+
+.welcomeText {
+  color: var(--primary-dark) !important;
+}
+
+.formLabel {
+  color: var(--accent-dark) !important;
+  font-weight: 500;
+}
+
+.passwordToggle {
+  border: none;
+}
+
+.forgPassword {
+  font-size: 0.9rem;
+  color: var(--primary-accent) !important;
+}
+
+.formCheckLabel {
+  color: #8E9E89;
+}
+
+.signUpLink {
+  color: var(--primary-accent) !important;
+}
+
+.remember_me {
+  color: var(--primary-dark) !important;
+  font-size: 0.9rem;
+}
+
+.password-toggle {
+  color: var(--secondary-accent) !important;
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+
+.form-control-custom {
+  padding: 10px;
+}
+
+.form-control-custom:focus {
+  border-color: var(--primary-accent) !important;
+  box-shadow: none;
+}
+
+.form-label {
+  color: var(--primary-dark) !important;
+  font-weight: 500;
+}
+
+.sign_in:hover {
+  background-color: var(--primary-accent) !important;
+  color: var(--primary-light) !important;
+  border: none;
+}
+
+.sign_in {
+  background-color: var(--primary-light) !important;
+  color: var(--primary-dark) !important;
+  border: 1px solid var(--primary-dark) !important;
+}
+
+.dont_have_account {
+  font-size: 0.9rem;
+  color: var(--primary-dark) !important;
+}
+
+@media (max-width: 1250px) {
+  .remember_me,
+  .dont_have_account,
+  .forgPassword,
+  .signUpLink {
+    font-size: 0.75rem;
+  }
+}
