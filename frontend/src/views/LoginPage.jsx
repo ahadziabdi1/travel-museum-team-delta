@@ -12,7 +12,7 @@ const LoginPage = () => {
         {/* Left Image Container */}
         <Col md={6} className="d-flex justify-content-center align-items-center">
           <img
-            src="/images/image7.jpg"
+            src="/src/assets/images/image7.jpg"
             alt="Login Illustration"
             className={`img-fluid rounded ${styles.imagePlaceholder}`}
           />
