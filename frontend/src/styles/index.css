@@ -18,6 +18,8 @@
 @import '../components/exhibition/Exhibition.module.css';
 @import '../components/common/paginationComponent/PaginationComponent.module.css';
 @import '../components/signin/Signin.module.css';
+@import '../components/painting_details/PaintingDetails.module.css';
+@import '../components/common/IconImage/IconImage.module.css';
 
 /* @import '../styles/AllPaintingsPage.module.css'; */
 /* 

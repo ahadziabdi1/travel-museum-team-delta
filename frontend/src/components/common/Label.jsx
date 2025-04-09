@@ -1,8 +1,8 @@
 import React from 'react';
 
-const Label = ({ children }) => {
+const Label = ({ children, className }) => {
   return (
-    <div className="fs-5">{children}</div>
+    <div className={`fs-5 ${className || ''}`}>{children}</div>
   );
 };
 

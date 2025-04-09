@@ -1,0 +1,32 @@
+.painting_details_title {
+  font-size: 2.4rem !important;
+  font-weight: bold;
+  color: var(--primary-accent) !important;
+  text-align: start;
+  margin-bottom: 30px;
+}
+
+.painting_details_artist {
+  font-size: 1.1rem;
+  color: var(--primary-accent) !important;
+  margin-bottom: 1rem;
+}
+
+.painting_details_year {
+  font-size: 1.1rem;
+  color: var(--primary-accent) !important;
+  text-decoration: none;
+}
+.painting_details_location {
+  font-size: 1.1rem;
+  color: var(--primary-accent) !important;
+  text-decoration: none;
+}
+.painting_details_description {
+  font-size: 1.1rem;
+  color: var(--primary-accent) !important;
+  text-decoration: none;
+}
+.bg_custom {
+  background-color: var(--primary-light) !important;
+}
