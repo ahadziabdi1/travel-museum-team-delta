@@ -36,11 +36,11 @@
 }
 
 .welcomeText {
-  color: var(--primary-accent) !important;
+  color: var(--primary-dark) !important;
 }
 
 .formLabel {
-  color: var(--primary-background) !important;
+  color: var(--accent-dark) !important;
   font-weight: 500;
 }
 
@@ -49,6 +49,7 @@
 }
 
 .forgPassword {
+  font-size: 0.9rem;
   color: var(--primary-accent) !important;
 }
 
@@ -61,7 +62,8 @@
 }
 
 .remember_me {
-  color: var(--secondary-accent) !important;
+  color: var(--primary-dark) !important;
+  font-size: 0.9rem;
 }
 
 .password-toggle {
@@ -75,29 +77,31 @@
   padding: 10px;
 }
 
-.form-control-custom::placeholder {
-  color: var(--primary-placeholder) !important;
-  opacity: 1;
-}
-
 .form-control-custom:focus {
   border-color: var(--primary-accent) !important;
   box-shadow: none;
 }
 
 .form-label {
-  color: var(--secondary-accent) !important;
+  color: var(--primary-dark) !important;
   font-weight: 500;
 }
 
-.sign_in {
+.sign_in:hover {
   background-color: var(--primary-accent) !important;
   color: var(--primary-light) !important;
   border: none;
 }
 
+.sign_in {
+  background-color: var(--primary-light) !important;
+  color: var(--primary-dark) !important;
+  border: 1px solid var(--primary-dark) !important;
+}
+
 .dont_have_account {
-  color: var(--secondary-accent) !important;
+  font-size: 0.9rem;
+  color: var(--primary-dark) !important;
 }
 
 @media (max-width: 1250px) {

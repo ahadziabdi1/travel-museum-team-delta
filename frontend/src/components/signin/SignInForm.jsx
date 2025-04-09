@@ -53,7 +53,7 @@ const SignInForm = () => {
         </div>
       </Form.Group>
 
-      <Form.Group className="d-flex justify-content-between align-items-center mb-3 w-100">
+      <Form.Group className="d-flex justify-content-between align-items-center mb-2 w-100">
         <Form.Check 
           type="checkbox" 
           label="Remember me" 
