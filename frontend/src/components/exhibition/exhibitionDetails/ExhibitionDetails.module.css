@@ -1,0 +1,5 @@
+.average-grade {
+    background-color: var(--primary-light) !important;
+    color: var(--primary-dark) !important;
+    font-weight: normal !important;
+}

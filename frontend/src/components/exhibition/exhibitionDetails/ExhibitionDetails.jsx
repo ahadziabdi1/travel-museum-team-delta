@@ -1,19 +1,90 @@
-import React from "react";
-import Carousel from "../../common/CarouselFade";
-import { Container, Card } from "react-bootstrap";
+import React, { useState } from "react";
+import CustomCarousel from "../../common/carouselFade/CarouselFade";
+import { Container, Card, Row, Col, Button, Badge } from "react-bootstrap";
+import RateExhibition from "../../rate/rateExhibition/RateExhibition";
+import { useRatings } from "../../../hooks/useRatings";
+import { FaStar } from "react-icons/fa";
+import user from "../../../data/User";
 
 const ExhibitionBlock = ({ exhibition }) => {
+  const [showRating, setShowRating] = useState(false);
+  const { ratings, average, addRating } = useRatings(exhibition.exhibition_id);
+  const [currentUser] = useState(user);
+
+  const toggleRating = () => {
+    setShowRating((prev) => !prev);
+  };
+
+  const isCustomer =
+    currentUser?.is_logged &&
+    currentUser?.role !== "admin" &&
+    currentUser?.role !== "curator" &&
+    !currentUser?.is_blocked;
+
+  const toggleButtonLabel = showRating
+    ? isCustomer
+      ? "Hide Rating Section"
+      : "Hide Previous Reviews"
+    : isCustomer
+      ? "Rate This Exhibition"
+      : "Show Previous Reviews";
+
   return (
-    <Container className="d-flex justify-content-center">
-      <Card.Body className="p-3 w-100 exhibitionBlock">
-        <Card.Header className="d-flex justify-content-between align-items-center p-0 fw-bold text-color bg-transparent border-0">
-          <Card.Title className="m-0">{exhibition.name}</Card.Title>
-          <Card.Subtitle className="m-0">{exhibition.date}</Card.Subtitle>
-        </Card.Header>
-        <Carousel images={exhibition.images.slice(0, 3)} />
-        <Card.Text className="mt-2 text-justify text-color">
-          {exhibition.description}
-        </Card.Text>
+    <Container className="border-0 pb-3">
+      <Card.Body className="p-3 w-100 exhibitionBlock rounded-3 shadow-lg">
+        <Row className="flex-column flex-md-row">
+          <Col xs={12} md={12} lg={12} xl={6} className="pe-lg-3 mb-3 mb-md-0">
+            <CustomCarousel className="rounded-3" images={exhibition.images} />
+          </Col>
+          <Col xs={12} md={12} lg={12} xl={6} className="ps-md-3">
+            <Card.Header className="dark-text border-0 p-0 mb-3 mt-3">
+              <Card.Title className="fs-4 fw-bold mb-3">{exhibition.name}</Card.Title>
+              <Card.Subtitle className="small text-muted">
+                Time of showing: {`${exhibition.start_date} - ${exhibition.end_date}`}
+              </Card.Subtitle>
+            </Card.Header>
+            <Card.Text className="small text-muted">
+              Location: {exhibition.city}
+            </Card.Text>
+            <Card.Text className="text-justify dark-text">
+              {exhibition.description}
+            </Card.Text>
+          </Col>
+        </Row>
+        <Row className="mt-3 mb-3 g-2 g-sm-1 align-items-center">
+          <Col xs="auto">
+            <Button
+              variant="custom"
+              size="sm"
+              onClick={toggleRating}
+              className="viewMoreBtn dark-text fs-6"
+            >
+              {toggleButtonLabel}
+            </Button>
+          </Col>
+
+          {average > 0 && (
+            <Col xs="auto">
+              <Badge className="d-flex align-items-center average-grade fs-6 text-nowrap">
+                <FaStar className="text-warning me-1" />
+                {average} ({ratings.length} reviews)
+              </Badge>
+            </Col>
+          )}
+        </Row>
+
+        {showRating && (
+          <Row className="mt-4">
+            <Col xs={12} md={12}>
+              <RateExhibition
+                exhibition={exhibition}
+                submittedRatings={ratings}
+                average={average}
+                addRating={addRating}
+              />
+            </Col>
+          </Row>
+        )}
       </Card.Body>
     </Container>
   );

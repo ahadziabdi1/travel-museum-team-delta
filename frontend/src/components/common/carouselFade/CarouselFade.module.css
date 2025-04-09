@@ -1,12 +1,9 @@
-.carousel-container {
-    max-width: 600px;
-}
-
-.carousel-image {
-    aspect-ratio: 3 / 2;
+.carousel-root {
+    width: 100%;
+  }
+  
+  .carousel-image {
     object-fit: cover;
-}
-
-.full-height {
-    height: 100vh; 
-}
+    object-position: center;
+  }
+  

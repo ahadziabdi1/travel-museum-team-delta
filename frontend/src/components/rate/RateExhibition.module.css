@@ -1,0 +1,28 @@
+.rateCard {
+  background-color: var(--second-background) !important;
+  max-width: 600px;
+}
+
+.no-resize {
+  resize: none;
+  min-height: 200px !important;
+}
+
+.count-text {
+  color: var(--primary-dark);
+}
+
+.rateBtn:hover {
+  background-color: var(--primary-accent) !important;
+  color: var(--primary-light) !important;
+}
+
+.commentForm {
+  background-color: var(--primary-light) !important;
+  border-color: var(--primary-light) !important;
+}
+
+.comment-card {
+  border-color: var(--primary-dark) !important;
+  color: var(--primary-dark);
+}

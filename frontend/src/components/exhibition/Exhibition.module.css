@@ -2,6 +2,6 @@
   background-color: var(--primary-light) !important;
 }
 
-.text-color {
-  color: var(--primary-dark) !important;
+.carousel-size {
+  max-width: 1200px !important;
 }

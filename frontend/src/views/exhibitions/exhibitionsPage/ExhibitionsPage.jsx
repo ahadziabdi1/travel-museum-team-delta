@@ -51,16 +51,16 @@ const ExhibitionsPage = () => {
   const currentExhibitions = filteredExhibitions.slice(indexOfFirstExhibition, indexOfLastExhibition);
 
   return (
-    <Container className="d-flex flex-column align-items-center justify-content-center">
-      <Row className="align-items-center mt-4 mb-4 w-100 justify-content-between">
-        <Col xs={12} md="auto" className="px-3">
-          <ButtonGroup className="gap-1">
+    <Container className="d-flex flex-column align-items-center justify-content-center px-3 px-sm-4 px-md-5">
+      <Row className="align-items-center mt-3 mt-sm-4 mb-3 mb-sm-4 w-100 justify-content-between">
+        <Col xs={12} md="auto" className="px-0 px-sm-2 px-md-3 mb-3 mb-md-0">
+          <ButtonGroup className="d-flex flex-wrap gap-1">
             {filters.map((filter) => (
               <Button
                 key={filter}
                 onClick={() => handleFilterClick(filter)}
                 variant="custom"
-                className={`fw-medium border-0 transition filterItem cursor-pointer text-center px-3 py-2 ${selectedFilter === filter ? "filterActive rounded-0 pb-1" : ""
+                className={`fw-medium border-0 transition dark-text cursor-pointer text-center px-2 px-sm-3 py-1 py-sm-2 ${selectedFilter === filter ? "filterActive dark-text rounded-0 pb-1" : ""
                   }`}
               >
                 {filter}
@@ -68,7 +68,8 @@ const ExhibitionsPage = () => {
             ))}
           </ButtonGroup>
         </Col>
-        <Col xs={12} md={6} lg={4} className="p-3 mb-3 mb-md-0">
+
+        <Col xs={12} md={4} lg={4} className="px-0 px-sm-2 px-md-3">
           <SearchBar
             className="w-100"
             onSearch={(query) => {
@@ -80,20 +81,33 @@ const ExhibitionsPage = () => {
         </Col>
       </Row>
 
-      {currentExhibitions.length > 0 ? (
-        currentExhibitions.map((exhibition) => (
-          <ExhibitionBlock
-            key={exhibition.exhibition_id}
-            id={exhibition.exhibition_id}
-            images={exhibition.images}
-            name={exhibition.name}
-            date={`${exhibition.start_date} - ${exhibition.end_date}`}
-            description={exhibition.description}
+      <div className="w-100 px-0 px-sm-2 px-md-3">
+        {currentExhibitions.length > 0 ? (
+          currentExhibitions.map((exhibition) => (
+            <ExhibitionBlock
+              key={exhibition.exhibition_id}
+              id={exhibition.exhibition_id}
+              images={exhibition.images}
+              name={exhibition.name}
+              date={`${exhibition.start_date} - ${exhibition.end_date}`}
+              description={exhibition.description}
+              className="mb-3 mb-sm-4"
+            />
+          ))
+        ) : (
+          <div className="dark-text text-center my-5 text-muted fs-5">
+            No exhibitions found.
+          </div>
+        )}
+      </div>
+
+      {totalPages > 1 && (
+        <div className="w-100 d-flex justify-content-center mt-3 mt-sm-4">
+          <PaginationComponent
+            totalPages={totalPages}
+            currentPage={currentPage}
+            setCurrentPage={setCurrentPage}
           />
-        ))
-      ) : (
-        <div className="no-matching text-center my-5 text-muted fs-5">
-          No exhibitions found.
         </div>
       )}
 

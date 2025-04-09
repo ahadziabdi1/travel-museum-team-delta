@@ -5,6 +5,7 @@ import ProtectedRoute from "@/router/ProtectedRoute";
 import LandingPage from "./views/landingPage/LandingPage";
 import SigninPage from "./views/signinPage/SigninPage";
 import ExhibitionsPage from "./views/exhibitions/exhibitionsPage/ExhibitionsPage";
+import ExhibitionDetailPage from "./views/exhibitions/exhibitionDetails/ExhibitionDetailsPage";
 import PaintingsPage from "./views/paintings/PaintingPage";
 // import ExhibitionDetailPage from "./views/ExhibitionDetailsPage";
 // import MuseumPage from "./views/MuseumPage";
@@ -37,6 +38,7 @@ const App = () => {
         {/* <Route path="/admin" element={<AdminPage />} /> */}
         {/* <Route path="/curator" element={<CuratorPage />} /> */}
         <Route path="/exhibitions" element={<ExhibitionsPage />} />
+        <Route path="/exhibitions/:id" element={<ExhibitionDetailPage />} />
         <Route path="/paintings" element={<PaintingsPage />} />
         {/* <Route path="/exhibitions/:id" element={<ExhibitionDetailPage />} /> */}
         {/* <Route path="/all-paintings" element={<AllPaintingsPage />} /> */}

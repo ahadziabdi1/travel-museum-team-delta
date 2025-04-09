@@ -3,6 +3,11 @@
 @import '../components/common/carouselFade//CarouselFade.module.css';
 @import '../components/common/searchBar/SearchBar.module.css';
 @import '../views/exhibitions/exhibitionsPage/ExhibitionsPage.module.css';
+@import '../components/exhibition/Exhibition.module.css';
+@import '../components/galleryGrid/GalleryGrid.module.css';
+@import '../components/rate/RateExhibition.module.css';
+@import '../components/common/paginationComponent/PaginationComponent.module.css';
+@import '../components/exhibition/exhibitionDetails/ExhibitionDetails.module.css';
 @import '../views/paintings/PaintingsPage.module.css';
 @import '../components/paintings/PaintingsCard/PaintingsCard.module.css';
 @import '../components/paintings/FilterHeader/FilterHeader.module.css';
@@ -14,6 +19,30 @@
 @import '../components/common/paginationComponent/PaginationComponent.module.css';
 @import '../components/signin/Signin.module.css';
 
+/* @import '../styles/AllPaintingsPage.module.css'; */
+/* 
+@import '../styles/ContactForm.module.css';
+@import '../styles/Login.module.css';
+@import '../styles/MuseumCard.module.css'; */
+/* @import '../styles/PaintingDetailsPage.module.css'; */
+/* @import '../styles/Table.module.css';
+@import '../styles/Footer.module.css';
+@import '../styles/StatsSection.css';
+@import '../styles/ArtistsCard.module.css';
+@import '../styles/StatsSection.css';
+@import '../styles/Sidebar.module.css';
+@import '../styles/MuseumContact.module.css';
+@import '../styles/LandingPageIcons.module.css';
+@import '../styles/UserProfile.module.css';
+@import '../styles/ProfileReview.module.css';
+@import '../styles/Login&RegisterForm.module.css';
+@import '../styles/TextImage.module.css';
+@import '../styles/AboutMuseum.module.css';
+@import '../styles/PaintingsPage.module.css';
+
+
+/* @import '@/components/paintings/paintingsCard.module.css'; */
+/* @import '@/views/paintings/paintingsPage.module.css'; */
 
 :root {
   --primary-background: #E4C59E;
@@ -24,21 +53,23 @@
   --primary-light: #FFFFFF;
   --accent-dark: #322C2B;
   --second-background: #AF8260;
-  }
-  body {
+}
+
+body {
   background-color: var(--primary-background) !important;
   color: var(--primary-text);
   font-family: 'Inter', sans-serif !important;
-  }
-  .light-text {
+}
+
+.light-text {
   color: var(--primary-light) !important;
-  }
-  .dark-text {
+}
+
+.dark-text {
   columns: var(--primary-dark);
-  }
-  .viewMoreBtn:hover {
+}
+
+.viewMoreBtn:hover {
   background-color: var(--primary-accent) !important;
   color: var(--primary-light) !important;
-  }
-
-
+}
