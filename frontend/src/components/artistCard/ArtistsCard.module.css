@@ -1,48 +1,18 @@
-.artist-card img {
-  object-fit: cover;
-  height: auto;
-  width: 100%;
-}
-
 .artist-card {
-  break-inside: avoid;
+  background-color: transparent;
 }
 
-
-/* .custom-card-body {
-  width: 18rem !important;
-  background-color: var(--text) !important;
-}
-
-.text-color {
-  color: var(--button-color) !important;
-}
-
-.bio-scroll {
-  overflow-y: auto;
-  max-height: 150px;
-}
-
-.bio-scroll::-webkit-scrollbar {
-  width: 6px;
-}
-
-.bio-scroll::-webkit-scrollbar-thumb {
-  background-color: rgba(0, 0, 0, 0.2);
-  border-radius: 3px;
-}
-
-.btn-color {
+.img-hover-wrapper {
+  overflow: hidden;
+  border-radius: 0.5rem;
   border: none !important;
-  background-color: transparent !important;
-  color: var(--text) !important;
 }
 
-.chevron-button {
-  width: 40px;
-  height: 40px;
+.zoom-on-hover {
+  border: none !important;
+  transition: transform 0.3s ease;
 }
 
-.chevron-button:hover {
-  background-color: var(--button-color) !important;
-} */
+.zoom-on-hover:hover {
+  transform: scale(1.05);
+}
