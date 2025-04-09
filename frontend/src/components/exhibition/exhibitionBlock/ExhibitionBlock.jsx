@@ -1,8 +1,8 @@
 import React from "react";
-import Carousel from "../../common/carouselFade/CarouselFade";
+import Carousel from "@components/common/carouselFade/CarouselFade";
 import { useNavigate } from "react-router-dom";
 import { Card, Button } from "react-bootstrap";
-import PlainCard from "../../common/plainCard/PlainCard";
+import PlainCard from "@components/common/plainCard/PlainCard";
 
 const ExhibitionBlock = ({ images, name, date, description, id }) => {
   const navigate = useNavigate();

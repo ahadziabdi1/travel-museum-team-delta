@@ -3,9 +3,10 @@ import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
 import 'bootstrap-icons/font/bootstrap-icons.css';
 import ProtectedRoute from "@/router/ProtectedRoute";
 import LandingPage from "./views/landingPage/LandingPage";
-import SigninPage from "./views/signinPage/SigninPage";
 import ExhibitionsPage from "./views/exhibitions/exhibitionsPage/ExhibitionsPage";
 import ExhibitionDetailPage from "./views/exhibitions/exhibitionDetails/ExhibitionDetailsPage";
+import ArtistPage from "./views/artists/artistsPage/ArtistsPage";
+import SigninPage from "./views/signinPage/SigninPage";
 import PaintingsPage from "./views/paintings/PaintingPage";
 // import ExhibitionDetailPage from "./views/ExhibitionDetailsPage";
 // import MuseumPage from "./views/MuseumPage";
@@ -13,14 +14,13 @@ import PaintingsPage from "./views/paintings/PaintingPage";
 // import LoginPage from "./views/LoginPage";
 // import ContactPage from "./views/ContactPage";
 // import AllPaintingsPage from "./views/AllPaintingsPage";
-// import ArtistPage from "./views/ArtistsPage";
 // import AdminPage from "./views/AdminPage";
 // import CuratorPage from "./views/CuratorPage";
 // import RegisterPage from "./views/RegisterPage";;
 // import MuseumContactForm from "./components/landingSections/MuseumContactForm";
 // import PaintingPage from "./views/paintings/PaintingPage";
-// import PaintingPage from "./views/PaintingPage";
-// import { DashboardPage } from './views';
+import { DashboardPage } from './views';
+import ArtistDetails from "./views/artists/artistDetailsPage/ArtistDetailsPage";
 
 // import ProfilePage from "./views/ProfilePage";
 
@@ -33,16 +33,17 @@ const App = () => {
         <Route path="/" element={<LandingPage />} />
         {/* <Route element={<ProtectedRoute allowedRoles={["admin", "curator"]} />}>
           <Route path="/dashboard" element={<DashboardPage />} />
-        </Route> */}
+        </Route>
         {/* <Route path="/museums" element={<MuseumPage />} /> */}
         {/* <Route path="/admin" element={<AdminPage />} /> */}
         {/* <Route path="/curator" element={<CuratorPage />} /> */}
+        <Route path="/artist/:artist_id" element={<ArtistDetails />} />
         <Route path="/exhibitions" element={<ExhibitionsPage />} />
         <Route path="/exhibitions/:id" element={<ExhibitionDetailPage />} />
-        <Route path="/paintings" element={<PaintingsPage />} />
-        {/* <Route path="/exhibitions/:id" element={<ExhibitionDetailPage />} /> */}
         {/* <Route path="/all-paintings" element={<AllPaintingsPage />} /> */}
-        {/* <Route path="/artists" element={<ArtistPage />} /> */}
+        <Route path="/artists" element={<ArtistPage />} />
+        {/* <Route path="/signin" element={<LoginPage />} /> */}
+        <Route path="/paintings" element={<PaintingsPage />} />
         <Route path="/signin" element={<SigninPage />} />
         {/* <Route path="/signup" element={<RegisterPage />} /> */}
         {/* <Route path="/museum_contact" element={<MuseumContactForm />} /> */}
