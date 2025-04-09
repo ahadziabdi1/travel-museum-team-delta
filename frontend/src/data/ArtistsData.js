@@ -1,3 +1,9 @@
+import image1 from "@/assets/images/image1.jpg";
+import image2 from "@/assets/images/image2.jpg";
+import image3 from "@/assets/images/image3.jpg";
+import image4 from "@/assets/images/image4.jpg";
+import image5 from "@/assets/images/image5.jpg";
+import image6 from "@/assets/images/image6.jpg";
 import image8 from "@/assets/images/image8.jpg";
 import image9 from "@/assets/images/image9.jpg";
 import image10 from "@/assets/images/image10.jpg";
@@ -13,7 +19,25 @@ export const artistData = [
     nationality: "Dutch",
     biography:
       "Vincent van Gogh was a Dutch Post-Impressionist painter, widely recognized as one of the most influential figures in the history of Western art. His work, characterized by bold color and dramatic, expressive brushwork, has had a significant impact on the development of modern art.",
-    imageUrl: [image8],
+    imageUrl: image8,
+    paintings: [
+      {
+        id: 1,
+        imageUrl: image1,
+      },
+      {
+        id: 2,
+        imageUrl: image2,
+      },
+      {
+        id: 3,
+        imageUrl: image5,
+      },
+      {
+        id: 4,
+        imageUrl: image6,
+      }
+    ]
   },
   {
     artist_id: 2,
@@ -23,7 +47,17 @@ export const artistData = [
     nationality: "Spanish",
     biography:
       "Pablo Picasso was a Spanish painter, sculptor, printmaker, and one of the most influential artists of the 20th century. He co-founded the Cubist movement and developed a wide range of styles throughout his life, revolutionizing European painting and sculpture.",
-    imageUrl: [image9],
+    imageUrl: image9,
+    paintings: [
+      {
+        id: 1,
+        imageUrl: image3,
+      },
+      {
+        id: 2,
+        imageUrl: image4,
+      }
+    ]
   },
   {
     artist_id: 3,

@@ -1,18 +1,18 @@
-.artist-card {
-  background-color: transparent;
+.artist-image-wrapper img:hover {
+  transform: scale(1.05);
 }
 
-.img-hover-wrapper {
+.artist-image-wrapper {
+  aspect-ratio: 2 / 3;
   overflow: hidden;
-  border-radius: 0.5rem;
-  border: none !important;
+  min-height: 250px;
+  max-height: 450px;
 }
 
-.zoom-on-hover {
-  border: none !important;
+.artist-image-wrapper img {
   transition: transform 0.3s ease;
 }
 
-.zoom-on-hover:hover {
+.artist-image-wrapper img:hover {
   transform: scale(1.05);
 }

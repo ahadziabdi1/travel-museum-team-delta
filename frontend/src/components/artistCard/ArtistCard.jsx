@@ -4,14 +4,17 @@ import { Link } from "react-router-dom";
 
 function ArtistCard({ artist }) {
   return (
-    <Link to={`/artist/${artist.artist_id}`} className="text-decoration-none text-dark">
+    <Link
+      to={`/artist/${artist.artist_id}`}
+      className="text-decoration-none text-dark"
+    >
       <Card className="artist-card border-0 mb-4 bg-transparent rounded overflow-hidden">
-        <div className="img-hover-wrapper">
+        <div className="artist-image-wrapper position-relative w-100">
           <Card.Img
             variant="top"
             src={artist.imageUrl}
             alt={`${artist.name}`}
-            className="img-fluid w-100 zoom-on-hover"
+            className="zoom-on-hover position-absolute top-0 start-0 w-100 h-100 object-fit-cover"
           />
         </div>
         <Card.Body className="px-1 pt-2">
