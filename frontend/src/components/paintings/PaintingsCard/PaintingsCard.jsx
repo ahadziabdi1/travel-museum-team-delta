@@ -1,9 +1,6 @@
-import React, { useState } from "react";
-import { Card, Button, Modal } from "react-bootstrap";
+import { Card, Button } from "react-bootstrap";
 
-const PaintingsCard = ({ imageSrc, title, artist, description, location }) => {
-    
-
+const PaintingsCard = ({ imageSrc, title }) => {
     return (
         <>
             <Card className="painting_card border-0 shadow-sm">

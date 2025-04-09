@@ -1,6 +1,6 @@
 import React, { useState } from "react";
 import ExhibitionBlock from "@components/exhibition/exhibitionBlock/ExhibitionBlock";
-import exhibitionsData from "../../../data/Exhibitions";
+import exhibitionsData from "@data/Exhibitions";
 import { Button, ButtonGroup, Row, Col, Container } from "react-bootstrap";
 import SearchBar from "@components/common/searchBar/SearchBar";
 import PaginationComponent from "@components/common/paginationComponent/PaginationComponent";

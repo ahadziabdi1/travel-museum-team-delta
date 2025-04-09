@@ -1,74 +1,96 @@
-import React from "react";
-import { Container } from "react-bootstrap";
-import PaintingsCard from "@/components/paintings/PaintingsCard";
+import React, { useState } from "react";
+import { Container, Row, Col, Dropdown, ButtonGroup } from "react-bootstrap";
+import PaintingsCard from "@/components/paintings/PaintingsCard/PaintingsCard";
 import CustomHr from "@/components/common/HR";
+import paintingsData from "@/data/paintingsData";
+import FilterHeader from "@/components/paintings/FilterHeader/FilterHeader";
 import PageTitle from "@/components/common/PageTitle";
-import image1 from "@/assets/images/image13.jpg";
-import image2 from "@/assets/images/image14.jpg";
-import image3 from "@/assets/images/image15.jpg";
+import SearchBarPaintings from "@/components/common/searchBarPaintings/SearchBarPaintings";
+import { BsPalette } from "react-icons/bs";
 
 const PaintingsPage = () => {
-    // Array of paintings
-    const paintings = [
-        {
-            imageSrc: image1,
-            title: "The Isle of the Dead (1880)",
-            artist: "Arnold Böcklin",
-            description: "The Isle of the Dead is a hauntingly atmospheric painting that depicts a small rowboat carrying a coffin toward a dark, isolated island...",
-            location: "Louvre Museum (Paris, France)"
-        },
-        {
-            imageSrc: image2,
-            title: "Christina’s World (1948)",
-            artist: "Andrew Wyeth",
-            description: "Christina’s World is an emotionally charged painting that depicts a woman lying in a vast field, gazing toward a distant farmhouse...",
-            location: "British Museum (London, United Kingdom)"
-        },
-        {
-            imageSrc: image3,
-            title: "The Ninth Wave (1850)",
-            artist: "Ivan Aivazovsky",
-            description: "The Ninth Wave is a breathtaking seascape painting that captures the terrifying power and beauty of the ocean...",
-            location: "Prado Museum (Madrid, Spain)"
-        },
-        {
-            imageSrc: image3,
-            title: "The Ninth Wave (1850)",
-            artist: "Ivan Aivazovsky",
-            description: "The Ninth Wave is a breathtaking seascape painting that captures the terrifying power and beauty of the ocean...",
-            location: "Prado Museum (Madrid, Spain)"
-        },{
-            imageSrc: image1,
-            title: "The Isle of the Dead (1880)",
-            artist: "Arnold Böcklin",
-            description: "The Isle of the Dead is a hauntingly atmospheric painting that depicts a small rowboat carrying a coffin toward a dark, isolated island...",
-            location: "Louvre Museum (Paris, France)"
-        },
+    const [searchQuery, setSearchQuery] = useState("");
+    const [activeStyle, setActiveStyle] = useState("All");
 
-        {
-            imageSrc: image3,
-            title: "The Ninth Wave (1850)",
-            artist: "Ivan Aivazovsky",
-            description: "The Ninth Wave is a breathtaking seascape painting that captures the terrifying power and beauty of the ocean...",
-            location: "Prado Museum (Madrid, Spain)"
-        }
-    ];
+    const filteredPaintings = paintingsData.filter((painting) => {
+        const matchesTitle = painting.title.toLowerCase().includes(searchQuery.toLowerCase());
+        const matchesStyle = activeStyle === "All" || painting.style === activeStyle;
+        return matchesTitle && matchesStyle;
+    });
 
-    // Apply "multiple" class if there are 9 or more paintings
-    const containerClass = paintings.length >= 9 ? "paintings-container multiple" : "paintings-container";
+    const containerClass =
+        filteredPaintings.length >= 9 ? "paintings-container multiple" : "paintings-container";
 
     return (
         <>
             <Container className="mt-5">
-                <PageTitle>Paintings</PageTitle>
-                <CustomHr /> 
+                <Row className="align-items-center mb-4">
+                    <Col xs={12} md={6}>
+                        <PageTitle>
+                            <BsPalette className="title-icon me-2" />
+                            Paintings
+                        </PageTitle>
+                    </Col>
+                    <Col xs={12} md={6}>
+                        <Row className="justify-content-end">
+                            <Col xs={12} className="d-flex justify-content-end">
+                                <div className="d-flex w-100 gap-3">
+                                    <div className="flex-fill">
+                                        <SearchBarPaintings
+                                            searchQuery={searchQuery}
+                                            setSearchQuery={setSearchQuery}
+                                            className="w-100 h-100"
+                                        />
+                                    </div>
+                                    <div className="flex-fill">
+                                        <FilterHeader>
+                                            <Dropdown as={ButtonGroup} className="filter-dropdowns w-100">
+                                                <Dropdown.Toggle
+                                                    id="dropdown-style"
+                                                    className="dropdown-toggle"
+                                                >
+                                                    {activeStyle}
+                                                </Dropdown.Toggle>
+                                                <Dropdown.Menu className="dropdown-menu">
+                                                    {["All", "Abstract", "Realism", "Portrait"].map((style) => (
+                                                        <Dropdown.Item
+                                                            key={style}
+                                                            active={activeStyle === style}
+                                                            onClick={() => setActiveStyle(style)}
+                                                            className="dropdown-item"
+                                                        >
+                                                            {style}
+                                                        </Dropdown.Item>
+                                                    ))}
+                                                </Dropdown.Menu>
+                                            </Dropdown>
+                                        </FilterHeader>
+                                    </div>
+                                </div>
+                            </Col>
+                        </Row>
+                    </Col>
+                </Row>
+
+                <CustomHr />
             </Container>
+
             <Container className={`mt-5 ${containerClass}`}>
-                {/* <PageTitle>Paintings</PageTitle> */}
-                {/* <CustomHr /> */}
-                {paintings.map((painting, index) => (
-                    <PaintingsCard key={index} {...painting} />
-                ))}
+                {filteredPaintings.length > 0 ? (
+                    <Row className="g-4">
+                        {filteredPaintings.map((painting, index) => (
+                            <Col key={index} xs={12} sm={6} md={6} lg={4}>
+                                <div className="p-3">
+                                    <PaintingsCard {...painting} />
+                                </div>
+                            </Col>
+                        ))}
+                    </Row>
+                ) : (
+                    <Row>
+                        <Col className="text-center mt-4">No paintings found.</Col>
+                    </Row>
+                )}
                 <CustomHr />
             </Container>
         </>

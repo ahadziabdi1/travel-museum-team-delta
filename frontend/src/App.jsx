@@ -6,7 +6,9 @@ import LandingPage from "./views/landingPage/LandingPage";
 import ExhibitionsPage from "./views/exhibitions/exhibitionsPage/ExhibitionsPage";
 import ExhibitionDetailPage from "./views/exhibitions/exhibitionDetails/ExhibitionDetailsPage";
 import ArtistPage from "./views/artists/artistsPage/ArtistsPage";
-
+import SigninPage from "./views/signinPage/SigninPage";
+import PaintingsPage from "./views/paintings/PaintingPage";
+// import ExhibitionDetailPage from "./views/ExhibitionDetailsPage";
 // import MuseumPage from "./views/MuseumPage";
 // import PaintingDetailsPage from "./views/PaintingDetailsPage";
 // import LoginPage from "./views/LoginPage";
@@ -29,18 +31,20 @@ const App = () => {
     <Router>
       <Routes>
         <Route path="/" element={<LandingPage />} />
-        <Route element={<ProtectedRoute allowedRoles={["admin", "curator"]} />}>
+        {/* <Route element={<ProtectedRoute allowedRoles={["admin", "curator"]} />}>
           <Route path="/dashboard" element={<DashboardPage />} />
         </Route>
-        <Route path="/artist/:artist_id" element={<ArtistDetails />} />
         {/* <Route path="/museums" element={<MuseumPage />} /> */}
         {/* <Route path="/admin" element={<AdminPage />} /> */}
         {/* <Route path="/curator" element={<CuratorPage />} /> */}
+        <Route path="/artist/:artist_id" element={<ArtistDetails />} />
         <Route path="/exhibitions" element={<ExhibitionsPage />} />
         <Route path="/exhibitions/:id" element={<ExhibitionDetailPage />} />
         {/* <Route path="/all-paintings" element={<AllPaintingsPage />} /> */}
         <Route path="/artists" element={<ArtistPage />} />
         {/* <Route path="/signin" element={<LoginPage />} /> */}
+        <Route path="/paintings" element={<PaintingsPage />} />
+        <Route path="/signin" element={<SigninPage />} />
         {/* <Route path="/signup" element={<RegisterPage />} /> */}
         {/* <Route path="/museum_contact" element={<MuseumContactForm />} /> */}
         {/* <Route path="/paintings" element={<PaintingPage />} /> */}
@@ -51,4 +55,3 @@ const App = () => {
 };
 
 export default App;
-
