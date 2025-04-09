@@ -1,10 +1,10 @@
 import React, { useState } from "react";
-import CustomCarousel from "../../common/carouselFade/CarouselFade";
+import CustomCarousel from "@components/common/carouselFade/CarouselFade";
 import { Container, Card, Row, Col, Button, Badge } from "react-bootstrap";
-import RateExhibition from "../../rate/rateExhibition/RateExhibition";
-import { useRatings } from "../../../hooks/useRatings";
+import RateExhibition from "@components/rate/rateExhibition/RateExhibition";
+import { useRatings } from "@/hooks/useRatings";
 import { FaStar } from "react-icons/fa";
-import user from "../../../data/User";
+import user from "@data/User";
 
 const ExhibitionBlock = ({ exhibition }) => {
   const [showRating, setShowRating] = useState(false);
