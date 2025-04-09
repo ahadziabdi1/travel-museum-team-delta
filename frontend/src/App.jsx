@@ -52,6 +52,7 @@ const App = () => {
         {/* <Route path="/museum_contact" element={<MuseumContactForm />} /> */}
         {/* <Route path="/paintings" element={<PaintingPage />} /> */}
         {/* <Route path="/profile" element={<ProfilePage />} /> */}
+        <Route path="/paintings/:id" element={<PaintingsDetailsPage />} />
       </Routes>
     </Router>
   );

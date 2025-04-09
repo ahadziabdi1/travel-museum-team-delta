@@ -26,10 +26,40 @@
 }
 
 /* Responsive adjustments using @media queries */
-@media (max-width: 990px) {
+@media (min-width: 760px) and (max-width: 991px) {
   .painting_details_title {
     font-size: 1.8rem;
     margin-bottom: 15px;
+  }
+  .picture {
+    display: flex;
+    margin-top: 12rem;
+    flex-direction: column;
+    align-items: center;
+  }
+  .painting_details_card {
+    /* max-height: 800px; */
+    margin: 0 auto;
+    overflow: hidden;
+  }
+
+
+  .painting_details_artist,
+  .painting_details_year,
+  .painting_details_location,
+  .painting_details_description {
+    font-size: 0.9rem;
+  }
+}
+@media (max-width: 760px) {
+  .painting_details_title {
+    font-size: 1.8rem;
+    margin-bottom: 15px;
+  }
+  .picture {
+    display: flex;
+    /* max-resolution: ; */
+    margin-top: 1rem;
   }
 
   .painting_details_artist,
@@ -41,12 +71,67 @@
 
   .painting_details_image {
     display: block; /* Required to use margin auto */
-    margin: 0 auto 1rem 0; /* Top: 0, Right: auto, Bottom: 1rem, Left: 0 */
+    margin: 0 auto 0 0; /* Top: 0, Right: auto, Bottom: 1rem, Left: 0 */
     height: auto;
     width: 100%;
     object-fit: cover;
   }
-  
+  .painting_details_card .row {
+    flex-direction: column-reverse;
+  }
+}
+@media (min-width: 991px) and (max-width: 1200px) {
+  .painting_details_title {
+    font-size: 1.8rem;
+    margin-bottom: 15px;
+  }
+  .picture {
+    display: flex;
+    margin-top: 4rem;
+    flex-direction: column;
+    align-items: center;
+  }
+  .painting_details_artist,
+  .painting_details_year,
+  .painting_details_location,
+  .painting_details_description {
+    /* margin-left: 9rem; */
+    font-size: 0.9rem;
+  }
+  .painting_details_image {
+    display: block;
+    margin: 0 auto 0 0;
+    height: auto;
+    width: 100%;
+    object-fit: cover;
+  }
+
+
+}
+@media (min-width: 1200) and (max-width: 1400px) {
+  .painting_details_title {
+    font-size: 1.8rem;
+    margin-bottom: 15px;
+  }
+  .picture {
+    display: flex;
+    margin-bottom: 9rem !important;
+  }
+
+  .painting_details_artist,
+  .painting_details_year,
+  .painting_details_location,
+  .painting_details_description {
+    font-size: 0.9rem;
+  }
+
+  .painting_details_image {
+    display: block;
+    margin: 0 auto 0 0;
+    height: auto;
+    width: 100%;
+    object-fit: cover;
+  }
 
   .painting_details_card .row {
     flex-direction: column-reverse;

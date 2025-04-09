@@ -6,11 +6,11 @@ import IconImageClick from "@/components/common/IconImage/IconImageClick";
 const PaintingDetails = ({ imageSrc, title, artist, year, location, description }) => {
   return (
     <Container className="my-5">
-      <Card className="border p-4 bg-transparent shadow-sm position-relative bg_custom">
+      <Card className="border p-4 bg-transparent shadow-sm position-relative bg_custom painting_details_card">
         <IconImageClick iconClass="bookmark" />
         <Row>
-          <Col xs={12} md={4} className="mb-4 mb-md-0">
-            <Image src={imageSrc} fluid className="border" />
+          <Col xs={12} md={4} className="mb-4 mb-md-0 center_picture">
+            <Image src={imageSrc} fluid className="border picture" />
           </Col>
           <Col xs={12} md={8}>
             <Label className="painting_details_title">{title}</Label>

@@ -21,11 +21,3 @@
     -1px 1px var(--primary-light);
 }
 
-/* Mobile adjustment for icon position */
-@media (max-width: 770px) {
-  .iconBookmark {
-    top: auto;
-    bottom: 16px;  /* Position it at the bottom */
-    right: 16px;   /* Keep it aligned to the right */
-  }
-}
