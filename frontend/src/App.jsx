@@ -42,7 +42,11 @@ const App = () => {
         {/* <Route path="/all-paintings" element={<AllPaintingsPage />} /> */}
         {/* <Route path="/artists" element={<ArtistPage />} /> */}
         <Route path="/signin" element={<SigninPage />} />
+<<<<<<< HEAD
         <Route path="/signup" element={<SignupPage />} />
+=======
+        {/* <Route path="/signup" element={<RegisterPage />} /> */}
+>>>>>>> 640a64b59d3a45b15625e4473e3a9ce9f88b34f2
         {/* <Route path="/museum_contact" element={<MuseumContactForm />} /> */}
         {/* <Route path="/paintings" element={<PaintingPage />} /> */}
         {/* <Route path="/profile" element={<ProfilePage />} /> */}
