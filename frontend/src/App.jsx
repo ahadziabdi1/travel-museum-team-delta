@@ -15,7 +15,7 @@ import PaintingsPage from "./views/paintings/PaintingPage";
 // import ArtistPage from "./views/ArtistsPage";
 // import AdminPage from "./views/AdminPage";
 // import CuratorPage from "./views/CuratorPage";
-// import RegisterPage from "./views/RegisterPage";;
+import SignupPage from "./views/signupPage/SignupPage";;
 // import MuseumContactForm from "./components/landingSections/MuseumContactForm";
 // import PaintingPage from "./views/paintings/PaintingPage";
 // import PaintingPage from "./views/PaintingPage";
@@ -42,7 +42,7 @@ const App = () => {
         {/* <Route path="/all-paintings" element={<AllPaintingsPage />} /> */}
         {/* <Route path="/artists" element={<ArtistPage />} /> */}
         <Route path="/signin" element={<SigninPage />} />
-        {/* <Route path="/signup" element={<RegisterPage />} /> */}
+        <Route path="/signup" element={<SignupPage />} />
         {/* <Route path="/museum_contact" element={<MuseumContactForm />} /> */}
         {/* <Route path="/paintings" element={<PaintingPage />} /> */}
         {/* <Route path="/profile" element={<ProfilePage />} /> */}

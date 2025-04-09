@@ -13,6 +13,7 @@
 @import '../components/exhibition/Exhibition.module.css';
 @import '../components/common/paginationComponent/PaginationComponent.module.css';
 @import '../components/signin/Signin.module.css';
+@import '../components/signup/SignupForm.module.css';
 
 
 :root {

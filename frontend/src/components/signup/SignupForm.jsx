@@ -1,16 +1,19 @@
 import React, { useState } from 'react';
 import { Form, Button } from 'react-bootstrap';
 import { Eye, EyeSlash } from 'react-bootstrap-icons';
-import { validatePassword } from '../data/ValidatePassword.js';
-import { validateEmail } from '../data/ValidateEmail.js';
+import { validatePassword } from '@/data/ValidatePassword.js';
+import { validateEmail } from '@/data/ValidateEmail.js';
 
-const RegisterForm = () => {
+const SignUpForm = () => {
   const [email, setEmail] = useState('');
   const [emailError, setEmailError] = useState('');
   const [passwordVisible, setPasswordVisible] = useState(false);
   const [password, setPassword] = useState('');
   const [passwordError, setPasswordError] = useState('');
   const [name, setName] = useState('');
+  const [confirmPassword, setConfirmPassword] = useState('');
+  const [confirmPasswordError, setConfirmPasswordError] = useState('');
+
 
   const handleSubmit = (e) => {
     e.preventDefault();
@@ -21,11 +24,15 @@ const RegisterForm = () => {
     const passwordError = validatePassword(password);
     setPasswordError(passwordError);
 
-    if (!emailError && !passwordError) {
+    const confirmError = password !== confirmPassword ? 'Passwords do not match' : '';
+    setConfirmPasswordError(confirmError);
+
+    if (!emailError && !passwordError && !confirmError) {
       console.log('Form submitted with:', { email, password });
       clearForm();
     }
   };
+
 
   const handlePasswordChange = (e) => {
     setPassword(e.target.value);
@@ -35,10 +42,13 @@ const RegisterForm = () => {
   const clearForm = () => {
     setEmail('');
     setPassword('');
+    setConfirmPassword('');
     setEmailError('');
     setPasswordError('');
+    setConfirmPasswordError('');
     setName('');
   };
+  
 
   return (
     <Form onSubmit={handleSubmit} className="w-100">
@@ -85,14 +95,26 @@ const RegisterForm = () => {
         </div>
         {passwordError && <p className="text-danger">{passwordError}</p>}
       </Form.Group>
+      <Form.Group controlId="confirm_password" className="mb-3">
+        <Form.Label className="form-label">Repeat Password</Form.Label>
+        <Form.Control
+          type="password"
+          placeholder="Confirm your password"
+          className="form-control-custom"
+          value={confirmPassword}
+          onChange={(e) => setConfirmPassword(e.target.value)}
+        />
+        {confirmPasswordError && <p className="text-danger">{confirmPasswordError}</p>}
+      </Form.Group>
+
 
       <Button type="submit" className="w-100 registerButton">
         Register
       </Button>
 
-      <p className="text-center mt-3 login-text">
+      <p className="text-center mt-3 ">
         Already have an account?{' '}
-        <a href="/signin" className="text-decoration-none login-link">
+        <a href="/signin" className="text-decoration-none signin_text">
           Sign in
         </a>
       </p>
@@ -100,4 +122,4 @@ const RegisterForm = () => {
   );
 };
 
-export default RegisterForm;
+export default SignUpForm;
