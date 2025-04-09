@@ -7,8 +7,8 @@ import image3 from "@/assets/images/image15.jpg";
 const paintingsData = [
     {
         imageSrc: image1,
-        title: "The Isle of the Dead (1880)",
-        artist: "Arnold Böcklin",
+        title: "The Night Watch (1880)",
+        artist: "Rembrandt van Rijn",
         description: "The Isle of the Dead is a hauntingly atmospheric painting that depicts a small rowboat carrying a coffin toward a dark, isolated island...",
         location: "Louvre Museum (Paris, France)",
         style: "Realism",
