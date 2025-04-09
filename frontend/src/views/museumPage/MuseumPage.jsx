@@ -1,15 +1,10 @@
-// pages/MuseumsPage.jsx
 import React from "react";
 import { Container, Row, Col } from "react-bootstrap";
-import MuseumCard from "@/components/MuseumCard";
-import { museumsData } from "../data/MuseumsData";
-import Header from "../components/Header";
-import Footer from "../components/Footer";
+import MuseumCard from "@components/museumSection/museumCard";
+import { museumsData } from "@data/MuseumsData";
 
 const MuseumsPage = () => {
   return (
-    <>
-    <Header />
     <Container className="my-5">
       <h2 className="text-center mb-4 fw-bold">In collaboration with</h2>
       <Row className="g-4 justify-content-center">
@@ -20,8 +15,6 @@ const MuseumsPage = () => {
         ))}
       </Row>
     </Container>
-    </>
-
   );
 };
 

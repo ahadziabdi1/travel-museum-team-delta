@@ -17,6 +17,7 @@
 @import '../components/exhibition/Exhibition.module.css';
 @import '../components/artistCard/ArtistsCard.module.css';
 @import '../components/signin/Signin.module.css';
+@import '../components/museumSection//museumCard.module.css';
 
 /* @import '../views/dashboardPage/DashboardPage.module.css'; */
 /* @import '../styles/AllPaintingsPage.module.css'; */
@@ -30,7 +31,6 @@
 @import '../styles/StatsSection.css';
 @import '../styles/StatsSection.css';
 @import '../styles/Sidebar.module.css';
-@import '../styles/MuseumContact.module.css';
 @import '../styles/LandingPageIcons.module.css';
 @import '../styles/UserProfile.module.css';
 @import '../styles/ProfileReview.module.css';

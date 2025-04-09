@@ -8,8 +8,7 @@ import ExhibitionDetailPage from "./views/exhibitions/exhibitionDetails/Exhibiti
 import ArtistPage from "./views/artists/artistsPage/ArtistsPage";
 import SigninPage from "./views/signinPage/SigninPage";
 import PaintingsPage from "./views/paintings/PaintingPage";
-// import ExhibitionDetailPage from "./views/ExhibitionDetailsPage";
-// import MuseumPage from "./views/MuseumPage";
+import MuseumPage from "./views/museumPage/MuseumPage";
 // import PaintingDetailsPage from "./views/PaintingDetailsPage";
 // import LoginPage from "./views/LoginPage";
 // import ContactPage from "./views/ContactPage";
@@ -18,7 +17,6 @@ import PaintingsPage from "./views/paintings/PaintingPage";
 // import CuratorPage from "./views/CuratorPage";
 // import RegisterPage from "./views/RegisterPage";;
 // import MuseumContactForm from "./components/landingSections/MuseumContactForm";
-// import PaintingPage from "./views/paintings/PaintingPage";
 import { DashboardPage } from './views';
 import ArtistDetails from "./views/artists/artistDetailsPage/ArtistDetailsPage";
 
@@ -34,12 +32,12 @@ const App = () => {
         {/* <Route element={<ProtectedRoute allowedRoles={["admin", "curator"]} />}>
           <Route path="/dashboard" element={<DashboardPage />} />
         </Route>
-        {/* <Route path="/museums" element={<MuseumPage />} /> */}
         {/* <Route path="/admin" element={<AdminPage />} /> */}
         {/* <Route path="/curator" element={<CuratorPage />} /> */}
         <Route path="/artist/:artist_id" element={<ArtistDetails />} />
         <Route path="/exhibitions" element={<ExhibitionsPage />} />
         <Route path="/exhibitions/:id" element={<ExhibitionDetailPage />} />
+        <Route path="/museums" element={<MuseumPage />} />
         {/* <Route path="/all-paintings" element={<AllPaintingsPage />} /> */}
         <Route path="/artists" element={<ArtistPage />} />
         {/* <Route path="/signin" element={<LoginPage />} /> */}
