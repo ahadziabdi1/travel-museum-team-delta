@@ -10,7 +10,7 @@ export const museumsData = [
     location: "Paris, France",
     website: "https://www.louvre.fr",
     contact: "+33 1 40 20 50 50",
-    description: "Home to the Mona Lisa and countless historical treasures. Home to the Mona Lisa and countless historical treasures.Home to the Mona Lisa and countless historical treasures.Home to the Mona Lisa and countless historical treasures.Home to the Mona Lisa and countless historical treasures.Home to the Mona Lisa and countless historical treasures.Home to the Mona Lisa and countless historical treasures.Home to the Mona Lisa and countless historical treasures.Home to the Mona Lisa and countless historical treasures.Home to the Mona Lisa and countless historical treasures.Home to the Mona Lisa and countless historical treasures.Home to the Mona Lisa and countless historical treasures.Home to the Mona Lisa and countless historical treasures.Home to the Mona Lisa and countless historical treasures.",
+    description: "Home to the Mona Lisa and countless historical treasures. Home to the Mona Lisa and countless historical treasures. Home to the Mona Lisa and countless historical treasures. Home to the Mona Lisa and countless historical treasures.",
     image: [image21],
   },
   {

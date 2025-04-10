@@ -14,7 +14,7 @@ const MuseumsPage = () => {
         </Row>
         <Row className="g-4 px-3">
           {museumsData.map((museum, index) => (
-            <Col key={index} xs={12}>
+            <Col key={index} xs={12} md={12} lg={12}>
               <MuseumCard {...museum} />
             </Col>
           ))}
