@@ -47,3 +47,25 @@
 .dropdown-menu.show {
   border-bottom: 2px solid var(--primary-accent);
 }
+
+.museum-header,
+.museum-body,
+.museum-footer {
+  background-color: var(--primary-light);
+}
+
+.museum-footer .btn-danger {
+  background-color: var(--primary-accent);
+  border-color: var(--primary-accent);
+  ;
+}
+
+.museum-footer .btn-outline-secondary {
+  border-color: var(--accent-dark);
+  background-color: var(--accent-dark);
+  color: var(--primary-light);
+}
+
+.nav-link.active {
+  border-bottom: 2px solid var(--primary-accent);
+}

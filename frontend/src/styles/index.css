@@ -17,6 +17,7 @@
 @import '../components/exhibition/Exhibition.module.css';
 @import '../components/artistCard/ArtistsCard.module.css';
 @import '../components/signin/Signin.module.css';
+@import '../components/signup/SignupForm.module.css';
 @import '../components/museumSection/museumCard.module.css';
 @import '../components/landingSections/aboutMuseum/AboutMuseum.module.css';
 @import '../components/landingSections/landingContactForm/LandingContactForm.module.css';
@@ -24,7 +25,7 @@
 @import '../components/landingSections/statsSection/StatsSection.module.css';
 @import '../components/landingSections/textImage/TextImage.module.css';
 @import '../components/profile/profileReview/ProfileReview.module.css';
-@import  '../components/profile/userProfile/UserProfile.module.css';
+@import '../components/profile/userProfile/UserProfile.module.css';
 @import '../components/footer/Footer.module.css';
 @import '../components/paintings/paintingDetails/PaintingDetails.module.css';
 
@@ -34,23 +35,27 @@
   --primary-dark: #0F0F0F;
   --primary-accent: #803D3B;
   --primary-light: #ffffff;
-  --accent-dark: #752a1d;
-  --primary-light: #FFFFFF;
+  /* --accent-dark: #752a1d;
+  --primary-light: #FFFFFF; */
   --accent-dark: #322C2B;
   --second-background: #AF8260;
-  }
-  body {
+}
+
+body {
   background-color: var(--primary-background) !important;
   color: var(--primary-text);
   font-family: 'Inter', sans-serif !important;
-  }
-  .light-text {
+}
+
+.light-text {
   color: var(--primary-light) !important;
-  }
-  .dark-text {
+}
+
+.dark-text {
   columns: var(--primary-dark);
-  }
-  .viewMoreBtn:hover {
+}
+
+.viewMoreBtn:hover {
   background-color: var(--primary-accent) !important;
   color: var(--primary-light) !important;
-  }
+}
