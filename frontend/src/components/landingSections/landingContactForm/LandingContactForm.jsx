@@ -1,6 +1,6 @@
 import React, { useState } from "react";
-import { Button, Form } from "react-bootstrap";
-import TitleText from "../../common/SectionTitle";
+import { Button, Form, Container, Row, Col } from "react-bootstrap";
+import TitleText from "../../common/sectionTitle/SectionTitle";
 
 const ContactForm = () => {
     const [formData, setFormData] = useState({ name: "", email: "", message: "" });
@@ -21,58 +21,67 @@ const ContactForm = () => {
     };
 
     return (
-        <div className="d-flex justify-content-center align-items-center">
-            <div className="cardCustom card p-5 shadow-sm w-100">
-                <TitleText className="text-center mb-3 collaborate_text">Wanna collaborate?</TitleText>
+        <Container className="py-5">
+            <div className="cardCustom card p-4 border-0">
+                <TitleText className="text-center mb-4 collaborate_text">Wanna collaborate?</TitleText>
                 <Form onSubmit={handleSubmit}>
-                    <Form.Group className="mb-3 w-50 mx-auto" controlId="formMessage">
-                        <Form.Label>Message</Form.Label>
-                        <Form.Control
-                            name="message"
-                            as="textarea"
-                            rows={7}
-                            placeholder="Type your message..."
-                            value={formData.message}
-                            onChange={handleChange}
-                            className="form-control-lg"
-                        />
-                    </Form.Group>
+                    <Row className="justify-content-center mb-4">
+                        <Col xs={12} md={10} lg={10}>
+                            <Form.Group controlId="formMessage">
+                                <Form.Label>Message</Form.Label>
+                                <Form.Control
+                                    name="message"
+                                    as="textarea"
+                                    rows={7}
+                                    placeholder="Type your message..."
+                                    value={formData.message}
+                                    onChange={handleChange}
+                                    className="form-control-lg fs-6"
+                                />
+                            </Form.Group>
+                        </Col>
+                    </Row>
 
-                    <div className="d-flex justify-content-center gap-3">
-                        <Form.Group className="w-25" controlId="formName">
-                            <Form.Label>Name</Form.Label>
-                            <Form.Control
-                                name="name"
-                                type="text"
-                                placeholder="Your Name"
-                                value={formData.name}
-                                onChange={handleChange}
-                                className="form-control-lg"
-                            />
-                        </Form.Group>
+                    <Row className="justify-content-center mb-4">
+                        <Col xs={12} md={5} className="mb-3 mb-md-0">
+                            <Form.Group controlId="formName">
+                                <Form.Label>Name</Form.Label>
+                                <Form.Control
+                                    name="name"
+                                    type="text"
+                                    placeholder="Your Name"
+                                    value={formData.name}
+                                    onChange={handleChange}
+                                    className="form-control-lg fs-6"
+                                />
+                            </Form.Group>
+                        </Col>
+                        <Col xs={12} md={5}>
+                            <Form.Group controlId="formEmail">
+                                <Form.Label>Email</Form.Label>
+                                <Form.Control
+                                    name="email"
+                                    type="email"
+                                    placeholder="Your Email"
+                                    value={formData.email}
+                                    onChange={handleChange}
+                                    className="form-control-lg fs-6"
+                                    required
+                                />
+                            </Form.Group>
+                        </Col>
+                    </Row>
 
-                        <Form.Group className="w-25" controlId="formEmail">
-                            <Form.Label>Email</Form.Label>
-                            <Form.Control
-                                name="email"
-                                type="email"
-                                placeholder="Your Email"
-                                value={formData.email}
-                                onChange={handleChange}
-                                className="form-control-lg"
-                                required
-                            />
-                        </Form.Group>
-                    </div>
-
-                    <div className="w-100 d-flex justify-content-center mt-5">
-                        <Button variant="dark" type="submit" className="py-2 px-4">
-                            Submit
-                        </Button>
-                    </div>
+                    <Row className="justify-content-center mt-4">
+                        <Col xs="auto">
+                            <Button variant="dark" type="submit" className="py-2 px-4">
+                                Submit
+                            </Button>
+                        </Col>
+                    </Row>
                 </Form>
             </div>
-        </div>
+        </Container>
     );
 };
 

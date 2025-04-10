@@ -30,7 +30,7 @@ function Header() {
                             <Nav.Link as={Link} to="/signin">Sign In</Nav.Link>
                         ) : (
                             <Dropdown>
-                                <Dropdown.Toggle variant="link" id="dropdown-profile" className="nav-link">
+                                <Dropdown.Toggle variant="link" id="dropdown-profile" className="nav-link dark-text rounded-0 pb-1">
                                     Profile
                                 </Dropdown.Toggle>
                                 <Dropdown.Menu>

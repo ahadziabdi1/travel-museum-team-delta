@@ -1,6 +1,6 @@
 import { Col, Image, Row } from 'react-bootstrap';
 import textImageData from '../../../data/TextImage';
-import TitleText from '../../common/SectionTitle';
+import TitleText from '../../common/sectionTitle/SectionTitle';
 import Description from '../../common/description/Description';
 
 const TextImage = () => {

@@ -1,9 +1,5 @@
 import React from 'react';
 import Header from '../../components/header/Header';
-
-// import StatsSection from '../components/StatsSection';
-// import Footer from '../components/Footer';
-// import LandingPageIcons from '../components/LandingPageIcons';
 import CustomCarousel from '../../components/common/carouselFade/CarouselFade';
 import AboutMuseum from '../../components/landingSections/aboutMuseum/AboutMuseum';
 import LandingPageIcons from '../../components/landingSections/landingIcons/LandingIcons';

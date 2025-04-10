@@ -1,5 +1,5 @@
 import React from "react";
-import TitleText from "../../common/SectionTitle";
+import TitleText from "../../common/sectionTitle/SectionTitle";
 import Description from "../../common/description/Description";
 import { aboutMuseum } from '../../../data/AboutMuseum';
 
