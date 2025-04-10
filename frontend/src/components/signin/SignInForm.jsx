@@ -54,28 +54,18 @@ const SignInForm = () => {
       </Form.Group>
 
       <Form.Group className="d-flex justify-content-between align-items-center mb-2 w-100">
-<<<<<<< HEAD
-        <Form.Check 
-          type="checkbox" 
-          label="Remember me" 
-=======
         <Form.Check
           type="checkbox"
           label="Remember me"
->>>>>>> 640a64b59d3a45b15625e4473e3a9ce9f88b34f2
           className='remember_me'
         />
         <a href="#" className="text-decoration-none forgPassword" >Forgot password?</a>
       </Form.Group>
 
-<<<<<<< HEAD
-      <Button type="submit" className="w-100 sign_in">Sign in</Button>
-=======
       <Button as="a" href="/" className="w-100 sign_in">
         Sign in
       </Button>
 
->>>>>>> 640a64b59d3a45b15625e4473e3a9ce9f88b34f2
 
       <p className="text-center mt-3 dont_have_account">
         Don't have an account? <a href="/signup" className="text-decoration-none signUpLink">Sign up</a>
