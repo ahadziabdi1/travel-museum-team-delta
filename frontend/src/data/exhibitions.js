@@ -14,6 +14,7 @@ const exhibitions = [
     museum_id: 1,
     description: "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nulla facilisi. Fusce sit amet metus at nulla ultricies vestibulum. Nulla facilisi. Fusce sit amet metus at nulla ultricies vestibulum.Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nulla facilisi. Fusce sit amet metus at nulla ultricies vestibulum.Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nulla facilisi. Fusce sit amet metus at nulla ultricies vestibulum.Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nulla facilisi. Fusce sit amet metus at nulla ultricies vestibulum.Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nulla facilisi. Fusce sit amet metus at nulla ultricies vestibulum.Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nulla facilisi. Fusce sit amet metus at nul vestibulum. Fusce sit amet metus at nulla ultricies vestibulum.Lorem ipsum dolor sit amet, consectetur adipisc.",
     images: [image1, image2, image3, image1, image4, image5, image6, image2, image3, image1, image4, image5, image6, image2, image3, image1, image2, image3, image4, image5, image6],
+    paintingIds: [1, 2, 3, 4],
     city: "Zagreb"
   },
   {

@@ -6,20 +6,20 @@ import ExhibitionsPage from "../views/exhibitions/exhibitionsPage/ExhibitionsPag
 import ExhibitionDetailPage from "../views/exhibitions/exhibitionDetails/ExhibitionDetailsPage";
 import ArtistPage from "../views/artists/artistsPage/ArtistsPage";
 import SigninPage from "../views/signinPage/SigninPage";
-import PaintingsPage from "../views/paintings/PaintingPage";
+import PaintingsPage from "../views/paintings/paintingsPage/PaintingPage";
 import { DashboardPage } from "../views";
 import ArtistDetails from "../views/artists/artistDetailsPage/ArtistDetailsPage";
 import ProfilePage from "../views/profilePage/ProfilePage";
-import PaintingDetailsPage from "@/views/paintingDetailsPage/PaintingDetailsPage";
+import PaintingDetailsPage from "@/views/paintings/paintingDetailsPage/PaintingDetailsPage";
 import Header from "../components/header/Header";
 import Footer from "@/components/footer/Footer";
+import MuseumPage from "@/views/museum/museumsPage/MuseumsPage";
+import MuseumDetailsPage from "@/views/museum/museumDetailsPage/MuseumDetailsPage";
 
 export default function AppRouter() {
   const location = useLocation();
-
   const noHeaderRoutes = ['/signin', '/dashboard', '/register'];
   const noFooterRoutes = ['/signin', '/dashboard', '/register'];
-
   return (
     <>
       {!noHeaderRoutes.includes(location.pathname) && <Header />}
@@ -27,21 +27,8 @@ export default function AppRouter() {
       {/* <Route element={<ProtectedRoute allowedRoles={["admin", "curator"]} />}>
         <Route path="/dashboard" element={<DashboardPage />} />
       </Route> */}
-      
-      <Route path="/artist/:artist_id" element={<ArtistDetails />} />
-      <Route path="/exhibitions" element={<ExhibitionsPage />} />
-      <Route path="/exhibitions/:id" element={<ExhibitionDetailPage />} />
-      <Route path="/artists" element={<ArtistPage />} />
-      <Route path="/paintings" element={<PaintingsPage />} />
-      <Route path="/signin" element={<SigninPage />} />
-      <Route path="/profile" element={<ProfilePage />} /> 
-      <Route path="/paintings/:id" element={<PaintingDetailsPage />} />
       <Routes>
         <Route path="/" element={<LandingPage />} />
-
-        {/* <Route element={<ProtectedRoute allowedRoles={["admin", "curator"]} />}>
-          <Route path="/dashboard" element={<DashboardPage />} />
-        </Route> */}
         <Route path="/artist/:artist_id" element={<ArtistDetails />} />
         <Route path="/exhibitions" element={<ExhibitionsPage />} />
         <Route path="/exhibitions/:id" element={<ExhibitionDetailPage />} />
@@ -49,8 +36,14 @@ export default function AppRouter() {
         <Route path="/paintings" element={<PaintingsPage />} />
         <Route path="/signin" element={<SigninPage />} />
         <Route path="/profile" element={<ProfilePage />} />
-      </Routes>
+        <Route path="/paintings/:id" element={<PaintingDetailsPage />} />
+        <Route path="/museums" element={<MuseumPage />} />
+        <Route path="/museum/:id" element={<MuseumDetailsPage />} />
 
+        {/* <Route element={<ProtectedRoute allowedRoles={["admin", "curator"]} />}>
+          <Route path="/dashboard" element={<DashboardPage />} />
+        </Route> */}
+      </Routes>
       {!noFooterRoutes.includes(location.pathname) && <Footer />}
     </>
 

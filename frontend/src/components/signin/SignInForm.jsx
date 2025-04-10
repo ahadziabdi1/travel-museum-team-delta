@@ -3,7 +3,6 @@ import { Form, Button } from 'react-bootstrap';
 import { Eye, EyeSlash } from 'react-bootstrap-icons';
 import { validateEmail } from '@/data/ValidateEmail.js';
 import { Link } from 'react-router-dom';
-import { Link } from 'react-router-dom';
 
 const SignInForm = () => {
   const [email, setEmail] = useState('');

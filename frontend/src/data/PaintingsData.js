@@ -1,5 +1,3 @@
-// src/data/paintingsData.js
-
 import image1 from "@/assets/images/image13.jpg";
 import image2 from "@/assets/images/image14.jpg";
 import image3 from "@/assets/images/image15.jpg";

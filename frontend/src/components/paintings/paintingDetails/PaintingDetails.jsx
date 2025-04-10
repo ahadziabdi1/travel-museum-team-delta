@@ -2,7 +2,7 @@ import React, { useState } from "react";
 import { Container, Row, Col, Image, Card, Button } from "react-bootstrap";
 import Label from "@/components/common/Label";
 import IconImageClick from "@/components/common/IconImage/IconImageClick";
-import Description from "../common/description/Description";
+import Description from "../../common/description/Description";
 
 const PaintingDetails = ({ imageSrc, title, artist, year, location, description }) => {
   const [isOpen, setIsOpen] = useState(false);
