@@ -11,7 +11,6 @@
 @import '../components/footer/Footer.module.css';
 @import '../components/common/searchBar/SearchBar.module.css';
 @import '../views/exhibitions/exhibitionsPage/ExhibitionsPage.module.css';
-
 @import '../components/exhibition/Exhibition.module.css';
 @import '../components/galleryGrid/GalleryGrid.module.css';
 @import '../components/rate/RateExhibition.module.css';
@@ -23,46 +22,22 @@
 @import '../components/dashboard/sideBar/SideBar.module.css';
 @import '../components/dashboard/workspace/Workspace.module.css';
 @import '../components/dashboard/workspace/table/Table.module.css';
+@import '../components/exhibition/Exhibition.module.css';
 @import '../components/artistCard/ArtistsCard.module.css';
 @import '../components/signin/Signin.module.css';
-@import '../components/painting_details/PaintingDetails.module.css';
-@import '../components/common/IconImage/IconImage.module.css';
-/* @import '../views/dashboardPage/DashboardPage.module.css'; */
-@import '../components/exhibition/Exhibition.module.css';
-@import '../components/common/paginationComponent/PaginationComponent.module.css';
-@import '../components/signin/Signin.module.css';
-@import '../components/common/description/Description.module.css';
 
 /* @import '../views/dashboardPage/DashboardPage.module.css'; */
-
-/* @import '../styles/AllPaintingsPage.module.css'; */
-/* 
-@import '../styles/ContactForm.module.css';
+/* @import '../styles/ContactForm.module.css';
 @import '../styles/Login.module.css';
-@import '../styles/MuseumCard.module.css'; */
-/* @import '../styles/PaintingDetailsPage.module.css'; */
-/* @import '../styles/Table.module.css';
-@import '../styles/Footer.module.css';
-@import '../styles/ArtistsCard.module.css';
-@import '../styles/Sidebar.module.css';
 @import '../styles/Login&RegisterForm.module.css';
-@import '../styles/StatsSection.css'; 
 @import '../styles/MuseumContact.module.css';
-@import '../styles/LandingPageIcons.module.css';
 @import '../styles/UserProfile.module.css';
-@import '../styles/ProfileReview.module.css';
-@import '../styles/TextImage.module.css';
-@import '../styles/PaintingsPage.module.css';
-@import '../styles/RateExhibition.css'; 
+@import '../styles/ProfileReview.module.css'; */
 
-
-
-/* @import '@/components/paintings/paintingsCard.module.css'; */
-/* @import '@/views/paintings/paintingsPage.module.css'; */
 
 :root {
   --primary-background: #E4C59E;
-  --primary-dark: #0F0F0F;
+  --primary-dark: #0f0f0f;
   --primary-accent: #803D3B;
   --primary-light: #FFFFFF;
   --accent-dark: #322C2B;
