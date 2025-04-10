@@ -27,6 +27,7 @@
 @import '../components/signin/Signin.module.css';
 @import '../components/profile/userProfile/UserProfile.module.css';
 @import '../components/profile/profileReview/ProfileReview.module.css';
+@import '../components/painting_details/PaintingDetails.module.css';
 
 /* @import '../views/dashboardPage/DashboardPage.module.css'; */
 /* @import '../styles/ContactForm.module.css';

@@ -1,7 +1,7 @@
 import React from "react";
 import { Col, Row } from "react-bootstrap";
 import { useNavigate } from "react-router-dom";
-import IconImage from "../../common/IconImage";
+import IconImage from "../../common/IconImage/IconImage";
 import Label from "../../common/Label";
 
 const iconData = [

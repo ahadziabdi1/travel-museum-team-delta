@@ -10,6 +10,7 @@ import PaintingsPage from "../views/paintings/PaintingPage";
 import { DashboardPage } from "../views";
 import ArtistDetails from "../views/artists/artistDetailsPage/ArtistDetailsPage";
 import ProfilePage from "../views/profilePage/ProfilePage";
+import PaintingDetailsPage from "@/views/paintingDetailsPage/PaintingDetailsPage";
 
 export default function AppRouter() {
   return (
@@ -28,6 +29,7 @@ export default function AppRouter() {
       <Route path="/paintings" element={<PaintingsPage />} />
       <Route path="/signin" element={<SigninPage />} />
       <Route path="/profile" element={<ProfilePage />} /> 
+      <Route path="/paintings/:id" element={<PaintingDetailsPage />} />
     </Routes>
   );
 }
