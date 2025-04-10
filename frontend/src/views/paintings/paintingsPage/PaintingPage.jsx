@@ -2,7 +2,7 @@ import React, { useState } from "react";
 import { Container, Row, Col, Dropdown, ButtonGroup } from "react-bootstrap";
 import PaintingsCard from "@/components/paintings/PaintingsCard/PaintingsCard";
 import CustomHr from "@/components/common/HR";
-import paintingsData from "@/data/paintingsData";
+import paintingsData from "@/data/PaintingsData";
 import FilterHeader from "@/components/paintings/FilterHeader/FilterHeader";
 import PageTitle from "@/components/common/PageTitle";
 import SearchBarPaintings from "@/components/common/searchBarPaintings/SearchBarPaintings";

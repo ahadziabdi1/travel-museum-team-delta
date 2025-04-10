@@ -1,0 +1,23 @@
+.iconBookmark {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  font-size: 1.8rem;
+  cursor: pointer;
+  z-index: 10;
+  transition: all 0.3s ease;
+  color: var(--primary-accent);
+}
+
+.clicked {
+  text-shadow:
+    1px 0 var(--primary-light),
+    -1px 0 var(--primary-light),
+    0 1px var(--primary-light),
+    0 -1px var(--primary-light),
+    1px 1px var(--primary-light),
+    -1px -1px var(--primary-light),
+    1px -1px var(--primary-light),
+    -1px 1px var(--primary-light);
+}
+

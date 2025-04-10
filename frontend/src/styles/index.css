@@ -8,7 +8,7 @@
 @import '../components/rate/RateExhibition.module.css';
 @import '../components/common/paginationComponent/PaginationComponent.module.css';
 @import '../components/exhibition/exhibitionDetails/ExhibitionDetails.module.css';
-@import '../views/paintings/PaintingsPage.module.css';
+@import '../views/paintings/paintingsPage/PaintingsPage.module.css';
 @import '../components/paintings/PaintingsCard/PaintingsCard.module.css';
 @import '../components/paintings/FilterHeader/FilterHeader.module.css';
 @import '../components/dashboard/sideBar/SideBar.module.css';
@@ -26,11 +26,12 @@
 @import '../components/profile/profileReview/ProfileReview.module.css';
 @import  '../components/profile/userProfile/UserProfile.module.css';
 @import '../components/footer/Footer.module.css';
+@import '../components/paintings/paintingDetails/PaintingDetails.module.css';
 
 
 :root {
   --primary-background: #E4C59E;
-  --primary-dark: #0f0f0f;
+  --primary-dark: #0F0F0F;
   --primary-accent: #803D3B;
   --primary-light: #ffffff;
   --accent-dark: #752a1d;
@@ -53,5 +54,3 @@
   background-color: var(--primary-accent) !important;
   color: var(--primary-light) !important;
   }
-
-

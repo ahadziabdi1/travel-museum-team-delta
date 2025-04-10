@@ -2,7 +2,7 @@ import React from 'react';
 import { Button, Col, Container, Image, Row, Stack } from 'react-bootstrap';
 import logo from '../../assets/images/logo.png';
 import { Link } from 'react-router-dom';
-import IconImage from '../common/IconImage';
+import IconImage from '../common/IconImage/IconImage';
 
 export default function Footer() {
     return (

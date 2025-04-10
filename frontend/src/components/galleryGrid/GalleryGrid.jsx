@@ -1,6 +1,6 @@
 import React, { useState, useEffect, useCallback, useRef } from "react";
 import { useNavigate } from "react-router-dom";
-import paintings from "@data/Paintings";
+import paintings from "@data/PaintingsData";
 import { Container, Row, Col, Image, Card } from "react-bootstrap";
 
 const GalleryGrid = ({ exhibition }) => {
@@ -20,9 +20,9 @@ const GalleryGrid = ({ exhibition }) => {
   };
 
   const handleImageClick = (imageUrl) => {
-    const painting = paintings.find((p) => p.image_url === imageUrl);
+    const painting = paintings.find((p) => p.imageSrc === imageUrl);
     painting
-      ? navigate(`/painting/${painting.painting_id}`)
+      ? navigate(`/paintings/${painting.id}`)
       : alert("No details found for this painting.");
   };
 

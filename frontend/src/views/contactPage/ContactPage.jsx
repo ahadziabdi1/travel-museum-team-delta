@@ -1,5 +1,5 @@
 import React from "react";
-import ContactForm from '../components/ContactForm';
+import ContactForm from '../../components/ContactForm';
 import styles from '../styles/ContactForm.module.css';
 
 function ContactPage() {

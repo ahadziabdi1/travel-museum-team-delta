@@ -1,5 +1,5 @@
 import React from "react";
-import IconImage from "./IconImage";
+import IconImage from "./IconImage/IconImage";
 import ChevronIcon from "./ChevronIcon";
 
 const SidebarItem = ({ item, isActive, onClick, hasSubmenu, isOpen }) => {
