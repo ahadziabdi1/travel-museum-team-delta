@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { Form, Button } from 'react-bootstrap';
 import { Eye, EyeSlash } from 'react-bootstrap-icons';
 import { validateEmail } from '@/data/ValidateEmail.js';
+import { Link } from 'react-router-dom';
 
 const SignInForm = () => {
   const [email, setEmail] = useState('');
@@ -59,17 +60,21 @@ const SignInForm = () => {
           label="Remember me"
           className='remember_me'
         />
-        <a href="#" className="text-decoration-none forgPassword" >Forgot password?</a>
+        <Link to="/forgot-password" className="text-decoration-none forgPassword">
+          Forgot password?
+        </Link>
       </Form.Group>
 
       <Button as="a" href="/" className="w-100 sign_in">
         Sign in
       </Button>
+      <div className="text-center mt-3 dont_have_account">
+        Don't have an account?
+        <Link to="/signup" className="text-decoration-none signUpLink">
+          Sign up
+        </Link>
+      </div>
 
-
-      <p className="text-center mt-3 dont_have_account">
-        Don't have an account? <a href="/signup" className="text-decoration-none signUpLink">Sign up</a>
-      </p>
     </Form>
   );
 };

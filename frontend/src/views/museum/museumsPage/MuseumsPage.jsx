@@ -14,7 +14,7 @@ const MuseumsPage = () => {
   const totalPages = Math.ceil(museumsData.length / museumsPerPage);
 
   return (
-    <Container fluid className="pt-3">
+    <Container fluid className="pt-3 pb-5">
       <div className="centered-content">
         <Row className="mb-3">
           <Col>
