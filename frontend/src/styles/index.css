@@ -1,92 +1,45 @@
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;700&display=swap');
-
 @import '../components/header/Header.module.css';
-@import '../components/common/carouselFade/CarouselFade.module.css';
-@import '../components/landingSections/aboutMuseum/AboutMuseum.module.css';
-@import '../components/common/description/Description.module.css';
-@import '../components/landingSections/landingIcons/LandingIcons.module.css';
-@import '../components/landingSections/textImage/TextImage.module.css';
-@import '../components/landingSections/statsSection/StatsSection.module.css';
-@import '../components/landingSections/landingContactForm/LandingContactForm.module.css';
-@import '../components/footer/Footer.module.css';
+@import '../components/common/carouselFade//CarouselFade.module.css';
 @import '../components/common/searchBar/SearchBar.module.css';
 @import '../views/exhibitions/exhibitionsPage/ExhibitionsPage.module.css';
-
-@import '../components/exhibition/Exhibition.module.css';
-@import '../components/galleryGrid/GalleryGrid.module.css';
-@import '../components/rate/RateExhibition.module.css';
-@import '../components/common/paginationComponent/PaginationComponent.module.css';
-@import '../components/exhibition/exhibitionDetails/ExhibitionDetails.module.css';
 @import '../views/paintings/PaintingsPage.module.css';
 @import '../components/paintings/PaintingsCard/PaintingsCard.module.css';
 @import '../components/paintings/FilterHeader/FilterHeader.module.css';
 @import '../components/dashboard/sideBar/SideBar.module.css';
 @import '../components/dashboard/workspace/Workspace.module.css';
 @import '../components/dashboard/workspace/table/Table.module.css';
-@import '../components/artistCard/ArtistsCard.module.css';
-@import '../components/signin/Signin.module.css';
-@import '../components/profile/userProfile/UserProfile.module.css';
-@import '../components/profile/profileReview/ProfileReview.module.css';
-
 /* @import '../views/dashboardPage/DashboardPage.module.css'; */
+@import '../components/exhibition/Exhibition.module.css';
+@import '../components/common/paginationComponent/PaginationComponent.module.css';
+@import '../components/signin/Signin.module.css';
+@import '../components/signup/SignupForm.module.css';
 
-/* @import '../styles/AllPaintingsPage.module.css'; */
-/* 
-@import '../styles/ContactForm.module.css';
-@import '../styles/Login.module.css';
-@import '../styles/MuseumCard.module.css'; */
-/* @import '../styles/PaintingDetailsPage.module.css'; */
-/* @import '../styles/Table.module.css';
-@import '../styles/Footer.module.css';
-@import '../styles/ArtistsCard.module.css';
-@import '../styles/Sidebar.module.css';
-@import '../styles/Login&RegisterForm.module.css';
-@import '../styles/StatsSection.css'; 
-@import '../styles/MuseumContact.module.css';
-@import '../styles/LandingPageIcons.module.css';
-@import '../styles/UserProfile.module.css';
-@import '../styles/ProfileReview.module.css';
-@import '../styles/TextImage.module.css';
-@import '../styles/PaintingsPage.module.css';
-@import '../styles/RateExhibition.css'; 
-
-
-
-/* @import '@/components/paintings/paintingsCard.module.css'; */
-/* @import '@/views/paintings/paintingsPage.module.css'; */
 
 :root {
   --primary-background: #E4C59E;
   --primary-dark: #0F0F0F;
   --primary-accent: #803D3B;
+  --primary-light: #ffffff;
+  --accent-dark: #752a1d;
   --primary-light: #FFFFFF;
   --accent-dark: #322C2B;
   --second-background: #AF8260;
-}
-
-html, body {
-  overflow-x: hidden;
-}
-
-body {
+  }
+  body {
   background-color: var(--primary-background) !important;
   color: var(--primary-text);
   font-family: 'Inter', sans-serif !important;
-}
-
-.light-text {
+  }
+  .light-text {
   color: var(--primary-light) !important;
-}
-
-.dark-text {
+  }
+  .dark-text {
   columns: var(--primary-dark);
-}
-
-.viewMoreBtn {
-  color: var(--primary-dark) !important;
-}
-
-.viewMoreBtn:hover {
+  }
+  .viewMoreBtn:hover {
   background-color: var(--primary-accent) !important;
   color: var(--primary-light) !important;
-}
+  }
+
+
