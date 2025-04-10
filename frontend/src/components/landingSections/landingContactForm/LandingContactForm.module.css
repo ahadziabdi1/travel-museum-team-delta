@@ -1,6 +1,11 @@
-.collaborate_text {
-  color: var(--navbar-bg);
+.cardCustom {
+  background-color: var(--primary-background);
 }
+
+.collaborate_text {
+  color: var(--primary-dark);
+}
+
 .form-control::placeholder {
   color: #c9c1c1;
   opacity: 1;
