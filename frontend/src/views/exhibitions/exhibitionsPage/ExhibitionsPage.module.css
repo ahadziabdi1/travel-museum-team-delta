@@ -1,12 +1,3 @@
-.filterItem {
-  color: var(--primary-light) !important;
-}
-
 .filterActive {
-  color: var(--primary-light) !important;
   border-bottom: 2px solid var(--primary-accent) !important;
-}
-
-.no-matching {
-  color: var(--primary-light) !important
 }

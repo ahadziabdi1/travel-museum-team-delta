@@ -1,17 +1,16 @@
 import React from "react";
 import { useParams } from "react-router-dom";
 import { Container, Row, Alert } from "react-bootstrap";
-import exhibitions from "../../../data/Exhibitions";
-// import ExhibitionDetails from "../../components/exhibition/exhibitionDetails";
+import exhibitions from "@data/Exhibitions";
+import ExhibitionDetails from "@components/exhibition/exhibitionDetails/ExhibitionDetails";
+import GalleryGrid from "@components/galleryGrid/GalleryGrid";
 
-// import GalleryGrid from "../components/GalleryGrid";
-// import RateExhibition from "../components/RateExhibition";
 
 const ExhibitionDetailsPage = () => {
   const { id } = useParams();
   console.log("ID from URL: ", id);
 
-  const exhibition = exhibitions.find((ex) => ex.id === id);
+  const exhibition = exhibitions.find((ex) => ex.exhibition_id.toString() === id);
   console.log("Found exhibition: ", exhibition);
 
   if (!exhibition) {
@@ -23,15 +22,12 @@ const ExhibitionDetailsPage = () => {
   }
 
   return (
-    <Container className="exhibitionBlock p-3">
+    <Container className="p-3">
       <Row>
-          <ExhibitionDetails exhibition={exhibition} />
+        <ExhibitionDetails exhibition={exhibition} />
       </Row>
       <Row>
-        {/* <GalleryGrid exhibition={exhibition} /> */}
-      </Row>
-      <Row>
-        {/* <RateExhibition /> */}
+        <GalleryGrid exhibition={exhibition} />
       </Row>
     </Container>
   );

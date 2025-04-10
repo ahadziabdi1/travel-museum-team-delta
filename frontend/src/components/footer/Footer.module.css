@@ -1,3 +1,7 @@
+.footer-section {
+  background-color: var(--second-background) !important;
+}
+
 .fw-bold {
   text-align: center !important;
 }
@@ -12,8 +16,8 @@
 }
 
 .footer-bottom {
-  /* background-color: var(--text); */
-  color: var(--text);
+  background-color: var(--accent-dark);
+  color: var(--primary-light);
 }
 
 .visit-links a {

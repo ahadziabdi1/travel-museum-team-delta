@@ -1,5 +1,5 @@
 import React from "react";
-import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
+import { BrowserRouter as Router } from "react-router-dom";
 import 'bootstrap-icons/font/bootstrap-icons.css';
 import ProtectedRoute from "@/router/ProtectedRoute";
 import LandingPage from "./views/landingPage/LandingPage";
@@ -20,10 +20,7 @@ import SignupPage from "./views/signupPage/SignupPage";;
 // import PaintingPage from "./views/paintings/PaintingPage";
 // import PaintingPage from "./views/PaintingPage";
 // import { DashboardPage } from './views';
-
-// import ProfilePage from "./views/ProfilePage";
-
-
+import AppRouter from '../src/router/Router';
 
 const App = () => {
   return (
@@ -42,15 +39,13 @@ const App = () => {
         {/* <Route path="/all-paintings" element={<AllPaintingsPage />} /> */}
         {/* <Route path="/artists" element={<ArtistPage />} /> */}
         <Route path="/signin" element={<SigninPage />} />
-<<<<<<< HEAD
+
         <Route path="/signup" element={<SignupPage />} />
-=======
-        {/* <Route path="/signup" element={<RegisterPage />} /> */}
->>>>>>> 640a64b59d3a45b15625e4473e3a9ce9f88b34f2
         {/* <Route path="/museum_contact" element={<MuseumContactForm />} /> */}
         {/* <Route path="/paintings" element={<PaintingPage />} /> */}
         {/* <Route path="/profile" element={<ProfilePage />} /> */}
       </Routes>
+      <AppRouter />
     </Router>
   );
 };

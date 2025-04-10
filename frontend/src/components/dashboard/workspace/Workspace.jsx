@@ -5,7 +5,7 @@ import { selectSelectedTab } from "@features/ui/UISelectors";
 import { selectUser, selectUserRole } from "@features/auth/AuthSelectors";
 
 import Table from "./table/Table";
-import TitleText from "@common/SectionTitle";
+import TitleText from "@/components/common/sectionTitle/SectionTitle";
 import { exhibitionsData, usersData } from "@/data/TableData";
 
 
