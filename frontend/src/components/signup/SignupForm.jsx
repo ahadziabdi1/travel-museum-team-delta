@@ -3,6 +3,7 @@ import { Form, Button } from 'react-bootstrap';
 import { Eye, EyeSlash } from 'react-bootstrap-icons';
 import { validatePassword } from '@/data/ValidatePassword.js';
 import { validateEmail } from '@/data/ValidateEmail.js';
+import { Link } from 'react-router-dom';
 
 const SignUpForm = () => {
   const [email, setEmail] = useState('');
@@ -48,7 +49,7 @@ const SignUpForm = () => {
     setConfirmPasswordError('');
     setName('');
   };
-  
+
 
   return (
     <Form onSubmit={handleSubmit} className="w-100">
@@ -112,12 +113,12 @@ const SignUpForm = () => {
         Register
       </Button>
 
-      <p className="text-center mt-3 ">
+      <div className="text-center mt-3">
         Already have an account?{' '}
-        <a href="/signin" className="text-decoration-none signin_text">
+        <Link to="/signin" className="text-decoration-none signin_text">
           Sign in
-        </a>
-      </p>
+        </Link>
+      </div>
     </Form>
   );
 };
