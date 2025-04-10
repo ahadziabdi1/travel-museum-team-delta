@@ -3,12 +3,13 @@ import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
 import 'bootstrap-icons/font/bootstrap-icons.css';
 import ProtectedRoute from "@/router/ProtectedRoute";
 import LandingPage from "./views/landingPage/LandingPage";
-import ExhibitionsPage from "./views/exhibitions/exhibitionsPage/ExhibitionsPage";
-import ExhibitionDetailPage from "./views/exhibitions/exhibitionDetails/ExhibitionDetailsPage";
-import ArtistPage from "./views/artists/artistsPage/ArtistsPage";
+import ExhibitionsPage from "@/views/exhibitions/exhibitionsPage/ExhibitionsPage";
+import ExhibitionDetailPage from "@/views/exhibitions/exhibitionDetails/ExhibitionDetailsPage";
+import ArtistPage from "@/views/artists/artistsPage/ArtistsPage";
 import SigninPage from "./views/signinPage/SigninPage";
 import PaintingsPage from "./views/paintings/PaintingPage";
-import MuseumPage from "./views/museumPage/MuseumPage";
+import MuseumPage from "@/views/museum/museumsPage/MuseumsPage";
+import MuseumDetailsPage from "@/views/museum/museumDetailsPage/MuseumDetailsPage";
 // import PaintingDetailsPage from "./views/PaintingDetailsPage";
 // import LoginPage from "./views/LoginPage";
 // import ContactPage from "./views/ContactPage";
@@ -18,7 +19,7 @@ import MuseumPage from "./views/museumPage/MuseumPage";
 // import RegisterPage from "./views/RegisterPage";;
 // import MuseumContactForm from "./components/landingSections/MuseumContactForm";
 import { DashboardPage } from './views';
-import ArtistDetails from "./views/artists/artistDetailsPage/ArtistDetailsPage";
+import ArtistDetails from "@/views/artists/artistDetailsPage/ArtistDetailsPage";
 
 // import ProfilePage from "./views/ProfilePage";
 
@@ -38,6 +39,7 @@ const App = () => {
         <Route path="/exhibitions" element={<ExhibitionsPage />} />
         <Route path="/exhibitions/:id" element={<ExhibitionDetailPage />} />
         <Route path="/museums" element={<MuseumPage />} />
+        <Route path="/museum/:id" element={<MuseumDetailsPage />} />
         {/* <Route path="/all-paintings" element={<AllPaintingsPage />} /> */}
         <Route path="/artists" element={<ArtistPage />} />
         {/* <Route path="/signin" element={<LoginPage />} /> */}

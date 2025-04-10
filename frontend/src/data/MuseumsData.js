@@ -5,14 +5,16 @@ import image23 from "@/assets/images/image23.jpg";
 
 export const museumsData = [
   {
+    museum_id: 1,
     name: "Louvre Museum",
     location: "Paris, France",
     website: "https://www.louvre.fr",
     contact: "+33 1 40 20 50 50",
-    description: "Home to the Mona Lisa and countless historical treasures.",
+    description: "Home to the Mona Lisa and countless historical treasures. Home to the Mona Lisa and countless historical treasures.Home to the Mona Lisa and countless historical treasures.Home to the Mona Lisa and countless historical treasures.Home to the Mona Lisa and countless historical treasures.Home to the Mona Lisa and countless historical treasures.Home to the Mona Lisa and countless historical treasures.Home to the Mona Lisa and countless historical treasures.Home to the Mona Lisa and countless historical treasures.Home to the Mona Lisa and countless historical treasures.Home to the Mona Lisa and countless historical treasures.Home to the Mona Lisa and countless historical treasures.Home to the Mona Lisa and countless historical treasures.Home to the Mona Lisa and countless historical treasures.",
     image: [image21],
   },
   {
+    museum_id: 2,
     name: "Metropolitan Museum of Art",
     location: "New York, USA",
     website: "https://www.metmuseum.org",
@@ -21,6 +23,7 @@ export const museumsData = [
     image: [image22],
   },
   {
+    museum_id: 3,
     name: "British Museum",
     location: "London, UK",
     website: "https://www.britishmuseum.org",

@@ -7,44 +7,69 @@ import {
   Image,
   Button,
 } from "react-bootstrap";
-import { ArrowRight } from "react-bootstrap-icons";
+import { useNavigate } from "react-router-dom";
+
+
+
 
 const MuseumCard = ({
+  id,
   name,
-  // location,
-  // website,
-  // contact,
+  location,
+  website,
+  contact,
   description,
   image,
 }) => {
+
+
+  const navigate = useNavigate();
+
+  const handleViewMore = () => {
+    navigate(`/museum/${id}`);
+  };
   return (
     <Card className="border-0 shadow-sm rounded-4 overflow-hidden bg-light">
       <Row className="g-0 h-100">
-        <Col md={6}>
-          <Image
-            src={image || "https://via.placeholder.com/600x400"} // Fallback image
-            alt="Museum Visual"
-            fluid
-            className="h-100 w-100 object-fit-cover"
-          />
+      <Col md={6}>
+  <div className="image-container">
+    <Image
+      src={image || "https://via.placeholder.com/600x400"}
+      alt="Museum Visual"
+      fluid
+      className="image-cover"
+    />
+  </div>
+
         </Col>
 
         <Col md={6} className="p-4 d-flex flex-column justify-content-between">
           <Stack gap={2}>
             <Card.Subtitle className="text-uppercase text-muted small">
-              Travel
+              {location}
             </Card.Subtitle>
 
             <Card.Title className="fw-bold fs-4">{name}</Card.Title>
 
-            <Card.Text className="text-muted small">{description}</Card.Text>
+            <Card.Text className="dark-text small">{description}</Card.Text>
+            <Card.Text className="text-muted small">{contact}</Card.Text>
           </Stack>
 
           <Row className="align-items-center justify-content-between mt-4">
             <Col xs="auto">
-              <Button variant="light" className="rounded-circle shadow-sm p-2">
-                <ArrowRight />
-              </Button>
+              <a
+                href={website}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+            <Button
+              className="viewMoreBtn px-3 py-2"
+              onClick={handleViewMore}
+              variant="custom"
+            >
+              View More
+            </Button>
+              </a>
             </Col>
           </Row>
         </Col>
