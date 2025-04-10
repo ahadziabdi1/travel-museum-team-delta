@@ -65,7 +65,7 @@ const ArtistDetails = () => {
                         </div>
                     </Col>
                     <Col xs={12} lg={7}>
-                        <Card.Title className="fs-4 fw-bold mb-3">{artist.name}</Card.Title>
+                        <Card.Title className="fs-4 bold mb-3">{artist.name}</Card.Title>
                         <Card.Text className="text-muted small">Born: {artist.birthDate}</Card.Text>
                         {artist.deathDate && (
                             <Card.Text className="text-muted small">Death: {artist.deathDate}</Card.Text>

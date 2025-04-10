@@ -1,39 +1,58 @@
 import React from "react";
-import { Card, Stack, Row, Col, Button } from "react-bootstrap";
+import { Card, Row, Col, Stack, Image, Button } from "react-bootstrap";
+import { useNavigate } from "react-router-dom";
 
-const MuseumCard = ({ name, location, website, contact, description }) => {
+const MuseumCard = ({
+  id,
+  name,
+  location,
+  image,
+}) => {
+  const navigate = useNavigate();
+
+  const handleViewMore = () => {
+    navigate(`/museum/${id}`);
+  };
+
   return (
-    <Card className="museumCard h-100 p-4 border rounded-4">
-      <Card.Body as={Stack} gap={3} className="h-100 justify-content-between">
-        <Stack gap={1}>
-          <Card.Title className="fw-bold fs-5 mb-1">{name}</Card.Title>
-          <Card.Subtitle className="text-muted mb-2 small">
-            {location}
-          </Card.Subtitle>
-          <Card.Text className="mb-3">
-            {description}
-          </Card.Text>
-        </Stack>
+    <Card className="border-0 shadow-sm rounded-3 overflow-hidden" style={{ maxWidth: "1400px", margin: "0 auto" }}>
+      <Row className="g-0 h-100">
+        <Col xs={12} md={6} lg={9}>
+          <div
+            className="w-100 h-100 d-flex justify-content-center align-items-center overflow-hidden image-container"
+          >
+            <Image
+              src={image || "https://via.placeholder.com/600x400"}
+              alt="Museum Visual"
+              fluid
+              className="w-100 h-100 object-fit-cover"
+            />
+          </div>
+        </Col>
 
-        <Row className="d-flex justify-content-between align-items-center">
-          <Col xs="auto">
+        <Col xs={12} md={6} lg={3} className="p-3 d-flex flex-column justify-content-between">
+          <Stack gap={2}>
+            <Card.Subtitle className="text-uppercase text-muted small">
+              {location}
+            </Card.Subtitle>
+
+            <Card.Title className="fs-4 bold">{name}</Card.Title>
+          </Stack>
+
+          <div className="d-flex justify-content-end mt-4">
             <Button
-              variant="link"
-              href={website}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="p-0 cardLink"
+              className="viewMoreBtn px-3 py-2"
+              onClick={handleViewMore}
+              variant="custom"
             >
-              Website
+              View More
             </Button>
-          </Col>
-          <Col xs="auto" className="text-end">
-            <span className="cardContact">{contact}</span>
-          </Col>
-        </Row>
-      </Card.Body>
+          </div>
+        </Col>
+      </Row>
     </Card>
   );
 };
 
 export default MuseumCard;
+

@@ -18,7 +18,7 @@ function ArtistCard({ artist }) {
           />
         </div>
         <Card.Body className="px-1 pt-2">
-          <Card.Title className="fs-6 mb-1 dark-text fw-bold">{artist.name}</Card.Title>
+          <Card.Title className="fs-6 mb-1 dark-text bold">{artist.name}</Card.Title>
           <Card.Text className="small dark-text mb-0">
             {artist.birthDate} – {artist.deathDate}
           </Card.Text>
