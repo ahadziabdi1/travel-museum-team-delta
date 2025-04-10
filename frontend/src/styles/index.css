@@ -25,6 +25,8 @@
 @import '../components/dashboard/workspace/table/Table.module.css';
 @import '../components/artistCard/ArtistsCard.module.css';
 @import '../components/signin/Signin.module.css';
+@import '../components/profile/userProfile/UserProfile.module.css';
+@import '../components/profile/profileReview/ProfileReview.module.css';
 
 /* @import '../views/dashboardPage/DashboardPage.module.css'; */
 
