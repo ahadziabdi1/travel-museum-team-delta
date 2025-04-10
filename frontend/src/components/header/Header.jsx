@@ -1,5 +1,5 @@
 import { Container, Dropdown, Image, Nav, Navbar, Modal, Button } from 'react-bootstrap';
-import { Link, useNavigate } from 'react-router-dom';
+import { Link, useNavigate, useLocation } from 'react-router-dom';
 import { useState } from 'react';
 import logo from '../../assets/images/logo.png';
 import user from '../../data/User';
@@ -7,10 +7,18 @@ import user from '../../data/User';
 function Header() {
     const [showLogoutModal, setShowLogoutModal] = useState(false);
     const navigate = useNavigate();
+    const location = useLocation();
 
     const handleLogout = () => {
         setShowLogoutModal(false);
         navigate('/');
+    };
+
+    const isActive = (path) => {
+        if (Array.isArray(path)) {
+            return path.some(p => location.pathname.startsWith(p));
+        }
+        return location.pathname === path || location.pathname.startsWith(path);
     };
 
     return (
@@ -22,22 +30,67 @@ function Header() {
                     </Navbar.Brand>
                     <Navbar.Toggle aria-controls="responsive-navbar-nav" />
                     <Navbar.Collapse id="responsive-navbar-nav">
-                        <Nav className="d-flex gap-4">
-                            <Nav.Link as={Link} to="/exhibitions">Exhibitions</Nav.Link>
-                            <Nav.Link as={Link} to="/paintings">Paintings</Nav.Link>
-                            <Nav.Link as={Link} to="/museums">Museums</Nav.Link>
+                        <Nav className="d-flex gap-4 align-items-center">
+                            <Nav.Link
+                                as={Link}
+                                to="/exhibitions"
+                                className={isActive("/exhibitions") ? "active" : ""}
+                            >
+                                Exhibitions
+                            </Nav.Link>
+
+                            <Nav.Link
+                                as={Link}
+                                to="/paintings"
+                                className={isActive("/paintings") ? "active" : ""}
+                            >
+                                Paintings
+                            </Nav.Link>
+
+                            <Nav.Link
+                                as={Link}
+                                to="/museums"
+                                className={isActive(["/museums", "/museum/"]) ? "active" : ""}
+                            >
+                                Museums
+                            </Nav.Link>
+
                             {!user.is_logged || user.role !== "admin" ? (
-                                <Nav.Link as={Link} to="/artists">Artists</Nav.Link>
+                                <Nav.Link
+                                    as={Link}
+                                    to="/artists"
+                                    className={isActive(["/artists", "/artist/"]) ? "active" : ""}
+                                >
+                                    Artists
+                                </Nav.Link>
                             ) : null}
 
                             {user.is_logged && user.role !== "user" ? (
-                                <Nav.Link as={Link} to={user.role === "admin" ? "/admin" : "/curator"}>Dashboard</Nav.Link>
+                                <Nav.Link
+                                    as={Link}
+                                    to={user.role === "admin" ? "/admin" : "/curator"}
+                                    className={isActive(user.role === "admin" ? "/admin" : "/curator") ? "active" : ""}
+                                >
+                                    Dashboard
+                                </Nav.Link>
                             ) : (
-                                <Nav.Link as={Link} to="/contact">Contact</Nav.Link>
+                                <Nav.Link
+                                    as={Link}
+                                    to="/contact"
+                                    className={isActive("/contact") ? "active" : ""}
+                                >
+                                    Contact
+                                </Nav.Link>
                             )}
 
                             {!user.is_logged ? (
-                                <Nav.Link as={Link} to="/signin">Sign In</Nav.Link>
+                                <Nav.Link
+                                    as={Link}
+                                    to="/signin"
+                                    className={isActive("/signin") ? "active" : ""}
+                                >
+                                    Sign In
+                                </Nav.Link>
                             ) : (
                                 <Dropdown>
                                     <Dropdown.Toggle variant="link" id="dropdown-profile" className="nav-link dark-text rounded-0 pb-1">
@@ -76,7 +129,6 @@ function Header() {
                     </Button>
                 </Modal.Footer>
             </Modal>
-
         </>
     );
 }

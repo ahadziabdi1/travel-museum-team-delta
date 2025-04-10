@@ -65,3 +65,7 @@
   background-color: var(--accent-dark);
   color: var(--primary-light);
 }
+
+.nav-link.active {
+  border-bottom: 2px solid var(--primary-accent);
+}
