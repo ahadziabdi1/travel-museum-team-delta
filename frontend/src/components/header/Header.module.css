@@ -26,7 +26,7 @@
 }
 
 .nav-link:hover {
-  border-bottom-color: var(--primary-accent);
+  border-bottom: 2px solid var(--primary-accent) !important;
 }
 
 .dropdown-menu {
