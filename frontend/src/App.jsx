@@ -1,15 +1,20 @@
 import React from "react";
 import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
 import 'bootstrap-icons/font/bootstrap-icons.css';
+
+// ovdje dodajite pageve koje imamo u views u zagradu redom
+import { LandingPage } from './views';
+
 import ProtectedRoute from "@/router/ProtectedRoute";
-import LandingPage from "./views/landingPage/LandingPage";
-import ExhibitionsPage from "@/views/exhibitions/exhibitionsPage/ExhibitionsPage";
 import ExhibitionDetailPage from "@/views/exhibitions/exhibitionDetails/ExhibitionDetailsPage";
 import ArtistPage from "@/views/artists/artistsPage/ArtistsPage";
+import ExhibitionsPage from "./views/exhibitions/exhibitionsPage/ExhibitionsPage";
 import SigninPage from "./views/signinPage/SigninPage";
 import PaintingsPage from "./views/paintings/PaintingPage";
 import MuseumPage from "@/views/museum/museumsPage/MuseumsPage";
 import MuseumDetailsPage from "@/views/museum/museumDetailsPage/MuseumDetailsPage";
+import { DashboardPage } from './views';
+import ArtistDetails from "@/views/artists/artistDetailsPage/ArtistDetailsPage";
 // import PaintingDetailsPage from "./views/PaintingDetailsPage";
 // import LoginPage from "./views/LoginPage";
 // import ContactPage from "./views/ContactPage";
@@ -18,9 +23,7 @@ import MuseumDetailsPage from "@/views/museum/museumDetailsPage/MuseumDetailsPag
 // import CuratorPage from "./views/CuratorPage";
 // import RegisterPage from "./views/RegisterPage";;
 // import MuseumContactForm from "./components/landingSections/MuseumContactForm";
-import { DashboardPage } from './views';
-import ArtistDetails from "@/views/artists/artistDetailsPage/ArtistDetailsPage";
-
+// import PaintingPage from "./views/paintings/PaintingPage";
 // import ProfilePage from "./views/ProfilePage";
 
 
