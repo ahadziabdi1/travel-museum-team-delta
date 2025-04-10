@@ -8,7 +8,7 @@ export default function ProtectedRoute({ allowedRoles }) {
   const role = useSelector(selectUserRole);
 
   if (!isAuthenticated || !allowedRoles.includes(role)) {
-    return <Navigate to="/login" />;
+    return <Navigate to="/signin" />;
   }
 
   return <Outlet />;

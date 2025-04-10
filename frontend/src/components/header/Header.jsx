@@ -65,23 +65,24 @@ function Header() {
                                 </Nav.Link>
                             ) : null}
 
-                            {user.is_logged && user.role !== "user" ? (
+                            {user.is_logged && (user.role === "admin" || user.role === "curator") && (
                                 <Nav.Link
                                     as={Link}
-                                    to={user.role === "admin" ? "/admin" : "/curator"}
-                                    className={isActive(user.role === "admin" ? "/admin" : "/curator") ? "active" : ""}
+                                    to="/dashboard"
+                                    className={isActive("/dashboard") ? "active" : ""}
                                 >
                                     Dashboard
                                 </Nav.Link>
-                            ) : (
-                                <Nav.Link
-                                    as={Link}
-                                    to="/contact"
-                                    className={isActive("/contact") ? "active" : ""}
-                                >
-                                    Contact
-                                </Nav.Link>
                             )}
+
+                            <Nav.Link
+                                as={Link}
+                                to="/contact"
+                                className={isActive("/contact") ? "active" : ""}
+                            >
+                                Contact
+                            </Nav.Link>
+
 
                             {!user.is_logged ? (
                                 <Nav.Link

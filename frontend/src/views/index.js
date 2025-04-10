@@ -1,5 +1,5 @@
-export { default as LandingPage } from './landingPage/LandingPage';
 export { default as DashboardPage } from './dashboardPage/DashboardPage';
+export { default as LandingPage } from './landingPage/LandingPage';
 export { default as ExhibitionPage } from './exhibitions/exhibitionsPage/ExhibitionsPage';
 export { default as ExhibitionPageDetails } from './exhibitions/exhibitionDetails/ExhibitionDetailsPage';
 export { default as ArtisPage } from './artists/artistsPage/ArtistsPage';

@@ -1,10 +1,16 @@
 import React from 'react';
 import { Stack } from 'react-bootstrap';
-const TitleText = ({ children, className }) => {
+
+const SectionTitle = ({ children, className = "" }) => {
+
   return (
     <Stack>
-      <div className={`fw-bold fs-2 lh-sm ${className}`}>{children}</div>
+      <div className={`fs-4 lh-sm text-capitalize ${className}`}>
+        {children}
+      </div>
     </Stack>
   );
 };
-export default TitleText;
+
+export default SectionTitle;
+

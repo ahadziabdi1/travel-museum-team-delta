@@ -1,36 +1,75 @@
-// helper/PreprocessTableData.js
+
+// src/helper/PreprocessTableData.js
+
+function filterByCurator(rawData, user) {
+  return rawData.filter(
+    (item) => item.addedById === user.user_id || item.museumId === user.museum_id
+  );
+}
 
 export function getTableConfig(flag, rawData, role = "admin", user = {}) {
   let columns = [];
   let filteredData = rawData;
 
-  if (flag === "users") {
-    columns = [
-      { label: "Username", key: "username", essential: true },
-      { label: "Email", key: "email" },
-      { label: "Role", key: "role" }
-    ];
+
+  // Apply curator filtering where needed
+  const curatorFilterFlags = ["museums", "artists", "exhibitions", "paintings"];
+  if (curatorFilterFlags.includes(flag) && role === "curator") {
+    filteredData = filterByCurator(rawData, user);
   }
 
-  if (flag === "exhibitions") {
-    columns = [
-      { label: "Name", key: "name", essential: true },
-      { label: "Description", key: "description" },
-      { label: "Artist", key: "artist" },
-      { label: "Start Date", key: "startDate", essential: true },
-      { label: "End Date", key: "endDate" },
-      { label: "Museum", key: "museum" },
-      { label: "Added By", key: "addedBy" }
-    ];
+  switch (flag) {
+    case "users":
+      columns = [
+        { label: "Username", key: "username", essential: true },
+        { label: "Email", key: "email" },
+        { label: "Role", key: "role" }
+      ];
+      break;
 
-    if (role === "curator") {
-      filteredData = rawData.filter(
-        (item) =>
-          item.addedById === user.user_id ||
-          item.museumId === user.museum_id
-      );
-    }
+    case "museums":
+      columns = [
+        { label: "Name", key: "name", essential: true },
+        { label: "Location", key: "location" },
+        { label: "Website", key: "website" },
+        { label: "Contact", key: "contact" }
+      ];
+      break;
+
+    case "artists":
+      columns = [
+        { label: "Name", key: "name", essential: true },
+        { label: "Nationality", key: "nationality" },
+        { label: "Birth Date", key: "birthDate" },
+        { label: "Death Date", key: "deathDate" }
+      ];
+      break;
+
+    case "exhibitions":
+      columns = [
+        { label: "Name", key: "name", essential: true },
+        { label: "Description", key: "description" },
+        { label: "Artist", key: "artist" },
+        { label: "Start Date", key: "start_date" },
+        { label: "End Date", key: "end_date" },
+        { label: "Added By", key: "addedBy" }
+      ];
+      break;
+
+    case "paintings":
+      columns = [
+        { label: "Title", key: "title", essential: true },
+        { label: "Artist", key: "artist" },
+        { label: "Style", key: "style" },
+        { label: "Exhibition", key: "exhibition" },
+        { label: "Location", key: "location" },
+      ];
+      break;
+
+    default:
+      break;
   }
+
 
   return {
     columns,

@@ -11,7 +11,7 @@ export default defineConfig({
       "@common": path.resolve(__dirname, "src/components/common"),
       "@assets": path.resolve(__dirname, "src/assets"),
       "@router": path.resolve(__dirname, "src/components/router"),
-      "@hooks": path.resolve(__dirname, "src/components/hooks"),
+      "@hooks": path.resolve(__dirname, "src/hooks"),
       "@helper": path.resolve(__dirname, "src/helper"),
       "@utils": path.resolve(__dirname, "src/utils"),
       "@features": path.resolve(__dirname, "src/features"),

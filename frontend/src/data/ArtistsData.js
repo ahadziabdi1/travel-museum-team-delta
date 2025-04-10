@@ -489,3 +489,5 @@ export const artistData = [
     imageUrl: [image12],
   },
 ];
+
+export default artistData;

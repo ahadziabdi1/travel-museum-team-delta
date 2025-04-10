@@ -30,6 +30,9 @@ export default function AppRouter() {
       </Route> */}
       <Routes>
         <Route path="/" element={<LandingPage />} />
+        <Route element={<ProtectedRoute allowedRoles={["admin", "curator"]} />}>
+          <Route path="/dashboard" element={<DashboardPage />} />
+        </Route>
         <Route path="/artist/:artist_id" element={<ArtistDetails />} />
         <Route path="/exhibitions" element={<ExhibitionsPage />} />
         <Route path="/exhibitions/:id" element={<ExhibitionDetailPage />} />
@@ -41,10 +44,6 @@ export default function AppRouter() {
         <Route path="/paintings/:id" element={<PaintingDetailsPage />} />
         <Route path="/museums" element={<MuseumPage />} />
         <Route path="/museum/:id" element={<MuseumDetailsPage />} />
-
-        {/* <Route element={<ProtectedRoute allowedRoles={["admin", "curator"]} />}>
-          <Route path="/dashboard" element={<DashboardPage />} />
-        </Route> */}
       </Routes>
       {!noFooterRoutes.includes(location.pathname) && <Footer />}
     </>

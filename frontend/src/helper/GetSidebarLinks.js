@@ -7,8 +7,10 @@ export function getSidebarLinks(role = "curator") {
       submenu: [{ name: "Drafts", key: "drafts", icon: "file-earmark-text" }],
     },
     { name: "Paintings", key: "paintings", icon: "brush" },
-    { name: "Logistics", key: "logistics", icon: "truck" }
-  ];
+   { name: "Logistics", key: "logistics", icon: "truck" },
+    { name: "Artists", key: "artists", icon: "person-fill" }
+  ]; 
+
 
   if (role === "admin") {
     mainLinks.unshift({ name: "Users", key: "users", icon: "people" });

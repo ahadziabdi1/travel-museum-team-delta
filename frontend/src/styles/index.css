@@ -27,6 +27,7 @@
 @import '../components/profile/profileReview/ProfileReview.module.css';
 @import '../components/profile/userProfile/UserProfile.module.css';
 @import '../components/footer/Footer.module.css';
+@import '../components/dashboard/workspace/logistics/logisticsForm/LogisticsForm.module.css';
 @import '../components/paintings/paintingDetails/PaintingDetails.module.css';
 
 

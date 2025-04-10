@@ -1,0 +1,9 @@
+.combo-select {
+    background-color: var(--primary-light);
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    padding: 6px 12px;
+    color: var(--accent-dark);
+    font-weight: 500;
+  }
+  
