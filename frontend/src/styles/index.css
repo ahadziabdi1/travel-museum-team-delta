@@ -19,6 +19,11 @@
 @import '../components/signin/Signin.module.css';
 @import '../components/painting_details/PaintingDetails.module.css';
 @import '../components/common/IconImage/IconImage.module.css';
+/* @import '../views/dashboardPage/DashboardPage.module.css'; */
+@import '../components/exhibition/Exhibition.module.css';
+@import '../components/common/paginationComponent/PaginationComponent.module.css';
+@import '../components/signin/Signin.module.css';
+@import '../components/common/description/Description.module.css';
 
 /* @import '../views/dashboardPage/DashboardPage.module.css'; */
 /* @import '../styles/AllPaintingsPage.module.css'; */

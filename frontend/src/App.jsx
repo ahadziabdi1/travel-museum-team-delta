@@ -3,10 +3,10 @@ import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
 import 'bootstrap-icons/font/bootstrap-icons.css';
 import ProtectedRoute from "@/router/ProtectedRoute";
 import LandingPage from "./views/landingPage/LandingPage";
+import SigninPage from "./views/signinPage/SigninPage";
 import ExhibitionsPage from "./views/exhibitions/exhibitionsPage/ExhibitionsPage";
 import ExhibitionDetailPage from "./views/exhibitions/exhibitionDetails/ExhibitionDetailsPage";
 import ArtistPage from "./views/artists/artistsPage/ArtistsPage";
-import SigninPage from "./views/signinPage/SigninPage";
 import PaintingsPage from "./views/paintings/PaintingPage";
 import PaintingsDetailsPage from "./views/paintingDetailsPage/PaintingDetailsPage";
 // import ExhibitionDetailPage from "./views/ExhibitionDetailsPage";
@@ -22,6 +22,8 @@ import PaintingsDetailsPage from "./views/paintingDetailsPage/PaintingDetailsPag
 // import PaintingPage from "./views/paintings/PaintingPage";
 import { DashboardPage } from './views';
 import ArtistDetails from "./views/artists/artistDetailsPage/ArtistDetailsPage";
+// import PaintingPage from "./views/PaintingPage";
+// import { DashboardPage } from './views';
 
 // import ProfilePage from "./views/ProfilePage";
 
@@ -34,7 +36,7 @@ const App = () => {
         <Route path="/" element={<LandingPage />} />
         {/* <Route element={<ProtectedRoute allowedRoles={["admin", "curator"]} />}>
           <Route path="/dashboard" element={<DashboardPage />} />
-        </Route>
+        </Route> */}
         {/* <Route path="/museums" element={<MuseumPage />} /> */}
         {/* <Route path="/admin" element={<AdminPage />} /> */}
         {/* <Route path="/curator" element={<CuratorPage />} /> */}
@@ -47,6 +49,7 @@ const App = () => {
         <Route path="/artists" element={<ArtistPage />} />
         {/* <Route path="/signin" element={<LoginPage />} /> */}
         <Route path="/paintings" element={<PaintingsPage />} />
+        {/* <Route path="/artists" element={<ArtistPage />} /> */}
         <Route path="/signin" element={<SigninPage />} />
         {/* <Route path="/signup" element={<RegisterPage />} /> */}
         {/* <Route path="/museum_contact" element={<MuseumContactForm />} /> */}

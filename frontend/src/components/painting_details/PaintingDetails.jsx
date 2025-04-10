@@ -2,6 +2,7 @@ import React, { useState } from "react";
 import { Container, Row, Col, Image, Card, Button } from "react-bootstrap";
 import Label from "@/components/common/Label";
 import IconImageClick from "@/components/common/IconImage/IconImageClick";
+import Description from "../common/description/Description";
 
 const PaintingDetails = ({ imageSrc, title, artist, year, location, description }) => {
   const [isOpen, setIsOpen] = useState(false);
@@ -40,8 +41,11 @@ const PaintingDetails = ({ imageSrc, title, artist, year, location, description 
                 <span className="fw-bold painting_details_location">Location:</span> {location}
               </Card.Text>
               <Card.Text>
-                <span className="fw-bold painting_details_location">Description:</span> {description}
               </Card.Text>
+              <Description className="painting_details_location descCustom">
+                <span className="fw-bold painting_details_location">Description:</span> {description}
+              </Description>
+
             </Col>
           </Row>
         </Card>

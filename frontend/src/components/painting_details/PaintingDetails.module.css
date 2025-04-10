@@ -177,3 +177,7 @@
 .center_picture {
   cursor: pointer;
 }
+.painting_details_location.descCustom {
+  text-align: justify;
+  color: var(--primary-dark);
+}
