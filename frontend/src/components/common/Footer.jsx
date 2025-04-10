@@ -1,8 +1,8 @@
 import React from 'react';
-import { Button, Col, Container, Image, Row, Stack } from 'react-bootstrap';
-import logo from '../../assets/images/logo.png';
+import { Col, Container, Image, Row, Button, Stack } from 'react-bootstrap';
+import logo from '../../public/images/logo.png';
 import { Link } from 'react-router-dom';
-import IconImage from '../common/IconImage';
+import IconImage from '../components/common/IconImage';
 
 export default function Footer() {
     return (
@@ -22,19 +22,21 @@ export default function Footer() {
                         </Col>
 
                         <Col xs={12} md={4} className="d-flex flex-column align-items-center text-center contact-text">
-                            <span className="fw-bold mb-3">Contact</span>
-                            <span className="mb-1 contact-text">
-                                <IconImage iconClass="house" /> Zlatna Dolina, 71000 Sarajevo
-                            </span>
-                            <span className="mb-1">
-                                <IconImage iconClass="envelope" /> teamdelta@gmail.com
-                            </span>
-                            <span className="mb-1">
-                                <IconImage iconClass="telephone" /> +225 883
-                            </span>
-                            <span className="mb-1">
-                                <IconImage iconClass="printer" /> +225 883
-                            </span>
+                            <div className="contact-text">
+                                <h6 className="fw-bold mb-3">Contact</h6>
+                                <p className="mb-1 contact-text">
+                                    <IconImage iconClass="house"/> Zlatna Dolina, 71000 Sarajevo
+                                </p>
+                                <p className="mb-1">
+                                    <IconImage iconClass="envelope" /> teamdelta@gmail.com
+                                </p>
+                                <p className="mb-1">
+                                    <IconImage iconClass="telephone" /> +225 883
+                                </p>
+                                <p className="mb-1">
+                                    <IconImage iconClass="printer" /> +225 883
+                                </p>
+                            </div>
                         </Col>
 
 

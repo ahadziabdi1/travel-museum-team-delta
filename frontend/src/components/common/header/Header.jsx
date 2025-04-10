@@ -1,7 +1,7 @@
 import { Container, Dropdown, Image, Nav, Navbar } from 'react-bootstrap';
 import { Link } from 'react-router-dom';
-import logo from '../../assets/images/logo.png';
-import user from '../../data/User';
+import logo from '../../../assets/images/logo.png';
+import user from '../../../data/User';
 
 function Header() {
     return (

@@ -1,17 +1,18 @@
 import React from "react";
-import TitleText from "../../common/SectionTitle";
-import Description from "../../common/description/Description";
-import { aboutMuseum } from '../../../data/AboutMuseum';
+import { Container } from "react-bootstrap";
+import TitleText from "./common/SectionTitle";
+import Description from "./common/Description";
+import { aboutMuseum } from '../data/AboutMuseum';
 
 
-const AboutMuseum = () => {
+const AboutMuseum  = () => {
     return (
-        <div className="ms-5 me-5 pt-5 pb-5">
-            <TitleText className="headCustom p-4 text-center"> About Museum </TitleText>
-            <Description>
+        <Container className="headd p-3 border-bottom">
+            <TitleText className="p-4"> About Museum </TitleText>
+            <Description className="desc">
                 {aboutMuseum[0].text}
             </Description>
-        </div>
+        </Container>
     );
 
 }

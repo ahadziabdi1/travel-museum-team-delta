@@ -1,12 +1,10 @@
-.custom-background-color {
-  background-color: var(--accent-dark); 
-  padding: 20px 0;
-}
+.stats-bar {
+    width: 30px;
+    height: 4px;
+    border-radius: 3px;
+  }
 
-.landingIcons .fs-1 {
-  color: var(--primary-light);
+.custom-edit {
+  color: var(--navbar-bg);
 }
-
-.landingIcons .fs-6 {
-  color: var(--primary-light);
-}
+  

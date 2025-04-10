@@ -1,10 +1,10 @@
 .header-logo {
-  height: 35px;
+  height: 40px;
 }
 
 @media (min-width: 992px) {
   .header-logo {
-    height: 65px;
+    height: 55px;
   }
 }
 
@@ -19,7 +19,7 @@
 .nav-link {
   background-color: var(--primary-light) !important;
   color: var(--primary-dark);
-  font-weight: 400;
+  font-weight: 550;
   transition: border 0.3s ease, color 0.3s ease;
   border: 2px solid transparent;
   font-size: 18px;
@@ -30,19 +30,11 @@
 }
 
 .dropdown-menu {
-  background-color: var(--primary-light) !important;
-  transition: border-bottom 0.3s ease;
+  background-color: #FCFBF4 !important;
 }
 
 .dropdown-item {
-  transition: border 0.3s ease, color 0.3s ease;
-  border: 2px solid transparent;
-}
-
-.dropdown-item:hover {
-  border-bottom: 2px solid var(--primary-accent);
-}
-
-.dropdown-menu.show {
-  border-bottom: 2px solid var(--primary-accent);
+  background-color: var(--primary-light) !important;
+  color: var(--primary-dark);
+  font-weight: 550;
 }
