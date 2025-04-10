@@ -60,7 +60,9 @@ const SignInForm = () => {
           label="Remember me"
           className='remember_me'
         />
-        <a href="#" className="text-decoration-none forgPassword" >Forgot password?</a>
+       <Link to="/forgot-password" className="text-decoration-none forgPassword">
+  Forgot password?
+</Link>
       </Form.Group>
 
       <Button as="a" href="/" className="w-100 sign_in">
