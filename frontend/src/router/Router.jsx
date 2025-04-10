@@ -14,6 +14,7 @@ import Header from "../components/header/Header";
 import Footer from "@/components/footer/Footer";
 import MuseumPage from "@/views/museum/museumsPage/MuseumsPage";
 import MuseumDetailsPage from "@/views/museum/museumDetailsPage/MuseumDetailsPage";
+import SignupPage from "@/views/signupPage/SignupPage";
 
 export default function AppRouter() {
   const location = useLocation();
@@ -33,6 +34,7 @@ export default function AppRouter() {
         <Route path="/artists" element={<ArtistPage />} />
         <Route path="/paintings" element={<PaintingsPage />} />
         <Route path="/signin" element={<SigninPage />} />
+        <Route path="/signup" element={<SignupPage />}/>
         <Route path="/profile" element={<ProfilePage />} />
         <Route path="/museums" element={<MuseumPage />} />
         <Route path="/museum/:id" element={<MuseumDetailsPage />} />

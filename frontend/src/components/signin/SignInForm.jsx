@@ -69,7 +69,7 @@ const SignInForm = () => {
         Sign in
       </Button>
       <div className="text-center mt-3 dont_have_account">
-        Don't have an account?
+        Don't have an account? {' '}
         <Link to="/signup" className="text-decoration-none signUpLink">
           Sign up
         </Link>
