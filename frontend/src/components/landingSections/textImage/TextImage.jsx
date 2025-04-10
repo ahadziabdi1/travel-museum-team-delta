@@ -1,46 +1,50 @@
-import { Col, Container, Image, Row } from 'react-bootstrap';
-import TitleText from '../components/common/SectionTitle';
-import Description from '../components/common/Description';
-import textImageData from '../data/TextImage'; 
+import { Col, Image, Row } from 'react-bootstrap';
+import textImageData from '../../../data/TextImage';
+import TitleText from '../../common/SectionTitle';
+import Description from '../../common/description/Description';
 
-function TextImage() {
-    return (
-        <Container className="my-5 px-3 section-card">
-            {textImageData.map((item) => (
-                <Row key={item.id} className="row-item align-items-center">
-                    {item.imagePosition === "left" ? (
-                        <>
-                            <Col xs={12} md={6} className="mb-3 mb-md-0">
-                                <Image src={item.imageSrc} className="img-fluid rounded border w-100" alt={item.heading} />
-                            </Col>
-                            <Col xs={12} md={6}>
-                                <TitleText className="heading-edit">{item.heading}</TitleText>
-                                {item.description && (
-                                    <Description className="description-edit text-muted mt-2 p-2 p-md-3">
-                                        {item.description}
-                                    </Description>
-                                )}
-                            </Col>
-                        </>
-                    ) : (
-                        <>
-                            <Col xs={12} md={6}>
-                                <TitleText className="heading-edit">{item.heading}</TitleText>
-                                {item.description && (
-                                    <Description className="description-edit text-muted mt-2 p-2 p-md-3">
-                                        {item.description}
-                                    </Description>
-                                )}
-                            </Col>
-                            <Col xs={12} md={6} className="mt-3 mt-md-0">
-                                <Image src={item.imageSrc} className="img-fluid rounded border w-100" alt={item.heading} />
-                            </Col>
-                        </>
-                    )}
-                </Row>
-            ))}
-        </Container>
-    );
-}
+const TextImage = () => {
+  return (
+    <div className="text-image-section-wrapper">
+      {textImageData.map((item, index) => (
+        <Row key={item.id}>
+          {index === 1 ? (
+            <>
+              <Col md={6} className="d-flex justify-content-center p-0">
+                <Image
+                  src={item.imageSrc}
+                  alt="team"
+                  className="full-image"
+                />
+              </Col>
+              <Col md={6} className="d-flex align-items-center justify-content-center p-4">
+                <div className="text-left">
+                  <TitleText className="mb-3">{item.heading}</TitleText>
+                  <Description className="text-justify-custom ps-4 pe-4">{item.description}</Description>
+                </div>
+              </Col>
+            </>
+          ) : (
+            <>
+              <Col md={6} className="d-flex align-items-center justify-content-center p-4">
+                <div className="text-right">
+                  <TitleText className="mb-3">{item.heading}</TitleText>
+                  <Description className="text-justify-custom ps-4 pe-4">{item.description}</Description>
+                </div>
+              </Col>
+              <Col md={6} className="d-flex justify-content-center p-0">
+                <Image
+                  src={item.imageSrc}
+                  alt="team"
+                  className="full-image"
+                />
+              </Col>
+            </>
+          )}
+        </Row>
+      ))}
+    </div>
+  );
+};
 
 export default TextImage;

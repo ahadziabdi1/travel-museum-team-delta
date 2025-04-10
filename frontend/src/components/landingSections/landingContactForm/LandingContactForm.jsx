@@ -1,5 +1,6 @@
 import React, { useState } from "react";
-import { Container, Form, Button } from "react-bootstrap";
+import { Button, Form } from "react-bootstrap";
+import TitleText from "../../common/SectionTitle";
 
 const ContactForm = () => {
     const [formData, setFormData] = useState({ name: "", email: "", message: "" });
@@ -20,16 +21,16 @@ const ContactForm = () => {
     };
 
     return (
-        <Container className="d-flex justify-content-center align-items-center">
-            <div className="card p-4 shadow-sm w-100">
-                <h4 className="text-center mb-3 collaborate_text">Wanna collaborate?</h4>
+        <div className="d-flex justify-content-center align-items-center">
+            <div className="cardCustom card p-5 shadow-sm w-100">
+                <TitleText className="text-center mb-3 collaborate_text">Wanna collaborate?</TitleText>
                 <Form onSubmit={handleSubmit}>
-                    <Form.Group className="mb-3" controlId="formMessage">
+                    <Form.Group className="mb-3 w-50 mx-auto" controlId="formMessage">
                         <Form.Label>Message</Form.Label>
                         <Form.Control
                             name="message"
                             as="textarea"
-                            rows={5}
+                            rows={7}
                             placeholder="Type your message..."
                             value={formData.message}
                             onChange={handleChange}
@@ -37,8 +38,8 @@ const ContactForm = () => {
                         />
                     </Form.Group>
 
-                    <div className="d-flex gap-3">
-                        <Form.Group className="w-50" controlId="formName">
+                    <div className="d-flex justify-content-center gap-3">
+                        <Form.Group className="w-25" controlId="formName">
                             <Form.Label>Name</Form.Label>
                             <Form.Control
                                 name="name"
@@ -50,7 +51,7 @@ const ContactForm = () => {
                             />
                         </Form.Group>
 
-                        <Form.Group className="w-50" controlId="formEmail">
+                        <Form.Group className="w-25" controlId="formEmail">
                             <Form.Label>Email</Form.Label>
                             <Form.Control
                                 name="email"
@@ -64,16 +65,15 @@ const ContactForm = () => {
                         </Form.Group>
                     </div>
 
-                    <div className="w-100 d-flex justify-content-end mt-4">
+                    <div className="w-100 d-flex justify-content-center mt-5">
                         <Button variant="dark" type="submit" className="py-2 px-4">
                             Submit
                         </Button>
-                        
                     </div>
                 </Form>
             </div>
-        </Container>
+        </div>
     );
-};  
+};
 
 export default ContactForm;

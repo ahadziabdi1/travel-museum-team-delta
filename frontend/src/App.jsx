@@ -1,8 +1,11 @@
 import React from "react";
 import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
 import 'bootstrap-icons/font/bootstrap-icons.css';
+
+// ovdje dodajite pageve koje imamo u views u zagradu redom
+import { LandingPage } from './views';
+
 import ProtectedRoute from "@/router/ProtectedRoute";
-import LandingPage from "./views/landingPage/LandingPage";
 import ExhibitionsPage from "./views/exhibitions/exhibitionsPage/ExhibitionsPage";
 import ExhibitionDetailPage from "./views/exhibitions/exhibitionDetails/ExhibitionDetailsPage";
 import ArtistPage from "./views/artists/artistsPage/ArtistsPage";
