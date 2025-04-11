@@ -74,7 +74,7 @@ const ContactForm = () => {
 
                     <Row className="justify-content-center mt-4">
                         <Col xs="auto">
-                            <Button variant="dark" type="submit" className="py-2 px-4">
+                            <Button variant="dark" type="submit" className="py-2 px-4 mt-4">
                                 Submit
                             </Button>
                         </Col>
