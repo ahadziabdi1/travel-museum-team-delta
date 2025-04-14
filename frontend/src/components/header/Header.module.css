@@ -1,0 +1,71 @@
+.header-logo {
+  height: 35px;
+}
+
+@media (min-width: 992px) {
+  .header-logo {
+    height: 65px;
+  }
+}
+
+.navbar-collapse {
+  justify-content: flex-end;
+}
+
+.bg-body-tertiary {
+  background-color: var(--primary-light) !important;
+}
+
+.nav-link {
+  background-color: var(--primary-light) !important;
+  color: var(--primary-dark);
+  font-weight: 400;
+  transition: border 0.3s ease, color 0.3s ease;
+  border: 2px solid transparent;
+  font-size: 18px;
+}
+
+.nav-link:hover {
+  border-bottom: 2px solid var(--primary-accent) !important;
+}
+
+.dropdown-menu {
+  background-color: var(--primary-light) !important;
+  transition: border-bottom 0.3s ease;
+  z-index: 999;
+}
+
+.dropdown-item {
+  transition: border 0.3s ease, color 0.3s ease;
+  border: 2px solid transparent;
+}
+
+.dropdown-item:hover {
+  border-bottom: 2px solid var(--primary-accent);
+}
+
+.dropdown-menu.show {
+  border-bottom: 2px solid var(--primary-accent);
+}
+
+.museum-header,
+.museum-body,
+.museum-footer {
+  background-color: var(--primary-light);
+}
+
+.museum-footer .btn-danger {
+  background-color: var(--primary-accent);
+  border-color: var(--primary-accent);
+  ;
+}
+
+.museum-footer .btn-outline-secondary {
+  border-color: var(--accent-dark);
+  background-color: var(--accent-dark);
+  color: var(--primary-light);
+}
+
+.nav-link.active {
+  border-bottom: 2px solid var(--primary-accent);
+}

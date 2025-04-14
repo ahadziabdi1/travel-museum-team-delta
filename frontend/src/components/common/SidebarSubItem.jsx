@@ -1,24 +1,19 @@
 import React from "react";
-import { Nav } from "react-bootstrap";
-import IconImage from "./IconImage";
+import IconImage from "./IconImage/IconImage";
 
 const SidebarSubItem = ({ sub, isActive, onClick }) => {
   return (
-    <Nav.Link
-      href="#"
-      className={`navItem ms-4 ${isActive ? "active" : ""}`}
-      onClick={(e) => {
-        e.preventDefault();
-        onClick(sub.key);
-      }}
+    <div
+      className={`navItem subItem d-flex align-items-center px-4 py-2 w-100 ${
+        isActive ? "active" : ""
+      }`}
+      onClick={() => onClick(sub.key)}
       role="button"
       aria-label={sub.name}
     >
-      <div className="d-flex align-items-center">
-        <IconImage iconClass={sub.icon} />
-        <div className="ms-2 text-nowrap lh-sm">{sub.name}</div>
-      </div>
-    </Nav.Link>
+      <IconImage iconClass={sub.icon} />
+      <div className="ms-2 lh-sm">{sub.name}</div>
+    </div>
   );
 };
 

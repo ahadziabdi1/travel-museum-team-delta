@@ -1,6 +1,6 @@
 import React from "react";
 import { Table as RBTable, Button } from "react-bootstrap";
-import IconImage from "../../common/IconImage";
+import IconImage from "../../common/IconImage/IconImage";
 import { getTableConfig } from "../../../helper/PreprocessTableData";
 
 const Table = ({ flag, data, role = "admin", user = {} }) => {

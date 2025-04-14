@@ -1,37 +1,78 @@
+
+// src/helper/PreprocessTableData.js
+
+function filterByCurator(rawData, user) {
+  return rawData.filter(
+    (item) => item.addedById === user.user_id || item.museumId === user.museum_id
+  );
+}
+
 export function getTableConfig(flag, rawData, role = "admin", user = {}) {
-    let columns = [];
-    let filteredData = rawData;
-  
-    if (flag === "users") {
+  let columns = [];
+  let filteredData = rawData;
+
+
+  // Apply curator filtering where needed
+  const curatorFilterFlags = ["museums", "artists", "exhibitions", "paintings"];
+  if (curatorFilterFlags.includes(flag) && role === "curator") {
+    filteredData = filterByCurator(rawData, user);
+  }
+
+  switch (flag) {
+    case "users":
       columns = [
-        { label: "Username", key: "username" },
+        { label: "Username", key: "username", essential: true },
         { label: "Email", key: "email" },
         { label: "Role", key: "role" }
       ];
-    }
-  
-    if (flag === "exhibitions") {
+      break;
+
+    case "museums":
       columns = [
-        { label: "Name", key: "name" },
+        { label: "Name", key: "name", essential: true },
+        { label: "Location", key: "location" },
+        { label: "Website", key: "website" },
+        { label: "Contact", key: "contact" }
+      ];
+      break;
+
+    case "artists":
+      columns = [
+        { label: "Name", key: "name", essential: true },
+        { label: "Nationality", key: "nationality" },
+        { label: "Birth Date", key: "birthDate" },
+        { label: "Death Date", key: "deathDate" }
+      ];
+      break;
+
+    case "exhibitions":
+      columns = [
+        { label: "Name", key: "name", essential: true },
         { label: "Description", key: "description" },
         { label: "Artist", key: "artist" },
-        { label: "Start Date", key: "startDate" },
-        { label: "End Date", key: "endDate" },
-        { label: "Museum", key: "museum" },
+        { label: "Start Date", key: "start_date" },
+        { label: "End Date", key: "end_date" },
         { label: "Added By", key: "addedBy" }
       ];
-  
-      if (role === "curator") {
-        filteredData = rawData.filter(
-          (item) =>
-            item.addedById === user.id || item.museumId === user.museumId
-        );
-      }
-    }
-  
-    return {
-      columns,
-      data: filteredData
-    };
+      break;
+
+    case "paintings":
+      columns = [
+        { label: "Title", key: "title", essential: true },
+        { label: "Artist", key: "artist" },
+        { label: "Style", key: "style" },
+        { label: "Exhibition", key: "exhibition" },
+        { label: "Location", key: "location" },
+      ];
+      break;
+
+    default:
+      break;
   }
-  
+
+
+  return {
+    columns,
+    data: filteredData
+  };
+}

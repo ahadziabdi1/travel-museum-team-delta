@@ -1,0 +1,7 @@
+.exhibitionBlock {
+  background-color: var(--primary-light) !important;
+}
+
+.carousel-size {
+  max-width: 1200px !important;
+}

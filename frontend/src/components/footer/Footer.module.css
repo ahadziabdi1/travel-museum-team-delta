@@ -1,0 +1,44 @@
+.footer-section {
+  background-color: var(--second-background) !important;
+}
+
+.contact-text p {
+  line-height: 30px;
+  color: var(--button-color);
+}
+.contact-text h6 {
+  line-height: 30px;
+  color: var(--button-color);
+}
+
+.footer-bottom {
+  background-color: var(--accent-dark);
+  color: var(--primary-light);
+}
+
+.visit-links a {
+  color: var(--button-color);
+  line-height: 30px;
+  text-decoration: none;
+}
+.visit-links {
+  color: var(--button-color);
+}
+.visit-links button {
+  color: var(--button-color);
+  line-height: 30px;
+  text-decoration: none;
+}
+.visit-links a:hover {
+  text-decoration: underline;
+}
+
+.footer-section {
+  background-color: var(--text);
+}
+
+.footer-logo {
+  max-width: 60%;
+  height: auto;
+}
+

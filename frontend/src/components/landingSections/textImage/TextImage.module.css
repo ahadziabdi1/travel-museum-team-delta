@@ -1,18 +1,15 @@
-.row-item:not(:first-child) {
-  margin-top: 2rem;
+.text-image-section-wrapper {
+  background-color: var(--primary-background);
+  display: flex;
+  flex-direction: column;
 }
 
-.section-card {
-  background-color: var(--text);
-  padding: 2rem;
-  border-radius: 1rem;
-}
-
-.heading-edit {
-  color: var(--navbar-bg);
-}
-
-.description-edit {
-  color: var(--navbar-bg);
+.text-justify-custom {
   text-align: justify;
+  color: var(--primary-dark);
+}
+
+.full-image {
+  width: 100%;
+  display: block;
 }

@@ -1,25 +1,21 @@
 import React from 'react';
-// import Header from '../components/Header';
-// import StatsSection from '../components/StatsSection';
-// import Footer from '../components/Footer';
-// import LandingPageIcons from '../components/LandingPageIcons';
-import CustomCarousel from '../../components/common/carouselFade';
-import { carouselImages } from '../../data/carouselImages'
-// import TextImage from '../components/TextImage';
-// import AboutMuseum from '../components/AboutMuseum';
-// import MuseumContactForm from '../components/landingSections/MuseumContactForm';
+import CustomCarousel from '../../components/common/carouselFade/CarouselFade';
+import AboutMuseum from '../../components/landingSections/aboutMuseum/AboutMuseum';
+import LandingPageIcons from '../../components/landingSections/landingIcons/LandingIcons';
+import TextImage from '../../components/landingSections/textImage/TextImage';
+import StatsSection from '../../components/landingSections/statsSection/StatsSection';
+import LandingContactForm from '../../components/landingSections/landingContactForm/LandingContactForm';
+import { carouselImages } from '../../data/CarouselImages';
 
 function LandingPage() {
   return (
     <div>
-      {/* <Header /> */}
-      <CustomCarousel images={carouselImages} />
-      {/* <AboutMuseum /> */}
-      {/* <LandingPageIcons /> */}
-      {/* <TextImage /> */}
-      {/* <StatsSection /> */}
-      {/* <MuseumContactForm /> */}
-      {/* <Footer /> */}
+      <CustomCarousel images={carouselImages} linkTo="/exhibitions" fullWidth={true}/>
+      <AboutMuseum />
+      <LandingPageIcons />
+      <TextImage />
+      <StatsSection />
+      <LandingContactForm />
     </div>
   );
 }

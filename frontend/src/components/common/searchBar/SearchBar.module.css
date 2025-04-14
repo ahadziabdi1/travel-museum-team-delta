@@ -1,0 +1,13 @@
+.search-bar {
+    background-color: var(--primary-light) !important;
+}
+
+.form-search {
+    background-color: var(--primary-light) !important;
+    color: var(--primary-accent) !important;
+}
+
+.search-icon {
+    background-color: var(--primary-light) !important;
+    color: var(--primary-accent) !important;
+}

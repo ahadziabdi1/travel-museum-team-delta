@@ -1,24 +1,14 @@
-.museumCard {
-  background-color: #fcfbf4 !important;
-  color: #4a4947 !important;
-  transition: box-shadow 0.3s ease;
-  min-height: 280px;
+.image-container {
+  max-height: 400px;
 }
 
-.museumCard:hover {
-  box-shadow: 0 6px 12px rgba(0, 0, 0, 0.1);
+.contact-link:hover,
+.website-link:hover {
+  color: #0d6efd !important;
+  cursor: pointer;
 }
 
-.cardLink {
-  color: #4a4947;
-  font-weight: 500;
-  text-decoration: none;
-  font-size: 1rem;
-  transition: color 0.2s ease;
+.centered-content {
+  max-width: 1400px;
+  margin: 0 auto;
 }
-
-.cardLink:hover {
-  color: #8e9e89;
-  text-decoration: underline;
-}
-
