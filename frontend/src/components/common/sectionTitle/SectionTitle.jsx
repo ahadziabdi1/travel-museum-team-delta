@@ -5,7 +5,7 @@ const SectionTitle = ({ children, className = "" }) => {
 
   return (
     <Stack>
-      <div className={`fs-4 lh-sm text-capitalize ${className}`}>
+      <div className={`fs-4 lh-sm text-capitalize fw-bold ${className}`}>
         {children}
       </div>
     </Stack>

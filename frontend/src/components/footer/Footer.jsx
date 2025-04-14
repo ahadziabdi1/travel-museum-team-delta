@@ -22,7 +22,7 @@ export default function Footer() {
                         </Col>
 
                         <Col xs={12} md={4} className="d-flex flex-column align-items-center text-center contact-text">
-                            <span className="fw-bold mb-3">Contact</span>
+                            <span className="fw-bold text-center mb-3">Contact</span>
                             <span className="mb-1 contact-text">
                                 <IconImage iconClass="house" /> Zlatna Dolina, 71000 Sarajevo
                             </span>
@@ -39,7 +39,7 @@ export default function Footer() {
 
 
                         <Col xs={12} md={4} className="d-flex flex-column align-items-center text-center visit-links">
-                            <h6 className="fw-bold mb-3">Visit</h6>
+                            <h6 className="fw-bold text-center mb-3">Visit</h6>
                             <Stack gap={1}>
                                 <Button as={Link} to="/museum" variant="link" className="p-0 text-reset">
                                     Museum

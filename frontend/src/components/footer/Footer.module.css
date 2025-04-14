@@ -2,10 +2,6 @@
   background-color: var(--second-background) !important;
 }
 
-.fw-bold {
-  text-align: center !important;
-}
-
 .contact-text p {
   line-height: 30px;
   color: var(--button-color);

@@ -36,7 +36,7 @@ const MuseumCard = ({
               {location}
             </Card.Subtitle>
 
-            <Card.Title className="fs-4 bold">{name}</Card.Title>
+            <Card.Title className="fs-4 fw-bold">{name}</Card.Title>
           </Stack>
 
           <div className="d-flex justify-content-end mt-4">
