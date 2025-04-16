@@ -85,6 +85,20 @@ module.exports = {
         favorite: false,
         createdAt: new Date(),
         updatedAt: new Date()
+      },
+      {
+        artist_id: 6,
+        user_id: 4,
+        painting_title: 'Starry Night',
+        year: 1889,
+        medium: 'Oil on canvas',
+        dimensions: '73.7 × 92.1 cm',
+        painting_location: 'Rijksmuseum, Amsterdam',
+        painting_description: 'One of Van Goghs most recognized masterpieces.',
+        paintingPic_url: 'https://images.saatchiart.com/saatchi/241412/art/2515585/1585550-HSC00001-7.jpg',
+        favorite: false,
+        createdAt: new Date(),
+        updatedAt: new Date()
       }
     ]);
   },

@@ -1,5 +1,3 @@
-import express from 'express';
-import userRoutes from './routes/userRoutes.js';
 import config from './config/config.js';
 import sequelize from './config/sequelize.js';
 import app from './express.js';

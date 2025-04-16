@@ -1,10 +1,28 @@
 import Exhibition from '../models/exhibitions.model.js';
+import Painting from '../models/paintings.model.js';
 
-// GET all exhibitions
+// GET all exhibitions with associated paintings
 export const getAllExhibitions = async (req, res) => {
     try {
-        const exhibitions = await Exhibition.findAll();
-        res.json(exhibitions);
+        const exhibitions = await Exhibition.findAll({
+            include: {
+                model: Painting,
+                as: 'paintings',
+                attributes: ['paintingPic_url'],
+                through: { attributes: [] }
+            }
+        });
+
+        const formatted = exhibitions.map(ex => ({
+            exhibition_id: ex.exhibition_id,
+            exhibition_name: ex.exhibition_name,
+            start_date: ex.start_date,
+            end_date: ex.end_date,
+            exhibition_description: ex.exhibition_description,
+            images: ex.paintings.map(p => p.paintingPic_url),
+        }));
+
+        res.json(formatted);
     } catch (error) {
         res.status(500).json({ error: error.message });
     }

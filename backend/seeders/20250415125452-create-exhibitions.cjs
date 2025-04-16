@@ -4,17 +4,17 @@ module.exports = {
   async up(queryInterface, Sequelize) {
     await queryInterface.bulkInsert('exhibitions', [
       {
-        user_id: 2, // Curator Louvre
+        user_id: 2,
         museum_id: 1,
         exhibition_name: 'Impressionist Visions',
         start_date: new Date('2024-10-01'),
         end_date: new Date('2024-12-31'),
-        exhibition_description: 'A stunning journey through the masterpieces of Monet and Cézanne.',
+        exhibition_description: 'A stunning journey through the masterpieces of Monet and Cézanne. A stunning journey through the masterpieces of Monet and Cézanne. A stunning journey through the masterpieces of Monet and Cézanne.',
         createdAt: new Date(),
         updatedAt: new Date()
       },
       {
-        user_id: 3, // Curator MET
+        user_id: 3, 
         museum_id: 2,
         exhibition_name: 'Abstract Expressionism: Chaos & Beauty',
         start_date: new Date('2024-02-01'),
@@ -24,12 +24,212 @@ module.exports = {
         updatedAt: new Date()
       },
       {
-        user_id: 4, // Curator Rijksmuseum
+        user_id: 4, 
         museum_id: 4,
         exhibition_name: 'Dutch Golden Age',
         start_date: new Date('2024-04-01'),
         end_date: new Date('2024-06-01'),
         exhibition_description: 'Rembrandt and Van Gogh in dialogue across centuries.',
+        createdAt: new Date(),
+        updatedAt: new Date()
+      },
+      {
+        user_id: 1,
+        museum_id: 1,
+        exhibition_name: 'Baroque Splendor',
+        start_date: new Date('2024-08-01'),
+        end_date: new Date('2024-09-15'),
+        exhibition_description: 'The opulence of the Baroque period in one place.',
+        createdAt: new Date(),
+        updatedAt: new Date()
+      },
+      {
+        user_id: 2,
+        museum_id: 2,
+        exhibition_name: 'Minimalism and Space',
+        start_date: new Date('2024-06-10'),
+        end_date: new Date('2024-07-25'),
+        exhibition_description: 'A reflection on space and silence in art.',
+        createdAt: new Date(),
+        updatedAt: new Date()
+      },
+      {
+        user_id: 3,
+        museum_id: 3,
+        exhibition_name: 'The Renaissance Revisited',
+        start_date: new Date('2025-01-10'),
+        end_date: new Date('2025-04-15'),
+        exhibition_description: 'Leonardo to Michelangelo: timeless brilliance.',
+        createdAt: new Date(),
+        updatedAt: new Date()
+      },
+      {
+        user_id: 4,
+        museum_id: 4,
+        exhibition_name: 'Modern Mythologies',
+        start_date: new Date('2024-11-05'),
+        end_date: new Date('2025-01-10'),
+        exhibition_description: 'Myth and legend reinterpreted by modern minds.',
+        createdAt: new Date(),
+        updatedAt: new Date()
+      },
+      {
+        user_id: 1,
+        museum_id: 2,
+        exhibition_name: 'Nature in Brushstrokes',
+        start_date: new Date('2024-07-01'),
+        end_date: new Date('2024-08-30'),
+        exhibition_description: 'The natural world expressed through impressionist style.',
+        createdAt: new Date(),
+        updatedAt: new Date()
+      },
+      {
+        user_id: 2,
+        museum_id: 1,
+        exhibition_name: 'Sculpting the Soul',
+        start_date: new Date('2024-05-15'),
+        end_date: new Date('2024-07-01'),
+        exhibition_description: 'Sculptures that explore identity, emotion, and humanity.',
+        createdAt: new Date(),
+        updatedAt: new Date()
+      },
+      {
+        user_id: 3,
+        museum_id: 3,
+        exhibition_name: 'Digital Dimensions',
+        start_date: new Date('2025-02-01'),
+        end_date: new Date('2025-03-15'),
+        exhibition_description: 'Exploring how technology and digital art intersect.',
+        createdAt: new Date(),
+        updatedAt: new Date()
+      },
+      {
+        user_id: 4,
+        museum_id: 4,
+        exhibition_name: 'From Earth to Canvas',
+        start_date: new Date('2024-12-01'),
+        end_date: new Date('2025-02-15'),
+        exhibition_description: 'Landscapes painted through centuries.',
+        createdAt: new Date(),
+        updatedAt: new Date()
+      },
+      {
+        user_id: 1,
+        museum_id: 1,
+        exhibition_name: 'Cubist Perspectives',
+        start_date: new Date('2024-09-01'),
+        end_date: new Date('2024-10-15'),
+        exhibition_description: 'Exploring the abstract geometry of Cubism.',
+        createdAt: new Date(),
+        updatedAt: new Date()
+      },
+      {
+        user_id: 2,
+        museum_id: 2,
+        exhibition_name: 'War & Art',
+        start_date: new Date('2025-03-01'),
+        end_date: new Date('2025-04-30'),
+        exhibition_description: 'The reflection of conflict in creative expression.',
+        createdAt: new Date(),
+        updatedAt: new Date()
+      },
+      {
+        user_id: 3,
+        museum_id: 3,
+        exhibition_name: 'The Feminine Form',
+        start_date: new Date('2024-08-01'),
+        end_date: new Date('2024-09-10'),
+        exhibition_description: 'A study of women through sculpture and paint.',
+        createdAt: new Date(),
+        updatedAt: new Date()
+      },
+      {
+        user_id: 4,
+        museum_id: 4,
+        exhibition_name: 'Fantasy and Folklore',
+        start_date: new Date('2024-10-01'),
+        end_date: new Date('2024-11-30'),
+        exhibition_description: 'Visual storytelling through legends and fairy tales.',
+        createdAt: new Date(),
+        updatedAt: new Date()
+      },
+      {
+        user_id: 1,
+        museum_id: 1,
+        exhibition_name: 'Black and White',
+        start_date: new Date('2025-01-15'),
+        end_date: new Date('2025-03-01'),
+        exhibition_description: 'The power of monochrome in art.',
+        createdAt: new Date(),
+        updatedAt: new Date()
+      },
+      {
+        user_id: 2,
+        museum_id: 2,
+        exhibition_name: 'Light and Shadow',
+        start_date: new Date('2024-05-01'),
+        end_date: new Date('2024-06-15'),
+        exhibition_description: 'Exploring chiaroscuro in classical and modern painting.',
+        createdAt: new Date(),
+        updatedAt: new Date()
+      },
+      {
+        user_id: 3,
+        museum_id: 3,
+        exhibition_name: 'Revolutionary Brushes',
+        start_date: new Date('2024-07-15'),
+        end_date: new Date('2024-09-01'),
+        exhibition_description: 'Art movements that changed history.',
+        createdAt: new Date(),
+        updatedAt: new Date()
+      },
+      {
+        user_id: 4,
+        museum_id: 4,
+        exhibition_name: 'Beyond the Canvas',
+        start_date: new Date('2024-06-01'),
+        end_date: new Date('2024-07-15'),
+        exhibition_description: 'Experimental installations pushing the boundaries.',
+        createdAt: new Date(),
+        updatedAt: new Date()
+      },
+      {
+        user_id: 1,
+        museum_id: 1,
+        exhibition_name: 'Portraits of Time',
+        start_date: new Date('2024-10-15'),
+        end_date: new Date('2024-12-01'),
+        exhibition_description: 'Portraits that capture the essence of different eras.',
+        createdAt: new Date(),
+        updatedAt: new Date()
+      },
+      {
+        user_id: 2,
+        museum_id: 2,
+        exhibition_name: 'Dreamscapes',
+        start_date: new Date('2025-02-15'),
+        end_date: new Date('2025-04-01'),
+        exhibition_description: 'A surreal voyage into imagined realities.',
+        createdAt: new Date(),
+        updatedAt: new Date()
+      },
+      {
+        user_id: 3,
+        museum_id: 3,
+        exhibition_name: 'Echoes of the East',
+        start_date: new Date('2024-09-01'),
+        end_date: new Date('2024-10-31'),
+        exhibition_description: 'Asian influence and expression in Western art.',
+        createdAt: new Date(),
+        updatedAt: new Date()
+      },
+      {
+        user_id: 4,
+        museum_id: 4,
+        exhibition_name: 'Color Theory',
+        start_date: new Date('2024-11-10'),
+        end_date: new Date('2025-01-01'),
+        exhibition_description: 'A visual breakdown of color’s emotional language.',
         createdAt: new Date(),
         updatedAt: new Date()
       }

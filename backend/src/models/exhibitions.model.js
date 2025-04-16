@@ -19,7 +19,9 @@ Exhibition.associate = (models) => {
 
     Exhibition.belongsToMany(models.Painting, {
         through: 'ExhibitionPainting',
-        foreignKey: 'exhibition_id'
+        foreignKey: 'exhibition_id',
+        otherKey: 'painting_id',
+        as: 'paintings'
     });
 
     Exhibition.hasMany(models.Review, { foreignKey: 'exhibition_id', as: 'reviews' });
