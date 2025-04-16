@@ -9,7 +9,6 @@ const Exhibition = sequelize.define('Exhibition', {
     end_date: DataTypes.DATE,
     museum_id: DataTypes.INTEGER,
     exhibition_description: DataTypes.TEXT,
-    status: DataTypes.ENUM('past', 'ongoing', 'upcoming'),
 }, {
     tableName: 'exhibitions',
 });

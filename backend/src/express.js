@@ -5,6 +5,8 @@ import cors from 'cors';
 import helmet from 'helmet';
 import compression from 'compression';
 import userRoutes from './routes/userRoutes.js';
+import exhibitionRoutes from './routes/exhibitions.js';
+
 
 const app = express();
 
@@ -18,6 +20,7 @@ app.use(cors());
 app.use(express.json());
 
 app.use('/api/users', userRoutes);
+app.use('/api/exhibitions', exhibitionRoutes);
 
 app.get('/', (req, res) => {
   res.send('API is working');
