@@ -1,19 +1,16 @@
-import { Sequelize } from 'sequelize';
-import dbConfig from './database.js';
-import dotenv from 'dotenv';
+import dotenv from "dotenv";
+import Sequelize from 'sequelize';
+
 dotenv.config();
 
-const env = process.env.NODE_ENV || 'development';
-const config = dbConfig[env];
-
 const sequelize = new Sequelize(
-  config.database,
-  config.username,
-  config.password,
+  process.env.DB_NAME,
+  process.env.DB_USERNAME,
+  process.env.DB_PASSWORD,
   {
-    host: config.host,
-    port: config.port,
-    dialect: config.dialect,
+    host: process.env.DB_HOST,
+    port: process.env.DB_PORT,
+    dialect: 'postgres',
     logging: false
   }
 );
