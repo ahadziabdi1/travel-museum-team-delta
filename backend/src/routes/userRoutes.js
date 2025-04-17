@@ -20,8 +20,10 @@ router.post(
   '/',
   body('name')
     .notEmpty().withMessage('Name is required'),
-  body('email')
-    .isEmail().withMessage('Valid email is required'),
+    body('email')
+    .notEmpty().withMessage('Email is required')
+    .bail()
+    .isEmail().withMessage('Email must be a valid email address'),
   body('password')
     .isLength({ min: 8 }).withMessage('Password must be at least 8 characters long')
     .matches(/^(?=.*[A-Za-z])(?=.*\d)[A-Za-z\d]+$/)
