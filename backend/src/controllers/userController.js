@@ -1,99 +1,87 @@
-import models from '../models/index.js'; 
-const { User } = models;
+import { validationResult } from 'express-validator';
+import userService from '../services/userService.js'; 
 
-export const getAllUsers = async (req, res) => {
-    try {
-        const users = await User.findAll({ attributes: { exclude: ['pass_hash', 'pass_salt'] } });
-        res.json(users);
-    } catch (err) {
-        res.status(500).json({ error: 'Failed to fetch users.' });
+export async function getAllUsers(req, res, next) {
+  try {
+    const users = await userService.getAllUsers();
+    return res.status(200).json(users);
+  } catch (err) {
+    return next(err);
+  }
+}
+
+export async function getUserById(req, res, next) {
+  try {
+    const userId = req.params.id;
+    const user = await userService.getUserById(userId);
+    if (!user) {
+      return res.status(404).json({ message: 'User not found' });
     }
-};
+    return res.status(200).json(user);
+  } catch (err) {
+    return next(err);
+  }
+}
 
-export const getUserById = async (req, res) => {
-    try {
-        const user = await User.findByPk(req.params.id, {
-            attributes: { exclude: ['pass_hash', 'pass_salt'] },
-        });
-        if (!user) return res.status(404).json({ message: 'User not found' });
-        res.json(user);
-    } catch (err) {
-        res.status(500).json({ error: 'Failed to fetch user.' });
+export const createUser = async (req, res, next) => {
+  try {
+    console.log('[DEBUG] Incoming data:', req.body);
+
+    const errors = validationResult(req);
+    if (!errors.isEmpty()) {
+      console.log('[VALIDATION ERRORS]', errors.array());
+      return res.status(400).json({ errors: errors.array() });
     }
-};
 
-export const registerUser = async (req, res) => {
-    const { name, email, password, role, museum_id } = req.body;
+    const data = req.body;
+    const newUser = await userService.createUser(data);
 
-    try {
-        const existing = await User.findOne({ where: { email } });
-        if (existing) return res.status(400).json({ error: 'Email already registered.' });
+    return res.status(201).json(newUser);
+  } catch (err) {
+    console.error('[ERROR] Failed to create user:', err);
 
-        const newUser = await User.create({ name, email, password, role, museum_id });
-        res.status(201).json({ message: 'User created successfully', user_id: newUser.user_id });
-    } catch (err) {
-        res.status(500).json({ error: 'User registration failed.' });
+    if (err.name === 'SequelizeValidationError') {
+      return res.status(400).json({
+        error: 'Validation error',
+        details: err.errors.map(e => ({
+          message: e.message,
+          path: e.path,
+          value: e.value
+        }))
+      });
     }
-};
 
-export const loginUser = async (req, res) => {
-    const { email, password } = req.body;
+    return res.status(500).json({ error: err.message });
+  }
+}
 
-    try {
-        const user = await User.findOne({ where: { email } });
-        if (!user) return res.status(401).json({ error: 'Invalid credentials' });
-
-        const bcrypt = await import('bcryptjs');
-        const isMatch = await bcrypt.compare(password, user.pass_hash);
-        if (!isMatch) return res.status(401).json({ error: 'Invalid credentials' });
-
-        res.json({
-            message: 'Login successful',
-            user: {
-                user_id: user.user_id,
-                name: user.name,
-                email: user.email,
-                role: user.role,
-            },
-        });
-    } catch (err) {
-        res.status(500).json({ error: 'Login failed' });
+export async function updateUser(req, res, next) {
+  try {
+    const userId = req.params.id;
+    const errors = validationResult(req);
+    if (!errors.isEmpty()) {
+      return res.status(400).json({ errors: errors.array() });
     }
-};
-
-export const updateUser = async (req, res) => {
-    const { id } = req.params;
-    const { name, email, password, role, museum_id, is_verified, is_blocked } = req.body;
-
-    try {
-        const user = await User.findByPk(id);
-        if (!user) return res.status(404).json({ error: 'User not found' });
-
-        user.name = name ?? user.name;
-        user.email = email ?? user.email;
-        user.role = role ?? user.role;
-        user.password = password ?? user.password;
-        user.museum_id = museum_id ?? user.museum_id;
-        user.is_verified = is_verified ?? user.is_verified;
-        user.is_blocked = is_blocked ?? user.is_blocked;
-
-        await user.save();
-
-        res.json({ message: 'User updated successfully' });
-    } catch (err) {
-        res.status(500).json({ error: 'Failed to update user.' });
+    const data = req.body;
+    const updatedUser = await userService.updateUser(userId, data);
+    if (!updatedUser) {
+      return res.status(404).json({ message: 'User not found' });
     }
-};
+    return res.status(200).json(updatedUser);
+  } catch (err) {
+    return next(err);
+  }
+}
 
-export const deleteUser = async (req, res) => {
-    const { id } = req.params;
-
-    try {
-        const deleted = await User.destroy({ where: { user_id: id } });
-        if (!deleted) return res.status(404).json({ error: 'User not found' });
-
-        res.json({ message: 'User deleted successfully' });
-    } catch (err) {
-        res.status(500).json({ error: 'Failed to delete user.' });
+export async function deleteUser(req, res, next) {
+  try {
+    const userId = req.params.id;
+    const deletedCount = await userService.deleteUser(userId);
+    if (deletedCount === 0) {
+      return res.status(404).json({ message: 'User not found' });
     }
-};
+    return res.status(204).send();
+  } catch (err) {
+    return next(err);
+  }
+}

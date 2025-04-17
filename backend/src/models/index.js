@@ -32,5 +32,18 @@ Object.values(models).forEach(model => {
   }
 });
 
-export { sequelize }; 
+export {
+  sequelize,
+  User,
+  Notification,
+  Artist,
+  Museum,
+  Painting,
+  Exhibition,
+  Review,
+  Favorite,
+  PaintingStatus,
+  ExhibitionPainting,
+};
+
 export default models;

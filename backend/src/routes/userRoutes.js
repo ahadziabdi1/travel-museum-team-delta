@@ -1,21 +1,15 @@
 import express from 'express';
-import {
-    getAllUsers,
-    getUserById,
-    registerUser,
-    loginUser,
-    updateUser,
-    deleteUser
-} from '../controllers/userController.js';
+import { body, param } from 'express-validator';
+import * as userController from '../controllers/userController.js';
 
 const router = express.Router();
 
-// Routes
-router.get('/', getAllUsers);         
-router.get('/:id', getUserById);         // GET /api/users/:id
-router.post('/register', registerUser);  // POST /api/users/register
-router.post('/login', loginUser);        // POST /api/users/login
-router.put('/:id', updateUser);          // PUT /api/users/:id
-router.delete('/:id', deleteUser);       // DELETE /api/users/:id
+router.get('/', userController.getAllUsers);
+router.get('/:id', param('id').isInt(), userController.getUserById);
+router.post('/', body('email').isEmail(), userController.createUser);
+router.put('/:id', param('id').isInt(), userController.updateUser);
+router.delete('/:id', param('id').isInt(), userController.deleteUser);
 
 export default router;
+
+
