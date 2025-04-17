@@ -13,6 +13,7 @@ import SearchBar from "@components/common/searchBar/SearchBar";
 import PaginationComponent from "@components/common/paginationComponent/PaginationComponent";
 import axios from "axios";
 import { io } from "socket.io-client";
+import { debounce } from "lodash";
 
 const ExhibitionsPage = () => {
   const [exhibitions, setExhibitions] = useState([]);
@@ -22,11 +23,27 @@ const ExhibitionsPage = () => {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
   const [totalPages, setTotalPages] = useState(1);
+  const [placeholderText, setPlaceholderText] = useState("Search exhibitions");
 
   const exhibitionsPerPage = 5;
   const filters = ["All", "Past", "Ongoing", "Upcoming"];
-
   const socketRef = useRef(null);
+
+
+  useEffect(() => {
+    const handleResize = () => {
+      if (window.innerWidth == 768) {
+        setPlaceholderText("Search...");
+      } else {
+        setPlaceholderText("Search exhibitions");
+      }
+    };
+
+    handleResize(); // Initial call
+    window.addEventListener("resize", handleResize);
+
+    return () => window.removeEventListener("resize", handleResize);
+  }, []);
 
   const fetchData = useCallback(async () => {
     setLoading(true);
@@ -74,21 +91,22 @@ const ExhibitionsPage = () => {
     }
   };
 
-  if (loading) {
-    return (
-      <div className="text-center my-5">
-        <Spinner animation="border" />
-      </div>
-    );
-  }
+  const handleSearchDebounced = useRef(
+    debounce((value) => {
+      setSearchQuery(value);
+      setCurrentPage(1);
+    }, 700)
+  ).current;
 
-  if (error) {
-    return (
-      <Container className="mt-5">
-        <Alert variant="danger">{error}</Alert>
-      </Container>
-    );
-  }
+  useEffect(() => {
+    return () => {
+      handleSearchDebounced.cancel();
+    };
+  }, []);
+
+  const handleSearchChange = (value) => {
+    handleSearchDebounced(value);
+  };
 
   return (
     <Container className="d-flex flex-column align-items-center justify-content-center px-3 px-sm-4 px-md-5">
@@ -117,43 +135,55 @@ const ExhibitionsPage = () => {
         <Col xs={12} md={4} lg={4} className="px-0 px-sm-2 px-md-3">
           <SearchBar
             className="w-100"
-            onSearch={(query) => {
-              setSearchQuery(query);
-              setCurrentPage(1);
-            }}
-            onChange={(query) => setSearchQuery(query)}
+            onChange={handleSearchChange}
+            placeholder={placeholderText}
           />
         </Col>
       </Row>
 
-      <div className="w-100 px-0 px-sm-2 px-md-3">
-        {exhibitions.length > 0 ? (
-          exhibitions.map((exhibition) => (
-            <ExhibitionBlock
-              key={exhibition.exhibition_id}
-              id={exhibition.exhibition_id}
-              images={exhibition.images}
-              name={exhibition.exhibition_name}
-              date={`${exhibition.start_date.slice(0, 10)} - ${exhibition.end_date.slice(0, 10)}`}
-              description={exhibition.exhibition_description}
-              onDelete={deleteExhibition}
-            />
-          ))
-        ) : (
-          <div className="dark-text text-center my-5 text-muted fs-5">
-            No exhibitions found.
+      {error ? (
+        <Container className="mt-5">
+          <Alert variant="danger">{error}</Alert>
+        </Container>
+      ) : (
+        <>
+          <div className="w-100 px-0 px-sm-2 px-md-3 position-relative">
+            {loading && (
+              <div className="position-absolute top-0 start-0 w-100 h-100 d-flex justify-content-center align-items-center bg-white bg-opacity-75 z-1">
+                <Spinner animation="border" />
+              </div>
+            )}
+            {exhibitions.length > 0 ? (
+              exhibitions.map((exhibition) => (
+                <ExhibitionBlock
+                  key={exhibition.exhibition_id}
+                  id={exhibition.exhibition_id}
+                  images={exhibition.images}
+                  name={exhibition.exhibition_name}
+                  date={`${exhibition.start_date.slice(0, 10)} - ${exhibition.end_date.slice(0, 10)}`}
+                  description={exhibition.exhibition_description}
+                  onDelete={deleteExhibition}
+                />
+              ))
+            ) : (
+              !loading && (
+                <div className="dark-text text-center my-5 text-muted fs-5">
+                  No exhibitions found.
+                </div>
+              )
+            )}
           </div>
-        )}
-      </div>
 
-      {totalPages > 1 && (
-        <div className="w-100 d-flex justify-content-center mt-3 mt-sm-4">
-          <PaginationComponent
-            totalPages={totalPages}
-            currentPage={currentPage}
-            setCurrentPage={setCurrentPage}
-          />
-        </div>
+          {totalPages > 1 && (
+            <div className="w-100 d-flex justify-content-center mt-3 mt-sm-4">
+              <PaginationComponent
+                totalPages={totalPages}
+                currentPage={currentPage}
+                setCurrentPage={setCurrentPage}
+              />
+            </div>
+          )}
+        </>
       )}
     </Container>
   );

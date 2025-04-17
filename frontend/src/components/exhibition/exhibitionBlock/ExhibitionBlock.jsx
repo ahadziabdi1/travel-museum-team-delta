@@ -4,15 +4,11 @@ import { useNavigate } from "react-router-dom";
 import { Card, Button } from "react-bootstrap";
 import PlainCard from "@components/common/plainCard/PlainCard";
 
-const ExhibitionBlock = ({ images, name, date, description, id, onDelete }) => {
+const ExhibitionBlock = ({ images, name, date, description, id }) => {
   const navigate = useNavigate();
 
   const handleViewMore = () => {
     navigate(`/exhibitions/${id}`);
-  };
-
-  const handleDelete = () => {
-    onDelete(id);
   };
 
   const truncateText = (text, maxLength) => {
@@ -41,13 +37,6 @@ const ExhibitionBlock = ({ images, name, date, description, id, onDelete }) => {
               variant="custom"
             >
               View More
-            </Button>
-            <Button
-              className="viewMoreBtn px-3 py-2 ml-2"
-              onClick={handleDelete}
-              variant="danger"
-            >
-              Delete
             </Button>
           </div>
         </PlainCard>
