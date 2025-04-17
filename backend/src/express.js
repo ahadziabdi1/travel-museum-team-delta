@@ -6,7 +6,6 @@ import helmet from 'helmet';
 import compression from 'compression';
 import userRoutes from './routes/userRoutes.js';
 import exhibitionRoutes from './routes/exhibitionsRoutes.js';
-import paintingsRoutes from './routes/paintingsRoutes.js';
 
 
 const app = express();
@@ -22,7 +21,6 @@ app.use(express.json());
 
 app.use('/api/users', userRoutes);
 app.use('/api/exhibitions', exhibitionRoutes);
-app.use('/api/paintings', paintingsRoutes);
 
 app.get('/', (req, res) => {
   res.send('API is working');

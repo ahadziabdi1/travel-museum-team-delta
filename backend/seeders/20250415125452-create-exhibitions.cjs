@@ -14,7 +14,7 @@ module.exports = {
         updatedAt: new Date()
       },
       {
-        user_id: 3, 
+        user_id: 3,
         museum_id: 2,
         exhibition_name: 'Abstract Expressionism: Chaos & Beauty',
         start_date: new Date('2024-02-01'),
@@ -24,7 +24,7 @@ module.exports = {
         updatedAt: new Date()
       },
       {
-        user_id: 4, 
+        user_id: 4,
         museum_id: 4,
         exhibition_name: 'Dutch Golden Age',
         start_date: new Date('2024-04-01'),

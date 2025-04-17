@@ -1,19 +1,48 @@
 import Exhibition from '../models/exhibitions.model.js';
 import Painting from '../models/paintings.model.js';
+import { Op } from 'sequelize';
 
-// GET all exhibitions with associated paintings
+// GET exhibitions with pagination, filters, and search
 export const getAllExhibitions = async (req, res) => {
     try {
-        const exhibitions = await Exhibition.findAll({
+        const page = parseInt(req.query.page) || 1;
+        const limit = parseInt(req.query.limit) || 10;
+        const offset = (page - 1) * limit;
+
+        const { filter, search } = req.query;
+        const today = new Date();
+
+        let whereClause = {};
+
+        if (search) {
+            whereClause.exhibition_name = {
+                [Op.iLike]: `%${search}%`,
+            };
+        }
+
+        if (filter === "Past") {
+            whereClause.end_date = { [Op.lt]: today };
+        } else if (filter === "Ongoing") {
+            whereClause.start_date = { [Op.lte]: today };
+            whereClause.end_date = { [Op.gte]: today };
+        } else if (filter === "Upcoming") {
+            whereClause.start_date = { [Op.gt]: today };
+        }
+
+        const { count, rows } = await Exhibition.findAndCountAll({
+            where: whereClause,
             include: {
                 model: Painting,
                 as: 'paintings',
                 attributes: ['paintingPic_url'],
-                through: { attributes: [] }
-            }
+                through: { attributes: [] },
+            },
+            limit,
+            offset,
+            order: [['start_date', 'DESC']],
         });
 
-        const formatted = exhibitions.map(ex => ({
+        const formatted = rows.map(ex => ({
             exhibition_id: ex.exhibition_id,
             exhibition_name: ex.exhibition_name,
             start_date: ex.start_date,
@@ -22,7 +51,12 @@ export const getAllExhibitions = async (req, res) => {
             images: ex.paintings.map(p => p.paintingPic_url),
         }));
 
-        res.json(formatted);
+        res.json({
+            exhibitions: formatted,
+            totalExhibitions: count,
+            totalPages: Math.ceil(count / limit),
+            currentPage: page,
+        });
     } catch (error) {
         res.status(500).json({ error: error.message });
     }
