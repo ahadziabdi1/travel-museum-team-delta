@@ -1,9 +1,18 @@
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useState, useCallback, useRef } from "react";
 import ExhibitionBlock from "@components/exhibition/exhibitionBlock/ExhibitionBlock";
-import { Button, ButtonGroup, Row, Col, Container, Spinner, Alert } from "react-bootstrap";
+import {
+  Button,
+  ButtonGroup,
+  Row,
+  Col,
+  Container,
+  Spinner,
+  Alert,
+} from "react-bootstrap";
 import SearchBar from "@components/common/searchBar/SearchBar";
 import PaginationComponent from "@components/common/paginationComponent/PaginationComponent";
 import axios from "axios";
+import { io } from "socket.io-client";
 
 const ExhibitionsPage = () => {
   const [exhibitions, setExhibitions] = useState([]);
@@ -12,50 +21,58 @@ const ExhibitionsPage = () => {
   const [currentPage, setCurrentPage] = useState(1);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
+  const [totalPages, setTotalPages] = useState(1);
 
   const exhibitionsPerPage = 5;
   const filters = ["All", "Past", "Ongoing", "Upcoming"];
 
-  // Fetch exhibitions from backend
+  const socketRef = useRef(null);
+
+  const fetchData = useCallback(async () => {
+    setLoading(true);
+    try {
+      const res = await axios.get("http://localhost:5050/api/exhibitions", {
+        params: {
+          page: currentPage,
+          limit: exhibitionsPerPage,
+          filter: selectedFilter === "All" ? undefined : selectedFilter,
+          search: searchQuery || undefined,
+        },
+      });
+      setExhibitions(res.data.exhibitions);
+      setTotalPages(res.data.totalPages);
+      setLoading(false);
+    } catch {
+      setError("Failed to load exhibitions");
+      setLoading(false);
+    }
+  }, [currentPage, selectedFilter, searchQuery]);
+
   useEffect(() => {
-    const fetchData = async () => {
-      try {
-        const res = await axios.get("http://localhost:5050/api/exhibitions");
-        setExhibitions(Array.isArray(res.data) ? res.data : []);
-        setLoading(false);
-      } catch {
-        setError("Failed to load exhibitions");
-        setLoading(false);
-      }
-    };
     fetchData();
+  }, [fetchData]);
+
+  useEffect(() => {
+    socketRef.current = io("http://localhost:5050");
+
+    socketRef.current.on("exhibitionDeleted", (deletedId) => {
+      setExhibitions((prev) =>
+        prev.filter((ex) => ex.exhibition_id !== parseInt(deletedId))
+      );
+    });
+
+    return () => {
+      socketRef.current.disconnect();
+    };
   }, []);
 
-  const today = new Date();
-
-  const filteredExhibitions = exhibitions.filter((exhibition) => {
-    const name = exhibition.exhibition_name || "";
-    const startDate = new Date(exhibition.start_date);
-    const endDate = new Date(exhibition.end_date);
-    const nameMatches = name.toLowerCase().includes(searchQuery.toLowerCase());
-
-    let filterMatches = true;
-
-    if (selectedFilter === "Past") {
-      filterMatches = endDate < today;
-    } else if (selectedFilter === "Ongoing") {
-      filterMatches = startDate <= today && today <= endDate;
-    } else if (selectedFilter === "Upcoming") {
-      filterMatches = startDate > today;
+  const deleteExhibition = async (id) => {
+    try {
+      await axios.delete(`http://localhost:5050/api/exhibitions/${id}`);
+    } catch (error) {
+      console.error("Failed to delete exhibition", error);
     }
-
-    return nameMatches && filterMatches;
-  });
-
-  const totalPages = Math.ceil(filteredExhibitions.length / exhibitionsPerPage);
-  const indexOfLastExhibition = currentPage * exhibitionsPerPage;
-  const indexOfFirstExhibition = indexOfLastExhibition - exhibitionsPerPage;
-  const currentExhibitions = filteredExhibitions.slice(indexOfFirstExhibition, indexOfLastExhibition);
+  };
 
   if (loading) {
     return (
@@ -86,7 +103,9 @@ const ExhibitionsPage = () => {
                   setCurrentPage(1);
                 }}
                 variant="custom"
-                className={`fw-medium border-0 transition dark-text cursor-pointer text-center px-2 px-sm-3 py-1 py-sm-2 ${selectedFilter === filter ? "filterActive dark-text rounded-0 pb-1" : ""
+                className={`fw-medium border-0 transition dark-text cursor-pointer text-center px-2 px-sm-3 py-1 py-sm-2 ${selectedFilter === filter
+                    ? "filterActive dark-text rounded-0 pb-1"
+                    : ""
                   }`}
               >
                 {filter}
@@ -108,20 +127,22 @@ const ExhibitionsPage = () => {
       </Row>
 
       <div className="w-100 px-0 px-sm-2 px-md-3">
-        {currentExhibitions.length > 0 ? (
-          currentExhibitions.map((exhibition) => (
+        {exhibitions.length > 0 ? (
+          exhibitions.map((exhibition) => (
             <ExhibitionBlock
               key={exhibition.exhibition_id}
               id={exhibition.exhibition_id}
               images={exhibition.images}
               name={exhibition.exhibition_name}
-              date={`${exhibition.start_date.slice(0, 10)} - ${exhibition.end_date.slice(0, 10)}`} 
+              date={`${exhibition.start_date.slice(0, 10)} - ${exhibition.end_date.slice(0, 10)}`}
               description={exhibition.exhibition_description}
-              className="mb-3 mb-sm-4"
+              onDelete={deleteExhibition}
             />
           ))
         ) : (
-          <div className="dark-text text-center my-5 text-muted fs-5">No exhibitions found.</div>
+          <div className="dark-text text-center my-5 text-muted fs-5">
+            No exhibitions found.
+          </div>
         )}
       </div>
 
