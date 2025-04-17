@@ -79,6 +79,30 @@ export const getExhibitionById = async (req, res) => {
 export const createExhibition = async (req, res) => {
     try {
         const newExhibition = await Exhibition.create(req.body);
+
+        const fullExhibition = await Exhibition.findByPk(newExhibition.exhibition_id, {
+            include: {
+                model: Painting,
+                as: 'paintings',
+                attributes: ['paintingPic_url'],
+                through: { attributes: [] },
+            },
+        });
+
+        const formatted = {
+            exhibition_id: fullExhibition.exhibition_id,
+            exhibition_name: fullExhibition.exhibition_name,
+            start_date: fullExhibition.start_date,
+            end_date: fullExhibition.end_date,
+            exhibition_description: fullExhibition.exhibition_description,
+            images: fullExhibition.paintings.map(p => p.paintingPic_url),
+        };
+
+        const io = req.app.get("io");
+        io.emit("exhibitionCreated", formatted);
+
+        res.status(201).json(fullExhibition);
+
         res.status(201).json(newExhibition);
     } catch (error) {
         res.status(400).json({ error: error.message });
@@ -91,8 +115,30 @@ export const updateExhibition = async (req, res) => {
         const [updated] = await Exhibition.update(req.body, {
             where: { exhibition_id: req.params.id }
         });
+
         if (!updated) return res.status(404).json({ message: 'Not found' });
-        const updatedExhibition = await Exhibition.findByPk(req.params.id);
+
+        const updatedExhibition = await Exhibition.findByPk(req.params.id, {
+            include: {
+                model: Painting,
+                as: 'paintings',
+                attributes: ['paintingPic_url'],
+                through: { attributes: [] },
+            },
+        });
+
+        const formatted = {
+            exhibition_id: updatedExhibition.exhibition_id,
+            exhibition_name: updatedExhibition.exhibition_name,
+            start_date: updatedExhibition.start_date,
+            end_date: updatedExhibition.end_date,
+            exhibition_description: updatedExhibition.exhibition_description,
+            images: updatedExhibition.paintings.map(p => p.paintingPic_url),
+        };
+
+        const io = req.app.get("io");
+        io.emit("exhibitionUpdated", formatted);
+
         res.json(updatedExhibition);
     } catch (error) {
         res.status(400).json({ error: error.message });
@@ -108,7 +154,6 @@ export const deleteExhibition = async (req, res) => {
 
         if (!deleted) return res.status(404).json({ message: "Not found" });
 
-        // Emit to all connected sockets
         const io = req.app.get("io");
         io.emit("exhibitionDeleted", req.params.id);
 
