@@ -232,6 +232,176 @@ module.exports = {
         exhibition_description: 'A visual breakdown of color’s emotional language.',
         createdAt: new Date(),
         updatedAt: new Date()
+      },
+      {
+        user_id: 1,
+        museum_id: 1,
+        exhibition_name: 'Art of the Metropolis',
+        start_date: new Date('2025-05-01'),
+        end_date: new Date('2025-07-15'),
+        exhibition_description: 'A deep dive into the urban art scene, from graffiti to digital installations.',
+        createdAt: new Date(),
+        updatedAt: new Date()
+      },
+      {
+        user_id: 2,
+        museum_id: 2,
+        exhibition_name: 'Virtual Reality: A New Frontier',
+        start_date: new Date('2025-06-01'),
+        end_date: new Date('2025-08-01'),
+        exhibition_description: 'Exploring the intersection of art and virtual reality, where technology meets imagination.',
+        createdAt: new Date(),
+        updatedAt: new Date()
+      },
+      {
+        user_id: 3,
+        museum_id: 3,
+        exhibition_name: 'Art and Artificial Intelligence',
+        start_date: new Date('2025-07-01'),
+        end_date: new Date('2025-09-01'),
+        exhibition_description: 'The merging of creativity and technology through AI-generated artwork.',
+        createdAt: new Date(),
+        updatedAt: new Date()
+      },
+      {
+        user_id: 4,
+        museum_id: 4,
+        exhibition_name: 'Reimagining History',
+        start_date: new Date('2025-08-01'),
+        end_date: new Date('2025-10-01'),
+        exhibition_description: 'Contemporary artists reflect on and reinterpret historical moments.',
+        createdAt: new Date(),
+        updatedAt: new Date()
+      },
+      {
+        user_id: 5,
+        museum_id: 5,
+        exhibition_name: 'The Future of Nature',
+        start_date: new Date('2025-09-01'),
+        end_date: new Date('2025-11-15'),
+        exhibition_description: 'Art inspired by sustainability, nature, and the environment in the face of climate change.',
+        createdAt: new Date(),
+        updatedAt: new Date()
+      },
+      {
+        user_id: 1,
+        museum_id: 1,
+        exhibition_name: 'Cybernetic Art',
+        start_date: new Date('2025-10-01'),
+        end_date: new Date('2025-12-01'),
+        exhibition_description: 'Art inspired by cybernetics, exploring the relationship between humans and machines.',
+        createdAt: new Date(),
+        updatedAt: new Date()
+      },
+      {
+        user_id: 2,
+        museum_id: 2,
+        exhibition_name: 'The Rise of Augmented Reality',
+        start_date: new Date('2025-11-01'),
+        end_date: new Date('2026-01-15'),
+        exhibition_description: 'Exploring the possibilities of augmented reality in modern art and the gallery experience.',
+        createdAt: new Date(),
+        updatedAt: new Date()
+      },
+      {
+        user_id: 3,
+        museum_id: 3,
+        exhibition_name: 'Transhumanism in Art',
+        start_date: new Date('2025-12-01'),
+        end_date: new Date('2026-02-01'),
+        exhibition_description: 'Art reflecting the philosophical and technological exploration of transcending human limitations.',
+        createdAt: new Date(),
+        updatedAt: new Date()
+      },
+      {
+        user_id: 4,
+        museum_id: 4,
+        exhibition_name: 'The Digital Canvas',
+        start_date: new Date('2026-01-01'),
+        end_date: new Date('2026-03-01'),
+        exhibition_description: 'A showcase of digital artists and the growing influence of pixels in the art world.',
+        createdAt: new Date(),
+        updatedAt: new Date()
+      },
+      {
+        user_id: 5,
+        museum_id: 5,
+        exhibition_name: 'Post-Humanism and the Future',
+        start_date: new Date('2026-02-01'),
+        end_date: new Date('2026-04-15'),
+        exhibition_description: 'A speculative look at the post-human world through the eyes of contemporary artists.',
+        createdAt: new Date(),
+        updatedAt: new Date()
+      },
+      {
+        user_id: 1,
+        museum_id: 1,
+        exhibition_name: 'Artificial Dreams',
+        start_date: new Date('2026-03-01'),
+        end_date: new Date('2026-05-01'),
+        exhibition_description: 'A surreal exhibition exploring AI-generated art that imagines alternate worlds.',
+        createdAt: new Date(),
+        updatedAt: new Date()
+      },
+      {
+        user_id: 2,
+        museum_id: 2,
+        exhibition_name: 'Reconstructing Reality',
+        start_date: new Date('2026-04-01'),
+        end_date: new Date('2026-06-01'),
+        exhibition_description: 'A look at how artists are reconstructing reality through mixed media and augmented visuals.',
+        createdAt: new Date(),
+        updatedAt: new Date()
+      },
+      {
+        user_id: 3,
+        museum_id: 3,
+        exhibition_name: 'The Future of Abstract Art',
+        start_date: new Date('2026-05-01'),
+        end_date: new Date('2026-07-01'),
+        exhibition_description: 'Innovative abstract art that questions the very essence of visual expression in the digital age.',
+        createdAt: new Date(),
+        updatedAt: new Date()
+      },
+      {
+        user_id: 4,
+        museum_id: 4,
+        exhibition_name: 'Art in the Age of Climate Crisis',
+        start_date: new Date('2026-06-01'),
+        end_date: new Date('2026-08-01'),
+        exhibition_description: 'Art responding to the environmental crisis, exploring sustainability and climate change through creative expression.',
+        createdAt: new Date(),
+        updatedAt: new Date()
+      },
+      {
+        user_id: 5,
+        museum_id: 5,
+        exhibition_name: 'Future Visionaries',
+        start_date: new Date('2026-07-01'),
+        end_date: new Date('2026-09-01'),
+        exhibition_description: 'Emerging artists who are reshaping the art world through groundbreaking concepts and digital mediums.',
+        createdAt: new Date(),
+        updatedAt: new Date()
+      },
+      {
+        user_id: 1,
+        museum_id: 1,
+        exhibition_name: 'AI and the Creative Process',
+        start_date: new Date('2026-08-01'),
+        end_date: new Date('2026-10-01'),
+        exhibition_description: 'Exploring how artificial intelligence is used as a tool in the creative process, pushing artistic boundaries.',
+        createdAt: new Date(),
+        updatedAt: new Date()
+      },
+      {
+        user_id: 2,
+        museum_id: 2,
+        exhibition_name: 'Evolving Forms',
+        start_date: new Date('2026-09-01'),
+        end_date: new Date('2026-11-01'),
+        exhibition_description: 'A celebration of art that evolves and adapts, from generative art to dynamic installations.',
+        createdAt: new Date(),
+        updatedAt: new Date()
       }
     ]);
   },

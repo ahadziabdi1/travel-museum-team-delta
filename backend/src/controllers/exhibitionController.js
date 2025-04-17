@@ -29,7 +29,9 @@ export const getAllExhibitions = async (req, res) => {
             whereClause.start_date = { [Op.gt]: today };
         }
 
-        const { count, rows } = await Exhibition.findAndCountAll({
+        const count = await Exhibition.count({ where: whereClause });
+
+        const rows = await Exhibition.findAll({
             where: whereClause,
             include: {
                 model: Painting,
@@ -101,10 +103,16 @@ export const updateExhibition = async (req, res) => {
 export const deleteExhibition = async (req, res) => {
     try {
         const deleted = await Exhibition.destroy({
-            where: { exhibition_id: req.params.id }
+            where: { exhibition_id: req.params.id },
         });
-        if (!deleted) return res.status(404).json({ message: 'Not found' });
-        res.json({ message: 'Exhibition deleted' });
+
+        if (!deleted) return res.status(404).json({ message: "Not found" });
+
+        // Emit to all connected sockets
+        const io = req.app.get("io");
+        io.emit("exhibitionDeleted", req.params.id);
+
+        res.json({ message: "Exhibition deleted" });
     } catch (error) {
         res.status(500).json({ error: error.message });
     }

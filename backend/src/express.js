@@ -7,7 +7,6 @@ import compression from 'compression';
 import userRoutes from './routes/userRoutes.js';
 import exhibitionRoutes from './routes/exhibitionsRoutes.js';
 
-
 const app = express();
 
 app.use(bodyParser.json());
@@ -16,7 +15,6 @@ app.use(cookieParser());
 app.use(helmet());
 app.use(compression());
 app.use(cors());
-
 app.use(express.json());
 
 app.use('/api/users', userRoutes);
