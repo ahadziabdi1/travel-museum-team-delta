@@ -78,6 +78,22 @@ const ExhibitionsPage = () => {
       );
     });
 
+
+  socketRef.current.on("exhibitionCreated", (newExhibition) => {
+    setExhibitions((prev) => [newExhibition, ...prev]);
+  });
+
+  socketRef.current.on("exhibitionUpdated", (updatedExhibition) => {
+    setExhibitions((prev) =>
+      prev.map((ex) =>
+        ex.exhibition_id === updatedExhibition.exhibition_id
+          ? updatedExhibition
+          : ex
+      )
+    );
+  });
+
+
     return () => {
       socketRef.current.disconnect();
     };
