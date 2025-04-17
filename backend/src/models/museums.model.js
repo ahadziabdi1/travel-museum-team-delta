@@ -9,7 +9,8 @@ const Museum = sequelize.define('Museum', {
     contact: { type: DataTypes.STRING,allowNull: true},
     museum_description: { type: DataTypes.TEXT, allowNull: true },
     latitude: {type: DataTypes.DECIMAL, allowNull: true },
-    longitude: {  type: DataTypes.DECIMAL,allowNull: true}
+    longitude: {  type: DataTypes.DECIMAL,allowNull: true},
+    museumPic_url: { type: DataTypes.TEXT, allowNull: true },
 }, {
     tableName: 'museums',
 });

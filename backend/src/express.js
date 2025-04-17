@@ -5,6 +5,7 @@ import cors from 'cors';
 import helmet from 'helmet';
 import compression from 'compression';
 import userRoutes from './routes/userRoutes.js';
+import museumRoutes from './routes/museumRoutes.js';
 
 const app = express();
 
@@ -18,6 +19,7 @@ app.use(cors());
 app.use(express.json());
 
 app.use('/api/users', userRoutes);
+app.use('/api/museums', museumRoutes);
 
 app.get('/', (req, res) => {
   res.send('API is working');
