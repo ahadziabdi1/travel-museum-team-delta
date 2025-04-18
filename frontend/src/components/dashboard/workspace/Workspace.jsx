@@ -9,6 +9,8 @@ import FilterSection from "./filters/FilterSection";
 import Table from "./table/Table";
 import PaginationComponent from "@common/PaginationComponent/PaginationComponent";
 import LogisticsPage from "@/components/dashboard/workspace/logistics/logisticsSection/Logistics";
+import UserForm from "./modifyForms/userForm/UserForm";
+
 
 import { exhibitionsData, usersData } from "@/data/TableData";
 import artistData from "@data/ArtistsData";
