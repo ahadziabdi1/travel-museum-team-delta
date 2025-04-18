@@ -55,4 +55,3 @@ const MuseumCard = ({
 };
 
 export default MuseumCard;
-

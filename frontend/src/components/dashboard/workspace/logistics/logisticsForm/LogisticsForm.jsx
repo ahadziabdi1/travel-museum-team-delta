@@ -1,6 +1,3 @@
-// ❌ REMOVE this:
-// import { useLogistics } from "@/hooks/useLogistics";
-
 import React from "react";
 import { Card, Row, Col, Form, Button } from "react-bootstrap";
 import SectionTitle from "@common/sectionTitle/SectionTitle";

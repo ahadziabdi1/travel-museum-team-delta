@@ -1,5 +1,11 @@
 import { validationResult } from 'express-validator';
-import userService from '../services/userService.js'; 
+import userService from '../services/userService.js';
+
+const REQUIRED_ON_CREATE = ['name', 'email', 'password', 'role'];
+
+function firstErrorMessage(errors) {
+  return errors.array()[0].msg;
+}
 
 export async function getAllUsers(req, res, next) {
   try {
@@ -12,8 +18,7 @@ export async function getAllUsers(req, res, next) {
 
 export async function getUserById(req, res, next) {
   try {
-    const userId = req.params.id;
-    const user = await userService.getUserById(userId);
+    const user = await userService.getUserById(req.params.id);
     if (!user) {
       return res.status(404).json({ message: 'User not found' });
     }
@@ -23,65 +28,66 @@ export async function getUserById(req, res, next) {
   }
 }
 
-export const createUser = async (req, res, next) => {
+export async function createUser(req, res, next) {
   try {
-    console.log('[DEBUG] Incoming data:', req.body);
-
     const errors = validationResult(req);
     if (!errors.isEmpty()) {
-      console.log('[VALIDATION ERRORS]', errors.array());
-      return res.status(400).json({ errors: errors.array() });
+      const params = errors.array().map(e => e.param);
+      if (REQUIRED_ON_CREATE.some(f => params.includes(f))) {
+        return res.status(400).json({ message: 'All fields are required' });
+      }
+      return res.status(400).json({ message: firstErrorMessage(errors) });
     }
 
-    const data = req.body;
-    const newUser = await userService.createUser(data);
-
+    const newUser = await userService.createUser(req.body);
     return res.status(201).json(newUser);
+
   } catch (err) {
-    console.error('[ERROR] Failed to create user:', err);
-
-    if (err.name === 'SequelizeValidationError') {
-      return res.status(400).json({
-        error: 'Validation error',
-        details: err.errors.map(e => ({
-          message: e.message,
-          path: e.path,
-          value: e.value
-        }))
-      });
+    if (
+      err.message.includes('already exists') ||
+      err.message.includes('museum_id can only be set')
+    ) {
+      return res.status(400).json({ message: err.message });
     }
-
-    return res.status(500).json({ error: err.message });
+    console.error('[CREATE USER ERROR]', err);
+    return res.status(500).json({ message: 'Server error' });
   }
 }
 
 export async function updateUser(req, res, next) {
   try {
-    const userId = req.params.id;
     const errors = validationResult(req);
     if (!errors.isEmpty()) {
-      return res.status(400).json({ errors: errors.array() });
+      return res.status(400).json({ message: firstErrorMessage(errors) });
     }
-    const data = req.body;
-    const updatedUser = await userService.updateUser(userId, data);
-    if (!updatedUser) {
+
+    const updated = await userService.updateUser(req.params.id, req.body);
+    if (!updated) {
       return res.status(404).json({ message: 'User not found' });
     }
-    return res.status(200).json(updatedUser);
+    return res.status(200).json(updated);
+
   } catch (err) {
-    return next(err);
+    if (
+      err.message.includes('already exists') ||
+      err.message.includes('museum_id can only be set')
+    ) {
+      return res.status(400).json({ message: err.message });
+    }
+    console.error('[UPDATE USER ERROR]', err);
+    return res.status(500).json({ message: 'Server error' });
   }
 }
 
 export async function deleteUser(req, res, next) {
   try {
-    const userId = req.params.id;
-    const deletedCount = await userService.deleteUser(userId);
-    if (deletedCount === 0) {
+    const count = await userService.deleteUser(req.params.id);
+    if (count === 0) {
       return res.status(404).json({ message: 'User not found' });
     }
-    return res.status(204).send();
+    return res.status(200).json({ message: 'User successfully deleted' });
   } catch (err) {
-    return next(err);
+    console.error('[DELETE USER ERROR]', err);
+    return res.status(500).json({ message: 'Server error' });
   }
 }

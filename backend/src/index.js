@@ -1,43 +1,42 @@
-import http from 'http';
+import express from 'express';
+import { createServer } from 'http';
 import { Server } from 'socket.io';
 import config from './config/config.js';
 import sequelize from './config/sequelize.js';
 import app from './express.js';
 
-const server = http.createServer(app);
+const httpServer = createServer(app);
 
-const io = new Server(server, {
+const io = new Server(httpServer, {
   cors: {
-    origin: "http://localhost:3000",
+    origin: 'http://localhost:3000',
     methods: ["GET", "POST", "PUT", "DELETE"],
-  },
+  }
 });
 
-// Optional: Attach io to app so you can use it in routes/controllers
-app.set("io", io);
+io.on('connection', (socket) => {
+  console.log('Socket connected:', socket.id);
 
-io.on("connection", (socket) => {
-  console.log("New client connected");
-
-  socket.on("disconnect", () => {
-    console.log("Client disconnected");
+  socket.on('disconnect', () => {
+    console.log('Socket disconnected:', socket.id);
   });
 });
 
+// Main server startup logic
 const startServer = async () => {
   try {
     await sequelize.authenticate();
-    console.log('Database connected successfully.');
+    console.log('Database connection established.');
 
-    server.listen(config.port, (err) => {
+    httpServer.listen(config.port, (err) => {
       if (err) {
-        console.error(err);
+        console.error('Server failed to start:', err);
       } else {
-        console.log(`Server is running on port ${config.port}`);
+        console.log(`Server running at http://localhost:${config.port}`);
       }
     });
   } catch (err) {
-    console.error("Unable to connect to the database:", err.message);
+    console.error('Database connection error:', err.message);
   }
 };
 
