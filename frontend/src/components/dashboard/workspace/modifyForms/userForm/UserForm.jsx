@@ -3,14 +3,14 @@ import { Card, Row, Col, Form, Button } from "react-bootstrap";
 
 const UserForm = ({ defaultValues = {}, onSave, onCancel }) => {
   const [formData, setFormData] = useState({
-    name: defaultValues.name || "",
-    email: defaultValues.email || "",
+    name: defaultValues?.name || "",
+    email: defaultValues?.email || "",
     password: "",
-    role: defaultValues.role || "visitor",
-    profilePic_url: defaultValues.profilePic_url || "",
-    museum_id: defaultValues.museum_id || "",
+    role: defaultValues?.role || "visitor",
+    profilePic_url: defaultValues?.profilePic_url || "",
+    museum_id: defaultValues?.museum_id || "",
   });
-
+  
   const handleChange = (e) => {
     const { name, value } = e.target;
     setFormData((prev) => ({
@@ -28,7 +28,7 @@ const UserForm = ({ defaultValues = {}, onSave, onCancel }) => {
     <Card className="mb-4">
       <Card.Body>
         <Card.Title className="mb-3">
-          {defaultValues?.user_id ? "Edit User" : "Add User"}
+        {defaultValues?.user_id ? "Edit User" : "Add User"}
         </Card.Title>
 
         <Form onSubmit={handleSubmit}>
@@ -64,7 +64,7 @@ const UserForm = ({ defaultValues = {}, onSave, onCancel }) => {
                 name="password"
                 value={formData.password}
                 onChange={handleChange}
-                placeholder={defaultValues.user_id ? "Leave blank to keep current" : ""}
+                placeholder={defaultValues?.user_id ? "Leave blank to keep current" : ""}
                 required={!defaultValues.user_id}
               />
             </Form.Group>
