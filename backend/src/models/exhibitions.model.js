@@ -9,10 +9,14 @@ const Exhibition = sequelize.define('Exhibition', {
     end_date: DataTypes.DATE,
     museum_id: DataTypes.INTEGER,
     exhibition_description: DataTypes.TEXT,
-    status: DataTypes.ENUM('past', 'ongoing', 'upcoming'),
+    is_published: {
+        type: DataTypes.BOOLEAN,
+        defaultValue: false
+    }
 }, {
     tableName: 'exhibitions',
 });
+
 
 Exhibition.associate = (models) => {
     Exhibition.belongsTo(models.User, { foreignKey: 'user_id', as: 'creator' });
@@ -20,7 +24,9 @@ Exhibition.associate = (models) => {
 
     Exhibition.belongsToMany(models.Painting, {
         through: 'ExhibitionPainting',
-        foreignKey: 'exhibition_id'
+        foreignKey: 'exhibition_id',
+        otherKey: 'painting_id',
+        as: 'paintings'
     });
 
     Exhibition.hasMany(models.Review, { foreignKey: 'exhibition_id', as: 'reviews' });

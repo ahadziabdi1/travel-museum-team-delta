@@ -1,81 +1,43 @@
-import React, { useState, useEffect } from "react";
+import React, { useState } from "react";
 import { FormControl, InputGroup } from "react-bootstrap";
 import { FaSearch, FaTimes } from "react-icons/fa";
 
 const SearchBar = ({
-  onSearch,
   onChange,
-  placeholder: customPlaceholder,
-  responsivePlaceholder = true,
+  placeholder = "Search...",
   className = "",
   inputClassName = "",
   icon = <FaSearch />,
   clearIcon = <FaTimes />,
 }) => {
   const [searchQuery, setSearchQuery] = useState("");
-  const [placeholder, setPlaceholder] = useState(getPlaceholder());
 
-  function getPlaceholder() {
-    if (!responsivePlaceholder) return customPlaceholder || "Search";
-    const width = window.innerWidth;
-    if (width >= 768 && width < 1024) {
-      return "Search...";
-    }
-    return customPlaceholder || "Search";
-  }
-
-  const handleResize = () => {
-    setPlaceholder(getPlaceholder());
-  };
-
-  useEffect(() => {
-    if (responsivePlaceholder) {
-      window.addEventListener("resize", handleResize);
-      return () => window.removeEventListener("resize", handleResize);
-    }
-  }, [responsivePlaceholder]);
-
-  useEffect(() => {
-    setSearchQuery("");
-  }, [customPlaceholder]);
-
-  const handleSearch = () => {
-    const trimmed = searchQuery.trim();
-    if (trimmed !== "") {
-      onSearch(trimmed);
-    }
-  };
-
-  const handleKeyDown = (e) => {
-    if (e.key === "Enter") {
-      handleSearch();
-    }
+  const handleInputChange = (e) => {
+    const value = e.target.value;
+    setSearchQuery(value);
+    onChange(value);
   };
 
   const clearSearch = () => {
     setSearchQuery("");
-    onSearch("");
-    onChange?.("");
+    onChange("");
   };
 
   return (
-    <InputGroup className={`search-bar w-100 p-2 px-3 mx-auto d-flex align-items-center border shadow-sm rounded-3 ${className}`}>
-      <InputGroup.Text
-        role="button"
-        className="search-icon rounded-pill border-0 px-3 py-2 d-flex align-items-center justify-content-center transition"
-      >
+    <InputGroup
+      className={`search-bar w-100 p-2 px-3 mx-auto d-flex align-items-center border shadow-sm rounded-3 ${className}`}
+    >
+      <InputGroup.Text className="bg-transparent border-0 px-2 search-icon">
         {icon}
       </InputGroup.Text>
+
       <FormControl
         placeholder={placeholder}
         value={searchQuery}
-        onChange={(e) => {
-          setSearchQuery(e.target.value);
-          onChange?.(e.target.value);
-        }}
-        onKeyDown={handleKeyDown}
-        className={`form-search border-0 text-dark p-2 fs-6 fw-medium shadow-none mx-2 ${inputClassName}`}
+        onChange={handleInputChange}
+        className={`border-0 text-dark p-2 fs-6 fw-medium shadow-none mx-2 form-search ${inputClassName}`}
       />
+
       {searchQuery && (
         <InputGroup.Text
           role="button"
