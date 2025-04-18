@@ -55,6 +55,10 @@ module.exports = {
       updatedAt: {
         type: Sequelize.DATE,
         defaultValue: Sequelize.literal('CURRENT_TIMESTAMP')
+      },
+      style: {
+        type: Sequelize.STRING,
+        allowNull: true
       }
     });
   },
