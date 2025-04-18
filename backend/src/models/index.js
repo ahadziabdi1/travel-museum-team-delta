@@ -1,6 +1,5 @@
 import sequelize from '../config/sequelize.js';
 
-
 import User from './users.model.js';
 import Notification from './notifications.model.js';
 import Artist from './artists.model.js';
@@ -32,5 +31,18 @@ Object.values(models).forEach(model => {
   }
 });
 
-export { sequelize }; 
+export {
+  sequelize,
+  User,
+  Notification,
+  Artist,
+  Museum,
+  Painting,
+  Exhibition,
+  Review,
+  Favorite,
+  PaintingStatus,
+  ExhibitionPainting,
+};
+
 export default models;

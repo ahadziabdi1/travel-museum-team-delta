@@ -7,9 +7,19 @@ const User = sequelize.define('User', {
     name: DataTypes.STRING,
     email: { type: DataTypes.STRING, unique: true, allowNull: false },
     role: { type: DataTypes.ENUM('admin', 'curator', 'visitor'), defaultValue: 'visitor' },
-    password: { type: DataTypes.VIRTUAL },
+    password: {
+        type: DataTypes.VIRTUAL,
+        set(value) {
+            this.setDataValue('password', value);
+
+            const salt = bcrypt.genSaltSync(10);
+            this.setDataValue('pass_salt', salt);
+            this.setDataValue('pass_hash', bcrypt.hashSync(value, salt));
+        }
+    },
     pass_hash: { type: DataTypes.STRING, allowNull: false },
-    pass_salt: { type: DataTypes.STRING, allowNull: false },
+    pass_salt: {type: DataTypes.STRING, allowNull: false
+    },
     profilePic_url: { type: DataTypes.TEXT, allowNull: true },
     museum_id: { type: DataTypes.INTEGER, allowNull: true },
     is_verified: { type: DataTypes.BOOLEAN, defaultValue: false },
