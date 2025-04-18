@@ -52,6 +52,23 @@ export const getExhibitions = async ({ page = 1, limit = 10, filter, search }) =
     };
 };
 
+export const getExhibitionById = async (id) => {
+    const exhibition = await Exhibition.findByPk(id, {
+        include: {
+            model: Painting,
+            as: 'paintings',
+            attributes: ['paintingPic_url'],
+            through: { attributes: [] },
+        },
+    });
+
+    if (!exhibition) {
+        throw new Error('Exhibition not found');
+    }
+
+    return exhibition;
+};
+
 export const createExhibition = async (exhibitionData) => {
     const { start_date, end_date } = exhibitionData;
     const today = new Date();

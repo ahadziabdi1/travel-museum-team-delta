@@ -20,11 +20,10 @@ export const getAllExhibitions = async (req, res) => {
 // GET one exhibition by ID
 export const getExhibitionById = async (req, res) => {
     try {
-        const exhibition = await Exhibition.findByPk(req.params.id);
-        if (!exhibition) return res.status(404).json({ message: 'Not found' });
+        const exhibition = await exhibitionService.getExhibitionById(req.params.id);
         res.json(exhibition);
     } catch (error) {
-        res.status(500).json({ error: error.message });
+        res.status(404).json({ message: error.message });
     }
 };
 
