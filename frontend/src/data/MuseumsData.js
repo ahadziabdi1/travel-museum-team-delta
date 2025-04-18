@@ -1,6 +1,7 @@
 import image21 from "@/assets/images/image21.jpg";
 import image22 from "@/assets/images/image22.jpg";
 import image23 from "@/assets/images/image23.jpg";
+
 export const museumsData = [
     {
         museum_id: 1,

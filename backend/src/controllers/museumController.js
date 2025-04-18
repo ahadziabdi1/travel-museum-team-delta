@@ -1,10 +1,78 @@
-import Museum from '../models/museums.model.js';
+import museumService from '../services/museumService.js';
 
-export const getMuseums = async (req, res) => {
+export const getAllMuseums = async (req, res) => {
     try {
-        const museums = await Museum.findAll();
+        const museums = await museumService.getAllMuseums();
         res.status(200).json(museums);
     } catch (error) {
-        res.status(500).json({ message: 'Error retrieving museums', error });
+        res.status(500).json({ message: 'Error retrieving museums', error: error.message });
+    }
+};
+
+export const getMuseumById = async (req, res) => {
+    const { id } = req.params;
+    try {
+        const museum = await museumService.getMuseumById(id);
+        if (museum) {
+            res.status(200).json(museum);
+        } else {
+            res.status(404).json({ message: 'Museum not found' });
+        }
+    } catch (error) {
+        res.status(500).json({ message: 'Error retrieving museum', error: error.message });
+    }
+};
+
+export const createMuseum = async (req, res) => {
+    const { museum_name, museum_location, website, contact, museum_description, museumPic_url } = req.body;
+    try {
+        const newMuseum = await museumService.createMuseum({
+            museum_name,
+            museum_location,
+            website,
+            contact,
+            museum_description,
+            museumPic_url
+        });
+        res.status(201).json(newMuseum);
+    } catch (error) {
+        console.error(error);
+        res.status(500).json({ message: 'Error creating museum', error: error.message });
+    }
+};
+
+export const updateMuseum = async (req, res) => {
+    const { id } = req.params;
+    const { museum_name, museum_location, website, contact, museum_description, museumPic_url } = req.body;
+    try {
+        const updatedMuseum = await museumService.updateMuseum(id, {
+            museum_name,
+            museum_location,
+            website,
+            contact,
+            museum_description,
+            museumPic_url
+        });
+        if (updatedMuseum) {
+            res.status(200).json(updatedMuseum);
+        } else {
+            res.status(404).json({ message: 'Museum not found' });
+        }
+    } catch (error) {
+        res.status(500).json({ message: 'Error updating museum', error: error.message });
+    }
+};
+
+export const deleteMuseum = async (req, res) => {
+    const { id } = req.params;
+    try {
+        const result = await museumService.deleteMuseum(id);
+        if (result) {
+            res.status(200).json({ message: 'Museum deleted' });
+        } else {
+            res.status(404).json({ message: 'Museum not found' });
+        }
+    } catch (error) {
+        res.status(500).json({ message: 'Error deleting museum', error: error.message });
     }
 };
