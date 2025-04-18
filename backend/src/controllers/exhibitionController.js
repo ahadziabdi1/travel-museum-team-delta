@@ -12,7 +12,7 @@ export const getAllExhibitions = async (req, res) => {
         const { filter, search } = req.query;
         const today = new Date();
 
-        let whereClause = {};
+        let whereClause = { is_published: true };
 
         if (search) {
             whereClause.exhibition_name = {
@@ -78,6 +78,22 @@ export const getExhibitionById = async (req, res) => {
 // CREATE new exhibition
 export const createExhibition = async (req, res) => {
     try {
+        const { start_date, end_date } = req.body;
+        const today = new Date();
+        today.setHours(0, 0, 0, 0);
+
+        if (new Date(start_date) < today || new Date(end_date) < today) {
+            return res.status(400).json({
+                error: 'Exhibition dates cannot be in the past.',
+            });
+        }
+
+        if (new Date(end_date) < new Date(start_date)) {
+            return res.status(400).json({
+                error: 'End date cannot be before start date.',
+            });
+        }
+
         const newExhibition = await Exhibition.create(req.body);
 
         const fullExhibition = await Exhibition.findByPk(newExhibition.exhibition_id, {
@@ -102,12 +118,11 @@ export const createExhibition = async (req, res) => {
         io.emit("exhibitionCreated", formatted);
 
         res.status(201).json(fullExhibition);
-
-        res.status(201).json(newExhibition);
     } catch (error) {
         res.status(400).json({ error: error.message });
     }
 };
+
 
 // UPDATE exhibition
 export const updateExhibition = async (req, res) => {
@@ -145,6 +160,39 @@ export const updateExhibition = async (req, res) => {
     }
 };
 
+// POST /exhibitions/:id/publish
+export const publishExhibition = async (req, res) => {
+    try {
+        const id = req.params.id;
+
+        const exhibition = await Exhibition.findByPk(id, {
+            include: {
+                association: 'paintings',
+                attributes: ['painting_id']
+            }
+        });
+
+        if (!exhibition) {
+            return res.status(404).json({ message: 'Exhibition not found' });
+        }
+
+        if (!exhibition.paintings || exhibition.paintings.length === 0) {
+            return res.status(400).json({ error: 'Cannot publish exhibition without at least one painting/image.' });
+        }
+
+        exhibition.is_published = true;
+        await exhibition.save();
+
+        const io = req.app.get("io");
+        io.emit("exhibitionPublished", exhibition.exhibition_id);
+
+        res.json({ message: 'Exhibition published successfully', exhibition });
+    } catch (error) {
+        res.status(500).json({ error: error.message });
+    }
+};
+
+
 // DELETE exhibition
 export const deleteExhibition = async (req, res) => {
     try {
@@ -158,6 +206,26 @@ export const deleteExhibition = async (req, res) => {
         io.emit("exhibitionDeleted", req.params.id);
 
         res.json({ message: "Exhibition deleted" });
+    } catch (error) {
+        res.status(500).json({ error: error.message });
+    }
+};
+
+// ASSOCIATE painting(s) to an exhibition
+export const addPaintingsToExhibition = async (req, res) => {
+    try {
+        const { exhibition_id, painting_ids } = req.body;
+
+        const exhibition = await Exhibition.findByPk(exhibition_id);
+        if (!exhibition) return res.status(404).json({ error: "Exhibition not found" });
+
+        if (!Array.isArray(painting_ids) || painting_ids.length === 0) {
+            return res.status(400).json({ error: "painting_ids must be a non-empty array" });
+        }
+
+        await exhibition.addPaintings(painting_ids);
+
+        res.status(200).json({ message: "Paintings added to exhibition" });
     } catch (error) {
         res.status(500).json({ error: error.message });
     }

@@ -9,9 +9,14 @@ const Exhibition = sequelize.define('Exhibition', {
     end_date: DataTypes.DATE,
     museum_id: DataTypes.INTEGER,
     exhibition_description: DataTypes.TEXT,
+    is_published: {
+        type: DataTypes.BOOLEAN,
+        defaultValue: false
+    }
 }, {
     tableName: 'exhibitions',
 });
+
 
 Exhibition.associate = (models) => {
     Exhibition.belongsTo(models.User, { foreignKey: 'user_id', as: 'creator' });
