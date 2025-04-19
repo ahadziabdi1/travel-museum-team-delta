@@ -1,5 +1,5 @@
 import { Card, Button } from "react-bootstrap";
-import { Link } from "react-router-dom"; // Import Link for routing
+import { Link } from "react-router-dom"; 
 
 const PaintingsCard = ({ paintingPic_url, painting_title, painting_id }) => {
   return (

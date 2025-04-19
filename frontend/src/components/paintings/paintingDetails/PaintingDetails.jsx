@@ -4,7 +4,7 @@ import Label from "@/components/common/Label";
 import IconImageClick from "@/components/common/IconImage/IconImageClick";
 import Description from "../../common/description/Description";
 
-const PaintingDetails = ({ paintingPic_url, painting_title, artist, year, painting_location, painting_description }) => {
+const PaintingDetails = ({ paintingPic_url, painting_title, artist, year, painting_location, painting_description, style }) => {
   const [isOpen, setIsOpen] = useState(false);
 
   const handleImageClick = () => {
@@ -32,7 +32,7 @@ const PaintingDetails = ({ paintingPic_url, painting_title, artist, year, painti
             <Col xs={12} md={8}>
               <Label className="painting_details_title">{painting_title}</Label>
               <Card.Text>
-                <span className="fw-bold painting_details_artist">Artist:</span> {artist}
+                <span className="fw-bold painting_details_artist">Artist:</span> {artist.artist_name}
               </Card.Text>
               <Card.Text>
                 <span className="fw-bold painting_details_year">Year:</span> {year}
@@ -41,6 +41,7 @@ const PaintingDetails = ({ paintingPic_url, painting_title, artist, year, painti
                 <span className="fw-bold painting_details_location">Location:</span> {painting_location}
               </Card.Text>
               <Card.Text>
+                <span className="fw-bold painting_details_location">Style:</span> {style}
               </Card.Text>
               <Description className="painting_details_location descCustom">
                 <span className="fw-bold painting_details_location">Description:</span> {painting_description}
@@ -53,7 +54,7 @@ const PaintingDetails = ({ paintingPic_url, painting_title, artist, year, painti
 
       {isOpen && (
         <div className="fullscreen-overlay">
-          <Image src={imageSrc} fluid className="full_picture" />
+          <Image src={paintingPic_url} fluid className="full_picture" />
           <Button variant="light" onClick={handleCloseClick} className="close-button">
             Close
           </Button>
