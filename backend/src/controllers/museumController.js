@@ -1,13 +1,17 @@
 import museumService from '../services/museumService.js';
 
 export const getAllMuseums = async (req, res) => {
+    const page = parseInt(req.query.page) || 1;
+    const limit = parseInt(req.query.limit) || 5;
+
     try {
-        const museums = await museumService.getAllMuseums();
-        res.status(200).json(museums);
+        const result = await museumService.getAllMuseums(page, limit);
+        res.status(200).json(result);
     } catch (error) {
         res.status(500).json({ message: 'Error retrieving museums', error: error.message });
     }
 };
+
 
 export const getMuseumById = async (req, res) => {
     const { id } = req.params;
@@ -37,9 +41,13 @@ export const createMuseum = async (req, res) => {
         res.status(201).json(newMuseum);
     } catch (error) {
         console.error(error);
-        res.status(500).json({ message: 'Error creating museum', error: error.message });
+        if (error.message.includes('already exists')) {
+            return res.status(400).json({ error: error.message });
+        }
+        res.status(500).json({ error: 'Internal server error' });
     }
 };
+
 
 export const updateMuseum = async (req, res) => {
     const { id } = req.params;
@@ -56,12 +64,17 @@ export const updateMuseum = async (req, res) => {
         if (updatedMuseum) {
             res.status(200).json(updatedMuseum);
         } else {
-            res.status(404).json({ message: 'Museum not found' });
+            res.status(404).json({ error: 'Museum not found' });
         }
     } catch (error) {
-        res.status(500).json({ message: 'Error updating museum', error: error.message });
+        console.error(error);
+        if (error.message.includes('already exists')) {
+            return res.status(400).json({ error: error.message });
+        }
+        res.status(500).json({ error: 'Internal server error' });
     }
 };
+
 
 export const deleteMuseum = async (req, res) => {
     const { id } = req.params;
