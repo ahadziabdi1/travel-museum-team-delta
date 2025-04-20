@@ -7,8 +7,10 @@ const initialState = {
 
   formVisible: false,
   formType: null,      //user, museum, etc 
-  selectedEntity: null    //podaci
+  selectedEntity: null,    //podaci
+  readOnly: false, 
 };
+
 
 
 const uiSlice = createSlice({
@@ -31,6 +33,7 @@ const uiSlice = createSlice({
       state.formVisible = true;
       state.formType = action.payload.formType;
       state.selectedEntity = action.payload.data || null;
+      state.readOnly = action.payload.readOnly || false;
     },
     closeForm: (state) => {
       state.formVisible = false;

@@ -29,7 +29,7 @@
 @import '../components/footer/Footer.module.css';
 @import '../components/dashboard/workspace/logistics/logisticsForm/LogisticsForm.module.css';
 @import '../components/paintings/paintingDetails/PaintingDetails.module.css';
-
+@import '../components/imageUploader/ImageUploader.model.css';
 
 :root {
   --primary-background: #E4C59E;

@@ -3,12 +3,41 @@ import { User } from '../models/index.js';
 
 const userService = {
     async getAllUsers() {
-        return await User.findAll();
+        return await User.findAll({
+            attributes: [
+                'user_id',
+                'name',
+                'email',
+                'role',
+                'profilePic_url',
+                'museum_id',
+                'is_verified',
+                'is_blocked',
+                'activity',
+                'failed_attempts',
+                'updatedAt'
+            ]
+        });
     },
-
+    
     async getUserById(id) {
-        return await User.findByPk(id);
+        return await User.findByPk(id, {
+            attributes: [
+                'user_id',
+                'name',
+                'email',
+                'role',
+                'profilePic_url',
+                'museum_id',
+                'is_verified',
+                'is_blocked',
+                'activity',
+                'failed_attempts',
+                'updatedAt'
+            ]
+        });
     },
+    
 
     async createUser(data) {
         const exists = await User.findOne({
@@ -60,7 +89,19 @@ const userService = {
 
     async deleteUser(id) {
         return await User.destroy({ where: { user_id: id } });
+    },
+
+    async toggleBlock(id) {
+        const user = await User.findByPk(id);
+        if (!user) return null;
+
+        user.is_blocked = !user.is_blocked;
+        await user.save();
+        return user;
     }
+
+
+
 };
 
 export default userService;
