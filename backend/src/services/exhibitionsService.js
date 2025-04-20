@@ -70,9 +70,14 @@ export const getExhibitionById = async (id) => {
 };
 
 export const createExhibition = async (exhibitionData) => {
-    const { start_date, end_date } = exhibitionData;
+    const { exhibition_name, exhibition_description, start_date, end_date } = exhibitionData;
     const today = new Date();
     today.setHours(0, 0, 0, 0);
+
+    // Required fields validation
+    if (!exhibition_name || !exhibition_description || !start_date || !end_date) {
+        throw new Error('Exhibition must have a name, description, start date, and end date.');
+    }
 
     if (new Date(start_date) < today || new Date(end_date) < today) {
         throw new Error('Exhibition dates cannot be in the past.');
@@ -96,12 +101,52 @@ export const createExhibition = async (exhibitionData) => {
 };
 
 export const updateExhibition = async (id, exhibitionData) => {
-    const [updated] = await Exhibition.update(exhibitionData, {
+    const { exhibition_name, exhibition_description, start_date, end_date } = exhibitionData;
+
+    // Fetch the existing exhibition to compare
+    const existingExhibition = await Exhibition.findByPk(id);
+    if (!existingExhibition) {
+        throw new Error('Exhibition not found.');
+    }
+
+    // Validate fields: Ensure updated fields are not empty (only update if non-empty)
+    if (exhibition_name !== undefined && exhibition_name.trim() === '') {
+        throw new Error('Exhibition name cannot be empty.');
+    }
+
+    if (exhibition_description !== undefined && exhibition_description.trim() === '') {
+        throw new Error('Exhibition description cannot be empty.');
+    }
+
+    if (start_date !== undefined && start_date.trim() === '') {
+        throw new Error('Exhibition start date cannot be empty.');
+    }
+
+    if (end_date !== undefined && end_date.trim() === '') {
+        throw new Error('Exhibition end date cannot be empty.');
+    }
+
+    // Validate if end date is not before start date
+    if (start_date && end_date && new Date(end_date) < new Date(start_date)) {
+        throw new Error('End date cannot be before start date.');
+    }
+
+    // Only update the fields that are provided
+    const updatedExhibitionData = {
+        exhibition_name: exhibition_name || existingExhibition.exhibition_name,
+        exhibition_description: exhibition_description || existingExhibition.exhibition_description,
+        start_date: start_date || existingExhibition.start_date,
+        end_date: end_date || existingExhibition.end_date,
+    };
+
+    // Perform the update
+    const [updated] = await Exhibition.update(updatedExhibitionData, {
         where: { exhibition_id: id },
     });
 
-    if (!updated) throw new Error('Exhibition not found');
+    if (!updated) throw new Error('Exhibition not found.');
 
+    // Retrieve the updated exhibition with its associated paintings
     const updatedExhibition = await Exhibition.findByPk(id, {
         include: {
             model: Painting,
