@@ -24,6 +24,8 @@ import UserForm from "./modifyForms/userForm/UserForm";
 
 import { getAllUsers, createUser, updateUser } from "@/api/UserApi";
 
+import { io } from "socket.io-client";
+
 const Workspace = () => {
   const dispatch = useDispatch();
 
@@ -149,6 +151,15 @@ const Workspace = () => {
             <>
               <TitleText className="mb-4">{selected}</TitleText>
 
+              {formVisible && selected === "users" && formType === "users" && (
+                <UserForm
+                  defaultValues={selectedEntity || {}}
+                  onSave={handleSaveUser}
+                  onCancel={() => dispatch(closeForm())}
+                  readOnly={readOnly}
+                />
+              )}
+
               <FilterSection
                 section={selected}
                 onSearch={handleSearch}
@@ -158,15 +169,6 @@ const Workspace = () => {
                 onAddClick={handleAddClick}
                 searchPlaceholder="Search"
               />
-
-              {formVisible && selected === "users" && formType === "users" && (
-                <UserForm
-                  defaultValues={selectedEntity || {}}
-                  onSave={handleSaveUser}
-                  onCancel={() => dispatch(closeForm())}
-                  readOnly={readOnly}
-                />
-              )}
 
               <div className="p-3 bg-white rounded shadow-sm overflow-auto">
                 {selected === "logistics" ? (

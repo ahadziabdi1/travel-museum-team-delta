@@ -55,9 +55,14 @@ const FilterSection = ({
               </div>
             )}
 
-            <Button className={`ms-auto ${styles["btn-accent"]}`} onClick={onAddClick}>
+            <Button
+              size="lg"
+              className="ms-auto btn-accent"
+              onClick={onAddClick}
+            >
               Add
             </Button>
+
           </Stack>
         </Col>
       </Row>

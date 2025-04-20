@@ -1,0 +1,54 @@
+/* UserForm.css */
+
+/* 1) Make Row/Col equal height */
+.stretch-row {
+  display: flex;
+  align-items: stretch;
+}
+.stretch-col {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+/* 2) Dashed container around uploader */
+.image-upload-container {
+  flex: 1;                       /* fill column height */
+  display: flex;
+  flex-direction: column;
+  border: 2px dashed #ccc;
+  border-radius: 8px;
+  background-color: #f8f9fa;
+  overflow: hidden;
+}
+
+/* 3) Inside container, uploader box fills remaining space */
+.image-upload-container .upload-box {
+  flex: 1;
+}
+
+/* 4) Placeholder styling */
+.image-upload-container .upload-placeholder {
+  color: #6c757d;
+  font-size: 14px;
+  text-align: center;
+  position: relative;
+  line-height: 1.2;
+}
+.image-upload-container .upload-placeholder::before,
+.image-upload-container .upload-placeholder::after {
+  content: "";
+  position: absolute;
+  width: 30%;
+  height: 1px;
+  background: #ccc;
+  top: 50%;
+}
+.image-upload-container .upload-placeholder::before { left: 0; }
+.image-upload-container .upload-placeholder::after  { right: 0; }
+
+/* 5) URL input sits below container at normal height */
+.image-url-input {
+  margin-top: 0.5rem;
+  width: 100%;
+}
