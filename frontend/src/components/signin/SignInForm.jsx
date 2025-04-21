@@ -29,19 +29,19 @@ const SignInForm = () => {
       console.log(res.user);
       const userData = res.data?.data;
 
-if (userData?.token) {
-  localStorage.setItem("token", userData.token);
-  localStorage.setItem("user", JSON.stringify(userData));
+      if (userData?.token) {
+        localStorage.setItem("token", userData.token);
+        localStorage.setItem("user", JSON.stringify(userData));
 
-  toast.success("Logged in successfully!");
+        toast.success("Logged in successfully!");
 
-  setTimeout(() => {
-    navigate("/");
-    window.location.reload();
-  }, 2000);
-} else {
-  toast.error("Login failed. Please try again.");
-}
+        setTimeout(() => {
+          navigate("/");
+          window.location.reload();
+        }, 2000);
+      } else {
+        toast.error("Login failed. Please try again.");
+      }
 
     } catch (err) {
       console.error(err);
