@@ -18,7 +18,7 @@
 @import '../components/artistCard/ArtistsCard.module.css';
 @import '../components/signin/Signin.module.css';
 @import '../components/signup/SignupForm.module.css';
-@import '../components/museumSection/museumCard.module.css';
+@import '../components/museumSection/museumCard/MuseumCard.module.css';
 @import '../components/landingSections/aboutMuseum/AboutMuseum.module.css';
 @import '../components/landingSections/landingContactForm/LandingContactForm.module.css';
 @import '../components/landingSections/landingIcons/landingIcons.module.css';
@@ -30,7 +30,8 @@
 @import '../components/dashboard/workspace/logistics/logisticsForm/LogisticsForm.module.css';
 @import '../components/paintings/paintingDetails/PaintingDetails.module.css';
 @import '../components/googleMaps/CustomMap.module.css';  
-
+@import '../components/museumSection/museumDetails/MuseumDetails.module.css';
+@import '../components/common/description/Description.module.css';
 
 :root {
   --primary-background: #E4C59E;
