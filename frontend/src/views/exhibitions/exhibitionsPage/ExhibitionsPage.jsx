@@ -96,7 +96,7 @@ const ExhibitionsPage = () => {
       setExhibitions((prev) =>
         prev.map((ex) =>
           ex.exhibition_id === publishedExhibition.exhibition_id
-            ? { ...ex, published: true } 
+            ? { ...ex, published: true }
             : ex
         )
       );
@@ -182,9 +182,9 @@ const ExhibitionsPage = () => {
                 <ExhibitionBlock
                   key={exhibition.exhibition_id}
                   id={exhibition.exhibition_id}
-                  images={Array.isArray(exhibition.images) ? exhibition.images : []} 
+                  images={Array.isArray(exhibition.images) ? exhibition.images : []}
                   name={exhibition.exhibition_name}
-                  date={`${exhibition.start_date.slice(0, 10)} - ${exhibition.end_date.slice(0, 10)}`}
+                  date={`${exhibition.start_date.slice(0, 10).replace(/-/g, '/')} - ${exhibition.end_date.slice(0, 10).replace(/-/g, '/')}`}
                   description={exhibition.exhibition_description}
                   onDelete={deleteExhibition}
                 />

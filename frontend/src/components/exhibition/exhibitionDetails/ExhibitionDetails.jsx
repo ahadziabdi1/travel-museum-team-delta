@@ -11,9 +11,7 @@ const ExhibitionBlock = ({ exhibition }) => {
   const { ratings, average, addRating } = useRatings(exhibition.exhibition_id);
   const [currentUser] = useState(user);
 
-  const toggleRating = () => {
-    setShowRating((prev) => !prev);
-  };
+  const toggleRating = () => setShowRating((prev) => !prev);
 
   const isCustomer =
     currentUser?.is_logged &&
@@ -33,25 +31,27 @@ const ExhibitionBlock = ({ exhibition }) => {
     <Container className="border-0 pb-3">
       <Card.Body className="p-3 w-100 exhibitionBlock rounded-3 shadow-lg">
         <Row className="flex-column flex-md-row">
-          <Col xs={12} md={12} lg={12} xl={6} className="pe-lg-3 mb-3 mb-md-0">
+          <Col xs={12} xl={6} className="pe-lg-3 mb-3 mb-md-0">
             <CustomCarousel className="rounded-3" images={exhibition.images} />
           </Col>
-          <Col xs={12} md={12} lg={12} xl={6} className="ps-md-3">
+          <Col xs={12} xl={6} className="ps-md-3">
             <Card.Header className="dark-text border-0 p-0 mb-3 mt-3">
               <Card.Title className="fs-4 fw-bold mb-3">{exhibition.name}</Card.Title>
               <Card.Subtitle className="small text-muted">
-                Time of showing: {`${exhibition.start_date} - ${exhibition.end_date}`}
+                Time of showing: {`${exhibition.start_date.slice(0, 10).replace(/-/g, '/')} - ${exhibition.end_date.slice(0, 10).replace(/-/g, '/')}`}
               </Card.Subtitle>
             </Card.Header>
-            <Card.Text className="small text-muted">
+            <Card.Text className="small text-muted mb-2">
+              Museum: {exhibition.museum}
+            </Card.Text>
+            <Card.Text className="small text-muted mt-1">
               Location: {exhibition.city}
             </Card.Text>
-            <Card.Text className="text-justify dark-text">
-              {exhibition.description}
-            </Card.Text>
+            <Card.Text className="text-justify dark-text">{exhibition.description}</Card.Text>
           </Col>
         </Row>
-        <Row className="mt-3 mb-3 g-2 g-sm-1 align-items-center">
+
+        <Row className="mt-3 mb-3 g-2 align-items-center">
           <Col xs="auto">
             <Button
               variant="custom"
@@ -65,7 +65,7 @@ const ExhibitionBlock = ({ exhibition }) => {
 
           {average > 0 && (
             <Col xs="auto">
-              <Badge className="d-flex align-items-center average-grade fs-6 text-nowrap">
+              <Badge className="d-flex align-items-center average-grade fs-6">
                 <FaStar className="text-warning me-1" />
                 {average} ({ratings.length} reviews)
               </Badge>
@@ -75,7 +75,7 @@ const ExhibitionBlock = ({ exhibition }) => {
 
         {showRating && (
           <Row className="mt-4">
-            <Col xs={12} md={12}>
+            <Col xs={12}>
               <RateExhibition
                 exhibition={exhibition}
                 submittedRatings={ratings}
