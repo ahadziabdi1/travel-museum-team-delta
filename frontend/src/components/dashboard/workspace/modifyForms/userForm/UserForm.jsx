@@ -41,7 +41,10 @@ const UserForm = ({ defaultValues = {}, onSave, onCancel, readOnly = false }) =>
     const payload = new FormData();
     payload.append("name", formData.name);
     payload.append("email", formData.email);
-    payload.append("password", formData.password);
+    if (formData.password) {
+      payload.append("password", formData.password);
+    }
+
     payload.append("role", formData.role);
     payload.append("museum_id", formData.museum_id);
     payload.append("is_verified", formData.is_verified);
@@ -72,9 +75,10 @@ const UserForm = ({ defaultValues = {}, onSave, onCancel, readOnly = false }) =>
                 <ImageUploader
                   imageUrl={formData.profilePic_url}
                   onImageChange={handleImageChange}
+                  readOnly={readOnly}
                 />
               </div>
-              {!readOnly && (
+              {!readOnly && !formData.profilePic_url && (
                 <>
                   <Form.Control
                     type="text"
@@ -84,9 +88,6 @@ const UserForm = ({ defaultValues = {}, onSave, onCancel, readOnly = false }) =>
                     placeholder="Paste image URL here…"
                     className="image-url-input"
                   />
-                  <Form.Text className="text-muted">
-                    Click the box or paste a URL above
-                  </Form.Text>
                 </>
               )}
             </Col>
@@ -126,6 +127,7 @@ const UserForm = ({ defaultValues = {}, onSave, onCancel, readOnly = false }) =>
                     value={formData.password}
                     onChange={handleChange}
                     required={!defaultValues.user_id}
+                    placeholder={defaultValues.user_id ? "Leave blank to keep current password" : undefined}
                     disabled={readOnly}
                   />
                 </Form.Group>
@@ -193,13 +195,24 @@ const UserForm = ({ defaultValues = {}, onSave, onCancel, readOnly = false }) =>
                   <Button variant="secondary" onClick={onCancel}>
                     Close
                   </Button>
-                  <Button variant="success" type="submit" disabled={isSubmitting}>
+                  <Button
+                    type="submit"
+                    className="btn-brown"
+                    disabled={isSubmitting}
+                  >
                     {defaultValues.user_id ? "Save Changes" : "Add User"}
                   </Button>
                 </div>
               )}
             </Col>
           </Row>
+          {readOnly && (
+            <div className="d-flex justify-content-end mt-3">
+              <Button variant="secondary" onClick={onCancel}>
+                Close
+              </Button>
+            </div>
+          )}
         </Form>
       </Card.Body>
     </Card>

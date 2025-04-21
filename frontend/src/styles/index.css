@@ -66,3 +66,14 @@ body {
   background-color: var(--primary-accent) !important;
   color: var(--primary-light) !important;
 }
+
+.btn.btn-brown,
+.btn.btn-brown:hover,
+.btn.btn-brown:focus,
+.btn.btn-brown:active {
+  background-color: var(--primary-accent) !important;
+  border-color: var(--primary-accent) !important;
+  color: var(--primary-light) !important;
+  box-shadow: none !important;    
+  outline: none !important;        
+}

@@ -37,6 +37,29 @@ const userService = {
             ]
         });
     },
+
+    async getUsersPaginated(page = 1, limit = 10) {
+        const offset = (page - 1) * limit;
+        const { count, rows } = await User.findAndCountAll({
+          attributes: [
+            'user_id',
+            'name',
+            'email',
+            'role',
+            'profilePic_url',
+            'museum_id',
+            'is_verified',
+            'is_blocked',
+            'activity',
+            'failed_attempts',
+            'updatedAt'
+          ],
+          order: [['createdAt', 'DESC']],  // najnoviji prvi
+          limit,
+          offset,
+        });
+        return { total: count, users: rows };
+      },
     
 
     async createUser(data) {

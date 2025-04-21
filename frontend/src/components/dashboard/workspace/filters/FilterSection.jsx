@@ -10,7 +10,8 @@ const FilterSection = ({
   onChange,
   onFilterChange,
   onAddClick,
-  filterValues
+  filterValues,
+  addDisabled = false, 
 }) => {
   const filters = filterConfig[section] || [];
   const shouldShowFilters = filters.length > 0;
@@ -59,6 +60,7 @@ const FilterSection = ({
               size="lg"
               className="ms-auto btn-accent"
               onClick={onAddClick}
+              disabled={addDisabled}
             >
               Add
             </Button>

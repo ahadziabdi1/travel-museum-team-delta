@@ -14,7 +14,6 @@ router.get(
   userController.getUserById
 );
 
-// CREATE user
 router.post(
   '/',
   upload.single('profilePic'), 

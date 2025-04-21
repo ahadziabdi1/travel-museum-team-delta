@@ -11,8 +11,6 @@ import {
 import { openForm, closeForm } from "@features/ui/UISlice";
 import { selectUser, selectUserRole } from "@features/auth/AuthSelectors";
 
-import { getTableConfig } from "@helper/PreprocessTableData";
-
 import { Container, Row, Col } from "react-bootstrap";
 
 import TitleText from "@common/sectionTitle/SectionTitle";
@@ -22,13 +20,10 @@ import PaginationComponent from "@common/PaginationComponent/PaginationComponent
 import LogisticsPage from "@/components/dashboard/workspace/logistics/logisticsSection/Logistics";
 import UserForm from "./modifyForms/userForm/UserForm";
 
-import { getAllUsers, createUser, updateUser } from "@/api/UserApi";
-
-import { io } from "socket.io-client";
+import { getUsers, createUser, updateUser } from "@/api/UserApi";
 
 const Workspace = () => {
   const dispatch = useDispatch();
-
   const selected = useSelector(selectSelectedTab);
   const user = useSelector(selectUser);
   const role = useSelector(selectUserRole);
@@ -39,60 +34,18 @@ const Workspace = () => {
 
   const [filters, setFilters] = useState({});
   const [searchQuery, setSearchQuery] = useState("");
-  const [currentPage, setCurrentPage] = useState(1);
   const itemsPerPage = 10;
+
+  // pagination state
+  const [currentPage, setCurrentPage] = useState(1);
+  const [totalUsers, setTotalUsers] = useState(0);
   const [backendUsers, setBackendUsers] = useState([]);
 
-  const rawData = {
-    exhibitions: [],
-    users: backendUsers,
-    artists: [],
-    paintings: [],
-    museums: [],
-  };
+  // fetch page on mount and when currentPage changes
   useEffect(() => {
-    getAllUsers()
-      .then((res) => setBackendUsers(res.data))
-      .catch(() => toast.error("Failed to fetch users"));
-  }, []);
+    fetchPage(currentPage);
+  }, [currentPage]);
 
-  const getConfig = () => {
-    if (selected === "logistics") return { data: [] };
-    return getTableConfig(selected, rawData[selected], role, user, rawData["exhibitions"]);
-  };
-
-  const { data } = getConfig();
-  let filteredData = [...data];
-
-  Object.entries(filters).forEach(([key, value]) => {
-    if (!value || value === "all") return;
-
-    if (key === "dateStatus" && selected === "exhibitions") {
-      const today = new Date();
-      filteredData = filteredData.filter((item) => {
-        const start = new Date(item.start_date);
-        const end = new Date(item.end_date);
-        if (value === "past") return end < today;
-        if (value === "ongoing") return start <= today && today <= end;
-        if (value === "upcoming") return start > today;
-        return true;
-      });
-    } else {
-      filteredData = filteredData.filter((item) =>
-        item[key]?.toString().toLowerCase().includes(value.toLowerCase())
-      );
-    }
-  });
-
-  if (searchQuery) {
-    filteredData = filteredData.filter((item) =>
-      Object.values(item).some((val) => val?.toString().toLowerCase().includes(searchQuery.toLowerCase()))
-    );
-  }
-
-  const totalPages = Math.ceil(filteredData.length / itemsPerPage);
-  const startIndex = (currentPage - 1) * itemsPerPage;
-  const paginatedData = filteredData.slice(startIndex, startIndex + itemsPerPage);
 
   const handleSearch = (query) => {
     setSearchQuery(query);
@@ -100,46 +53,72 @@ const Workspace = () => {
   };
 
   const handleFilterChange = (key, value) => {
-    setFilters((prev) => ({ ...prev, [key]: value }));
+    setFilters(prev => ({ ...prev, [key]: value }));
     setCurrentPage(1);
   };
 
   const handleAddClick = () => {
     dispatch(openForm({ formType: selected, data: null }));
   };
+  const fetchPage = (page) => {
+    getUsers(page, itemsPerPage)
+      .then(res => {
+        setBackendUsers(res.data.users);
+        setTotalUsers(res.data.total);
+      })
+      .catch(() => toast.error("Failed to fetch users"));
+  };
+
 
   const handleSaveUser = (formData) => {
     const isEdit = !!selectedEntity?.user_id;
-
     const apiCall = isEdit
       ? () => updateUser(selectedEntity.user_id, formData)
       : () => createUser(formData);
 
     return apiCall()
-      .then((res) => {
-        const updatedUser = res.data;
+      .then(res => {
+        const saved = res.data;
         dispatch(closeForm());
-        setBackendUsers((prev) => {
-          if (isEdit) {
-            return prev.map((u) => (u.user_id === updatedUser.user_id ? updatedUser : u));
+
+        if (!isEdit) {
+          // old optimistic prepend
+          if (currentPage === 1) {
+            setBackendUsers(prev => [saved, ...prev.slice(0, itemsPerPage - 1)]);
           } else {
-            return [...prev, updatedUser];
+            setCurrentPage(1);
           }
-        });
+          setTotalUsers(prev => prev + 1);
+          setCurrentPage(1);
+          fetchPage(1);
+        } else {
+          // editing: update in place
+          setBackendUsers(prev =>
+            prev.map(u => u.user_id === saved.user_id ? saved : u)
+          );
+        }
       })
-      .catch((err) => {
-        throw err;
-      });
+      .catch(err => { throw err; });
   };
 
 
-
-  useEffect(() => {
-    setFilters({});
-    setSearchQuery("");
-    setCurrentPage(1);
-    dispatch(closeForm());
-  }, [selected, dispatch]);
+  // prepare data for table (simple client‐side filter & search on current page)
+  let displayData = [...backendUsers];
+  // apply filters (if any)
+  Object.entries(filters).forEach(([key, value]) => {
+    if (!value || value === "all") return;
+    displayData = displayData.filter(item =>
+      item[key]?.toString().toLowerCase().includes(value.toLowerCase())
+    );
+  });
+  // apply search
+  if (searchQuery) {
+    displayData = displayData.filter(item =>
+      Object.values(item).some(val =>
+        val?.toString().toLowerCase().includes(searchQuery.toLowerCase())
+      )
+    );
+  }
 
   return (
     <Container fluid className="py-4">
@@ -163,10 +142,10 @@ const Workspace = () => {
               <FilterSection
                 section={selected}
                 onSearch={handleSearch}
-                onChange={handleSearch}
                 filterValues={filters}
                 onFilterChange={handleFilterChange}
                 onAddClick={handleAddClick}
+                addDisabled={formVisible}
                 searchPlaceholder="Search"
               />
 
@@ -175,25 +154,26 @@ const Workspace = () => {
                   <LogisticsPage />
                 ) : (
                   <Table
-                  flag={selected}
-                  data={paginatedData}
-                  role={role}
-                  user={user}
-                  filters={filters}
-                  searchQuery={searchQuery}
-                  onEdit={(user) => dispatch(openForm({ formType: selected, data: user, readOnly: false }))}
-                  onBlock={(updatedUser) => {
-                    setBackendUsers((prev) =>
-                      prev.map((u) => (u.user_id === updatedUser.user_id ? updatedUser : u))
-                    );
-                  }}
-                />                
+                    flag={selected}
+                    data={displayData}
+                    actionsDisabled={formVisible}
+                    role={role}
+                    user={user}
+                    onEdit={row =>
+                      dispatch(openForm({ formType: selected, data: row, readOnly: false }))
+                    }
+                    onBlock={updated =>
+                      setBackendUsers(prev =>
+                        prev.map(u => u.user_id === updated.user_id ? updated : u)
+                      )
+                    }
+                  />
                 )}
               </div>
 
               <div className="d-flex justify-content-center mt-4">
                 <PaginationComponent
-                  totalPages={totalPages}
+                  totalPages={Math.ceil(totalUsers / itemsPerPage)}
                   currentPage={currentPage}
                   setCurrentPage={setCurrentPage}
                 />

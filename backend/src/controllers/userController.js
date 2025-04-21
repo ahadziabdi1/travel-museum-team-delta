@@ -7,10 +7,20 @@ function firstErrorMessage(errors) {
   return errors.array()[0].msg;
 }
 
+
 export async function getAllUsers(req, res, next) {
   try {
-    const users = await userService.getAllUsers();
-    return res.status(200).json(users);
+    const page  = Math.max(1, parseInt(req.query.page,  10) || 1);
+    const limit = Math.max(1, parseInt(req.query.limit, 10) || 10);
+
+    const { total, users } = await userService.getUsersPaginated(page, limit);
+
+    return res.status(200).json({
+      total,
+      page,
+      limit,
+      users,
+    });
   } catch (err) {
     return next(err);
   }

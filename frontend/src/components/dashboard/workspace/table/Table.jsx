@@ -1,14 +1,17 @@
 import React from "react";
 import { Table as RBTable, Button } from "react-bootstrap";
 import IconImage from "@/components/common/IconImage/IconImage";
-import { getTableConfig } from "@helper/PreprocessTableData";
+import { getTableConfig } from "@/helper/PreprocessTableData";
 import { useDispatch } from "react-redux";
 import { openForm } from "@features/ui/UISlice";
 import { toggleBlockUser } from "@/api/UserApi";
 import { toast } from "react-toastify";
 import styles from "./Table.module.css";
 
-const Table = ({ flag, data, role = "admin", user = {}, refresh }) => {
+/**
+ * @param {boolean} actionsDisabled - disable edit/block/double-click when form is open
+ */
+const Table = ({ flag, data, role = "admin", user = {}, onEdit, onBlock, actionsDisabled = false }) => {
   const dispatch = useDispatch();
   const { columns, data: processedData } = getTableConfig(flag, data, role, user);
 
@@ -17,21 +20,27 @@ const Table = ({ flag, data, role = "admin", user = {}, refresh }) => {
   }
 
   const handleEdit = (row) => {
-    dispatch(openForm({ formType: flag, data: row }));
+    if (actionsDisabled) return;
+    onEdit ? onEdit(row) : dispatch(openForm({ formType: flag, data: row, readOnly: false }));
   };
 
   const handleToggleBlock = async (row) => {
+    if (actionsDisabled) return;
     try {
       const res = await toggleBlockUser(row.user_id);
       const updated = res.data.user;
       toast.success(`User ${updated.name} ${updated.is_blocked ? 'blocked' : 'unblocked'}`);
-      if (refresh) refresh(updated); // šaljemo usera nazad
+      if (onBlock) onBlock(updated);
     } catch (err) {
       console.error(err);
       toast.error("Failed to toggle block status");
     }
   };
-  
+
+  const handleDoubleClick = (row) => {
+    if (actionsDisabled) return;
+    dispatch(openForm({ formType: flag, data: row, readOnly: true }));
+  };
 
   return (
     <div className="table-wrapper">
@@ -50,47 +59,49 @@ const Table = ({ flag, data, role = "admin", user = {}, refresh }) => {
           </tr>
         </thead>
         <tbody>
-          {processedData.map((row) => (
-            <tr
-            key={row.user_id}
-              onDoubleClick={() =>
-                dispatch(openForm({ formType: flag, data: row, readOnly: true }))
-              }
-            >
-              {columns.map((col) => {
-                const isHidden = col.key === "museum";
-                return (
-                  <td key={col.key} className={isHidden ? "d-none d-md-table-cell" : ""}>
-                    {row[col.key]?.toString()}
-                  </td>
-                );
-              })}
-              <td className="text-center">
-                {/* EDIT */}
-                <Button
-                  variant="outline-secondary"
-                  size="sm"
-                  className="me-2 rounded-2"
-                  onClick={() => handleEdit(row)}
-                >
-                  <IconImage iconClass="pencil-square" label="Edit" />
-                </Button>
+          {processedData
+            .filter((r) => r != null)
+            .map((row) => (
+              <tr
+                key={row.user_id}
+                onDoubleClick={() => handleDoubleClick(row)}
+              >
+                {columns.map((col) => {
+                  const isHidden = col.key === "museum";
+                  return (
+                    <td key={col.key} className={isHidden ? "d-none d-md-table-cell" : ""}>
+                      {String(row[col.key] ?? "")}
+                    </td>
+                  );
+                })}
+                <td className="text-center">
+                  {/* EDIT */}
+                  <Button
+                    variant="outline-secondary"
+                    size="sm"
+                    className="me-2 rounded-2"
+                    onClick={() => handleEdit(row)}
+                    disabled={actionsDisabled}
+                  >
+                    <IconImage iconClass="pencil-square" label="Edit" />
+                  </Button>
 
-                {/* BLOCK / UNBLOCK */}
-                <Button
-                  variant={row.is_blocked ? "outline-success" : "outline-danger"}
-                  size="sm"
-                  className="rounded-2"
-                  onClick={() => handleToggleBlock(row)}
-                >
-                  <IconImage
-                    iconClass={row.is_blocked ? "unlock" : "lock-fill"}
-                    label={row.is_blocked ? "Unblock" : "Block"}
-                  />
-                </Button>
-              </td>
-            </tr>
-          ))}
+                  {/* BLOCK / UNBLOCK */}
+                  <Button
+                    variant={row.is_blocked ? "outline-success" : "outline-danger"}
+                    size="sm"
+                    className="rounded-2"
+                    onClick={() => handleToggleBlock(row)}
+                    disabled={actionsDisabled}
+                  >
+                    <IconImage
+                      iconClass={row.is_blocked ? "unlock" : "lock-fill"}
+                      label={row.is_blocked ? "Unblock" : "Block"}
+                    />
+                  </Button>
+                </td>
+              </tr>
+            ))}
         </tbody>
       </RBTable>
     </div>
