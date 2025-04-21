@@ -8,6 +8,7 @@ import userRoutes from './routes/userRoutes.js';
 import paintingsRoutes from './routes/paintingsRoutes.js';
 import exhibitionRoutes from './routes/exhibitionsRoutes.js';
 import museumRoutes from './routes/museumRoutes.js';
+import authRoutes from './routes/authRoutes.js';
 
 const app = express();
 
@@ -28,4 +29,5 @@ app.get('/', (req, res) => {
   res.send('API is working');
 });
 
+app.use('/', authRoutes);
 export default app;

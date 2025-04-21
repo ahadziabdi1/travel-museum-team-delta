@@ -2,6 +2,7 @@ import express from 'express';
 import { body, param } from 'express-validator';
 import * as userController from '../controllers/userController.js';
 import { Museum } from '../models/index.js';
+import authMid from '../middleware/authMiddleware.js';
 
 const router = express.Router();
 
@@ -12,6 +13,7 @@ router.get(
 
 router.get(
   '/:id',
+  authMid.hasToken,
   param('id').isInt().withMessage('ID must be an integer'),
   userController.getUserById
 );
@@ -51,6 +53,7 @@ router.post(
 
 router.put(
   '/:id',
+  authMid.hasToken, authMid.isAdmin,
   param('id').isInt().withMessage('ID must be an integer'),
   body('name')
     .optional()
@@ -86,6 +89,7 @@ router.put(
 
 router.delete(
   '/:id',
+  authMid.hasToken, authMid.isAdmin,
   param('id').isInt().withMessage('ID must be an integer'),
   userController.deleteUser
 );
