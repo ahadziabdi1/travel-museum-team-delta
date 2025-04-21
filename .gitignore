@@ -30,5 +30,4 @@ package-lock.json
 *.njsproj
 *.sln
 *.sw?
-backend/.env
-backend/nesto.tx
+
