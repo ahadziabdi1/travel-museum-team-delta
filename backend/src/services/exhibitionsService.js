@@ -1,5 +1,7 @@
 import Exhibition from '../models/exhibitions.model.js';
 import Painting from '../models/paintings.model.js';
+import Museum from '../models/museums.model.js';
+import db from '../models/index.js';
 import { Op } from 'sequelize';
 
 export const getExhibitions = async ({ page = 1, limit = 10, filter, search }) => {
@@ -52,21 +54,40 @@ export const getExhibitions = async ({ page = 1, limit = 10, filter, search }) =
     };
 };
 
+
 export const getExhibitionById = async (id) => {
+    // Fetch the exhibition with the associated museum details
     const exhibition = await Exhibition.findByPk(id, {
-        include: {
-            model: Painting,
-            as: 'paintings',
-            attributes: ['paintingPic_url'],
-            through: { attributes: [] },
-        },
+        include: [
+            {
+                model: Painting,
+                as: 'paintings',
+                attributes: ['paintingPic_url'],
+                through: { attributes: [] },
+            },
+            {
+                model: Museum,
+                as: 'museum',
+                attributes: ['museum_name', 'museum_location'],
+            }
+        ]
     });
 
     if (!exhibition) {
         throw new Error('Exhibition not found');
     }
 
-    return exhibition;
+    // Return the exhibition along with the museum name
+    return {
+        exhibition_id: exhibition.exhibition_id,
+        exhibition_name: exhibition.exhibition_name,
+        exhibition_description: exhibition.exhibition_description,
+        start_date: exhibition.start_date,
+        end_date: exhibition.end_date,
+        museum_name: exhibition.museum.museum_name,
+        museum_location: exhibition.museum.museum_location,
+        paintings: exhibition.paintings,
+    };
 };
 
 export const createExhibition = async (exhibitionData) => {
@@ -139,14 +160,12 @@ export const updateExhibition = async (id, exhibitionData) => {
         end_date: end_date || existingExhibition.end_date,
     };
 
-    // Perform the update
     const [updated] = await Exhibition.update(updatedExhibitionData, {
         where: { exhibition_id: id },
     });
 
     if (!updated) throw new Error('Exhibition not found.');
 
-    // Retrieve the updated exhibition with its associated paintings
     const updatedExhibition = await Exhibition.findByPk(id, {
         include: {
             model: Painting,
@@ -195,4 +214,34 @@ export const addPaintingsToExhibition = async (exhibition_id, painting_ids) => {
     }
 
     await exhibition.addPaintings(painting_ids);
+};
+
+export const getPaintingsByExhibition = async (exhibitionId, page = 1, limit = 6) => {
+    const offset = (page - 1) * limit;
+
+    const paintings = await Painting.findAll({
+        include: [{
+            model: db.ExhibitionPainting,
+            where: { exhibition_id: exhibitionId },
+            required: true,
+        }],
+        limit,
+        offset,
+        attributes: ['painting_id', 'paintingPic_url', 'painting_title'],
+    });
+
+    const total = await Painting.count({
+        include: [{
+            model: db.ExhibitionPainting,
+            where: { exhibition_id: exhibitionId },
+            required: true,
+        }],
+    });
+
+    const paintingsPlain = paintings.map(p => p.get({ plain: true }));
+
+    return {
+        paintings: paintingsPlain,
+        total,
+    };
 };

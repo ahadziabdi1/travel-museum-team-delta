@@ -1,4 +1,3 @@
-// index.js
 import { createServer } from 'http';
 import { Server } from 'socket.io';
 import config from './config/config.js';

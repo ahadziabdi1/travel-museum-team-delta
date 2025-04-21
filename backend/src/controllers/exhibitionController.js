@@ -1,5 +1,10 @@
 import * as exhibitionService from '../services/exhibitionsService.js';
 
+import db from '../models/index.js'; // Sequelize models
+import { validationResult } from 'express-validator';
+import { getPaintingsByExhibition as getPaintingsByExhibitionService } from '../services/exhibitionsService.js';
+
+
 // GET exhibitions with pagination, filters, and search
 export const getAllExhibitions = async (req, res) => {
     try {
@@ -82,5 +87,25 @@ export const addPaintingsToExhibition = async (req, res) => {
         res.status(200).json({ message: 'Paintings added to exhibition' });
     } catch (error) {
         res.status(500).json({ error: error.message });
+    }
+};
+
+//GET painting(s) to exhibition
+export const getPaintingsByExhibition = async (req, res) => {
+    const errors = validationResult(req);
+    if (!errors.isEmpty()) {
+        return res.status(400).json({ errors: errors.array() });
+    }
+
+    const exhibitionId = parseInt(req.params.id);
+    const page = parseInt(req.query.page) || 1;
+    const limit = parseInt(req.query.limit) || 6;
+
+    try {
+        const result = await getPaintingsByExhibitionService(exhibitionId, page, limit);
+        res.json(result);
+    } catch (err) {
+        console.error("Error fetching paintings:", err);
+        res.status(500).json({ error: 'Server error while fetching paintings.' });
     }
 };
