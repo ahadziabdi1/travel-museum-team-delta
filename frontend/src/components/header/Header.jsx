@@ -2,24 +2,39 @@ import { Container, Dropdown, Image, Nav, Navbar, Modal, Button } from 'react-bo
 import { Link, useNavigate, useLocation } from 'react-router-dom';
 import { useState } from 'react';
 import logo from '../../assets/images/logo.png';
-import user from '../../data/User';
+import { getCurrentUser, isLoggedIn } from '../../data/auth';
+import axios from 'axios';
 
 function Header() {
     const [showLogoutModal, setShowLogoutModal] = useState(false);
     const navigate = useNavigate();
     const location = useLocation();
 
-    const handleLogout = () => {
-        setShowLogoutModal(false);
-        navigate('/');
-    };
+    const user = getCurrentUser(); // e.g., { name, role, email, id }
+    const loggedIn = isLoggedIn();
 
+    // 👇 Function to highlight active nav link
     const isActive = (path) => {
         if (Array.isArray(path)) {
             return path.some(p => location.pathname.startsWith(p));
         }
         return location.pathname === path || location.pathname.startsWith(path);
     };
+
+    const handleLogout = async () => {
+        try {
+          await axios.post("http://localhost:5050/auth/logout", {}, {
+            withCredentials: true, 
+          });
+          localStorage.removeItem('token');
+          localStorage.removeItem('user');
+      
+          setShowLogoutModal(false);
+          navigate('/');
+        } catch (error) {
+          console.error("Logout failed", error);
+        }
+      };
 
     return (
         <>
@@ -55,7 +70,8 @@ function Header() {
                                 Museums
                             </Nav.Link>
 
-                            {!user.is_logged || user.role !== "admin" ? (
+                            {/* Show Artists only for non-admin users */}
+                            {(!loggedIn || user.role !== "admin") && (
                                 <Nav.Link
                                     as={Link}
                                     to="/artists"
@@ -63,9 +79,10 @@ function Header() {
                                 >
                                     Artists
                                 </Nav.Link>
-                            ) : null}
+                            )}
 
-                            {user.is_logged && (user.role === "admin" || user.role === "curator") && (
+                            {/* Dashboard for Admin or Curator */}
+                            {loggedIn && (user.role === "admin" || user.role === "curator") && (
                                 <Nav.Link
                                     as={Link}
                                     to="/dashboard"
@@ -83,8 +100,8 @@ function Header() {
                                 Contact
                             </Nav.Link>
 
-
-                            {!user.is_logged ? (
+                            {/* Sign In / Profile */}
+                            {!loggedIn ? (
                                 <Nav.Link
                                     as={Link}
                                     to="/signin"
@@ -109,6 +126,7 @@ function Header() {
                 </Container>
             </Navbar>
 
+            {/* Logout Confirmation Modal */}
             <Modal
                 show={showLogoutModal}
                 onHide={() => setShowLogoutModal(false)}

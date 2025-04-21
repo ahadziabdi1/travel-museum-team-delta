@@ -1,83 +1,109 @@
-import React, { useState } from 'react';
-import { Form, Button } from 'react-bootstrap';
-import { Eye, EyeSlash } from 'react-bootstrap-icons';
-import { validateEmail } from '@/data/ValidateEmail.js';
-import { Link } from 'react-router-dom';
+import React, { useState } from "react";
+import axios from "axios";
+import { Form, Button } from "react-bootstrap";
+import { Eye, EyeSlash } from "react-bootstrap-icons";
+import { Link, useNavigate } from "react-router-dom";
+import { toast, ToastContainer } from "react-toastify";
+import "react-toastify/dist/ReactToastify.css";
 
 const SignInForm = () => {
-  const [email, setEmail] = useState('');
-  const [emailError, setEmailError] = useState('');
+  const [email, setEmail] = useState("");
   const [passwordVisible, setPasswordVisible] = useState(false);
-  const [password, setPassword] = useState('');
+  const [password, setPassword] = useState("");
+  const navigate = useNavigate();
 
-  const handleSubmit = (e) => {
+  const handleLogin = async (e) => {
     e.preventDefault();
-    const error = validateEmail(email);
-    setEmailError(error);
 
-    if (!error) {
-      console.log("Form submitted with:", { email, password });
+    if (!email || !password) {
+      toast.error("Please fill in all fields.");
+      return;
+    }
+
+    try {
+      const res = await axios.post("http://localhost:5050/auth/login", {
+        email,
+        password,
+      });
+      console.log(res.data);
+      console.log(res.user);
+      const userData = res.data?.data;
+
+if (userData?.token) {
+  localStorage.setItem("token", userData.token);
+  localStorage.setItem("user", JSON.stringify(userData));
+
+  toast.success("Logged in successfully!");
+
+  setTimeout(() => {
+    navigate("/");
+    window.location.reload();
+  }, 2000);
+} else {
+  toast.error("Login failed. Please try again.");
+}
+
+    } catch (err) {
+      console.error(err);
+      toast.error("Invalid credentials or server error!");
     }
   };
 
   return (
-    <Form onSubmit={handleSubmit} className="w-100">
-      <Form.Group controlId="formEmail" className="mb-3">
-        <Form.Label>Email</Form.Label>
-        <Form.Control
-          type="email"
-          placeholder="Enter your email"
-          className="form-control-custom"
-          value={email}
-          onChange={(e) => setEmail(e.target.value)}
-        />
-        {emailError && <p className="text-danger">{emailError}</p>}
-      </Form.Group>
-
-      <Form.Group controlId="formPassword" className="mb-3 position-relative">
-        <Form.Label>Password</Form.Label>
-        <div className="d-flex align-items-center position-relative">
+    <>
+      <ToastContainer position="top-center" autoClose={1500} />
+      <Form onSubmit={handleLogin} className="w-100">
+        <Form.Group controlId="formEmail" className="mb-3">
+          <Form.Label>Email</Form.Label>
           <Form.Control
-            type={passwordVisible ? "text" : "password"}
-            placeholder="Enter your password"
+            type="email"
+            placeholder="Enter your email"
             className="form-control-custom"
-            value={password}
-            onChange={(e) => setPassword(e.target.value)}
+            value={email}
+            onChange={(e) => setEmail(e.target.value)}
           />
-          <Button
-            variant="link"
-            className="position-absolute end-0 me-2 password-toggle"
-            onClick={() => setPasswordVisible(!passwordVisible)}
-          >
-            {passwordVisible ? <EyeSlash size={20} /> : <Eye size={20} />}
-          </Button>
+        </Form.Group>
+
+        <Form.Group controlId="formPassword" className="mb-3 position-relative">
+          <Form.Label>Password</Form.Label>
+          <div className="d-flex align-items-center position-relative">
+            <Form.Control
+              type={passwordVisible ? "text" : "password"}
+              placeholder="Enter your password"
+              className="form-control-custom"
+              value={password}
+              onChange={(e) => setPassword(e.target.value)}
+            />
+            <Button
+              variant="link"
+              className="position-absolute end-0 me-2 password-toggle"
+              onClick={() => setPasswordVisible(!passwordVisible)}
+              type="button"
+            >
+              {passwordVisible ? <EyeSlash size={20} /> : <Eye size={20} />}
+            </Button>
+          </div>
+        </Form.Group>
+
+        <Form.Group className="d-flex justify-content-between align-items-center mb-2 w-100">
+          <Form.Check type="checkbox" label="Remember me" className="remember_me" />
+          <Link to="/forgot-password" className="text-decoration-none forgPassword">
+            Forgot password?
+          </Link>
+        </Form.Group>
+
+        <Button type="submit" className="w-100 sign_in">
+          Sign in
+        </Button>
+
+        <div className="text-center mt-3 dont_have_account">
+          Don't have an account?{" "}
+          <Link to="/signup" className="text-decoration-none signUpLink">
+            Sign up
+          </Link>
         </div>
-      </Form.Group>
-
-      <Form.Group className="d-flex justify-content-between align-items-center mb-2 w-100">
-        <Form.Check
-          type="checkbox"
-          label="Remember me"
-          className='remember_me'
-        />
-
-        <Link to="/forgot-password" className="text-decoration-none forgPassword">
-          Forgot password?
-        </Link>
-
-      </Form.Group>
-
-      <Button as="a" href="/" className="w-100 sign_in">
-        Sign in
-      </Button>
-      <div className="text-center mt-3 dont_have_account">
-        Don't have an account? {' '}
-        <Link to="/signup" className="text-decoration-none signUpLink">
-          Sign up
-        </Link>
-      </div>
-
-    </Form>
+      </Form>
+    </>
   );
 };
 

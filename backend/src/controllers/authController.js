@@ -6,6 +6,8 @@ import { NotFoundError } from '/src/utils/errors.js';
 import config from '/src/config/config.js';
 
 
+
+
 const login = async (req, res) => {
     const { email, password } = req.body;
     const user = await User.findOne({ where: { email } });
