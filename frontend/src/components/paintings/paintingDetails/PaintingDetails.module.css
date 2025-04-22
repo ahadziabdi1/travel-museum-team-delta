@@ -3,7 +3,7 @@
 }
 
 .painting_details_title {
-  font-size: 2.4rem;
+  font-size: 2.1rem !important;
   font-weight: bold;
   color: var(--primary-accent) !important;
   text-align: start;
@@ -35,7 +35,7 @@
 
   .picture {
     display: flex;
-    margin-top: 12rem;
+    /* margin-top: 4rem !important; */
     flex-direction: column;
     align-items: center;
   }
@@ -63,7 +63,6 @@
 
   .picture {
     display: flex;
-    /* max-resolution: ; */
     margin-top: 1rem;
   }
 
@@ -97,7 +96,6 @@
 
   .picture {
     display: flex;
-    margin-top: 4rem;
     flex-direction: column;
     align-items: center;
   }

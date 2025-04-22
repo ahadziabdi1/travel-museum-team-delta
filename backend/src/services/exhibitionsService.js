@@ -1,0 +1,153 @@
+import Exhibition from '../models/exhibitions.model.js';
+import Painting from '../models/paintings.model.js';
+import { Op } from 'sequelize';
+
+export const getExhibitions = async ({ page = 1, limit = 10, filter, search }) => {
+    const today = new Date();
+    const offset = (page - 1) * limit;
+    let whereClause = { is_published: true };
+
+    if (search) {
+        whereClause.exhibition_name = {
+            [Op.iLike]: `%${search}%`,
+        };
+    }
+
+    if (filter === 'Past') {
+        whereClause.end_date = { [Op.lt]: today };
+    } else if (filter === 'Ongoing') {
+        whereClause.start_date = { [Op.lte]: today };
+        whereClause.end_date = { [Op.gte]: today };
+    } else if (filter === 'Upcoming') {
+        whereClause.start_date = { [Op.gt]: today };
+    }
+
+    const count = await Exhibition.count({ where: whereClause });
+    const rows = await Exhibition.findAll({
+        where: whereClause,
+        include: {
+            model: Painting,
+            as: 'paintings',
+            attributes: ['paintingPic_url'],
+            through: { attributes: [] },
+        },
+        limit,
+        offset,
+        order: [['start_date', 'DESC']],
+    });
+
+    const formatted = rows.map(ex => ({
+        exhibition_id: ex.exhibition_id,
+        exhibition_name: ex.exhibition_name,
+        start_date: ex.start_date,
+        end_date: ex.end_date,
+        exhibition_description: ex.exhibition_description,
+        images: ex.paintings.map(p => p.paintingPic_url),
+    }));
+
+    return {
+        exhibitions: formatted,
+        totalExhibitions: count,
+        totalPages: Math.ceil(count / limit),
+    };
+};
+
+export const getExhibitionById = async (id) => {
+    const exhibition = await Exhibition.findByPk(id, {
+        include: {
+            model: Painting,
+            as: 'paintings',
+            attributes: ['paintingPic_url'],
+            through: { attributes: [] },
+        },
+    });
+
+    if (!exhibition) {
+        throw new Error('Exhibition not found');
+    }
+
+    return exhibition;
+};
+
+export const createExhibition = async (exhibitionData) => {
+    const { start_date, end_date } = exhibitionData;
+    const today = new Date();
+    today.setHours(0, 0, 0, 0);
+
+    if (new Date(start_date) < today || new Date(end_date) < today) {
+        throw new Error('Exhibition dates cannot be in the past.');
+    }
+
+    if (new Date(end_date) < new Date(start_date)) {
+        throw new Error('End date cannot be before start date.');
+    }
+
+    const newExhibition = await Exhibition.create(exhibitionData);
+    const fullExhibition = await Exhibition.findByPk(newExhibition.exhibition_id, {
+        include: {
+            model: Painting,
+            as: 'paintings',
+            attributes: ['paintingPic_url'],
+            through: { attributes: [] },
+        },
+    });
+
+    return fullExhibition;
+};
+
+export const updateExhibition = async (id, exhibitionData) => {
+    const [updated] = await Exhibition.update(exhibitionData, {
+        where: { exhibition_id: id },
+    });
+
+    if (!updated) throw new Error('Exhibition not found');
+
+    const updatedExhibition = await Exhibition.findByPk(id, {
+        include: {
+            model: Painting,
+            as: 'paintings',
+            attributes: ['paintingPic_url'],
+            through: { attributes: [] },
+        },
+    });
+
+    return updatedExhibition;
+};
+
+export const publishExhibition = async (id) => {
+    const exhibition = await Exhibition.findByPk(id, {
+        include: {
+            association: 'paintings',
+            attributes: ['painting_id'],
+        },
+    });
+
+    if (!exhibition) throw new Error('Exhibition not found');
+
+    if (!exhibition.paintings || exhibition.paintings.length === 0) {
+        throw new Error('Cannot publish exhibition without at least one painting/image.');
+    }
+
+    exhibition.is_published = true;
+    await exhibition.save();
+    return exhibition;
+};
+
+export const deleteExhibition = async (id) => {
+    const deleted = await Exhibition.destroy({
+        where: { exhibition_id: id },
+    });
+
+    if (!deleted) throw new Error('Exhibition not found');
+};
+
+export const addPaintingsToExhibition = async (exhibition_id, painting_ids) => {
+    const exhibition = await Exhibition.findByPk(exhibition_id);
+    if (!exhibition) throw new Error('Exhibition not found');
+
+    if (!Array.isArray(painting_ids) || painting_ids.length === 0) {
+        throw new Error('painting_ids must be a non-empty array');
+    }
+
+    await exhibition.addPaintings(painting_ids);
+};

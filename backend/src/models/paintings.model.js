@@ -12,7 +12,8 @@ const Painting = sequelize.define('Painting', {
   paintingPic_url: DataTypes.TEXT,
   painting_description: DataTypes.TEXT,
   favorite: DataTypes.BOOLEAN,
-  user_id: DataTypes.INTEGER
+  user_id: DataTypes.INTEGER,
+  style: DataTypes.STRING,
 }, {
   tableName: 'paintings',
 });

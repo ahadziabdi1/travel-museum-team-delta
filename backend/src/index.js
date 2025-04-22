@@ -5,13 +5,12 @@ import config from './config/config.js';
 import sequelize from './config/sequelize.js';
 import app from './express.js';
 
-// Create HTTP server to support both Express and Socket.IO
 const httpServer = createServer(app);
 
 const io = new Server(httpServer, {
   cors: {
     origin: 'http://localhost:3000',
-    methods: ['GET', 'POST']
+    methods: ["GET", "POST", "PUT", "DELETE"],
   }
 });
 

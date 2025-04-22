@@ -1,20 +1,34 @@
-import React from "react";
+import React, { useEffect, useState } from "react";
+import axios from "axios";
 import { useParams } from "react-router-dom";
 import PaintingDetails from "@/components/paintings/paintingDetails/PaintingDetails";
-import paintingsData from "@/data/PaintingsData";
 
 const PaintingDetailsPage = () => {
-  const { id } = useParams();
-  const painting = paintingsData.find(p => p.id === parseInt(id));
+  const { id: painting_id } = useParams();
+  const[paintings, setPaintings] = useState(null);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState(null);
 
-  if (!painting) {
-    return <p className="text-center mt-5">Painting not found.</p>;
-  }
+  useEffect(() => {
+    axios
+      .get(`http://localhost:5050/api/paintings/${painting_id}`)
+      .then((res) => {
+        setPaintings(res.data);
+        setLoading(false);
+      })
+      .catch((err) => {
+        setError(err.message);
+        setLoading(false);
+      });
+  }, []);
+  
+  
+  if (loading) return <div className="text-center mt-5">Loading...</div>;
+  if (error) return <div className="text-center mt-5 text-danger">Error: {error}</div>;
+  if(!paintings || paintings.length === 0) return <div className="text-center mt-5">No paintings found</div>;
 
   return (
-    <>
-      <PaintingDetails {...painting} />
-    </>
+    <PaintingDetails {...paintings} />
   );
 };
 

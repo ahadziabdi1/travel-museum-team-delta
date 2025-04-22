@@ -12,12 +12,32 @@ module.exports = {
         painting_id: 2
       },
       {
+        exhibition_id: 1,
+        painting_id: 3
+      },
+      {
+        exhibition_id: 1,
+        painting_id: 5
+      },
+      {
+        exhibition_id: 1,
+        painting_id: 6
+      },
+      {
+        exhibition_id: 1,
+        painting_id: 7
+      },
+      {
         exhibition_id: 2,
         painting_id: 3
       },
       {
         exhibition_id: 2,
         painting_id: 4
+      },
+      {
+        exhibition_id: 3,
+        painting_id: 2
       },
       {
         exhibition_id: 3,

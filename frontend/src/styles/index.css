@@ -31,16 +31,19 @@
 @import '../components/paintings/paintingDetails/PaintingDetails.module.css';
 @import '../components/imageUploader/ImageUploader.model.css';
 @import '../components/dashboard/workspace/modifyForms/userForm/UserForm.module.css';
+@import '../components/googleMaps/CustomMap.module.css';  
+
 
 :root {
   --primary-background: #E4C59E;
   --primary-dark: #0F0F0F;
   --primary-accent: #803D3B;
   --primary-light: #ffffff;
-  /* --accent-dark: #752a1d;
-  --primary-light: #FFFFFF; */
   --accent-dark: #322C2B;
   --second-background: #AF8260;
+
+  --color2: #D8B48C;
+  --color3: #C79A75;
 }
 
 html, body, #root {
@@ -49,9 +52,15 @@ html, body, #root {
 
 
 body {
-  background-color: var(--primary-background) !important;
-  color: var(--primary-text);
-  font-family: 'Inter', sans-serif !important;
+  background: linear-gradient(135deg,
+      var(--primary-background) 0%,
+      var(--color2) 20%,
+      var(--color3) 40%,
+      var(--primary-background) 60%,
+      var(--color3) 80%,
+      var(--primary-background) 100%);
+  min-height: 100vh;
+  margin: 0;
 }
 
 .light-text {
