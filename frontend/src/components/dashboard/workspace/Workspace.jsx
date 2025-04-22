@@ -34,6 +34,7 @@ const Workspace = () => {
 
   const [filters, setFilters] = useState({});
   const [searchQuery, setSearchQuery] = useState("");
+  const [searchBarKey, setSearchBarKey] = useState(Date.now());
   const itemsPerPage = 10;
 
   // pagination state
@@ -46,6 +47,10 @@ const Workspace = () => {
     fetchPage(currentPage);
   }, [currentPage]);
 
+  useEffect(() => {
+    fetchPage(1); // vrati se na prvu stranicu kad se promijeni search ili filter
+  }, [filters, searchQuery]);
+  
 
   const handleSearch = (query) => {
     setSearchQuery(query);
@@ -53,11 +58,10 @@ const Workspace = () => {
   };
 
   const handleClearFilters = () => {
-    setSearchQuery(""); // resetiraj search bar
-    setFilters({});     // resetiraj sve comboboxe
-
-    // automatski pozovi backend sa praznim filterima
-    fetchPage(1);        // po želji resetuj na prvu stranicu
+    setSearchQuery("");           
+    setSearchBarKey(Date.now());  
+    setFilters({});               
+    setCurrentPage(1);           
   };
 
 
@@ -70,7 +74,7 @@ const Workspace = () => {
     dispatch(openForm({ formType: selected, data: null }));
   };
   const fetchPage = (page) => {
-    getUsers(page, itemsPerPage)
+    getUsers(page, itemsPerPage, filters, searchQuery)
       .then(res => {
         setBackendUsers(res.data.users);
         setTotalUsers(res.data.total);
@@ -111,23 +115,7 @@ const Workspace = () => {
   };
 
 
-  // prepare data for table (simple client‐side filter & search on current page)
-  let displayData = [...backendUsers];
-  // apply filters (if any)
-  Object.entries(filters).forEach(([key, value]) => {
-    if (!value || value === "all") return;
-    displayData = displayData.filter(item =>
-      item[key]?.toString().toLowerCase().includes(value.toLowerCase())
-    );
-  });
-  // apply search
-  if (searchQuery) {
-    displayData = displayData.filter(item =>
-      Object.values(item).some(val =>
-        val?.toString().toLowerCase().includes(searchQuery.toLowerCase())
-      )
-    );
-  }
+  let displayData = backendUsers;
 
   return (
     <Container fluid className="py-4">
@@ -151,13 +139,16 @@ const Workspace = () => {
               <FilterSection
                 section={selected}
                 onSearch={handleSearch}
+                onChange={(value) => setSearchQuery(value)}
                 filterValues={filters}
                 onFilterChange={handleFilterChange}
                 onAddClick={handleAddClick}
-                onClearFilters={handleClearFilters} 
+                onClearFilters={handleClearFilters}
+                searchKey={searchBarKey}
                 addDisabled={formVisible}
                 searchPlaceholder="Search"
               />
+
 
 
               <div className="p-3 bg-white rounded shadow-sm overflow-auto">

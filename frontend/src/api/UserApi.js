@@ -15,7 +15,14 @@ export const createUser     = async (data) => {
 export const updateUser     = (id, data) => API.put(`/users/${id}`, data);
 export const deleteUser     = (id) => API.delete(`/users/${id}`);
 export const toggleBlockUser= (id) => API.patch(`/users/${id}/block`);
+export const getUsers = (page = 1, limit = 10, filters = {}, search = "") => {
+  const params = {
+    page,
+    limit,
+    search,
+    ...filters, 
+  };
 
-// ← NEW: paginated fetch
-export const getUsers = (page = 1, limit = 10) =>
-  API.get("/users", { params: { page, limit } });
+  return API.get("/users", { params });
+};
+

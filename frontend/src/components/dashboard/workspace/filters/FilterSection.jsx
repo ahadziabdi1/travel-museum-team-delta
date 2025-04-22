@@ -11,7 +11,8 @@ const FilterSection = ({
   onFilterChange,
   onClearFilters,
   onAddClick,
-  filterValues
+  filterValues,
+  searchKey
 }) => {
   const filters = filterConfig[section] || [];
 
@@ -21,12 +22,12 @@ const FilterSection = ({
         {/* Search bar */}
         <Col xs={12} md={4}>
           <SearchBar
-            key={section}
+            key={searchKey} // ← ovo prisiljava SearchBar da se rerenderuje i izbriše tekst
             onSearch={onSearch}
             onChange={onChange}
             placeholder="Search"
-            className="w-100"
           />
+
         </Col>
 
         {/* FilterCard if exists */}

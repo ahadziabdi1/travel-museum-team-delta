@@ -19,7 +19,7 @@ const userService = {
             ]
         });
     },
-    
+
     async getUserById(id) {
         return await User.findByPk(id, {
             attributes: [
@@ -38,29 +38,61 @@ const userService = {
         });
     },
 
-    async getUsersPaginated(page = 1, limit = 10) {
+    async getUsersPaginated(page = 1, limit = 10, filters = {}) {
         const offset = (page - 1) * limit;
+        const where = {};
+
+        // Search (name or email)
+        if (filters.search) {
+            where[Op.or] = [
+                { name: { [Op.iLike]: `%${filters.search}%` } },
+                { email: { [Op.iLike]: `%${filters.search}%` } },
+            ];
+        }
+
+        // Role filter
+        if (filters.role && filters.role !== "all") {
+            where.role = filters.role;
+        }
+
+        // is_verified
+        if (filters.is_verified && filters.is_verified !== "all") {
+            where.is_verified = filters.is_verified === "true";
+        }
+
+        // is_blocked
+        if (filters.is_blocked && filters.is_blocked !== "all") {
+            where.is_blocked = filters.is_blocked === "true";
+        }
+
+        // museum_id
+        if (filters.museum_id && filters.museum_id !== "all") {
+            where.museum_id = parseInt(filters.museum_id);
+        }
+
         const { count, rows } = await User.findAndCountAll({
-          attributes: [
-            'user_id',
-            'name',
-            'email',
-            'role',
-            'profilePic_url',
-            'museum_id',
-            'is_verified',
-            'is_blocked',
-            'activity',
-            'failed_attempts',
-            'updatedAt'
-          ],
-          order: [['createdAt', 'DESC']],  // najnoviji prvi
-          limit,
-          offset,
+            where,
+            attributes: [
+                'user_id',
+                'name',
+                'email',
+                'role',
+                'profilePic_url',
+                'museum_id',
+                'is_verified',
+                'is_blocked',
+                'activity',
+                'failed_attempts',
+                'updatedAt'
+            ],
+            order: [['createdAt', 'DESC']],
+            limit,
+            offset,
         });
+
         return { total: count, users: rows };
-      },
-    
+    },
+
 
     async createUser(data) {
         const exists = await User.findOne({

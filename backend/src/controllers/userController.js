@@ -10,10 +10,12 @@ function firstErrorMessage(errors) {
 
 export async function getAllUsers(req, res, next) {
   try {
-    const page  = Math.max(1, parseInt(req.query.page,  10) || 1);
+    const page = Math.max(1, parseInt(req.query.page, 10) || 1);
     const limit = Math.max(1, parseInt(req.query.limit, 10) || 10);
 
-    const { total, users } = await userService.getUsersPaginated(page, limit);
+    const filters = req.query;
+
+    const { total, users } = await userService.getUsersPaginated(page, limit, filters);
 
     return res.status(200).json({
       total,
@@ -130,3 +132,4 @@ export async function toggleBlockUser(req, res, next) {
     return res.status(500).json({ message: 'Server error' });
   }
 }
+
