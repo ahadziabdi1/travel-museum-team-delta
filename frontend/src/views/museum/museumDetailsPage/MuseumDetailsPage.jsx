@@ -1,137 +1,79 @@
 import React from "react";
-import { Container, Row, Col, Image, Table } from "react-bootstrap";
+import { Container, Row, Col, Image, Card } from "react-bootstrap";
 import Title from "@/components/common/Title";
 import CustomMap from "@/components/googleMaps/CustomMap";
 import Description from "@/components/common/description/Description";
+import Label from "@/components/common/Label";
 
 const MuseumsPage = () => {
   return (
     <>
-<Container fluid className="p-0">
-  <Row>
-    <Col className="position-relative">
-      <Image
-        src="https://static.dezeen.com/uploads/2016/04/zaha-hadid-key-architecture-projects-photography-hufton-crow_dezeen_1568_12a.jpg"
-        fluid
-        className="w-100 museum-hero-img"
-      />
-
-      <div className="exploreCollab position-absolute top-50 start-50 translate-middle text-white bg-dark bg-opacity-75 shadow-lg rounded fw-bold px-4 explore-overlay-text">
-        Explore our collaborators!
-      </div>
-
-      {/* <Title className="position-absolute end-0 bottom-0 text-white fw-bold bg-dark bg-opacity-75 shadow-lg rounded px-4 py-2 fs-1 tracking-wide">
-        Heydar Aliyev Center
-      </Title> */}
-    </Col>
-  </Row>
-</Container>
-
-<Container fluid className="bg-light pt-3 pb-5 px-5">
-        <Row className="justify-content-center">
-          <Col>
-            <Title className="museumDetailName">Museum Name</Title>
-            <Description>
-            There are many variations of passages of Lorem Ipsum available, but the majority have suffered alteration in some form, by injected humour, or randomised words which don't look even slightly believable. If you are going to use a passage of Lorem Ipsum, you need to be sure there isn't anything embarrassing hidden in the middle of text. All the Lorem Ipsum generators on the Internet tend to repeat predefined chunks as necessary, making this the first true generator on the Internet. It uses a dictionary of over 200 Latin words, combined with a handful of model sentence structures, to generate Lorem Ipsum which looks reasonable. The generated Lorem Ipsum is therefore always free from repetition, injected humour, or non-characteristic words etc.There are many variations of passages of Lorem Ipsum available, but the majority have suffered alteration in some form, by injected humour, or randomised words which don't look even slightly believable. If you are going to use a passage of Lorem Ipsum, you need to be sure there isn't anything embarrassing hidden in the middle of text. All the Lorem Ipsum generators on the Internet tend to repeat predefined chunks as necessary, making this the first true generator on the Internet. It uses a dictionary of over 200 Latin words, combined with a handful of model sentence structures, to generate Lorem Ipsum which looks reasonable. The generated Lorem Ipsum is therefore always free from repetition, injected humour, or non-characteristic words etc.
-            </Description>
-          </Col>
-        </Row>
-      </Container>
-
-      {/* <Container fluid className=" pt-3 pb-3 px-3">
-        <Row className="justify-content-center">
-          <Col xs={12} sm={12} md={12} lg={12} xl={12}>
-
-            <div className="p-4 pt-3 bg-white shadow rounded-4">
-              <Title className="museumDetailName mb-3 fs-2 fw-semibold text-center">
-                Heyder Aliyev Center
-              </Title>
-              <Description className="text-muted p-3">
-                There are many variations of passages of Lorem Ipsum available, but the majority have
-                suffered alteration in some form, by injected humour, or randomised words which don't
-                look even slightly believable. If you are going to use a passage of Lorem Ipsum, you
-                need to be sure there isn't anything embarrassing hidden in the middle of text. All
-                the Lorem Ipsum generators on the Internet tend to repeat predefined chunks as
-                necessary, making this the first true generator on the Internet. It uses a dictionary
-                of over 200 Latin words, combined with a handful of model sentence structures, to
-                generate Lorem Ipsum which looks reasonable. The generated Lorem Ipsum is therefore
-                always free from repetition, injected humour, or non-characteristic words etc.
-                There are many variations of passages of Lorem Ipsum available, but the majority have
-                suffered alteration in some form, by injected humour, or randomised words which don't
-                look even slightly believable. If you are going to use a passage of Lorem Ipsum, you
-                need to be sure there isn't anything embarrassing hidden in the middle of text. All
-                the Lorem Ipsum generators on the Internet tend to repeat predefined chunks as
-                necessary, making this the first true generator on the Internet. It uses a dictionary
-                of over 200 Latin words, combined with a handful of model sentence structures, to
-                generate Lorem Ipsum which looks reasonable. The generated Lorem Ipsum is therefore
-                always free from repetition, injected humour, or non-characteristic words etc.
-              </Description>
-            </div>
-          </Col>
-        </Row>
-      </Container> */}
-
-      <Container fluid className="py-4 pt-4">
-        <Row className="justify-content-center text-center g-4">
-          <Col md={4}>
-            <div className="p-4 bg-white shadow rounded-4 h-100">
-              <h5 className="fw-semibold mb-2">Location</h5>
-              <p className="text-muted">
-                Discover past, current, and upcoming exhibitions that explore architecture, art, and culture.
-              </p>
-            </div>
-          </Col>
-          <Col md={4}>
-            <div className="p-4 bg-white shadow rounded-4 h-100">
-              <h5 className="fw-semibold mb-2">Website</h5>
-              <p className="text-muted">
-                Find opening hours, ticket prices, guided tours, and accessibility information for your visit.
-              </p>
-            </div>
-          </Col>
-          <Col md={4}>
-            <div className="p-4 bg-white shadow rounded-4 h-100">
-              <h5 className="fw-semibold mb-2">Contact</h5>
-              <p className="text-muted">
-                Attend lectures, workshops, and special events hosted at the Heydar Aliyev Center.
-              </p>
-            </div>
-          </Col>
-        </Row>
-      </Container>
-
-      <Container fluid className="p-0 pt-3">
+      <Container fluid className="p-0">
         <Row>
-          <Col md={6} className="p-0">
+          <Col className="position-relative">
             <Image
               src="https://static.dezeen.com/uploads/2016/04/zaha-hadid-key-architecture-projects-photography-hufton-crow_dezeen_1568_12a.jpg"
               fluid
-              className="w-100"
-              alt="Heydar Aliyev Center 1"
+              className="w-100 museum-hero-img"
             />
-          </Col>
-          <Col md={6} className="p-0">
-            <Image
-              src="https://static.dezeen.com/uploads/2016/04/zaha-hadid-key-architecture-projects-photography-hufton-crow_dezeen_1568_12a.jpg"
-              fluid
-              className="w-100"
-              alt="Heydar Aliyev Center 2"
-            />
+            <div className="position-absolute top-50 start-50 translate-middle text-center">
+              <div className="mt-6 text-white bg-dark bg-opacity-50 shadow-lg rounded-4 fw-bold px-4 py-2 explore-overlay-text fs-1">
+                The Metropolitan Museum of Art
+              </div>
+            </div>
           </Col>
         </Row>
       </Container>
 
-      <Container>
-        <Col>
-          <Row>
-            <Title>Find me on the map!</Title>
-          </Row>
-        </Col>
+      <Container fluid className="bg-light pt-5 pb-5 px-5">
+        <Row className="justify-content-center p-4">
+          <Col lg={12} xl={12}>
+            <Row className="gx-5 gy-4">
+              <Col md={7}>
+                <div className="p-5 bg-white shadow rounded-4 h-100">
+                  <Title className="museumDetailName mb-4 text-center">About the Museum</Title>
+                  <Description className="text-muted">
+                    There are many variations of passages of Lorem Ipsum available, but the majority have suffered alteration in some form, by injected humour, or randomised words which don't look even slightly believable. If you are going to use a passage of Lorem Ipsum, you need to be sure there isn't anything embarrassing hidden in the middle of text. All the Lorem Ipsum generators on the Internet tend to repeat predefined chunks as necessary, making this the first true generator on the Internet. It uses a dictionary of over 200 Latin words, combined with a handful of model sentence structures, to generate Lorem Ipsum which looks reasonable. The generated Lorem Ipsum is therefore always free from repetition, injected humour, or non-characteristic words etc.There are many variations of passages of Lorem Ipsum available, but the majority have suffered alteration in some form, by injected humour, or randomised words which don't look even slightly believable. If you are going to use a passage of Lorem Ipsum, you need to be sure there isn't anything embarrassing hidden in the middle of text. All the Lorem Ipsum generators on the Internet tend to repeat predefined chunks as necessary, making this the first true generator on the Internet. It uses a dictionary of over 200 Latin words, combined with a handful of model sentence structures, to generate Lorem Ipsum which looks reasonable. The generated Lorem Ipsum is therefore always free from repetition, injected humour, or non-characteristic words etc.            </Description>
+                </div>
+              </Col>
+
+              <Col xs={12} md={5} className="d-flex flex-column gap-3 text-center mt-4 justify-content-between">
+                <div className="p-5 bg-white shadow rounded-3 hover-card">
+                  <Label className="fw-semibold mb-2">Location</Label>
+                  <Card.Text className="text-muted mb-0">
+                    1000 5th Ave, New York, NY 10028, United States
+                  </Card.Text>
+                </div>
+
+                <div className="p-5 bg-white shadow rounded-3 hover-card">
+                  <Label className="fw-semibold mb-2">Website</Label>
+                  <Card.Text className="text-muted mb-0">
+                    www.metmuseum.org
+                  </Card.Text>
+                </div>
+
+                <div className="p-5 bg-white shadow rounded-3 hover-card">
+                  <Label className="fw-semibold mb-2">Contact</Label>
+                  <Card.Text className="text-muted mb-0">
+                    Phone: +1 212-535-7710<br />
+                    Email: info@metmuseum.org
+                  </Card.Text>
+                </div>
+              </Col>
+            </Row>
+          </Col>
+        </Row>
       </Container>
 
-      <div className="custom-map-wrapper">
-        <CustomMap />
+      <div className="map-container position-relative">
+        <div className="position-absolute top-10 start-50 translate-middle-x text-white bg-dark bg-opacity-50 shadow rounded fw-bold px-4 py-2 map-overlay-text fs-4">
+          Find me on the map!
+        </div>
+        <div className="custom-map-wrapper">
+          <CustomMap />
+        </div>
       </div>
+
     </>
   );
 };

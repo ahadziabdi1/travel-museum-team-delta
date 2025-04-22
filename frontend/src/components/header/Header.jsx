@@ -55,7 +55,7 @@ function Header() {
                                 Museums
                             </Nav.Link>
 
-                            {!user.is_logged || user.role !== "admin" ? (
+                            {user.is_logged && (user.role === "admin" || user.role === "curator") ? (
                                 <Nav.Link
                                     as={Link}
                                     to="/artists"
