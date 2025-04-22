@@ -18,7 +18,7 @@
 @import '../components/artistCard/ArtistsCard.module.css';
 @import '../components/signin/Signin.module.css';
 @import '../components/signup/SignupForm.module.css';
-@import '../components/museumSection/museumCard.module.css';
+@import '../components/museumSection/museumCard/MuseumCard.module.css';
 @import '../components/landingSections/aboutMuseum/AboutMuseum.module.css';
 @import '../components/landingSections/landingContactForm/LandingContactForm.module.css';
 @import '../components/landingSections/landingIcons/landingIcons.module.css';
@@ -34,6 +34,8 @@
 @import '../components/googleMaps/CustomMap.module.css';  
 @import '../components/common//dropDownFilter/DropDownFilter.module.css';
 @import '../components/dashboard/workspace/filters/FilterCard/FilterCard.module.css';
+@import '../components/museumSection/museumDetails/MuseumDetails.module.css';
+@import '../components/common/description/Description.module.css';
 
 
 :root {
@@ -50,6 +52,12 @@
 
 html, body, #root {
   height: 100%;
+}
+
+
+
+body, html {
+  overflow-x: hidden;
 }
 
 
