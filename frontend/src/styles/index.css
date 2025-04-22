@@ -45,6 +45,10 @@
   --color3: #C79A75;
 }
 
+body, html {
+  overflow-x: hidden;
+}
+
 body {
   background: linear-gradient(135deg,
       var(--primary-background) 0%,
