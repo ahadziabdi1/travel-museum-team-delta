@@ -1,9 +1,13 @@
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import { Card, Row, Col, Form, Button } from "react-bootstrap";
 import ImageUploader from "@/components/ImageUploader/ImageUploader";
 import { toast } from "react-toastify";
+import { getAllMuseums } from "@/api/MuseumApi";
 
 const UserForm = ({ defaultValues = {}, onSave, onCancel, readOnly = false }) => {
+  const isNew = !defaultValues.user_id;
+
+  const [museums, setMuseums] = useState([]);
   const [formData, setFormData] = useState({
     name: defaultValues.name || "",
     email: defaultValues.email || "",
@@ -12,22 +16,37 @@ const UserForm = ({ defaultValues = {}, onSave, onCancel, readOnly = false }) =>
     profilePic_url: defaultValues.profilePic_url || "",
     profilePicFile: null,
     museum_id: defaultValues.museum_id || "",
-    is_verified: defaultValues.is_verified || false,
-    is_blocked: defaultValues.is_blocked || false,
-    failed_attempts: defaultValues.failed_attempts || 0,
+    is_verified: isNew ? true : defaultValues.is_verified || false,
+    is_blocked: isNew ? false : defaultValues.is_blocked || false,
+    failed_attempts: isNew ? 0 : defaultValues.failed_attempts || 0,
   });
+
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const isCurator = formData.role === "curator";
+
+  useEffect(() => {
+    getAllMuseums()
+      .then((data) => setMuseums(data))
+      .catch(() => toast.error("Failed to fetch museums"));
+  }, []);
 
   const handleChange = (e) => {
     const { name, value, type, checked } = e.target;
-    setFormData(prev => ({
+    setFormData((prev) => ({
       ...prev,
-      [name]: type === "checkbox" ? checked : value
+      [name]: type === "checkbox" ? checked : value,
     }));
+
+    if (name === "role" && value !== "curator") {
+      setFormData((prev) => ({
+        ...prev,
+        museum_id: "",
+      }));
+    }
   };
 
   const handleImageChange = (file, previewUrl) => {
-    setFormData(prev => ({
+    setFormData((prev) => ({
       ...prev,
       profilePic_url: previewUrl,
       profilePicFile: file,
@@ -44,17 +63,22 @@ const UserForm = ({ defaultValues = {}, onSave, onCancel, readOnly = false }) =>
     if (formData.password) {
       payload.append("password", formData.password);
     }
-
     payload.append("role", formData.role);
-    payload.append("museum_id", formData.museum_id);
+    payload.append("museum_id", isCurator ? formData.museum_id : null);
     payload.append("is_verified", formData.is_verified);
     payload.append("is_blocked", formData.is_blocked);
     payload.append("failed_attempts", formData.failed_attempts);
-    if (formData.profilePicFile) payload.append("profilePic", formData.profilePicFile);
+    if (formData.profilePicFile) {
+      payload.append("profilePic", formData.profilePicFile);
+    }
 
     onSave(payload)
-      .then(() => toast.success(defaultValues.user_id ? "User updated!" : "User added!"))
-      .catch(err => toast.error(err?.response?.data?.message || "Error"))
+      .then(() =>
+        toast.success(defaultValues.user_id ? "User updated!" : "User added!")
+      )
+      .catch((err) =>
+        toast.error(err?.response?.data?.message || "Error")
+      )
       .finally(() => setIsSubmitting(false));
   };
 
@@ -63,7 +87,9 @@ const UserForm = ({ defaultValues = {}, onSave, onCancel, readOnly = false }) =>
       <Card.Body>
         <Card.Title className="mb-4 fw-bolder">
           {defaultValues.user_id
-            ? readOnly ? "User Details" : "Edit User"
+            ? readOnly
+              ? "User Details"
+              : "Edit User"
             : "Add User"}
         </Card.Title>
 
@@ -79,16 +105,14 @@ const UserForm = ({ defaultValues = {}, onSave, onCancel, readOnly = false }) =>
                 />
               </div>
               {!readOnly && !formData.profilePic_url && (
-                <>
-                  <Form.Control
-                    type="text"
-                    name="profilePic_url"
-                    value={formData.profilePic_url}
-                    onChange={handleChange}
-                    placeholder="Paste image URL here…"
-                    className="image-url-input"
-                  />
-                </>
+                <Form.Control
+                  type="text"
+                  name="profilePic_url"
+                  value={formData.profilePic_url}
+                  onChange={handleChange}
+                  placeholder="Paste image URL here…"
+                  className="image-url-input"
+                />
               )}
             </Col>
 
@@ -127,7 +151,11 @@ const UserForm = ({ defaultValues = {}, onSave, onCancel, readOnly = false }) =>
                     value={formData.password}
                     onChange={handleChange}
                     required={!defaultValues.user_id}
-                    placeholder={defaultValues.user_id ? "Leave blank to keep current password" : undefined}
+                    placeholder={
+                      defaultValues.user_id
+                        ? "Leave blank to keep current password"
+                        : undefined
+                    }
                     disabled={readOnly}
                   />
                 </Form.Group>
@@ -148,23 +176,29 @@ const UserForm = ({ defaultValues = {}, onSave, onCancel, readOnly = false }) =>
 
               <Row className="mb-3">
                 <Form.Group as={Col} md={6}>
-                  <Form.Label>Museum ID</Form.Label>
-                  <Form.Control
+                  <Form.Label>Museum</Form.Label>
+                  <Form.Select
                     name="museum_id"
-                    type="number"
-                    value={formData.museum_id}
+                    value={isCurator ? formData.museum_id : ""}
                     onChange={handleChange}
-                    disabled={readOnly}
-                  />
+                    disabled={!isCurator || readOnly}
+                  >
+                    <option value="">Select Museum</option>
+                    {Array.isArray(museums) && museums.map((museum) => (
+                      <option key={museum.museum_id} value={museum.museum_id}>
+                        {museum.museum_name}
+                      </option>
+                    ))}
+                  </Form.Select>
                 </Form.Group>
+
                 <Form.Group as={Col} md={6}>
                   <Form.Label>Failed Attempts</Form.Label>
                   <Form.Control
                     name="failed_attempts"
                     type="number"
                     value={formData.failed_attempts}
-                    onChange={handleChange}
-                    disabled={readOnly}
+                    disabled
                   />
                 </Form.Group>
               </Row>
@@ -176,7 +210,7 @@ const UserForm = ({ defaultValues = {}, onSave, onCancel, readOnly = false }) =>
                     label="Verified"
                     checked={formData.is_verified}
                     onChange={handleChange}
-                    disabled={readOnly}
+                    disabled
                   />
                 </Form.Group>
                 <Form.Group as={Col} md={6}>
@@ -185,7 +219,7 @@ const UserForm = ({ defaultValues = {}, onSave, onCancel, readOnly = false }) =>
                     label="Blocked"
                     checked={formData.is_blocked}
                     onChange={handleChange}
-                    disabled={readOnly}
+                    disabled
                   />
                 </Form.Group>
               </Row>
@@ -206,6 +240,7 @@ const UserForm = ({ defaultValues = {}, onSave, onCancel, readOnly = false }) =>
               )}
             </Col>
           </Row>
+
           {readOnly && (
             <div className="d-flex justify-content-end mt-3">
               <Button variant="secondary" onClick={onCancel}>

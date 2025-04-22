@@ -52,6 +52,15 @@ const Workspace = () => {
     setCurrentPage(1);
   };
 
+  const handleClearFilters = () => {
+    setSearchQuery(""); // resetiraj search bar
+    setFilters({});     // resetiraj sve comboboxe
+
+    // automatski pozovi backend sa praznim filterima
+    fetchPage(1);        // po želji resetuj na prvu stranicu
+  };
+
+
   const handleFilterChange = (key, value) => {
     setFilters(prev => ({ ...prev, [key]: value }));
     setCurrentPage(1);
@@ -145,9 +154,11 @@ const Workspace = () => {
                 filterValues={filters}
                 onFilterChange={handleFilterChange}
                 onAddClick={handleAddClick}
+                onClearFilters={handleClearFilters} 
                 addDisabled={formVisible}
                 searchPlaceholder="Search"
               />
+
 
               <div className="p-3 bg-white rounded shadow-sm overflow-auto">
                 {selected === "logistics" ? (
