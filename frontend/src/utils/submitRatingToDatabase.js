@@ -2,6 +2,7 @@ import axios from 'axios';
 
 export const submitRatingToDatabase = async (ratingData) => {
   try {
+    console.log("Submitting this data to API:", ratingData); 
     const response = await axios.post(
       'http://localhost:5050/api/reviews',
       {
@@ -11,10 +12,10 @@ export const submitRatingToDatabase = async (ratingData) => {
         comment: ratingData.comment,
       }
     );
-
     return { message: "success", data: response.data };
   } catch (error) {
-    console.error("Error submitting rating to DB:", error);
+    console.error("Error submitting rating to DB:", error.response?.data || error.message);
     throw error;
   }
 };
+

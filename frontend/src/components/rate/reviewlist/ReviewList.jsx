@@ -2,7 +2,7 @@ import React from "react";
 import { Card, ListGroup, Row, Col } from "react-bootstrap";
 import { FaStar } from "react-icons/fa";
 
-const ReviewList = ({ submittedRatings }) => {
+const ReviewList = ({ submittedRatings = [] }) => {
   return (
     <div className="d-flex flex-column align-items-start p-2">
       <ListGroup variant="flush" className="w-100 commentForm rounded-3">

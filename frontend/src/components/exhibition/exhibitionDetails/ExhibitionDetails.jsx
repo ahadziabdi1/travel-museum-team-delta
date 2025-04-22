@@ -51,7 +51,7 @@ const ExhibitionBlock = ({ exhibition }) => {
           </Col>
         </Row>
 
-        <Row className="mt-3 mb-3 g-2 align-items-center">
+        <Row className="mt-3 mb-3 mx-2 g-2 align-items-center">
           <Col xs="auto">
             <Button
               variant="custom"
