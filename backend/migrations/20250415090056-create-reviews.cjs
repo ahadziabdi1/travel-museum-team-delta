@@ -25,6 +25,10 @@ module.exports = {
         }
       },
       comment: Sequelize.TEXT,
+      created_at: {
+        type: Sequelize.DATE,
+        defaultValue: Sequelize.NOW
+      },
       createdAt: {
         type: Sequelize.DATE,
         defaultValue: Sequelize.literal('CURRENT_TIMESTAMP')

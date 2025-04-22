@@ -23,7 +23,7 @@ const Review = sequelize.define('Review', {
 });
 
 Review.associate = (models) => {
-    Review.belongsTo(models.User, { foreignKey: 'user_id', as: 'user' });
+    Review.belongsTo(models.User, { foreignKey: 'user_id', as: 'author' });
     Review.belongsTo(models.Exhibition, { foreignKey: 'exhibition_id', as: 'exhibition' });
   };
   
