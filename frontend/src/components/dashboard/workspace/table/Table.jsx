@@ -8,9 +8,6 @@ import { toggleBlockUser } from "@/api/UserApi";
 import { toast } from "react-toastify";
 import styles from "./Table.module.css";
 
-/**
- * @param {boolean} actionsDisabled - disable edit/block/double-click when form is open
- */
 const Table = ({ flag, data, role = "admin", user = {}, onEdit, onBlock, actionsDisabled = false }) => {
   const dispatch = useDispatch();
   const { columns, data: processedData } = getTableConfig(flag, data, role, user);
@@ -36,6 +33,18 @@ const Table = ({ flag, data, role = "admin", user = {}, onEdit, onBlock, actions
       toast.error("Failed to toggle block status");
     }
   };
+
+
+const formatDateTime = (dateString) => {
+  if (!dateString) return "-";
+  return new Intl.DateTimeFormat("en-GB", {
+    day: "2-digit",
+    month: "2-digit",
+    year: "numeric",
+    hour: "2-digit",
+    minute: "2-digit",
+  }).format(new Date(dateString));
+};
 
   const handleDoubleClick = (row) => {
     if (actionsDisabled) return;
@@ -70,8 +79,10 @@ const Table = ({ flag, data, role = "admin", user = {}, onEdit, onBlock, actions
                   const isHidden = col.key === "museum";
                   return (
                     <td key={col.key} className={isHidden ? "d-none d-md-table-cell" : ""}>
-                      {String(row[col.key] ?? "")}
-                    </td>
+                    {col.key === "updatedAt"
+                      ? formatDateTime(row.updatedAt)
+                      : String(row[col.key] ?? "")}
+                  </td>
                   );
                 })}
                 <td className="text-center">
