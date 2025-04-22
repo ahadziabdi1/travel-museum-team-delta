@@ -16,8 +16,6 @@ const ExhibitionDetailsPage = () => {
         const res = await axios.get(`http://localhost:5050/api/exhibitions/${id}`);
         const data = res.data;
 
-        console.log("API response data:", data);
-
         setExhibition({
           exhibition_id: data.exhibition_id,
           name: data.exhibition_name,

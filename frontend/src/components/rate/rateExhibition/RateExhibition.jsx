@@ -1,9 +1,19 @@
 import React, { useState } from "react";
-import { Form, Button, Container, Card, Spinner, Badge, Row, Col } from "react-bootstrap";
+import {
+  Form,
+  Button,
+  Container,
+  Card,
+  Spinner,
+  Badge,
+  Row,
+  Col,
+  Modal,
+} from "react-bootstrap";
 import { FaStar, FaRegStar } from "react-icons/fa";
-import { submitRatingToDatabase } from "@utils/mockApi";
+import { submitRatingToDatabase } from "@utils/submitRatingToDatabase";
 import ReviewList from "@components/rate/reviewlist/ReviewList";
-import user from '@data/User';
+import user from "@data/User";
 import PaginationComponent from "@common/paginationComponent/PaginationComponent";
 import PlainCard from "@common/plainCard/PlainCard";
 
@@ -15,33 +25,42 @@ const RateExhibition = ({ exhibition, submittedRatings, addRating }) => {
   const [loading, setLoading] = useState(false);
   const [attemptedSubmit, setAttemptedSubmit] = useState(false);
   const [currentPage, setCurrentPage] = useState(1);
+  const [showAlreadyRatedModal, setShowAlreadyRatedModal] = useState(false);
 
   const maxCommentChars = 50;
-
   const starBorderColor = attemptedSubmit && rating === 0 ? "red" : "#ffffff";
 
   const handleSubmit = async (e) => {
     e.preventDefault();
     setAttemptedSubmit(true);
-    if (rating === 0) return;
-    if (!currentUser) return;
+    
+    // Check if the rating or user is not present, prevent submission
+    if (rating === 0 || !currentUser) return;
 
     const ratingData = {
       exhibition_id: exhibition.exhibition_id,
       userId: currentUser.user_id,
       userName: currentUser.name,
       rating,
-      comment,
+      comment: comment || "", // Ensure that even if the comment is empty, it's an empty string
       date: new Date().toISOString(),
     };
-    setLoading(true);
 
+    console.log(ratingData);
+  
+    setLoading(true);
+  
     try {
       const response = await submitRatingToDatabase(ratingData);
+  
+      if (response?.error === "User has already reviewed this exhibition") {
+        setShowAlreadyRatedModal(true);
+        return;
+      }
+  
       if (!response?.message) throw new Error("Invalid response from API");
-
+  
       addRating(ratingData);
-
       setRating(0);
       setComment("");
       setAttemptedSubmit(false);
@@ -50,6 +69,10 @@ const RateExhibition = ({ exhibition, submittedRatings, addRating }) => {
     } finally {
       setLoading(false);
     }
+  };
+  
+  const closeModal = () => {
+    setShowAlreadyRatedModal(false);
   };
 
   const handleCommentChange = (e) => {
@@ -88,7 +111,10 @@ const RateExhibition = ({ exhibition, submittedRatings, addRating }) => {
 
   return (
     <Container className="d-flex flex-column text-center">
-      {currentUser?.is_logged && currentUser?.role !== "admin" && currentUser?.role !== "curator" && !currentUser?.is_blocked ? (
+      {currentUser?.is_logged &&
+      currentUser?.role !== "admin" &&
+      currentUser?.role !== "curator" &&
+      !currentUser?.is_blocked ? (
         <Row className="flex-grow-1">
           <Col className="pe-md-3 pt-3">
             <PlainCard className="rateCard">
@@ -181,6 +207,20 @@ const RateExhibition = ({ exhibition, submittedRatings, addRating }) => {
           </Col>
         </Row>
       )}
+
+      <Modal show={showAlreadyRatedModal} onHide={closeModal} centered>
+  <Modal.Header closeButton>
+    <Modal.Title>Oops!</Modal.Title>
+  </Modal.Header>
+  <Modal.Body>
+    You’ve already rated this exhibition. Each user can only rate once.
+  </Modal.Body>
+  <Modal.Footer>
+    <Button variant="secondary" onClick={closeModal}>
+      Close
+    </Button>
+  </Modal.Footer>
+</Modal>
     </Container>
   );
 };

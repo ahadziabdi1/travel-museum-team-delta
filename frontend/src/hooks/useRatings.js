@@ -1,37 +1,43 @@
-import { useState, useMemo } from 'react';
+import { useEffect, useState } from 'react';
+import axios from 'axios';
 
-export const useRatings = (exhibition_id) => {
-    const [allRatings, setAllRatings] = useState(() => {
-        try {
-            const stored = localStorage.getItem("submittedRatings");
-            return stored ? JSON.parse(stored) : [];
-        } catch (error) {
-            console.error("Error reading ratings:", error);
-            return [];
-        }
-    });
+export const useRatings = (exhibitionId) => {
+  const [ratings, setRatings] = useState([]);
+  const [average, setAverage] = useState(0);
 
-    const ratings = useMemo(() => {
-        return exhibition_id
-            ? allRatings.filter(r => r.exhibition_id === exhibition_id)
-            : allRatings;
-    }, [allRatings, exhibition_id]);
+  const fetchRatings = async () => {
+    try {
+      const res = await axios.get(`http://localhost:5050/api/reviews/exhibition/${exhibitionId}`);
+      const data = res.data;
 
-    const addRating = (newRating) => {
-        const updated = [newRating, ...allRatings];
-        setAllRatings(updated);
-        localStorage.setItem("submittedRatings", JSON.stringify(updated));
-    };
+      setRatings(data);
 
-    const average = useMemo(() => {
-        return ratings.length ?
-            (ratings.reduce((sum, r) => sum + r.rating, 0) / ratings.length).toFixed(1)
-            : 0;
-    }, [ratings]);
+      const avg =
+        data.length > 0
+          ? (data.reduce((acc, r) => acc + r.rating, 0) / data.length).toFixed(1)
+          : 0;
 
-    return {
-        ratings,  
-        addRating,
-        average
-    };
+      setAverage(avg);
+    } catch (error) {
+      console.error("Failed to fetch ratings:", error);
+    }
+  };
+
+  const addRating = (newRating) => {
+    setRatings((prev) => [newRating, ...prev]);
+
+    const updated = [newRating, ...ratings];
+    const newAvg =
+      updated.length > 0
+        ? (updated.reduce((acc, r) => acc + r.rating, 0) / updated.length).toFixed(1)
+        : 0;
+
+    setAverage(newAvg);
+  };
+
+  useEffect(() => {
+    fetchRatings();
+  }, [exhibitionId]);
+
+  return { ratings, average, addRating };
 };
