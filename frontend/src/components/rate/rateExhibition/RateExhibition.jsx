@@ -23,24 +23,24 @@ const RateExhibition = ({ exhibition, addRating }) => {
   const maxCommentChars = 50;
   const starBorderColor = attemptedSubmit && rating === 0 ? "red" : "#ffffff";
 
-  useEffect(() => {
-    const fetchReviews = async () => {
-      try {
-        const response = await axios.get(`http://localhost:5050/api/reviews/exhibition/${exhibition.exhibition_id}?page=${currentPage}`);
-        setReviews(response.data.reviews);
-        setTotalPages(response.data.totalPages);
+  const fetchReviews = async () => {
+    try {
+      const response = await axios.get(`http://localhost:5050/api/reviews/exhibition/${exhibition.exhibition_id}?page=${currentPage}`);
+      setReviews(response.data.reviews);
+      setTotalPages(response.data.totalPages);
 
-        if (currentUser?.user_id) {
-          const reviewed = response.data.reviews.some(
-            (review) => review.userName === currentUser.name
-          );
-          setHasReviewed(reviewed);
-        }
-      } catch (error) {
-        console.error("Error fetching reviews:", error);
+      if (currentUser?.user_id) {
+        const reviewed = response.data.reviews.some(
+          (review) => review.userName === currentUser.name
+        );
+        setHasReviewed(reviewed);
       }
-    };
+    } catch (error) {
+      console.error("Error fetching reviews:", error);
+    }
+  };
 
+  useEffect(() => {
     fetchReviews();
   }, [currentPage, exhibition.exhibition_id, currentUser]);
 
@@ -65,9 +65,11 @@ const RateExhibition = ({ exhibition, addRating }) => {
 
       addRating(ratingData);
       setRating(0);
+      setHover(0);
       setComment("");
       setAttemptedSubmit(false);
-      setHasReviewed(true); // prevent form from showing again after submit
+      setHasReviewed(true);
+      await fetchReviews();
     } catch (error) {
       console.error("Error submitting rating:", error);
     } finally {
@@ -85,9 +87,9 @@ const RateExhibition = ({ exhibition, addRating }) => {
   return (
     <Container className="d-flex flex-column text-center">
       {currentUser?.is_logged &&
-      currentUser?.role !== "admin" &&
-      currentUser?.role !== "curator" &&
-      !currentUser?.is_blocked ? (
+        currentUser?.role !== "admin" &&
+        currentUser?.role !== "curator" &&
+        !currentUser?.is_blocked ? (
         <Row className="flex-grow-1">
           <Col className="pe-md-3 pt-3">
             {!hasReviewed ? (

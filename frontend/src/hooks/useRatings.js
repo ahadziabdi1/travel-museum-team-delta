@@ -24,15 +24,18 @@ export const useRatings = (exhibitionId) => {
   };
 
   const addRating = (newRating) => {
-    setRatings((prev) => [newRating, ...prev]);
+    setRatings(prev => {
+      const updatedRatings = Array.isArray(prev) ? [...prev, newRating] : [newRating];
 
-    const updated = [newRating, ...ratings];
-    const newAvg =
-      updated.length > 0
-        ? (updated.reduce((acc, r) => acc + r.rating, 0) / updated.length).toFixed(1)
-        : 0;
+      const newAvg =
+        updatedRatings.length > 0
+          ? (updatedRatings.reduce((acc, r) => acc + r.rating, 0) / updatedRatings.length).toFixed(1)
+          : 0;
 
-    setAverage(newAvg);
+      setAverage(newAvg);
+
+      return updatedRatings;
+    });
   };
 
   useEffect(() => {
