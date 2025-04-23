@@ -46,7 +46,7 @@ export const createReview = async (req, res) => {
             comment: comment || "",
         });
 
-        res.status(201).json(newReview); // Send created review data back
+        res.status(201).json(newReview); 
     } catch (error) {
         console.error("Error creating review:", error);
         res.status(500).json({ error: "Something went wrong while saving the review." });
