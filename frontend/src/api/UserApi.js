@@ -2,11 +2,9 @@ import API from "./AxiosInstance";
 
 export const getAllUsers    = () => API.get("/users");
 export const getUserById    = (id) => API.get(`/users/${id}`);
-export const createUser     = async (data) => {
+export const createUser = async (data) => {
   try {
-    const res = await API.post("/users", data);
-    console.log("User created", res.data);
-    return res.data;
+    return await API.post("/users", data); // 
   } catch (err) {
     console.error("Error:", err.response?.data || err.message);
     throw err;

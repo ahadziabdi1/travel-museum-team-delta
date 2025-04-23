@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useState, useCallback } from "react";
 import { toast } from "react-toastify";
 import { useDispatch, useSelector } from "react-redux";
 import {
@@ -42,15 +42,24 @@ const Workspace = () => {
   const [totalUsers, setTotalUsers] = useState(0);
   const [backendUsers, setBackendUsers] = useState([]);
 
-  // fetch page on mount and when currentPage changes
+  const fetchPage = useCallback((page) => {
+    getUsers(page, itemsPerPage, filters, searchQuery)
+      .then(res => {
+        setBackendUsers(res.data.users);
+        setTotalUsers(res.data.total);
+      })
+      .catch(() => toast.error("Failed to fetch users"));
+  }, [filters, searchQuery, itemsPerPage]);
+
+  // ✅ Now it's safe to include
   useEffect(() => {
     fetchPage(currentPage);
-  }, [currentPage]);
+  }, [currentPage, fetchPage]);
 
   useEffect(() => {
-    fetchPage(1); // vrati se na prvu stranicu kad se promijeni search ili filter
-  }, [filters, searchQuery]);
-  
+    fetchPage(1);
+  }, [filters, searchQuery, fetchPage]);
+
 
   const handleSearch = (query) => {
     setSearchQuery(query);
@@ -58,10 +67,10 @@ const Workspace = () => {
   };
 
   const handleClearFilters = () => {
-    setSearchQuery("");           
-    setSearchBarKey(Date.now());  
-    setFilters({});               
-    setCurrentPage(1);           
+    setSearchQuery("");
+    setSearchBarKey(Date.now());
+    setFilters({});
+    setCurrentPage(1);
   };
 
 
@@ -73,39 +82,26 @@ const Workspace = () => {
   const handleAddClick = () => {
     dispatch(openForm({ formType: selected, data: null }));
   };
-  const fetchPage = (page) => {
-    getUsers(page, itemsPerPage, filters, searchQuery)
-      .then(res => {
-        setBackendUsers(res.data.users);
-        setTotalUsers(res.data.total);
-      })
-      .catch(() => toast.error("Failed to fetch users"));
-  };
-
 
   const handleSaveUser = (formData) => {
     const isEdit = !!selectedEntity?.user_id;
     const apiCall = isEdit
       ? () => updateUser(selectedEntity.user_id, formData)
-      : () => createUser(formData);
+      : () => createUser(formData); // returns .data already!
 
     return apiCall()
-      .then(res => {
-        const saved = res.data;
+      .then(saved => { 
         dispatch(closeForm());
 
         if (!isEdit) {
-          // old optimistic prepend
           if (currentPage === 1) {
             setBackendUsers(prev => [saved, ...prev.slice(0, itemsPerPage - 1)]);
           } else {
             setCurrentPage(1);
           }
           setTotalUsers(prev => prev + 1);
-          setCurrentPage(1);
           fetchPage(1);
         } else {
-          // editing: update in place
           setBackendUsers(prev =>
             prev.map(u => u.user_id === saved.user_id ? saved : u)
           );
@@ -113,6 +109,7 @@ const Workspace = () => {
       })
       .catch(err => { throw err; });
   };
+
 
 
   let displayData = backendUsers;
