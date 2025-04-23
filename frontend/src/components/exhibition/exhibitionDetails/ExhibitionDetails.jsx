@@ -10,6 +10,10 @@ const ExhibitionBlock = ({ exhibition }) => {
   const [showRating, setShowRating] = useState(false);
   const { ratings, average, addRating } = useRatings(exhibition.exhibition_id);
   const [currentUser] = useState(user);
+  const [, setReviewCount] = useState(0);
+  const [averageRating, setAverageRating] = useState(0);
+  const [totalReviews, setTotalReviews] = useState(0);
+
   const toggleRating = () => setShowRating((prev) => !prev);
 
   const isCustomer =
@@ -25,6 +29,11 @@ const ExhibitionBlock = ({ exhibition }) => {
     : isCustomer
       ? "Rate This Exhibition"
       : "Show Previous Reviews";
+
+  const handleRatingUpdate = (newAverage, newTotalReviews) => {
+    setAverageRating(newAverage);
+    setTotalReviews(newTotalReviews);
+  };
 
   return (
     <Container className="border-0 pb-3">
@@ -62,11 +71,11 @@ const ExhibitionBlock = ({ exhibition }) => {
             </Button>
           </Col>
 
-          {ratings.length > 0 && (
+          {(ratings.length > 0 || totalReviews > 0) && (
             <Col xs="auto">
               <Badge className="d-flex align-items-center average-grade fs-6">
                 <FaStar className="text-warning me-1" />
-                {average.toFixed(1)} ({ratings.length} reviews)
+                {(averageRating || average).toFixed(1)} ({totalReviews || ratings.length} reviews)
               </Badge>
             </Col>
           )}
@@ -77,9 +86,9 @@ const ExhibitionBlock = ({ exhibition }) => {
             <Col xs={12}>
               <RateExhibition
                 exhibition={exhibition}
-                submittedRatings={ratings}
-                average={average}
                 addRating={addRating}
+                setReviewCount={setReviewCount}
+                onRatingUpdate={handleRatingUpdate}
               />
             </Col>
           </Row>

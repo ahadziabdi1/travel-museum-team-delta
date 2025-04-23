@@ -5,44 +5,30 @@ export const useRatings = (exhibitionId) => {
   const [ratings, setRatings] = useState([]);
   const [average, setAverage] = useState(0);
 
-  const fetchRatings = async () => {
-    try {
-      const res = await axios.get(`http://localhost:5050/api/reviews/exhibition/${exhibitionId}`);
-      const data = res.data;
+  useEffect(() => {
+    const fetchSummary = async () => {
+      try {
+        const res = await axios.get(`http://localhost:5050/api/reviews/exhibition/${exhibitionId}/summary`);
+        const data = res.data;
+        setAverage(data.averageRating);
+        setRatings(Array(data.totalReviews).fill({ rating: 1 })); // fake ratings, just for count
+      } catch (err) {
+        console.error("Failed to fetch summary:", err);
+      }
+    };
 
-      const reviews = data.reviews || [];
-
-      setRatings(reviews);
-
-      const avg =
-        reviews.length > 0
-          ? reviews.reduce((acc, r) => acc + r.rating, 0) / reviews.length
-          : 0;
-
-      setAverage(avg);
-    } catch (error) {
-      console.error("Failed to fetch ratings:", error);
-    }
-  };
+    fetchSummary();
+  }, [exhibitionId]);
 
   const addRating = (newRating) => {
     setRatings(prev => {
-      const updatedRatings = [...prev, newRating];
-
-      const newAvg =
-        updatedRatings.length > 0
-          ? (updatedRatings.reduce((acc, r) => acc + r.rating, 0) / updatedRatings.length).toFixed(1)
-          : 0;
-
-      setAverage(newAvg);
-
-      return updatedRatings;
+      const updated = [...prev, newRating];
+      const avg = updated.reduce((sum, r) => sum + r.rating, 0) / updated.length;
+      setAverage(avg);
+      return updated;
     });
   };
 
-  useEffect(() => {
-    fetchRatings();
-  }, [exhibitionId]);
-
   return { ratings, average, addRating };
 };
+

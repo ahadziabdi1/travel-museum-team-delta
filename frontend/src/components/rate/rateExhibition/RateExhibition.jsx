@@ -1,5 +1,8 @@
-import React, { useState, useEffect } from "react";
-import { Form, Button, Container, Card, Spinner, Badge, Row, Col } from "react-bootstrap";
+import React, { useState, useEffect, useCallback } from "react";
+import {
+  Form, Button, Container, Card, Spinner, Badge,
+  Row, Col, Modal
+} from "react-bootstrap";
 import { FaStar, FaRegStar } from "react-icons/fa";
 import { submitRatingToDatabase } from "@utils/submitRatingToDatabase";
 import axios from 'axios';
@@ -8,7 +11,7 @@ import user from '@data/User';
 import PaginationComponent from "@common/paginationComponent/PaginationComponent";
 import PlainCard from "@common/plainCard/PlainCard";
 
-const RateExhibition = ({ exhibition, addRating }) => {
+const RateExhibition = ({ exhibition, addRating, setReviewCount, onRatingUpdate }) => {
   const [currentUser] = useState(user);
   const [rating, setRating] = useState(0);
   const [hover, setHover] = useState(0);
@@ -18,31 +21,56 @@ const RateExhibition = ({ exhibition, addRating }) => {
   const [currentPage, setCurrentPage] = useState(1);
   const [reviews, setReviews] = useState([]);
   const [totalPages, setTotalPages] = useState(1);
-  const [hasReviewed, setHasReviewed] = useState(false);
+  const [showModal, setShowModal] = useState(false);
+  const [modalMessage, setModalMessage] = useState("");
+  const [reviewsLoading, setReviewsLoading] = useState(false);
 
   const maxCommentChars = 50;
   const starBorderColor = attemptedSubmit && rating === 0 ? "red" : "#ffffff";
 
-  const fetchReviews = async () => {
+  const fetchReviews = useCallback(async (page) => {
     try {
-      const response = await axios.get(`http://localhost:5050/api/reviews/exhibition/${exhibition.exhibition_id}?page=${currentPage}`);
-      setReviews(response.data.reviews);
-      setTotalPages(response.data.totalPages);
+      setReviewsLoading(true);
+      const [reviewsResponse, summaryResponse] = await Promise.all([
+        axios.get(
+          `http://localhost:5050/api/reviews/exhibition/${exhibition.exhibition_id}`,
+          {
+            params: {
+              page: page,
+              timestamp: new Date().getTime()
+            }
+          }
+        ),
+        axios.get(
+          `http://localhost:5050/api/reviews/exhibition/${exhibition.exhibition_id}/summary`
+        )
+      ]);
 
-      if (currentUser?.user_id) {
-        const reviewed = response.data.reviews.some(
-          (review) => review.userName === currentUser.name
+      if (!reviewsResponse.data) throw new Error("No data received");
+
+      setReviews(reviewsResponse.data.reviews);
+      setTotalPages(reviewsResponse.data.totalPages);
+      setReviewCount(reviewsResponse.data.reviewCount);
+
+      if (onRatingUpdate) {
+        onRatingUpdate(
+          summaryResponse.data.averageRating,
+          summaryResponse.data.totalReviews
         );
-        setHasReviewed(reviewed);
       }
+
     } catch (error) {
-      console.error("Error fetching reviews:", error);
+      console.error("Fetch error:", error);
+      setModalMessage("Error loading reviews");
+      setShowModal(true);
+    } finally {
+      setReviewsLoading(false);
     }
-  };
+  }, [exhibition.exhibition_id, onRatingUpdate]);
 
   useEffect(() => {
-    fetchReviews();
-  }, [currentPage, exhibition.exhibition_id, currentUser]);
+    fetchReviews(currentPage);
+  }, [currentPage, exhibition.exhibition_id, fetchReviews]);
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -68,10 +96,19 @@ const RateExhibition = ({ exhibition, addRating }) => {
       setHover(0);
       setComment("");
       setAttemptedSubmit(false);
-      setHasReviewed(true);
-      await fetchReviews();
+      setCurrentPage(1);
+      await fetchReviews(1);
+      setModalMessage("Thank you for your review!");
+      setShowModal(true);
     } catch (error) {
       console.error("Error submitting rating:", error);
+
+      if (axios.isAxiosError(error) && error.response?.data?.error) {
+        setModalMessage(error.response.data.error);
+      } else {
+        setModalMessage("An unexpected error occurred while submitting your review.");
+      }
+      setShowModal(true);
     } finally {
       setLoading(false);
     }
@@ -84,80 +121,89 @@ const RateExhibition = ({ exhibition, addRating }) => {
     }
   };
 
-
   return (
     <Container className="d-flex flex-column text-center">
+      <Modal show={showModal} onHide={() => setShowModal(false)} centered>
+        <Modal.Header closeButton className="review-header align-items-center justify-content-center dark-text border-0">
+          <Modal.Title className="review-title dark-text">Review Submission</Modal.Title>
+        </Modal.Header>
+        <Modal.Body className="dark-text">{modalMessage}</Modal.Body>
+        <Modal.Footer className="review-footer border-0">
+          <Button variant="outline-secondary" onClick={() => setShowModal(false)}>
+            Close
+          </Button>
+        </Modal.Footer>
+      </Modal>
+
       {currentUser?.is_logged &&
         currentUser?.role !== "admin" &&
         currentUser?.role !== "curator" &&
         !currentUser?.is_blocked ? (
         <Row className="flex-grow-1">
           <Col className="pe-md-3 pt-3">
-            {!hasReviewed ? (
-              <PlainCard className="rateCard">
-                <Card.Body>
-                  <Form onSubmit={handleSubmit}>
-                    <Form.Group className="mb-3">
-                      <div className="d-flex justify-content-center">
-                        {[1, 2, 3, 4, 5].map((star) => (
-                          <div
-                            key={star}
-                            className="mx-1 cursor-pointer"
-                            onClick={() => setRating(star)}
-                            onMouseEnter={() => setHover(star)}
-                            onMouseLeave={() => setHover(0)}
-                          >
-                            {star <= (hover || rating) ? (
-                              <FaStar size={24} color={"#ffc107"} />
-                            ) : (
-                              <FaRegStar size={24} color={starBorderColor} />
-                            )}
-                          </div>
-                        ))}
-                      </div>
-                    </Form.Group>
+            <PlainCard className="rateCard">
+              <Card.Body>
+                <Form onSubmit={handleSubmit}>
+                  <Form.Group className="mb-3">
+                    <div className="d-flex justify-content-center">
+                      {[1, 2, 3, 4, 5].map((star) => (
+                        <div
+                          key={star}
+                          className="mx-1 cursor-pointer"
+                          onClick={() => setRating(star)}
+                          onMouseEnter={() => setHover(star)}
+                          onMouseLeave={() => setHover(0)}
+                        >
+                          {star <= (hover || rating) ? (
+                            <FaStar size={24} color={"#ffc107"} />
+                          ) : (
+                            <FaRegStar size={24} color={starBorderColor} />
+                          )}
+                        </div>
+                      ))}
+                    </div>
+                  </Form.Group>
 
-                    <Form.Group className="mb-3" controlId="comment">
-                      <Form.Label className="light-text">Comment</Form.Label>
-                      <div className="position-relative">
-                        <Form.Control
-                          as="textarea"
-                          rows={4}
-                          value={comment}
-                          onChange={handleCommentChange}
-                          className="form-control no-resize"
-                          placeholder="Share your thoughts about this exhibition..."
-                        />
-                        <Badge bg="none" className="position-absolute bottom-0 end-0 count-text">
-                          {comment.length}/{maxCommentChars}
-                        </Badge>
-                      </div>
-                    </Form.Group>
+                  <Form.Group className="mb-3" controlId="comment">
+                    <Form.Label className="light-text">Comment</Form.Label>
+                    <div className="position-relative">
+                      <Form.Control
+                        as="textarea"
+                        rows={4}
+                        value={comment}
+                        onChange={handleCommentChange}
+                        className="form-control no-resize"
+                        placeholder="Share your thoughts about this exhibition..."
+                      />
+                      <Badge bg="none" className="position-absolute bottom-0 end-0 count-text">
+                        {comment.length}/{maxCommentChars}
+                      </Badge>
+                    </div>
+                  </Form.Group>
 
-                    <Button
-                      variant="custom"
-                      className="w-100 light-text rateBtn border-0"
-                      type="submit"
-                      disabled={loading}
-                    >
-                      {loading ? <Spinner animation="border" size="sm" /> : "Rate"}
-                    </Button>
-                  </Form>
-                </Card.Body>
-              </PlainCard>
-            ) : (
-              <PlainCard className="mt-3">
-                <Card.Body>
-                  <p className="text-center">You've already rated this exhibition. Thank you!</p> 
-                </Card.Body>
-              </PlainCard>
-            )}
+                  <Button
+                    variant="custom"
+                    className="w-100 light-text rateBtn border-0"
+                    type="submit"
+                    disabled={loading}
+                  >
+                    {loading ? <Spinner animation="border" size="sm" /> : "Rate"}
+                  </Button>
+                </Form>
+              </Card.Body>
+            </PlainCard>
           </Col>
 
           <Col xs={12} md={6} lg={6} className="ps-md-3 d-flex flex-column">
             <div className="flex-grow-1 d-flex flex-column justify-content-between">
               <div className="flex-grow-1 overflow-auto mt-2">
-                <ReviewList submittedRatings={reviews} />
+                {reviewsLoading ? (
+                  <div className="text-center py-4">
+                    <Spinner animation="border" variant="primary" />
+                  </div>
+                ) : (
+                  <ReviewList submittedRatings={reviews} />
+                )}
               </div>
               {totalPages > 1 && (
                 <div className="pt-3 d-flex justify-content-center">
@@ -176,7 +222,13 @@ const RateExhibition = ({ exhibition, addRating }) => {
           <Col xs={12} md={6} lg={6} className="ps-md-3 d-flex flex-column">
             <div className="flex-grow-1 d-flex flex-column justify-content-between">
               <div className="flex-grow-1 overflow-auto">
-                <ReviewList submittedRatings={reviews || []} />
+                {reviewsLoading ? (
+                  <div className="text-center py-4">
+                    <Spinner animation="border" variant="primary" />
+                  </div>
+                ) : (
+                  <ReviewList submittedRatings={reviews} />
+                )}
               </div>
               {totalPages > 1 && (
                 <div className="pt-3 d-flex justify-content-center">
