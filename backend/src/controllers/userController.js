@@ -92,8 +92,10 @@ export async function updateUser(req, res, next) {
       body.museum_id = null;
     }
 
+    console.log("Incoming createUser request:");
+    console.log("req.body:", req.body);
     if (req.file) {
-      body.profilePic_url = `/uploads/${req.file.filename}`;
+      console.log("📷 Image uploaded:", req.file.originalname);
     }
 
     const updated = await userService.updateUser(req.params.id, body);
