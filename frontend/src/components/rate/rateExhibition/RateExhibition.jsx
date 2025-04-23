@@ -84,6 +84,7 @@ const RateExhibition = ({ exhibition, addRating }) => {
     }
   };
 
+
   return (
     <Container className="d-flex flex-column text-center">
       {currentUser?.is_logged &&
@@ -147,7 +148,7 @@ const RateExhibition = ({ exhibition, addRating }) => {
             ) : (
               <PlainCard className="mt-3">
                 <Card.Body>
-                  <p className="text-center">✅ You've already rated this exhibition. Thank you!</p>
+                  <p className="text-center">You've already rated this exhibition. Thank you!</p> 
                 </Card.Body>
               </PlainCard>
             )}

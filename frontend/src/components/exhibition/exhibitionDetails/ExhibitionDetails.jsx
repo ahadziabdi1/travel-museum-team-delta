@@ -10,7 +10,6 @@ const ExhibitionBlock = ({ exhibition }) => {
   const [showRating, setShowRating] = useState(false);
   const { ratings, average, addRating } = useRatings(exhibition.exhibition_id);
   const [currentUser] = useState(user);
-
   const toggleRating = () => setShowRating((prev) => !prev);
 
   const isCustomer =
@@ -63,11 +62,11 @@ const ExhibitionBlock = ({ exhibition }) => {
             </Button>
           </Col>
 
-          {average > 0 && (
+          {ratings.length > 0 && (
             <Col xs="auto">
               <Badge className="d-flex align-items-center average-grade fs-6">
                 <FaStar className="text-warning me-1" />
-                {average} ({ratings.length} reviews)
+                {average.toFixed(1)} ({ratings.length} reviews)
               </Badge>
             </Col>
           )}

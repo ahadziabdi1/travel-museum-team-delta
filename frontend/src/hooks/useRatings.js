@@ -10,11 +10,13 @@ export const useRatings = (exhibitionId) => {
       const res = await axios.get(`http://localhost:5050/api/reviews/exhibition/${exhibitionId}`);
       const data = res.data;
 
-      setRatings(data);
+      const reviews = data.reviews || [];
+
+      setRatings(reviews);
 
       const avg =
-        data.length > 0
-          ? (data.reduce((acc, r) => acc + r.rating, 0) / data.length).toFixed(1)
+        reviews.length > 0
+          ? reviews.reduce((acc, r) => acc + r.rating, 0) / reviews.length
           : 0;
 
       setAverage(avg);
@@ -25,7 +27,7 @@ export const useRatings = (exhibitionId) => {
 
   const addRating = (newRating) => {
     setRatings(prev => {
-      const updatedRatings = Array.isArray(prev) ? [...prev, newRating] : [newRating];
+      const updatedRatings = [...prev, newRating];
 
       const newAvg =
         updatedRatings.length > 0
