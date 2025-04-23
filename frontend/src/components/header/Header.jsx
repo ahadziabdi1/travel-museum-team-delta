@@ -23,18 +23,18 @@ function Header() {
 
     const handleLogout = async () => {
         try {
-          await axios.post("http://localhost:5050/auth/logout", {}, {
-            withCredentials: true, 
-          });
-          localStorage.removeItem('token');
-          localStorage.removeItem('user');
+          await axios.post("http://localhost:5050/auth/logout", {}, { withCredentials: true });
+          localStorage.removeItem("token");
+          localStorage.removeItem("user");
       
           setShowLogoutModal(false);
-          navigate('/');
+          navigate("/");
+          window.location.reload(); 
         } catch (error) {
           console.error("Logout failed", error);
         }
       };
+      
 
     return (
         <>

@@ -20,7 +20,7 @@ import { selectUserRole } from "@features/auth/AuthSelectors";
 export default function Sidebar() {
   const dispatch = useDispatch();
   const active = useSelector(selectSelectedTab);
-  const role = useSelector(selectUserRole); 
+  const role = useSelector(selectUserRole);
   const isMobile = useIsMobile();
   const { toggleMenu, isOpen } = useToggleMenu();
   const [showMobile, setShowMobile] = React.useState(false);
@@ -80,7 +80,7 @@ export default function Sidebar() {
     <Navbar expand="lg" className="bg-sidebar p-0 d-lg-none justify-content-center">
       <Container
         fluid
-        className="mobile-header d-flex align-items-center justify-content-center pt-3 pb-2"
+        className="sidebar d-flex flex-column px-4 py-4 overflow-auto"
       >
         <Image src={logo} alt="Logo" className="mobile-logo" />
         <Button
@@ -94,9 +94,8 @@ export default function Sidebar() {
       </Container>
       {(showMobile || closing) && (
         <div
-          className={`mobile-dropdown bg-sidebar py-3 d-flex justify-content-center ${
-            closing ? "slideUp" : "slideDown"
-          }`}
+          className={`mobile-dropdown bg-sidebar py-3 d-flex justify-content-center ${closing ? "slideUp" : "slideDown"
+            }`}
         >
           <Nav className="flex-column text-start w-100 px-4">
             {renderLinks(mainLinks.concat(bottomLinks))}
@@ -105,7 +104,7 @@ export default function Sidebar() {
       )}
     </Navbar>
   ) : (
-    <Container fluid className="sidebar d-flex flex-column px-4 py-4">
+    <Container fluid className="sidebar d-flex flex-column px-4 py-4 h-100 overflow-auto">
       <Link to="/" className="mb-4 text-center d-block">
         <Image src={logo} height={55} alt="Logo" />
       </Link>

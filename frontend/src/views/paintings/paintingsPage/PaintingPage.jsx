@@ -8,6 +8,7 @@ import PageTitle from "@/components/common/PageTitle";
 import SearchBarPaintings from "@/components/common/searchBarPaintings/SearchBarPaintings";
 import { BsPalette } from "react-icons/bs";
 
+
 const PaintingsPage = () => {
     const [paintings, setPaintings] = useState([]);
     const [loading, setLoading] = useState(true);

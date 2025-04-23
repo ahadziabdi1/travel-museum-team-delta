@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from "react";
 import { Container, Row, Col } from "react-bootstrap";
-import MuseumCard from "@components/museumSection/museumCard";
+import MuseumCard from "@/components/museumSection/museumCard/MuseumCard";
 import PaginationComponent from "@components/common/paginationComponent/PaginationComponent";
 import axios from 'axios';
 

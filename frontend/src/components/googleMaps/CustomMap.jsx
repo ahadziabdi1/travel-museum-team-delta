@@ -7,7 +7,14 @@ const center = {
   lat: 43.8563,  // for Sarajevo
   lng: 18.4131,
 };
-
+const containerStyle = {
+  width: "72%",
+  height: "500px",
+  display: "flex",
+  justifyContent: "center", 
+  alignItems: "center",     
+  margin: "0 auto 50px"
+};
 const CustomMap = () => {
   const [selectedMarker, setSelectedMarker] = useState(null);
   const [googleMaps, setGoogleMaps] = useState(null);
@@ -31,9 +38,9 @@ const CustomMap = () => {
   }, []);
 
   return (
-    <LoadScript googleMapsApiKey="AIzaSyBQ36QeycRNskXbKamO6xFeF_f8dDW98No">
+    <LoadScript googleMapsApiKey="AIzaSyBb12AOVmqJNQ8LcR3hrbnUG0az2QN3sKY">
       <GoogleMap
-        mapContainerClassName="custom-map-container"
+        mapContainerStyle={containerStyle}
         center={center}
         zoom={2} 
         onLoad={onLoad}  

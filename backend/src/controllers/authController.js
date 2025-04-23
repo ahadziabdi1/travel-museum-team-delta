@@ -5,9 +5,6 @@ import errorHandler from '/src/utils/errorHandler.js';
 import { NotFoundError } from '/src/utils/errors.js';
 import config from '/src/config/config.js';
 
-
-
-
 const login = async (req, res) => {
     const { email, password } = req.body;
     const user = await User.findOne({ where: { email } });
@@ -41,8 +38,6 @@ const login = async (req, res) => {
     });
   };
   
-
-
 const logout = async (req, res) => {
     res.clearCookie('token');
     res.status(200).json({

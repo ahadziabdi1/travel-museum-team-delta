@@ -21,11 +21,16 @@ export function getTableConfig(flag, rawData, role = "admin", user = {}) {
   switch (flag) {
     case "users":
       columns = [
-        { label: "Username", key: "username", essential: true },
+        { label: "Username", key: "name", essential: true },
         { label: "Email", key: "email" },
-        { label: "Role", key: "role" }
+        { label: "Role", key: "role" },
+        { label: "Verified", key: "is_verified" },
+        { label: "Blocked", key: "is_blocked" },
+        { label: "Failed Attempts", key: "failed_attempts" },
+        { label: "Last Updated", key: "updatedAt" }
       ];
       break;
+
 
     case "museums":
       columns = [
