@@ -71,7 +71,7 @@ const UserForm = ({ defaultValues = {}, onSave, onCancel, readOnly = false }) =>
     if (formData.profilePicFile) {
       payload.append("profilePic", formData.profilePicFile);
     }
-
+    console.log("FormData before submit:", formData);
     onSave(payload)
       .then(() =>
         toast.success(defaultValues.user_id ? "User updated!" : "User added!")
