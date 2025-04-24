@@ -32,20 +32,20 @@ const SignInForm = () => {
       if (userData?.token) {
         localStorage.setItem("token", userData.token);
         localStorage.setItem("user", JSON.stringify(userData));
-
-        toast.success("Logged in successfully!");
-
         setTimeout(() => {
           navigate("/");
           window.location.reload();
-        }, 2000);
+        });
       } else {
         toast.error("Login failed. Please try again.");
       }
 
     } catch (err) {
       console.error(err);
-      toast.error("Invalid credentials or server error!");
+      setTimeout(() => {
+        // window.location.reload();
+        toast.error("Invalid credentials or server error!");
+      }, 2000);
     }
   };
 
