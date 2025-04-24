@@ -3,15 +3,24 @@ import { Museum } from '../models/index.js';
 
 const museumService = {
 
-  async getAllMuseums(page = 1, limit = 5) {
+  async getAllMuseums(page = 1, limit = 5, search = "") {
     const offset = (page - 1) * limit;
-
+  
+    const whereClause = {};
+  
+    if (search) {
+      whereClause.museum_name = {
+        [Op.iLike]: `%${search}%`  
+      };
+    }
+  
     const { rows, count } = await Museum.findAndCountAll({
+      where: whereClause,
       offset,
       limit,
       order: [['museum_id', 'ASC']]
     });
-
+  
     return {
       data: rows,
       total: count

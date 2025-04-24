@@ -15,7 +15,7 @@ const MuseumCard = ({
   };
 
   return (
-    <Card className="border-0 shadow-sm rounded-3 overflow-hidden" style={{ maxWidth: "1400px", margin: "0 auto" }}>
+    <Card className="border-0 shadow-sm rounded-3 overflow-hidden">
       <Row className="g-0 h-100">
         <Col xs={12} md={6} lg={9}>
           <div

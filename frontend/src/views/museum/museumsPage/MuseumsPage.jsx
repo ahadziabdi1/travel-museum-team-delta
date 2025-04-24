@@ -3,6 +3,7 @@ import { Container, Row, Col } from "react-bootstrap";
 import MuseumCard from "@/components/museumSection/museumCard/MuseumCard";
 import PaginationComponent from "@components/common/paginationComponent/PaginationComponent";
 import axios from 'axios';
+import Title from "@/components/common/Title";
 
 const MuseumsPage = () => {
   const [museums, setMuseums] = useState([]);
@@ -40,11 +41,12 @@ const MuseumsPage = () => {
   }
 
   return (
+    
     <Container fluid className="pt-3 pb-5">
       <div className="centered-content">
         <Row className="mb-3">
           <Col>
-            <div className="text-color fs-1">In collaboration with</div>
+            <Title className="text-color fs-1">In collaboration with</Title>
           </Col>
         </Row>
 
