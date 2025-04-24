@@ -53,36 +53,46 @@ const UserForm = ({ defaultValues = {}, onSave, onCancel, readOnly = false }) =>
     }));
   };
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
-    setIsSubmitting(true);  
-
+    setIsSubmitting(true);
+  
     const payload = new FormData();
+  
+    // 1️Always send the core user fields
     payload.append("name", formData.name);
     payload.append("email", formData.email);
     if (formData.password) {
       payload.append("password", formData.password);
     }
     payload.append("role", formData.role);
-    payload.append("museum_id", isCurator ? formData.museum_id : null);
+    // only include museum_id when curator
+    payload.append("museum_id", isCurator ? formData.museum_id : "");
     payload.append("is_verified", formData.is_verified);
     payload.append("is_blocked", formData.is_blocked);
     payload.append("failed_attempts", formData.failed_attempts);
+  
+    // 2Then handle profile pic or URL
     if (formData.profilePicFile) {
       payload.append("profilePic", formData.profilePicFile);
+    } else if (formData.profilePic_url) {
+      payload.append("profilePic_url", formData.profilePic_url);
     }
-    console.log("FormData before submit:", formData);
-    onSave(payload)
-      .then(() =>
-        toast.success(defaultValues.user_id ? "User updated!" : "User added!")
-      )
-      .catch((err) =>
-        toast.error(err?.response?.data?.message || "Error")
-      )
-      .finally(() => setIsSubmitting(false));
+  
+    // Debug: now you should see all the fields
+    for (let [key, value] of payload.entries()) {
+      console.log("→ FormData:", key, value);
+    }
+  
+    try {
+      await onSave(payload);
+      toast.success(isNew ? "Added!" : "Updated!");
+    } catch (err) {
+      toast.error(err?.response?.data?.message || "Save failed");
+    } finally {
+      setIsSubmitting(false);
+    }
   };
-
-
 
   return (
     <Card className="mb-4">
