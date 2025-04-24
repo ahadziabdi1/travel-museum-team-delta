@@ -3,13 +3,14 @@ const user = {
     "name": "Amina Srna",
     "email": "amina@gmail.com",
     "password": "nekasifra",
-    "role": "user",
+    "role": "admin",
     "profilePic_url": "nekaslika.jpg",
-    "museum_id": 101,
+    "museum_id": 1, 
     "is_verified": true,
     "is_blocked": false,
     "is_logged": true,
-    "activity": "2025-03-22T16:00:00Z"
+    "activity": "2025-03-22T16:00:00Z",
+   
 }
 
 export default user;

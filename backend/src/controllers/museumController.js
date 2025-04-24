@@ -10,6 +10,10 @@ export const getAllMuseums = async (req, res) => {
         res.status(500).json({ message: 'Error retrieving museums', error: error.message });
     }
 };
+
+
+
+
 export const getMuseumById = async (req, res) => {
     const { id } = req.params;
     try {
@@ -24,64 +28,99 @@ export const getMuseumById = async (req, res) => {
     }
 };
 export const createMuseum = async (req, res) => {
-    const {
-        museum_name,
-        museum_location,
-        website,
-        contact,
-        museum_description
-    } = req.body;
-    try {
-        const museumPic_url = req.file ? `/uploads/${req.file.filename}` : null;
-        const newMuseum = await museumService.createMuseum({
-            museum_name,
-            museum_location,
-            website,
-            contact,
-            museum_description,
-            museumPic_url
-        });
-        res.status(201).json(newMuseum);
-    } catch (error) {
-        console.error(error);
-        if (error.message.includes('already exists')) {
-            return res.status(400).json({ error: error.message });
-        }
-        res.status(500).json({ error: 'Internal server error' });
-    }
-};
-export const updateMuseum = async (req, res) => {
-    const { id } = req.params;
+    // 1) pull everything from req.body, including lat/long and any pasted URL
     const {
       museum_name,
       museum_location,
       website,
       contact,
-      museum_description
+      museum_description,
+      latitude,
+      longitude,
+      museumPic_url: bodyPicUrl
     } = req.body;
+  
     try {
-      const museumPic_url = req.file ? `/uploads/${req.file.filename}` : undefined;
-      const updatedMuseum = await museumService.updateMuseum(id, {
+      // 2) prefer uploaded file, else use pasted URL (or null)
+      const museumPic_url = req.file
+        ? `/uploads/${req.file.filename}`
+        : (bodyPicUrl || null);
+  
+      // 3) send all fields to the service
+      const newMuseum = await museumService.createMuseum({
         museum_name,
         museum_location,
         website,
         contact,
         museum_description,
-        ...(museumPic_url && { museumPic_url })
+        latitude,
+        longitude,
+        museumPic_url
       });
-      if (updatedMuseum) {
-        res.status(200).json(updatedMuseum);
-      } else {
-        res.status(404).json({ error: 'Museum not found' });
-      }
+  
+      res.status(201).json(newMuseum);
     } catch (error) {
-      console.error(error);
+      console.error("[CREATE MUSEUM ERROR]", error);
       if (error.message.includes('already exists')) {
         return res.status(400).json({ error: error.message });
       }
       res.status(500).json({ error: 'Internal server error' });
     }
   };
+
+
+  export const updateMuseum = async (req, res) => {
+    const { id } = req.params;
+    const {
+      museum_name,
+      museum_location,
+      website,
+      contact,
+      museum_description,
+      latitude,
+      longitude,
+      museumPic_url: bodyPicUrl
+    } = req.body;
+    try {
+      // 1) determine new pic URL: file > pasted URL > unchanged
+      let museumPic_url;
+      if (req.file) {
+        museumPic_url = `/uploads/${req.file.filename}`;
+      } else if (bodyPicUrl !== undefined) {
+        // if the client sent an explicit "" it will clear the URL
+        museumPic_url = bodyPicUrl || null;
+      }
+  
+      // 2) build update object
+      const updateData = {
+        museum_name,
+        museum_location,
+        website,
+        contact,
+        museum_description,
+        latitude,
+        longitude,
+        // only include the pic field if we've got something to set (or clear)
+        ...(museumPic_url !== undefined && { museumPic_url })
+      };
+  
+      const updated = await museumService.updateMuseum(id, updateData);
+      if (updated) {
+        return res.status(200).json(updated);
+      }
+      return res.status(404).json({ error: 'Museum not found' });
+    } catch (error) {
+      console.error("[UPDATE MUSEUM ERROR]", error);
+      if (error.message.includes('already exists')) {
+        return res.status(400).json({ error: error.message });
+      }
+      res.status(500).json({ error: 'Internal server error' });
+    }
+  };
+  
+
+
+
 export const deleteMuseum = async (req, res) => {
     const { id } = req.params;
     try {

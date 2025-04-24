@@ -68,6 +68,7 @@ const MuseumDetailsPage = () => {
             <div className="position-absolute top-50 start-50 translate-middle text-center">
               <div className="mt-6 text-white bg-dark bg-opacity-50 shadow-lg rounded-4 fw-bold px-4 py-2 explore-overlay-text fs-1">
                 {museum.museum_name}
+                {museum.museum_name}
               </div>
             </div>
           </Col>
@@ -87,6 +88,7 @@ const MuseumDetailsPage = () => {
                   </Title>
                   <Description className="text-muted">
                     {museum.museum_description}
+                    {museum.museum_description}
                   </Description>
                 </Card>
               </Col>
@@ -101,6 +103,7 @@ const MuseumDetailsPage = () => {
                   >
                     <Label className="fw-semibold mb-2">Location</Label>
                     <Card.Text className="text-muted mb-0">
+                      {museum.museum_location}
                       {museum.museum_location}
                     </Card.Text>
                   </Card>
@@ -133,6 +136,7 @@ const MuseumDetailsPage = () => {
                   <Card className="p-5 bg-white shadow rounded-3 hover-card h-100">
                     <Label className="fw-semibold mb-2">Contact</Label>
                     <Card.Text className="text-muted mb-0">
+                      {museum.contact || "No contact available"}
                       {museum.contact || "No contact available"}
                     </Card.Text>
                   </Card>

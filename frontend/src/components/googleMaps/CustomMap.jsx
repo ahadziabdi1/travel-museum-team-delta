@@ -2,7 +2,6 @@ import React, { useState, useEffect, useCallback } from "react";
 import axios from "axios";
 import { GoogleMap, LoadScript, Marker, InfoWindow } from "@react-google-maps/api";
 import Description from "../common/description/Description";
-
 const center = {
   lat: 43.8563,  // for Sarajevo
   lng: 18.4131,
@@ -75,5 +74,4 @@ const CustomMap = () => {
     </GoogleMap>
   );
 };
-
 export default CustomMap;

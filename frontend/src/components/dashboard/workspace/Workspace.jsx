@@ -12,15 +12,20 @@ import { openForm, closeForm } from "@features/ui/UISlice";
 import { selectUser, selectUserRole } from "@features/auth/AuthSelectors";
 
 import { Container, Row, Col } from "react-bootstrap";
-
 import TitleText from "@common/sectionTitle/SectionTitle";
 import FilterSection from "./filters/FilterSection";
 import Table from "./table/Table";
 import PaginationComponent from "@common/PaginationComponent/PaginationComponent";
 import LogisticsPage from "@/components/dashboard/workspace/logistics/logisticsSection/Logistics";
-import UserForm from "./modifyForms/userForm/UserForm";
+import UserForm from "./modifyForms/userform/UserForm";
+import MuseumForm from "./modifyForms/museumform/MuseumForm";
 
 import { getUsers, createUser, updateUser } from "@/api/UserApi";
+import {
+  getMuseums,
+  createMuseum,
+  updateMuseum
+} from "@/api/MuseumApi";
 
 const Workspace = () => {
   const dispatch = useDispatch();
@@ -32,87 +37,98 @@ const Workspace = () => {
   const selectedEntity = useSelector(selectSelectedEntity);
   const readOnly = useSelector(selectFormReadOnly);
 
+  // filters & search
   const [filters, setFilters] = useState({});
   const [searchQuery, setSearchQuery] = useState("");
-  const [searchBarKey, setSearchBarKey] = useState(Date.now());
+  const [searchKey, setSearchKey] = useState(Date.now());
+
+  // pagination
   const itemsPerPage = 10;
-
-  // pagination state
   const [currentPage, setCurrentPage] = useState(1);
-  const [totalUsers, setTotalUsers] = useState(0);
-  const [backendUsers, setBackendUsers] = useState([]);
+  const [totalItems, setTotalItems] = useState(0);
+  const [rows, setRows] = useState([]);
 
-  const fetchPage = useCallback((page) => {
-    getUsers(page, itemsPerPage, filters, searchQuery)
-      .then(res => {
-        setBackendUsers(res.data.users);
-        setTotalUsers(res.data.total);
-      })
-      .catch(() => toast.error("Failed to fetch users"));
-  }, [filters, searchQuery, itemsPerPage]);
+  // ── close form whenever the sidebar tab changes
+  useEffect(() => {
+    dispatch(closeForm());
+  }, [selected, dispatch]);
 
-  // ✅ Now it's safe to include
+  // fetch page depending on selected tab
+  const fetchPage = useCallback(
+    (page) => {
+      if (selected === "users") {
+        getUsers(page, itemsPerPage, filters, searchQuery)
+          .then(res => {
+            setRows(res.data.users);
+            setTotalItems(res.data.total);
+          })
+          .catch(() => toast.error("Failed to fetch users"));
+      } else if (selected === "museums") {
+        getMuseums(1, 9999, searchQuery)
+          .then(res => {
+            const allMuseums = role === "curator"
+              ? res.data.filter(m => m.museum_id === user.museum_id)
+              : res.data;
+  
+            const start = (page - 1) * itemsPerPage;
+            const paginated = allMuseums.slice(start, start + itemsPerPage);
+  
+            setRows(paginated);
+            setTotalItems(allMuseums.length);
+          })
+          .catch(() => toast.error("Failed to fetch museums"));
+      }
+    },
+    [selected, filters, searchQuery, role, user.museum_id, itemsPerPage]
+  );
+  
+  // initial + refetch when page, tab, filters or search change
   useEffect(() => {
     fetchPage(currentPage);
-  }, [currentPage, fetchPage]);
+  }, [selected, currentPage, fetchPage]);
 
   useEffect(() => {
-    fetchPage(1);
-  }, [filters, searchQuery, fetchPage]);
-
-
-  const handleSearch = (query) => {
-    setSearchQuery(query);
     setCurrentPage(1);
-  };
+  }, [selected, filters, searchQuery]);
 
-  const handleClearFilters = () => {
-    setSearchQuery("");
-    setSearchBarKey(Date.now());
-    setFilters({});
-    setCurrentPage(1);
-  };
+  // ── handle create vs update (reset page to 1 on create only)
+  const handleSave = formData => {
+    if (selected === "users") {
+      const isEdit = !!selectedEntity?.user_id;
+      const apiCall = isEdit
+        ? () => updateUser(selectedEntity.user_id, formData)
+        : () => createUser(formData);
 
+      return apiCall()
+        .then(() => {
+          dispatch(closeForm());
+          if (!isEdit) setCurrentPage(1);
+          fetchPage(isEdit ? currentPage : 1);
+        })
+        .catch(err => { throw err; });
+    } else if (selected === "museums") {
+      const isEdit = !!selectedEntity?.museum_id;
+      const apiCall = isEdit
+        ? () => updateMuseum(selectedEntity.museum_id, formData)
+        : () => createMuseum(formData);
 
-  const handleFilterChange = (key, value) => {
-    setFilters(prev => ({ ...prev, [key]: value }));
-    setCurrentPage(1);
+      return apiCall()
+        .then(() => {
+          dispatch(closeForm());
+          if (!isEdit) setCurrentPage(1);
+          fetchPage(isEdit ? currentPage : 1);
+        })
+        .catch(err => { throw err; });
+    }
   };
 
   const handleAddClick = () => {
+    if (selected === "museums" && role === "curator") {
+      toast.error("Curators are not allowed to add museums.");
+      return;
+    }
     dispatch(openForm({ formType: selected, data: null }));
   };
-
-  const handleSaveUser = (formData) => {
-    const isEdit = !!selectedEntity?.user_id;
-    const apiCall = isEdit
-      ? () => updateUser(selectedEntity.user_id, formData)
-      : () => createUser(formData); // returns .data already!
-
-    return apiCall()
-      .then(saved => { 
-        dispatch(closeForm());
-
-        if (!isEdit) {
-          if (currentPage === 1) {
-            setBackendUsers(prev => [saved, ...prev.slice(0, itemsPerPage - 1)]);
-          } else {
-            setCurrentPage(1);
-          }
-          setTotalUsers(prev => prev + 1);
-          fetchPage(1);
-        } else {
-          setBackendUsers(prev =>
-            prev.map(u => u.user_id === saved.user_id ? saved : u)
-          );
-        }
-      })
-      .catch(err => { throw err; });
-  };
-
-
-
-  let displayData = backendUsers;
 
   return (
     <Container fluid className="py-4">
@@ -124,59 +140,86 @@ const Workspace = () => {
             <>
               <TitleText className="mb-4">{selected}</TitleText>
 
+              {/* conditionally render forms */}
               {formVisible && selected === "users" && formType === "users" && (
                 <UserForm
                   defaultValues={selectedEntity || {}}
-                  onSave={handleSaveUser}
+                  onSave={handleSave}
+                  onCancel={() => dispatch(closeForm())}
+                  readOnly={readOnly}
+                />
+              )}
+              {formVisible && selected === "museums" && formType === "museums" && (
+                <MuseumForm
+                  defaultValues={selectedEntity || {}}
+                  onSave={handleSave}
                   onCancel={() => dispatch(closeForm())}
                   readOnly={readOnly}
                 />
               )}
 
+              {/* Filters + Add */}
               <FilterSection
                 section={selected}
-                onSearch={handleSearch}
-                onChange={(value) => setSearchQuery(value)}
-                filterValues={filters}
-                onFilterChange={handleFilterChange}
+                onSearch={q => setSearchQuery(q)}
+                onChange={q => setSearchQuery(q)}
+                onClearFilters={() => {
+                  setFilters({});
+                  setSearchQuery("");
+                  setSearchKey(Date.now());
+                }}
+                onFilterChange={(k, v) => setFilters(prev => ({ ...prev, [k]: v }))}
                 onAddClick={handleAddClick}
-                onClearFilters={handleClearFilters}
-                searchKey={searchBarKey}
-                addDisabled={formVisible}
-                searchPlaceholder="Search"
+                filterValues={filters}
+                searchKey={searchKey}
+                addDisabled={
+                  (formVisible && formType === selected) ||
+                  (selected === "museums" && role === "curator")
+                }
+                searchPlaceholder="Search…"
               />
 
-
-
+              {/* Data Table */}
               <div className="p-3 bg-white rounded shadow-sm overflow-auto">
-                {selected === "logistics" ? (
-                  <LogisticsPage />
-                ) : (
-                  <Table
-                    flag={selected}
-                    data={displayData}
-                    actionsDisabled={formVisible}
-                    role={role}
-                    user={user}
-                    onEdit={row =>
-                      dispatch(openForm({ formType: selected, data: row, readOnly: false }))
-                    }
-                    onBlock={updated =>
-                      setBackendUsers(prev =>
-                        prev.map(u => u.user_id === updated.user_id ? updated : u)
+                <Table
+                  flag={selected}
+                  data={rows}
+                  actionsDisabled={formVisible}
+                  role={role}
+                  user={user}
+                  onEdit={row =>
+                    dispatch(openForm({ formType: selected, data: row, readOnly: false }))
+                  }
+                  onBlock={updatedRow => {
+                    setRows(prev =>
+                      prev.map(r =>
+                        // if user table, match by user_id
+                        selected === "users" && r.user_id === updatedRow.user_id
+                          ? updatedRow
+                          // if museums table, match by museum_id
+                          : selected === "museums" && r.museum_id === updatedRow.museum_id
+                            ? updatedRow
+                            : r
                       )
-                    }
-                  />
-                )}
-              </div>
-
-              <div className="d-flex justify-content-center mt-4">
-                <PaginationComponent
-                  totalPages={Math.ceil(totalUsers / itemsPerPage)}
-                  currentPage={currentPage}
-                  setCurrentPage={setCurrentPage}
+                    );
+                  }}
+                  onDelete={deletedRow => {
+                    setRows(prev => prev.filter(r => r.museum_id !== deletedRow.museum_id));
+                    setTotalItems(prev => prev - 1);
+                  }}
                 />
               </div>
+
+              {/* Pagination */}
+              {totalItems > itemsPerPage && (
+                <div className="d-flex justify-content-center mt-4">
+                  <PaginationComponent
+                    totalPages={Math.ceil(totalItems / itemsPerPage)}
+                    currentPage={currentPage}
+                    setCurrentPage={setCurrentPage}
+                  />
+                </div>
+              )}
             </>
           )}
         </Col>
