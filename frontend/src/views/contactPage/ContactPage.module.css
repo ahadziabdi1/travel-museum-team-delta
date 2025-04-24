@@ -1,0 +1,12 @@
+.custTitle {
+    color: var(--accent-dark);
+}
+
+.custTitlee {
+    color: var(--primary-light);
+}
+
+.custCard {
+    height: 300px !important;
+}
+  

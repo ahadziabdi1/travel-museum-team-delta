@@ -4,6 +4,7 @@ import Title from "@/components/common/Title";
 import CustomMap from "@/components/googleMaps/CustomMap";
 import Description from "@/components/common/description/Description";
 import Label from "@/components/common/Label";
+
 const MuseumsPage = () => {
   return (
     <>

@@ -36,6 +36,7 @@
 @import '../components/dashboard/workspace/filters/FilterCard/FilterCard.module.css';
 @import '../components/museumSection/museumDetails/MuseumDetails.module.css';
 @import '../components/common/description/Description.module.css';
+@import '../views/contactPage/ContactPage.module.css';
 
 
 :root {
