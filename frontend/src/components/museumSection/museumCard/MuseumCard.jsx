@@ -2,55 +2,60 @@ import React from "react";
 import { Card, Row, Col, Stack, Image, Button } from "react-bootstrap";
 import { useNavigate } from "react-router-dom";
 
-const MuseumCard = ({
-  id,
-  name,
-  location,
-  image,
-}) => {
-  const navigate = useNavigate();
+const API_BASE = import.meta.env.VITE_API_BASE_URL || "http://localhost:5050";
 
-  const handleViewMore = () => {
-    navigate(`/museum/${id}`);
-  };
+function isAbsoluteUrl(url) {
+  return /^[a-z][a-z0-9+.-]*:\/\//i.test(url);
+}
+
+const MuseumCard = ({ id, name, location, image }) => {
+  const navigate = useNavigate();
+  const src = image
+    ? isAbsoluteUrl(image)
+      ? image
+      : `${API_BASE}${image}`
+    : "";
 
   return (
-    <Card className="border-0 shadow-sm rounded-3 overflow-hidden">
-      <Row className="g-0 h-100">
-        <Col xs={12} md={6} lg={9}>
-          <div
-            className="w-100 h-100 d-flex justify-content-center align-items-center overflow-hidden image-container"
+    <div className="centered-content">
+      <Card className="museum-card">
+        <Row className="g-0 h-100">
+          <Col xs={12} md={6} lg={9} className="p-0">
+            <div className="image-container">
+              <Image
+                src={src}
+                alt="Museum Visual"
+                className="museum-image"
+              />
+            </div>
+          </Col>
+
+          <Col
+            xs={12}
+            md={6}
+            lg={3}
+            className="p-3 d-flex flex-column justify-content-between"
           >
-            <Image
-              src={image || "https://via.placeholder.com/600x400"}
-              alt="Museum Visual"
-              fluid
-              className="w-100 h-100 object-fit-cover"
-            />
-          </div>
-        </Col>
+            <Stack gap={2}>
+              <Card.Subtitle className="text-uppercase text-muted small">
+                {location}
+              </Card.Subtitle>
+              <Card.Title className="fs-4 fw-bold">{name}</Card.Title>
+            </Stack>
 
-        <Col xs={12} md={6} lg={3} className="p-3 d-flex flex-column justify-content-between">
-          <Stack gap={2}>
-            <Card.Subtitle className="text-uppercase text-muted small">
-              {location}
-            </Card.Subtitle>
-
-            <Card.Title className="fs-4 fw-bold">{name}</Card.Title>
-          </Stack>
-
-          <div className="d-flex justify-content-end mt-4">
-            <Button
-              className="viewMoreBtn px-3 py-2"
-              onClick={handleViewMore}
-              variant="custom"
-            >
-              View More
-            </Button>
-          </div>
-        </Col>
-      </Row>
-    </Card>
+            <div className="d-flex justify-content-end mt-4">
+              <Button
+                className="viewMoreBtn px-3 py-2"
+                onClick={() => navigate(`/museum/${id}`)}
+                variant="custom"
+              >
+                View More
+              </Button>
+            </div>
+          </Col>
+        </Row>
+      </Card>
+    </div>
   );
 };
 
