@@ -8,12 +8,13 @@ const center = {
   lng: 18.4131,
 };
 const containerStyle = {
-  width: "72%",
-  height: "500px",
-  display: "flex",
-  justifyContent: "center", 
-  alignItems: "center",     
-  margin: "0 auto 50px"
+  width: "100%",
+  height: "610px",
+  // display: "flex",
+  // justifyContent: "center", 
+  // alignItems: "center",  
+  // marginTop: "100px",   
+  //margin: "0 auto 50px"
 };
 const CustomMap = () => {
   const [selectedMarker, setSelectedMarker] = useState(null);
@@ -38,42 +39,48 @@ const CustomMap = () => {
   }, []);
 
   return (
-    <LoadScript googleMapsApiKey="AIzaSyBb12AOVmqJNQ8LcR3hrbnUG0az2QN3sKY">
-      <GoogleMap
-        mapContainerStyle={containerStyle}
-        center={center}
-        zoom={2} 
-        onLoad={onLoad}  
-      >
-        {museums.map((museum) => (
-          <Marker
-            key={museum.museum_id}
-            position={{ lat: parseFloat(museum.latitude), lng: parseFloat(museum.longitude) }}
-            onClick={() => setSelectedMarker(museum)}
-            title={museum.museum_name}
-            icon={{
-              url: "https://maps.google.com/mapfiles/ms/icons/red-dot.png",
-              scaledSize: googleMaps ? new googleMaps.maps.Size(40, 40) : null,
-            }}
-          />
-        ))}
-
-        {selectedMarker && (
-          <InfoWindow
-            position={{
-              lat: parseFloat(selectedMarker.latitude),
-              lng: parseFloat(selectedMarker.longitude),
-            }}
-            onCloseClick={() => setSelectedMarker(null)}
-          >
-            <div>
-              <Description className="fw-bold">{selectedMarker.museum_name}</Description>
-              <Description>{selectedMarker.museum_description}</Description>
-            </div>
-          </InfoWindow>
-        )}
-      </GoogleMap>
-    </LoadScript>
+    <GoogleMap 
+      mapContainerStyle={containerStyle}
+      center={center}
+      zoom={2}
+      onLoad={onLoad}
+      // mapTypeId="1e32b6f0cf4d7434"
+    >
+      {museums.map((museum) => (
+        <Marker
+          key={museum.museum_id}
+          position={{
+            lat: parseFloat(museum.latitude),
+            lng: parseFloat(museum.longitude),
+          }}
+          onClick={() => setSelectedMarker(museum)}
+          title={museum.museum_name}
+          icon={{
+            url: "https://maps.google.com/mapfiles/ms/icons/red-dot.png",
+            scaledSize: window.google
+              ? new window.google.maps.Size(40, 40)
+              : undefined,
+          }}
+        />
+      ))}
+  
+      {selectedMarker && (
+        <InfoWindow
+          position={{
+            lat: parseFloat(selectedMarker.latitude),
+            lng: parseFloat(selectedMarker.longitude),
+          }}
+          onCloseClick={() => setSelectedMarker(null)}
+        >
+          <div>
+            <Description className="fw-bold">
+              {selectedMarker.museum_name}
+            </Description>
+            <Description>{selectedMarker.museum_description}</Description>
+          </div>
+        </InfoWindow>
+      )}
+    </GoogleMap>
   );
 };
 
