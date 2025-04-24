@@ -1,51 +1,44 @@
-import React, { useState, useEffect } from "react";
+import React, { useState } from "react";
 import ArtistCard from "@/components/artistCard/ArtistCard";
 import { artistData } from "@data/ArtistsData";
 import { Row, Col, Container } from "react-bootstrap";
+import PageTitle from "@/components/common/PageTitle";
+import PaginationComponent from "@components/common/paginationComponent/PaginationComponent"
+
+const ARTISTS_PER_PAGE = 20;
 
 function ArtistPage() {
-  const [visibleCount, setVisibleCount] = useState(8);
-  const [loading, setLoading] = useState(false);
+  const [currentPage, setCurrentPage] = useState(1);
 
-  const handleScroll = () => {
-    const nearBottom =
-      window.innerHeight + window.scrollY >= document.body.offsetHeight - 200;
-
-    if (nearBottom && !loading && visibleCount < artistData.length) {
-      setLoading(true);
-      setTimeout(() => {
-        setVisibleCount((prev) => prev + 4);
-        setLoading(false);
-      }, 500);
-    }
-  };
-
-  useEffect(() => {
-    window.addEventListener("scroll", handleScroll);
-    return () => window.removeEventListener("scroll", handleScroll);
-  }, [visibleCount, loading]);
+  const totalPages = Math.ceil(artistData.length / ARTISTS_PER_PAGE);
+  const startIndex = (currentPage - 1) * ARTISTS_PER_PAGE;
+  const currentArtists = artistData.slice(startIndex, startIndex + ARTISTS_PER_PAGE);
 
   return (
     <Container fluid className="pt-3">
       <Row className="m-2">
         <Col>
-          <div className="text-color fs-1">Artists</div>
+          <PageTitle className="fs-1">Artists</PageTitle>
         </Col>
       </Row>
 
-      <Row
-        xs={1}
-        sm={2}
-        md={3}
-        lg={4}
-        className="g-4 px-3"
-      >
-        {artistData.slice(0, visibleCount).map((artist, index) => (
+      <Row xs={1} sm={2} md={3} lg={4} className="g-4 px-3">
+        {currentArtists.map((artist, index) => (
           <Col key={index}>
             <ArtistCard artist={artist} />
           </Col>
         ))}
       </Row>
+
+      {totalPages > 1 && (
+        <div className="w-100 d-flex justify-content-center mt-3 mt-sm-4">
+          <PaginationComponent
+            totalPages={totalPages}
+            currentPage={currentPage}
+            setCurrentPage={setCurrentPage}
+          />
+        </div>
+      )}
     </Container>
   );
 }
