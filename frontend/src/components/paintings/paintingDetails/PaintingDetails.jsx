@@ -4,7 +4,7 @@ import Label from "@/components/common/Label";
 import IconImageClick from "@/components/common/IconImage/IconImageClick";
 import Description from "../../common/description/Description";
 
-const PaintingDetails = ({ paintingPic_url, painting_title, artist, year, painting_location, painting_description, style }) => {
+const PaintingDetails = ({ imageSrc, title, artist, year, location, description }) => {
   const [isOpen, setIsOpen] = useState(false);
 
   const handleImageClick = () => {
@@ -23,28 +23,27 @@ const PaintingDetails = ({ paintingPic_url, painting_title, artist, year, painti
           <Row>
             <Col xs={12} md={4} className="mb-4 mb-md-0 center_picture">
               <Image
-                src={paintingPic_url}
+                src={imageSrc}
                 fluid
                 className="border picture"
                 onClick={handleImageClick}
               />
             </Col>
             <Col xs={12} md={8}>
-              <Label className="painting_details_title">{painting_title}</Label>
+              <Label className="painting_details_title">{title}</Label>
               <Card.Text>
-                <span className="fw-bold painting_details_artist">Artist:</span> {artist.artist_name}
+                <span className="fw-bold painting_details_artist">Artist:</span> {artist}
               </Card.Text>
               <Card.Text>
                 <span className="fw-bold painting_details_year">Year:</span> {year}
               </Card.Text>
               <Card.Text>
-                <span className="fw-bold painting_details_location">Location:</span> {painting_location}
+                <span className="fw-bold painting_details_location">Location:</span> {location}
               </Card.Text>
               <Card.Text>
-                <span className="fw-bold painting_details_location">Style:</span> {style}
               </Card.Text>
               <Description className="painting_details_location descCustom">
-                <span className="fw-bold painting_details_location">Description:</span> {painting_description}
+                <span className="fw-bold painting_details_location">Description:</span> {description}
               </Description>
 
             </Col>
@@ -54,7 +53,7 @@ const PaintingDetails = ({ paintingPic_url, painting_title, artist, year, painti
 
       {isOpen && (
         <div className="fullscreen-overlay">
-          <Image src={paintingPic_url} fluid className="full_picture" />
+          <Image src={imageSrc} fluid className="full_picture" />
           <Button variant="light" onClick={handleCloseClick} className="close-button">
             Close
           </Button>

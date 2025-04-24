@@ -13,7 +13,6 @@
       "@store/*": ["src/store/*"],
       "@features/*": ["src/features/*"],
       "@data/*": ["src/data/*"],
-      "@api/*": ["src/api/*"],
     }
   },
   "include": ["src"]

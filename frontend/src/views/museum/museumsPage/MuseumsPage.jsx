@@ -1,43 +1,17 @@
-import React, { useEffect, useState } from "react";
+import React, { useState } from "react";
 import { Container, Row, Col } from "react-bootstrap";
-import MuseumCard from "@/components/museumSection/museumCard/MuseumCard";
+import MuseumCard from "@components/museumSection/museumCard";
+import { museumsData } from "@data/MuseumsData";
 import PaginationComponent from "@components/common/paginationComponent/PaginationComponent";
-import axios from 'axios';
 
 const MuseumsPage = () => {
-  const [museums, setMuseums] = useState([]);
-  const [totalMuseums, setTotalMuseums] = useState(0);
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState(null);
   const [currentPage, setCurrentPage] = useState(1);
   const museumsPerPage = 5;
 
-  useEffect(() => {
-    const fetchMuseums = async () => {
-      setLoading(true);
-      try {
-        const response = await axios.get(`http://localhost:5050/api/museums?page=${currentPage}&limit=${museumsPerPage}`);
-        setMuseums(response.data.data); 
-        setTotalMuseums(response.data.total); 
-        setLoading(false);
-      } catch (err) {
-        setError(err.message);
-        setLoading(false);
-      }
-    };
-
-    fetchMuseums();
-  }, [currentPage]);
-
-  const totalPages = Math.ceil(totalMuseums / museumsPerPage);
-
-  if (loading) {
-    return <div>Loading...</div>;
-  }
-
-  if (error) {
-    return <div>Error: {error}</div>;
-  }
+  const indexOfLastMuseum = currentPage * museumsPerPage;
+  const indexOfFirstMuseum = indexOfLastMuseum - museumsPerPage;
+  const currentMuseums = museumsData.slice(indexOfFirstMuseum, indexOfLastMuseum);
+  const totalPages = Math.ceil(museumsData.length / museumsPerPage);
 
   return (
     <Container fluid className="pt-3 pb-5">
@@ -49,14 +23,9 @@ const MuseumsPage = () => {
         </Row>
 
         <Row className="g-4">
-          {Array.isArray(museums) && museums.map((museum, index) => (
+          {currentMuseums.map((museum, index) => (
             <Col key={index} xs={12}>
-              <MuseumCard
-                id={museum.museum_id}
-                name={museum.museum_name}
-                location={museum.museum_location}
-                image={museum.museumPic_url}
-              />
+              <MuseumCard {...museum} />
             </Col>
           ))}
         </Row>

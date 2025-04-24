@@ -1,6 +1,6 @@
 .sidebar {
   min-width: 250px;
-  min-height: 100vh;  /* at least fill the screen */
+  height: 100vh;
   background-color: var(--primary-light);
 }
 

@@ -1,67 +1,75 @@
-import React, { useState, useEffect, useCallback } from "react";
+import React, { useState, useEffect, useCallback, useRef } from "react";
 import { useNavigate } from "react-router-dom";
-import { Container, Row, Col, Image, Card, Spinner } from "react-bootstrap";
-import axios from "axios";
+import paintings from "@data/PaintingsData";
+import { Container, Row, Col, Image, Card } from "react-bootstrap";
 
 const GalleryGrid = ({ exhibition }) => {
   const navigate = useNavigate();
-  const [paintings, setPaintings] = useState([]);
-  const [page, setPage] = useState(1);
+  const [visibleCount, setVisibleCount] = useState(4);
   const [isLoading, setIsLoading] = useState(false);
-  const [hasMore, setHasMore] = useState(true);
+  const lastScrollTime = useRef(0);
 
-  const LIMIT = 4;
-
-  const handleImageClick = (painting_id) => {
-    navigate(`/paintings/${painting_id}`);
+  const throttle = (func, limit) => {
+    return function () {
+      const now = Date.now();
+      if (now - lastScrollTime.current >= limit) {
+        func.apply(this, arguments);
+        lastScrollTime.current = now;
+      }
+    };
   };
 
-  const fetchPaintings = async (pageNum) => {
-    setIsLoading(true);
-    try {
-      const res = await axios.get(
-        `http://localhost:5050/api/exhibitions/${exhibition.exhibition_id}/paintings?page=${pageNum}&limit=${LIMIT}`
-      );
-
-      const newPaintings = res.data.paintings;
-
-      if (newPaintings.length === 0) {
-        setHasMore(false);
-      }
-
-      setPaintings((prev) => {
-        const newPaintingsSet = new Set(prev.map(painting => painting.painting_id));
-        const uniqueNewPaintings = newPaintings.filter(painting => !newPaintingsSet.has(painting.painting_id));
-        return [...prev, ...uniqueNewPaintings];
-      });
-    } catch (err) {
-      console.error("Error loading paintings:", err);
-    } finally {
-      setIsLoading(false);
-    }
+  const handleImageClick = (imageUrl) => {
+    const painting = paintings.find((p) => p.imageSrc === imageUrl);
+    painting
+      ? navigate(`/paintings/${painting.id}`)
+      : alert("No details found for this painting.");
   };
 
   const loadMoreImages = useCallback(() => {
-    if (isLoading || !hasMore) return;
-    setPage((prev) => prev + 1);
-  }, [isLoading, hasMore]);
+    if (isLoading || visibleCount >= exhibition.images.length) return;
 
-  useEffect(() => {
-    const handleScroll = () => {
-      const { scrollTop, scrollHeight, clientHeight } = document.documentElement;
-      if (scrollTop + clientHeight >= scrollHeight - 500) {
-        loadMoreImages(); // Load more images when user reaches bottom
-      }
-    };
-    window.addEventListener("scroll", handleScroll);
-    return () => window.removeEventListener("scroll", handleScroll);
+    setIsLoading(true);
+    console.log("Loading more images...");
+
+    setTimeout(() => {
+      setVisibleCount(prev => Math.min(prev + 4, exhibition.images.length));
+      setIsLoading(false);
+      console.log(`Now showing ${Math.min(visibleCount + 4, exhibition.images.length)} images`);
+    }, 1500);
+
+  }, [visibleCount, exhibition.images.length, isLoading]);
+
+  const checkScrollPosition = useCallback(() => {
+    const scrollTop = window.scrollY || document.documentElement.scrollTop;
+    const scrollHeight = document.documentElement.scrollHeight;
+    const clientHeight = document.documentElement.clientHeight;
+
+    console.log(`Scroll position: ${scrollTop + clientHeight}/${scrollHeight}`); // Debug log
+
+    if (scrollTop + clientHeight >= scrollHeight - 500) {
+      loadMoreImages();
+    }
   }, [loadMoreImages]);
 
+  const handleScroll = useCallback(throttle(checkScrollPosition, 500), [checkScrollPosition]);
+
   useEffect(() => {
-    if (hasMore) {
-      fetchPaintings(page);
-    }
-  }, [page, hasMore]);
+    window.addEventListener("scroll", handleScroll);
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, [handleScroll]);
+
+
+  useEffect(() => {
+    const timer = setTimeout(() => {
+      const { clientHeight, scrollHeight } = document.documentElement;
+      if (clientHeight >= scrollHeight - 100 && visibleCount < exhibition.images.length) {
+        loadMoreImages();
+      }
+    }, 1000);
+
+    return () => clearTimeout(timer);
+  }, []);
 
   return (
     <Container className="border-0 pb-3">
@@ -71,19 +79,17 @@ const GalleryGrid = ({ exhibition }) => {
         </Card.Body>
 
         <Row className="g-2 g-md-3 justify-content-center px-2">
-          {paintings.map((painting) => (
+          {exhibition.images.slice(0, visibleCount).map((image, index) => (
             <Col
-              key={painting.painting_id} 
-              xs={12}
-              md={4}
-              lg={3}
+              key={index}
+              xs={12} md={4} lg={3}
               className="painting-col d-flex justify-content-center p-1 p-md-2"
-              onClick={() => handleImageClick(painting.painting_id)}
+              onClick={() => handleImageClick(image)}
             >
               <Image
                 loading="lazy"
-                src={painting.paintingPic_url}
-                alt={`Painting ${painting.painting_id}`}
+                src={image}
+                alt={`Painting ${index + 1}`}
                 fluid
                 rounded
                 className="shadow-sm object-fit-cover painting w-100"
@@ -91,12 +97,6 @@ const GalleryGrid = ({ exhibition }) => {
             </Col>
           ))}
         </Row>
-
-        {isLoading && (
-          <div className="text-center mt-3">
-            <Spinner animation="border" variant="secondary" />
-          </div>
-        )}
       </Card.Body>
     </Container>
   );

@@ -1,50 +1,17 @@
-import React, { useEffect, useState } from "react";
+import React from "react";
 import { useParams } from "react-router-dom";
-import { Container, Row, Alert, Spinner } from "react-bootstrap";
-import axios from "axios";
-import ExhibitionBlock from "@components/exhibition/exhibitionDetails/ExhibitionDetails";
+import { Container, Row, Alert } from "react-bootstrap";
+import exhibitions from "@data/Exhibitions";
+import ExhibitionDetails from "@components/exhibition/exhibitionDetails/ExhibitionDetails";
 import GalleryGrid from "@components/galleryGrid/GalleryGrid";
+
 
 const ExhibitionDetailsPage = () => {
   const { id } = useParams();
-  const [exhibition, setExhibition] = useState(null);
-  const [loading, setLoading] = useState(true);
+  console.log("ID from URL: ", id);
 
-  useEffect(() => {
-    const fetchExhibition = async () => {
-      try {
-        const res = await axios.get(`http://localhost:5050/api/exhibitions/${id}`);
-        const data = res.data;
-
-        setExhibition({
-          exhibition_id: data.exhibition_id,
-          name: data.exhibition_name,
-          description: data.exhibition_description,
-          start_date: data.start_date,
-          end_date: data.end_date,
-          images: data.paintings?.map(p => p.paintingPic_url) || [],
-          paintings: data.paintings || [],
-          museum: data.museum_name ?? "Unknown", 
-          city: data.museum_location ?? "Unknown", 
-        });
-      } catch (err) {
-        console.error("Error fetching exhibition:", err);
-        setExhibition(null);
-      } finally {
-        setLoading(false);
-      }
-    };
-
-    fetchExhibition();
-  }, [id]);
-
-  if (loading) {
-    return (
-      <Container className="mt-4 text-center">
-        <Spinner animation="border" />
-      </Container>
-    );
-  }
+  const exhibition = exhibitions.find((ex) => ex.exhibition_id.toString() === id);
+  console.log("Found exhibition: ", exhibition);
 
   if (!exhibition) {
     return (
@@ -57,7 +24,7 @@ const ExhibitionDetailsPage = () => {
   return (
     <Container className="p-3">
       <Row>
-        <ExhibitionBlock exhibition={exhibition} />
+        <ExhibitionDetails exhibition={exhibition} />
       </Row>
       <Row>
         <GalleryGrid exhibition={exhibition} />

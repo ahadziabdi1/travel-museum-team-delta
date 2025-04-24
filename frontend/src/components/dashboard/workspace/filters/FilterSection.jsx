@@ -1,68 +1,64 @@
 import React from "react";
-import { Row, Col, Button } from "react-bootstrap";
+import { Row, Col, Dropdown, Stack, Button } from "react-bootstrap";
 import SearchBar from "@common/searchBar/SearchBar";
 import filterConfig from "@helper/DashboardFilterConfig";
-import FilterCard from "../filters/FilterCard/FilterCard";
+import styles from "./FilterSection.module.css";
 
 const FilterSection = ({
   section,
   onSearch,
   onChange,
   onFilterChange,
-  onClearFilters,
   onAddClick,
-  filterValues,
-  searchKey
+  filterValues
 }) => {
   const filters = filterConfig[section] || [];
+  const shouldShowFilters = filters.length > 0;
 
   return (
-    <div className="wrapper mb-4">
-      <Row className="gx-3 gy-3 align-items-stretch">
-        {/* Search bar */}
-        <Col xs={12} md={4}>
+    <div className="mb-4">
+      <Row className="g-3 align-items-stretch">
+        <Col lg={4}>
           <SearchBar
-            key={searchKey} // ← ovo prisiljava SearchBar da se rerenderuje i izbriše tekst
+            key={section}
             onSearch={onSearch}
             onChange={onChange}
             placeholder="Search"
           />
-
         </Col>
 
-        {/* FilterCard if exists */}
-        {filters.length > 0 && (
-          <Col xs="auto">
-            <FilterCard
-              filters={filters}
-              filterValues={filterValues}
-              onFilterChange={onFilterChange}
-              onClearFilters={onClearFilters}
-            />
-          </Col>
-        )}
+        <Col className="d-flex align-items-center">
+          <Stack direction="horizontal" gap={3} className="w-100">
+            {shouldShowFilters && (
+              <div className={`filter-card d-flex align-items-center flex-wrap px-3 py-2 ${styles["filter-card"]}`}>
+                <span className={`me-3 ${styles["filter-label"]}`}>Filter by:</span>
+                {filters.map((filter) => (
+                  <Dropdown
+                    key={filter.key}
+                    onSelect={(val) => onFilterChange(filter.key, val)}
+                    className="me-2"
+                  >
+                    <Dropdown.Toggle className={styles.dropdownToggle}>
+                      {filterValues[filter.key]
+                        ? filter.options.find((opt) => opt.value === filterValues[filter.key])?.label
+                        : filter.label}
+                    </Dropdown.Toggle>
+                    <Dropdown.Menu className={styles.dropdownMenu}>
+                      {filter.options.map((opt) => (
+                        <Dropdown.Item key={opt.value} eventKey={opt.value}>
+                          {opt.label}
+                        </Dropdown.Item>
+                      ))}
+                    </Dropdown.Menu>
+                  </Dropdown>
+                ))}
+              </div>
+            )}
 
-        {/* Spacer that pushes buttons to the right */}
-        <Col className="d-none d-md-block" />
-
-        {/* Buttons aligned to the far right */}
-        <Col xs={12} md="auto" className="d-flex justify-content-end align-items-stretch gap-2">
-          <Button
-            variant="outline-brown"
-            size="lg"
-            className="px-4 py-2 h-100 text-decoration-none"
-            onClick={onClearFilters}
-          >
-            Clear filters
-          </Button>
-          <Button
-            variant="brown"
-            size="lg"
-            className="px-4 py-2 h-100"
-            onClick={onAddClick}
-          >
-            Add
-          </Button>
+            <Button className={`ms-auto ${styles["btn-accent"]}`} onClick={onAddClick}>
+              Add
+            </Button>
+          </Stack>
         </Col>
       </Row>
     </div>

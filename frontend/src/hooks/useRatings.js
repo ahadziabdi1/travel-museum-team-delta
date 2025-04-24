@@ -1,34 +1,37 @@
-import { useEffect, useState } from 'react';
-import axios from 'axios';
+import { useState, useMemo } from 'react';
 
-export const useRatings = (exhibitionId) => {
-  const [ratings, setRatings] = useState([]);
-  const [average, setAverage] = useState(0);
+export const useRatings = (exhibition_id) => {
+    const [allRatings, setAllRatings] = useState(() => {
+        try {
+            const stored = localStorage.getItem("submittedRatings");
+            return stored ? JSON.parse(stored) : [];
+        } catch (error) {
+            console.error("Error reading ratings:", error);
+            return [];
+        }
+    });
 
-  useEffect(() => {
-    const fetchSummary = async () => {
-      try {
-        const res = await axios.get(`http://localhost:5050/api/reviews/exhibition/${exhibitionId}/summary`);
-        const data = res.data;
-        setAverage(data.averageRating);
-        setRatings(Array(data.totalReviews).fill({ rating: 1 })); 
-      } catch (err) {
-        console.error("Failed to fetch summary:", err);
-      }
+    const ratings = useMemo(() => {
+        return exhibition_id
+            ? allRatings.filter(r => r.exhibition_id === exhibition_id)
+            : allRatings;
+    }, [allRatings, exhibition_id]);
+
+    const addRating = (newRating) => {
+        const updated = [newRating, ...allRatings];
+        setAllRatings(updated);
+        localStorage.setItem("submittedRatings", JSON.stringify(updated));
     };
 
-    fetchSummary();
-  }, [exhibitionId]);
+    const average = useMemo(() => {
+        return ratings.length ?
+            (ratings.reduce((sum, r) => sum + r.rating, 0) / ratings.length).toFixed(1)
+            : 0;
+    }, [ratings]);
 
-  const addRating = (newRating) => {
-    setRatings(prev => {
-      const updated = [...prev, newRating];
-      const avg = updated.reduce((sum, r) => sum + r.rating, 0) / updated.length;
-      setAverage(avg);
-      return updated;
-    });
-  };
-
-  return { ratings, average, addRating };
+    return {
+        ratings,  
+        addRating,
+        average
+    };
 };
-
