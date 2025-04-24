@@ -7,7 +7,7 @@ const filterConfig = {
       label: "Role",
       options: [
         { label: "All", value: "" },
-        { label: "User", value: "user" },
+        { label: "Visitor", value: "visitor" },
         { label: "Curator", value: "curator" },
         { label: "Admin", value: "admin" },
       ],

@@ -1,0 +1,110 @@
+'use strict';
+
+const bcrypt = require('bcryptjs');
+
+module.exports = {
+  async up(queryInterface, Sequelize) {
+    const salt1 = await bcrypt.genSalt(10);
+    const hash1 = await bcrypt.hash('password123', salt1);
+
+    const salt2 = await bcrypt.genSalt(10);
+    const hash2 = await bcrypt.hash('password123', salt2);
+
+    const salt3 = await bcrypt.genSalt(10);
+    const hash3 = await bcrypt.hash('password123', salt3);
+
+    const salt4 = await bcrypt.genSalt(10);
+    const hash4 = await bcrypt.hash('password123', salt4);
+
+    const salt5 = await bcrypt.genSalt(10);
+    const hash5 = await bcrypt.hash('password123', salt5);
+
+    const salt6 = await bcrypt.genSalt(10);
+    const hash6 = await bcrypt.hash('password123', salt6);
+
+    await queryInterface.bulkInsert('users', [
+      {
+        user_id: 1,
+        name: 'Admin User',
+        email: 'admin@example.com',
+        role: 'admin',
+        pass_salt: salt1,
+        pass_hash: hash1,
+        is_verified: true,
+        is_blocked: false,
+        museum_id: null,
+        createdAt: new Date(),
+        updatedAt: new Date()
+      },
+      {
+        user_id: 2,
+        name: 'Curator Louvre',
+        email: 'curator1@example.com',
+        role: 'curator',
+        pass_salt: salt2,
+        pass_hash: hash2,
+        is_verified: true,
+        is_blocked: false,
+        museum_id: 1,
+        createdAt: new Date(),
+        updatedAt: new Date()
+      },
+      {
+        user_id: 3,
+        name: 'Curator MET',
+        email: 'curator2@example.com',
+        role: 'curator',
+        pass_salt: salt3,
+        pass_hash: hash3,
+        is_verified: true,
+        is_blocked: false,
+        museum_id: 2,
+        createdAt: new Date(),
+        updatedAt: new Date()
+      },
+      {
+        user_id: 4,
+        name: 'Curator Rijks',
+        email: 'curator3@example.com',
+        role: 'curator',
+        pass_salt: salt4,
+        pass_hash: hash4,
+        is_verified: true,
+        is_blocked: false,
+        museum_id: 4,
+        createdAt: new Date(),
+        updatedAt: new Date()
+      },
+      {
+        user_id: 5,
+        name: 'Visitor 1',
+        email: 'visitor1@example.com',
+        role: 'visitor',
+        pass_salt: salt5,
+        pass_hash: hash5,
+        is_verified: true,
+        is_blocked: false,
+        museum_id: null,
+        createdAt: new Date(),
+        updatedAt: new Date()
+      },
+      {
+        user_id: 6,
+        name: 'Visitor 2',
+        email: 'visitor2@example.com',
+        role: 'visitor',
+        pass_salt: salt6,
+        pass_hash: hash6,
+        is_verified: true,
+        is_blocked: false,
+        museum_id: null,
+        createdAt: new Date(),
+        updatedAt: new Date()
+      }
+    ]);
+  },
+
+  async down(queryInterface, Sequelize) {
+    await queryInterface.bulkDelete('users', null, {});
+  }
+};

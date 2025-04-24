@@ -1,3 +1,9 @@
+# env
+backend/.env
+frontend/.env
+frontend/.env
+frontend/.env.production
+
 # Logs
 logs
 *.log
@@ -12,6 +18,7 @@ node_modules
 dist
 dist-ssr
 *.local
+.env
 
 # Lock file
 package-lock.json
@@ -26,3 +33,9 @@ package-lock.json
 *.njsproj
 *.sln
 *.sw?
+
+<<<<<<< HEAD
+#upload slika
+backend/uploads/
+=======
+>>>>>>> df3b078f9a95d64b6c28bd645e6795b6dd42ec99

@@ -2,7 +2,7 @@ import React from "react";
 import { Card, ListGroup, Row, Col } from "react-bootstrap";
 import { FaStar } from "react-icons/fa";
 
-const ReviewList = ({ submittedRatings }) => {
+const ReviewList = ({ submittedRatings = [] }) => {
   return (
     <div className="d-flex flex-column align-items-start p-2">
       <ListGroup variant="flush" className="w-100 commentForm rounded-3">
@@ -12,23 +12,27 @@ const ReviewList = ({ submittedRatings }) => {
           </ListGroup.Item>
         ) : (
           submittedRatings.map((review, index) => (
-            <Row key={index} className="mb-4 w-100">
+            <Row key={review._id || index} className="mb-4 w-100">
               <Col xs={12}>
                 <Row className="align-items-center mb-2">
                   <Col className="d-flex align-items-center">
                     <Card.Subtitle className="me-2">
                       {review.userName}
                     </Card.Subtitle>
-                    {[...Array(5)].map((_, i) => {
-                      const starColor =
-                        i < review.rating ? "#ffc107" : "#e4e5e9";
-                      return <FaStar key={i} size={16} color={starColor} />;
-                    })}
+                    {[...Array(5)].map((_, i) => (
+                      <FaStar
+                        key={`review-${review._id || index}-${i}`}
+                        size={16}
+                        color={i < review.rating ? "#ffc107" : "#e4e5e9"}
+                      />
+                    ))}
                   </Col>
                 </Row>
                 {review.comment && (
                   <Card className="p-3 border rounded comment-card">
-                    <Card.Text className="text-start m-0">{review.comment}</Card.Text>
+                    <Card.Text className="text-start m-0">
+                      {review.comment}
+                    </Card.Text>
                   </Card>
                 )}
               </Col>

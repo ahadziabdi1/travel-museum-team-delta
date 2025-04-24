@@ -14,7 +14,10 @@ const PaginationComponent = ({ totalPages, currentPage, setCurrentPage }) => {
             <Pagination.Item
                 key={page}
                 active={page === currentPage}
-                onClick={() => setCurrentPage(page)}
+                onClick={() => {
+                    setCurrentPage(page);
+                    window.scrollTo(0, 0);  
+                }}
                 className="btn-custom"
                 size={isMobile ? "sm" : undefined}
             >
@@ -103,14 +106,20 @@ const PaginationComponent = ({ totalPages, currentPage, setCurrentPage }) => {
                 className="btn-custom"
                 size={isMobile ? "sm" : undefined}
                 disabled={currentPage === 1}
-                onClick={() => setCurrentPage((prev) => Math.max(prev - 1, 1))}
+                onClick={() => {
+                    setCurrentPage((prev) => Math.max(prev - 1, 1));
+                    window.scrollTo(0, 0);  // Scroll to the top of the page
+                }}
             />
             {pageNumbers}
             <Pagination.Next
                 className="btn-custom"
                 size={isMobile ? "sm" : undefined}
                 disabled={currentPage === totalPages}
-                onClick={() => setCurrentPage((prev) => Math.min(prev + 1, totalPages))}
+                onClick={() => {
+                    setCurrentPage((prev) => Math.min(prev + 1, totalPages));
+                    window.scrollTo(0, 0);  // Scroll to the top of the page
+                }}
             />
         </Pagination>
     );
