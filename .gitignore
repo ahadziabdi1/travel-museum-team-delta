@@ -1,5 +1,8 @@
 # env
-.env
+backend/.env
+frontend/.env
+frontend/.env
+frontend/.env.production
 
 # Logs
 logs
@@ -30,5 +33,9 @@ package-lock.json
 *.njsproj
 *.sln
 *.sw?
-backend/.env
-backend/nesto.tx
+
+<<<<<<< HEAD
+#upload slika
+backend/uploads/
+=======
+>>>>>>> df3b078f9a95d64b6c28bd645e6795b6dd42ec99

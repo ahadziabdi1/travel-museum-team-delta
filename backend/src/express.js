@@ -17,7 +17,11 @@ const app = express();
 app.use(bodyParser.json());
 app.use(bodyParser.urlencoded({ extended: true }));
 app.use(cookieParser());
-app.use(helmet());
+app.use(
+  helmet({
+    crossOriginResourcePolicy: { policy: 'cross-origin' }
+  })
+);
 app.use(compression());
 app.use(cors());
 app.use(express.json());
@@ -39,6 +43,9 @@ app.use('/api/paintings', paintingsRoutes);
 app.use('/api/exhibitions', exhibitionRoutes);
 app.use('/api/museums', museumRoutes);
 app.use('/api/reviews', reviewRoutes);
+
+app.use('/uploads', express.static('uploads'));
+
 
 app.get('/', (req, res) => {
   res.send('API is working');

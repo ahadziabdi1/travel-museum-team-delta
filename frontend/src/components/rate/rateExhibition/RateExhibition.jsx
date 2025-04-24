@@ -24,6 +24,7 @@ const RateExhibition = ({ exhibition, addRating, setReviewCount, onRatingUpdate 
   const [showModal, setShowModal] = useState(false);
   const [modalMessage, setModalMessage] = useState("");
   const [reviewsLoading, setReviewsLoading] = useState(false);
+  const [hasRated, setHasRated] = useState(false); // NEW
 
   const maxCommentChars = 50;
   const starBorderColor = attemptedSubmit && rating === 0 ? "red" : "#ffffff";
@@ -92,6 +93,7 @@ const RateExhibition = ({ exhibition, addRating, setReviewCount, onRatingUpdate 
       if (!response?.message) throw new Error("Invalid response from API");
 
       addRating(ratingData);
+      setHasRated(true); // NEW: mark as rated
       setRating(0);
       setHover(0);
       setComment("");
@@ -121,15 +123,23 @@ const RateExhibition = ({ exhibition, addRating, setReviewCount, onRatingUpdate 
     }
   };
 
+  const handleCloseModal = () => {
+    setShowModal(false);
+    setRating(0);
+    setHover(0);
+    setComment("");
+    setAttemptedSubmit(false);
+  };
+
   return (
     <Container className="d-flex flex-column text-center">
-      <Modal show={showModal} onHide={() => setShowModal(false)} centered>
+      <Modal show={showModal} onHide={handleCloseModal} centered>
         <Modal.Header closeButton className="review-header align-items-center justify-content-center dark-text border-0">
           <Modal.Title className="review-title dark-text">Review Submission</Modal.Title>
         </Modal.Header>
         <Modal.Body className="dark-text">{modalMessage}</Modal.Body>
         <Modal.Footer className="review-footer border-0">
-          <Button variant="outline-secondary" onClick={() => setShowModal(false)}>
+          <Button variant="outline-secondary" onClick={handleCloseModal}>
             Close
           </Button>
         </Modal.Footer>
@@ -150,7 +160,14 @@ const RateExhibition = ({ exhibition, addRating, setReviewCount, onRatingUpdate 
                         <div
                           key={star}
                           className="mx-1 cursor-pointer"
-                          onClick={() => setRating(star)}
+                          onClick={() => {
+                            if (hasRated) {
+                              setModalMessage("You have already submitted a review.");
+                              setShowModal(true);
+                              return;
+                            }
+                            setRating(star);
+                          }}
                           onMouseEnter={() => setHover(star)}
                           onMouseLeave={() => setHover(0)}
                         >

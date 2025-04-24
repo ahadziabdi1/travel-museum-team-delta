@@ -11,7 +11,7 @@ export const useRatings = (exhibitionId) => {
         const res = await axios.get(`http://localhost:5050/api/reviews/exhibition/${exhibitionId}/summary`);
         const data = res.data;
         setAverage(data.averageRating);
-        setRatings(Array(data.totalReviews).fill({ rating: 1 })); // fake ratings, just for count
+        setRatings(Array(data.totalReviews).fill({ rating: 1 })); 
       } catch (err) {
         console.error("Failed to fetch summary:", err);
       }

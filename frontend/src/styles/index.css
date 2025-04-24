@@ -18,7 +18,7 @@
 @import '../components/artistCard/ArtistsCard.module.css';
 @import '../components/signin/Signin.module.css';
 @import '../components/signup/SignupForm.module.css';
-@import '../components/museumSection/museumCard.module.css';
+@import '../components/museumSection/museumCard/MuseumCard.module.css';
 @import '../components/landingSections/aboutMuseum/AboutMuseum.module.css';
 @import '../components/landingSections/landingContactForm/LandingContactForm.module.css';
 @import '../components/landingSections/landingIcons/landingIcons.module.css';
@@ -29,6 +29,13 @@
 @import '../components/footer/Footer.module.css';
 @import '../components/dashboard/workspace/logistics/logisticsForm/LogisticsForm.module.css';
 @import '../components/paintings/paintingDetails/PaintingDetails.module.css';
+@import '../components/imageUploader/ImageUploader.model.css';
+@import '../components/dashboard/workspace/modifyForms/userForm/UserForm.module.css';
+@import '../components/googleMaps/CustomMap.module.css';  
+@import '../components/common//dropDownFilter/DropDownFilter.module.css';
+@import '../components/dashboard/workspace/filters/FilterCard/FilterCard.module.css';
+@import '../components/museumSection/museumDetails/MuseumDetails.module.css';
+@import '../components/common/description/Description.module.css';
 
 
 :root {
@@ -41,6 +48,14 @@
 
   --color2: #D8B48C;
   --color3: #C79A75;
+}
+
+html, body, #root {
+  height: 100%;
+}
+
+body, html {
+  overflow-x: hidden;
 }
 
 body {
@@ -66,4 +81,40 @@ body {
 .viewMoreBtn:hover {
   background-color: var(--primary-accent) !important;
   color: var(--primary-light) !important;
+}
+
+.btn.btn-brown,
+.btn.btn-brown:hover,
+.btn.btn-brown:focus,
+.btn.btn-brown:active {
+  background-color: var(--primary-accent) !important;
+  border-color: var(--primary-accent) !important;
+  color: var(--primary-light) !important;
+  box-shadow: none !important;    
+  outline: none !important;        
+}
+
+.dropdown-menu .dropdown-item {
+  background-color: transparent !important;
+  color: var(--primary-accent) !important;
+  text-decoration: none !important;
+}
+
+.dropdown-menu .dropdown-item:hover,
+.dropdown-menu .dropdown-item:focus,
+.dropdown-menu .dropdown-item:active,
+.dropdown-menu .dropdown-item.active {
+  background-color: transparent !important;
+  color: var(--primary-accent) !important;
+  text-decoration: none !important;
+  outline: none !important;
+}
+
+.dropdown-menu .dropdown-item:focus-visible {
+  box-shadow: none !important;
+}
+
+.dropdown-menu .active {
+  background-color: transparent !important;
+  color: var(--primary-accent) !important;
 }

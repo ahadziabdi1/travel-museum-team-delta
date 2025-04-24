@@ -23,7 +23,7 @@ function Header() {
 
     return (
         <>
-            <Navbar collapseOnSelect expand="lg" className="bg-body-tertiary">
+            <Navbar collapseOnSelect expand="lg" className="bg-body-tertiary" sticky="top">
                 <Container fluid className="px-5">
                     <Navbar.Brand as={Link} to="/" className="d-flex align-items-center">
                         <Image src={logo} className="img-fluid header-logo" />
@@ -55,7 +55,7 @@ function Header() {
                                 Museums
                             </Nav.Link>
 
-                            {!user.is_logged || user.role !== "admin" ? (
+                            {user.is_logged && (user.role === "admin" || user.role === "curator") ? (
                                 <Nav.Link
                                     as={Link}
                                     to="/artists"

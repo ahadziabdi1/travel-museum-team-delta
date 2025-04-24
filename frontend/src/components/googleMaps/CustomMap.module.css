@@ -1,0 +1,9 @@
+.custom-map-container {
+    width: 72%;
+    height: 500px;
+    display: flex;
+    justify-content: center; 
+    align-items: center;     
+    margin: 0 auto 50px;         
+  }
+  
