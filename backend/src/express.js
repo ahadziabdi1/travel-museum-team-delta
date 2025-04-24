@@ -9,6 +9,7 @@ import paintingsRoutes from './routes/paintingsRoutes.js';
 import exhibitionRoutes from './routes/exhibitionsRoutes.js';
 import museumRoutes from './routes/museumRoutes.js';
 import reviewRoutes from './routes/reviewsRoutes.js';
+import artistRoutes from './routes/artistsRoutes.js';
 
 const app = express();
 
@@ -43,6 +44,7 @@ app.use('/api/exhibitions', exhibitionRoutes);
 app.use('/api/museums', museumRoutes);
 app.use('/api/reviews', reviewRoutes);
 app.use('/uploads', express.static('uploads'));
+app.use('/api/artists', artistRoutes);
 
 
 app.get('/', (req, res) => {
