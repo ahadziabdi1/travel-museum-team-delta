@@ -70,6 +70,7 @@ const MuseumsPage = () => {
           <CustomMap />
         </div>
       </div>
+
     </>
   );
 };

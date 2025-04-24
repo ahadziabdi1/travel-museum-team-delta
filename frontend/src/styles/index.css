@@ -30,8 +30,7 @@
 @import '../components/dashboard/workspace/logistics/logisticsForm/LogisticsForm.module.css';
 @import '../components/paintings/paintingDetails/PaintingDetails.module.css';
 @import '../components/imageUploader/ImageUploader.model.css';
-@import '../components/dashboard/workspace/modifyForms/userForm/UserForm.module.css';
-@import '../components/googleMaps/CustomMap.module.css';  
+@import '../components/dashboard/workspace/modifyForms/userForm/UserForm.module.css';  
 @import '../components/common//dropDownFilter/DropDownFilter.module.css';
 @import '../components/dashboard/workspace/filters/FilterCard/FilterCard.module.css';
 @import '../components/museumSection/museumDetails/MuseumDetails.module.css';
