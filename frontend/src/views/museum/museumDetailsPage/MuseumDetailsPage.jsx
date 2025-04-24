@@ -7,7 +7,6 @@ import Description from "@/components/common/description/Description";
 import Label from "@/components/common/Label";
 import axios from "axios";
 import { useRef } from "react";
-
 const MuseumDetailsPage = () => {
   const { id } = useParams();
   const [museum, setMuseum] = useState(null);
@@ -16,7 +15,6 @@ const MuseumDetailsPage = () => {
   const scrollToMap = () => {
     mapRef.current?.scrollIntoView({ behavior: "smooth" });
   };
-
   useEffect(() => {
     const fetchMuseum = async () => {
       try {
@@ -28,14 +26,10 @@ const MuseumDetailsPage = () => {
         setLoading(false);
       }
     };
-
     fetchMuseum();
   }, [id]);
-
   if (loading) return <div className="text-center py-5"><Spinner animation="border" /></div>;
-
   if (!museum) return <div className="text-center py-5">Museum not found.</div>;
-
   return (
     <>
       <Container fluid className="p-0">
@@ -54,7 +48,6 @@ const MuseumDetailsPage = () => {
           </Col>
         </Row>
       </Container>
-
       <Container fluid className="bg-light pt-5 pb-5 px-3 px-md-5">
         <Row className="justify-content-center p-4 text-center">
           <Col lg={12} xl={12}>
@@ -113,7 +106,6 @@ const MuseumDetailsPage = () => {
           </Col>
         </Row>
       </Container>
-
       <div ref={mapRef} className="map-container position-relative">
         <div className="position-absolute top-10 start-50 translate-middle-x text-white bg-dark bg-opacity-50 shadow rounded fw-bold px-4 py-2 map-overlay-text fs-4">
           Find me on the map!
@@ -122,9 +114,7 @@ const MuseumDetailsPage = () => {
           <CustomMap lat={museum.latitude} lng={museum.longitude} />
         </div>
       </div>
-
     </>
   );
 };
-
 export default MuseumDetailsPage;

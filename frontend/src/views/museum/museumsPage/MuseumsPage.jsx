@@ -4,7 +4,6 @@ import MuseumCard from "@/components/museumSection/museumCard/MuseumCard";
 import PaginationComponent from "@components/common/paginationComponent/PaginationComponent";
 import axios from 'axios';
 import Title from "@/components/common/Title";
-
 const MuseumsPage = () => {
   const [museums, setMuseums] = useState([]);
   const [totalMuseums, setTotalMuseums] = useState(0);
@@ -12,36 +11,29 @@ const MuseumsPage = () => {
   const [error, setError] = useState(null);
   const [currentPage, setCurrentPage] = useState(1);
   const museumsPerPage = 5;
-
   useEffect(() => {
     const fetchMuseums = async () => {
       setLoading(true);
       try {
         const response = await axios.get(`http://localhost:5050/api/museums?page=${currentPage}&limit=${museumsPerPage}`);
-        setMuseums(response.data.data); 
-        setTotalMuseums(response.data.total); 
+        setMuseums(response.data.data);
+        setTotalMuseums(response.data.total);
         setLoading(false);
       } catch (err) {
         setError(err.message);
         setLoading(false);
       }
     };
-
     fetchMuseums();
   }, [currentPage]);
-
   const totalPages = Math.ceil(totalMuseums / museumsPerPage);
-
   if (loading) {
     return <div>Loading...</div>;
   }
-
   if (error) {
     return <div>Error: {error}</div>;
   }
-
   return (
-    
     <Container fluid className="pt-3 pb-5">
       <div className="centered-content">
         <Row className="mb-3">
@@ -49,7 +41,6 @@ const MuseumsPage = () => {
             <Title className="text-color fs-1">In collaboration with</Title>
           </Col>
         </Row>
-
         <Row className="g-4">
           {Array.isArray(museums) && museums.map((museum, index) => (
             <Col key={index} xs={12}>
@@ -63,7 +54,6 @@ const MuseumsPage = () => {
           ))}
         </Row>
       </div>
-
       {totalPages > 1 && (
         <div className="w-100 d-flex justify-content-center mt-3 mt-sm-4">
           <PaginationComponent
@@ -76,5 +66,4 @@ const MuseumsPage = () => {
     </Container>
   );
 };
-
 export default MuseumsPage;

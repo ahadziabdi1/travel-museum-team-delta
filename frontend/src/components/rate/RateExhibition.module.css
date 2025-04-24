@@ -26,3 +26,21 @@
   border-color: var(--primary-dark) !important;
   color: var(--primary-dark);
 }
+
+.review-header,
+.review-body,
+.review-footer {
+  background-color: var(--primary-light);
+}
+
+.review-footer .btn-danger {
+  background-color: var(--primary-accent);
+  border-color: var(--primary-accent);
+  ;
+}
+
+.review-footer .btn-outline-secondary {
+  border-color: var(--accent-dark);
+  background-color: var(--accent-dark);
+  color: var(--primary-light);
+}
