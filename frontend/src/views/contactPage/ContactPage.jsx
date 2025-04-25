@@ -25,8 +25,6 @@ const ContactSection = () => {
         }
     ];
 
-
-
     const [openIndex, setOpenIndex] = useState(null);
 
     const toggleCard = (index) => {
@@ -114,7 +112,6 @@ const ContactSection = () => {
                 </Row>
             </div>
 
-
             <div className="text-white py-5 border backgroundCustom">
                 <Container>
                     <Row className="text-center mb-5">
@@ -127,7 +124,6 @@ const ContactSection = () => {
                     </Row>
 
                     <ContactForm />
-
                 </Container>
             </div>
 
