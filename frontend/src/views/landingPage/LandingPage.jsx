@@ -7,6 +7,7 @@ import StatsSection from '../../components/landingSections/statsSection/StatsSec
 import LandingContactForm from '../../components/landingSections/landingContactForm/LandingContactForm';
 import { carouselImages } from '../../data/CarouselImages';
 import CustomMap from '../../components/googleMaps/CustomMap';
+import ContactForm from '@/components/common/contactForm/ContactForm';
 
 function LandingPage() {
   return (
@@ -16,7 +17,7 @@ function LandingPage() {
       <LandingPageIcons />
       <TextImage />
       <StatsSection />
-      <LandingContactForm />
+      <ContactForm />
       <CustomMap />
     </div>
   );

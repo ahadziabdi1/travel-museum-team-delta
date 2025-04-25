@@ -1,12 +1,28 @@
 .custTitle {
-    color: var(--accent-dark);
+  color: var(--primary-dark);
 }
 
-.custTitlee {
-    color: var(--primary-light);
+.backgroundCustom{
+  background-color: #F7F7F7;
 }
 
-.custCard {
-    height: 300px !important;
+.faq-toggle {
+  cursor: pointer;
+  flex-wrap: wrap;
 }
-  
+
+.faq-toggle span {
+  word-break: break-word;
+}
+
+.faq-collapse-wrapper {
+  overflow: hidden;
+  transition: max-height 0.2s ease;
+  max-height: 0;
+}
+
+.faq-collapse-wrapper.open {
+  max-height: 300px;
+}
+
+

@@ -1,0 +1,111 @@
+import React, { useState, useRef } from 'react';
+import { Container, Row, Col, Card, Form, Button } from 'react-bootstrap';
+
+const ContactForm = () => {
+    const [formData, setFormData] = useState({ name: '', email: '', message: '' });
+    const [validated, setValidated] = useState(false);
+
+    const nameRef = useRef(null);
+    const emailRef = useRef(null);
+    const messageRef = useRef(null);
+
+    const handleChange = (e) => {
+        const { name, value } = e.target;
+        setFormData((prev) => ({ ...prev, [name]: value }));
+    };
+
+    const handleSubmit = (e) => {
+        e.preventDefault();
+        const { name, email, message } = formData;
+
+        if (!name || !email || !message) {
+            setValidated(true);
+
+            if (!name) nameRef.current?.focus();
+            else if (!email) emailRef.current?.focus();
+            else if (!message) messageRef.current?.focus();
+
+            return;
+        }
+
+        const isValidEmail = /\S+@\S+\.\S+/.test(email);
+        if (!isValidEmail) {
+            alert('Please enter a valid email address.');
+            emailRef.current?.focus();
+            return;
+        }
+
+        alert('Form submitted successfully!');
+        setFormData({ name: '', email: '', message: '' });
+        setValidated(false);
+    };
+
+    return (
+        <div className="text-white py-3 pt-4">
+            <Container>
+                <Row className="justify-content-center">
+                    <Col xs={12} md={8} lg={12}>
+                        <Card className="text-center p-4 shadow-lg rounded-4 min-vh-75 d-flex flex-column justify-content-center">
+                            <Form onSubmit={handleSubmit} className="p-5">
+                                <Row className="gx-3 gy-3 mb-4">
+                                    <Col xs={12} md={6} lg={6}>
+                                        <Form.Group controlId="formName">
+                                            <Form.Control
+                                                ref={nameRef}
+                                                name="name"
+                                                type="text"
+                                                placeholder="Name"
+                                                value={formData.name}
+                                                onChange={handleChange}
+                                                className="form-control-md fs-4 border-1 border-dark py-3"
+                                            />
+                                        </Form.Group>
+                                    </Col>
+                                    <Col xs={12} md={6} lg={6}>
+                                        <Form.Group controlId="formEmail">
+                                            <Form.Control
+                                                ref={emailRef}
+                                                name="email"
+                                                type="email"
+                                                placeholder="Email"
+                                                value={formData.email}
+                                                onChange={handleChange}
+                                                className="form-control-md fs-4 border-1 border-dark py-3"
+                                                required
+                                            />
+                                        </Form.Group>
+                                    </Col>
+                                </Row>
+
+                                <Form.Group controlId="formMessage" className="mb-4">
+                                    <Form.Control
+                                        ref={messageRef}
+                                        name="message"
+                                        as="textarea"
+                                        rows={7}
+                                        placeholder="Type your message..."
+                                        value={formData.message}
+                                        onChange={handleChange}
+                                        className="form-control-md fs-4 border-1 border-dark"
+                                    />
+                                </Form.Group>
+
+                                <div className="text-center">
+                                    <Button
+                                        variant="dark"
+                                        type="submit"
+                                        className="py-3 px-5 mt-4 btn-lg"
+                                    >
+                                        Submit
+                                    </Button>
+                                </div>
+                            </Form>
+                        </Card>
+                    </Col>
+                </Row>
+            </Container>
+        </div>
+    );
+};
+
+export default ContactForm;

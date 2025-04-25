@@ -1,8 +1,7 @@
 import React, { useState } from "react";
 import { Button, Form, Container, Row, Col } from "react-bootstrap";
-import Title from "@/components/common/Title";
 
-const ContactForm = () => {
+const LandingContactForm = () => {
     const [formData, setFormData] = useState({ name: "", email: "", message: "" });
 
     const handleChange = (e) => {
@@ -22,9 +21,8 @@ const ContactForm = () => {
 
     return (
         <div className="p-4">
-            {/* <Title className="text-center mb-6 mt-6 text-dark">Wanna collaborate?</Title> */}
             <Form onSubmit={handleSubmit}>
-                <Container className="form-container">
+                <Container className="form-container pt-5 border-1 border-dark">
                     <Row className="justify-content-center mb-4">
                         <Col xs={12} md={5} lg={5} className="mb-3 mb-md-0">
                             <Form.Group controlId="formName">
@@ -34,7 +32,7 @@ const ContactForm = () => {
                                     placeholder="Name"
                                     value={formData.name}
                                     onChange={handleChange}
-                                    className="form-control-lg fs-4"
+                                    className="form-control-md fs-4 border-1 border-dark"
                                 />
                             </Form.Group>
                         </Col>
@@ -46,7 +44,7 @@ const ContactForm = () => {
                                     placeholder="Email"
                                     value={formData.email}
                                     onChange={handleChange}
-                                    className="form-control-lg fs-4"
+                                    className="form-control-md fs-4 border-1 border-dark"
                                     required
                                 />
                             </Form.Group>
@@ -63,7 +61,7 @@ const ContactForm = () => {
                                     placeholder="Type your message..."
                                     value={formData.message}
                                     onChange={handleChange}
-                                    className="form-control-lg fs-4"
+                                    className="form-control-md fs-4 border-1 border-dark"
                                 />
                             </Form.Group>
                         </Col>
@@ -78,8 +76,9 @@ const ContactForm = () => {
                     </Col>
                 </Row>
             </Form>
+            
         </div>
     );
 };
 
-export default ContactForm;
+export default LandingContactForm;
