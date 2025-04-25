@@ -16,14 +16,14 @@ const ExhibitionBlock = ({ exhibition }) => {
 
   const toggleRating = () => setShowRating((prev) => !prev);
 
-  // const isCustomer =
-  //   currentUser?.is_logged &&
-  //   currentUser?.role !== "admin" &&
-  //   currentUser?.role !== "curator" &&
-  //   !currentUser?.is_blocked;
+  const isCustomer =
+    currentUser?.is_logged &&
+    currentUser?.role !== "admin" &&
+    currentUser?.role !== "curator" &&
+    !currentUser?.is_blocked;
 
-  const isCustomer = currentUser?.role === "visitor" && 
-  (currentUser?.is_verified !== false);
+  // const isCustomer = currentUser?.role === "visitor" && 
+  // (currentUser?.is_verified !== false);
 
   const toggleButtonLabel = showRating
     ? isCustomer

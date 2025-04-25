@@ -25,8 +25,8 @@ const RateExhibition = ({ exhibition, addRating, setReviewCount, onRatingUpdate,
   const starBorderColor = attemptedSubmit && rating === 0 ? "red" : "#ffffff";
 
   useEffect(() => {
-    if (currentUser?.user_id && reviews.length > 0) {
-      const userReview = reviews.find(review => review.userId === currentUser.user_id);
+    if (currentUser?.id && reviews.length > 0) {
+      const userReview = reviews.find(review => review.userId === currentUser.id); // Changed user_id to id
       setHasRated(!!userReview);
     }
   }, [currentUser, reviews]);
@@ -65,44 +65,83 @@ const RateExhibition = ({ exhibition, addRating, setReviewCount, onRatingUpdate,
     e.preventDefault();
     setAttemptedSubmit(true);
   
-    if (!currentUser || !currentUser.user_id) {  // Added check for user_id
+    // Extract ID from token if not in currentUser object
+    const userId = currentUser?.id || (currentUser?.token && JSON.parse(atob(currentUser.token.split('.')[1])).id);
+    
+    console.log("User verification:", {
+      currentUser,
+      extractedId: currentUser?.token ? JSON.parse(atob(currentUser.token.split('.')[1])).id : null,
+      finalUserId: userId
+    });
+  
+    if (!userId) {
+      console.error("Authentication Error - Missing user ID:", currentUser);
       setModalMessage("Please log in to rate exhibitions");
       setShowModal(true);
       return;
     }
-
+  
+    // Check if user has already rated
     if (hasRated) {
       setModalMessage("You have already submitted a review for this exhibition");
       setShowModal(true);
       return;
     }
-
-    if (rating === 0) return;
-
+  
+    // Validate rating was selected
+    if (rating === 0) {
+      setModalMessage("Please select a rating before submitting");
+      setShowModal(true);
+      return;
+    }
+  
+    // Prepare rating data
     const ratingData = {
       exhibition_id: exhibition.exhibition_id,
-      userId: currentUser.user_id,
+      userId: userId,  // Use the extracted userId
       userName: currentUser.name,
       rating,
       comment,
       date: new Date().toISOString(),
     };
-
+  
+    console.log("Submitting rating data:", ratingData);
+  
     setLoading(true);
     try {
-      await submitRatingToDatabase(ratingData);
+      // Submit to backend
+      await submitRatingToDatabase(ratingData, currentUser.token);
+      
+      // Update local state
       addRating(ratingData);
       setHasRated(true);
       setRating(0);
       setComment("");
       setAttemptedSubmit(false);
+      
+      // Refresh reviews
       await fetchReviews(1);
+      
+      // Success feedback
       setModalMessage("Thank you for your review!");
       setShowModal(true);
     } catch (error) {
-      console.error("Error submitting rating:", error);
-      setModalMessage(error.response?.data?.error || "Failed to submit review");
+      console.error("Rating submission failed:", {
+        error: error.response?.data || error.message,
+        status: error.response?.status,
+      });
+      
+      // User-friendly error messages
+      const errorMessage = error.response?.data?.error ||
+                         error.response?.data?.message ||
+                         error.message ||
+                         "Failed to submit review";
+      
+      setModalMessage(errorMessage);
       setShowModal(true);
+      
+      // Reset loading state but keep form data for retry
+      setHasRated(false);
     } finally {
       setLoading(false);
     }
