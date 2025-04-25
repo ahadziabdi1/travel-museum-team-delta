@@ -114,6 +114,7 @@ export const getReviewsByExhibition = async (req, res) => {
         res.status(200).json({
             reviews: pageReviews.map(review => ({
                 reviewId: review.review_id,
+                userId: review.user_id || review.author?.user_id,
                 userName: review.author?.name || "Anonymous",
                 rating: review.rating,
                 comment: review.comment || "",

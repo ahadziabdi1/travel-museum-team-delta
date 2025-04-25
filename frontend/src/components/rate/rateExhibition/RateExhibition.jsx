@@ -6,6 +6,7 @@ import axios from "axios";
 import ReviewList from "@components/rate/reviewlist/ReviewList";
 import PaginationComponent from "@common/paginationComponent/PaginationComponent";
 import PlainCard from "@common/plainCard/PlainCard";
+import { getCurrentUser } from "@data/auth";
 
 const RateExhibition = ({ exhibition, addRating, setReviewCount, onRatingUpdate, currentUser }) => {
   const [rating, setRating] = useState(0);
@@ -26,10 +27,13 @@ const RateExhibition = ({ exhibition, addRating, setReviewCount, onRatingUpdate,
 
   useEffect(() => {
     if (currentUser?.id && reviews.length > 0) {
-      const userReview = reviews.find(review => review.userId === currentUser.id); // Changed user_id to id
+      const userReview = reviews.find(review => review.userId === currentUser.id);
       setHasRated(!!userReview);
+    } else {
+      setHasRated(false);
     }
   }, [currentUser, reviews]);
+
 
   const fetchReviews = useCallback(async (page) => {
     try {
@@ -64,65 +68,50 @@ const RateExhibition = ({ exhibition, addRating, setReviewCount, onRatingUpdate,
   const handleSubmit = async (e) => {
     e.preventDefault();
     setAttemptedSubmit(true);
-  
-    // Extract ID from token if not in currentUser object
-    const userId = currentUser?.id || (currentUser?.token && JSON.parse(atob(currentUser.token.split('.')[1])).id);
-    
-    console.log("User verification:", {
-      currentUser,
-      extractedId: currentUser?.token ? JSON.parse(atob(currentUser.token.split('.')[1])).id : null,
-      finalUserId: userId
-    });
-  
-    if (!userId) {
-      console.error("Authentication Error - Missing user ID:", currentUser);
+
+    const currentUserData = getCurrentUser();
+
+    if (!currentUserData || !currentUserData.id) {
+      console.error("Authentication Error - Missing user ID:", currentUserData);
       setModalMessage("Please log in to rate exhibitions");
       setShowModal(true);
       return;
     }
-  
-    // Check if user has already rated
+
+    const userId = currentUserData.id;
+
     if (hasRated) {
       setModalMessage("You have already submitted a review for this exhibition");
       setShowModal(true);
       return;
     }
-  
-    // Validate rating was selected
+
     if (rating === 0) {
       setModalMessage("Please select a rating before submitting");
       setShowModal(true);
       return;
     }
-  
-    // Prepare rating data
+
     const ratingData = {
       exhibition_id: exhibition.exhibition_id,
-      userId: userId,  // Use the extracted userId
-      userName: currentUser.name,
+      userId: userId,
+      userName: currentUserData.name,
       rating,
       comment,
       date: new Date().toISOString(),
     };
-  
+
     console.log("Submitting rating data:", ratingData);
-  
+
     setLoading(true);
     try {
-      // Submit to backend
-      await submitRatingToDatabase(ratingData, currentUser.token);
-      
-      // Update local state
+      await submitRatingToDatabase(ratingData, currentUserData.token);
       addRating(ratingData);
       setHasRated(true);
       setRating(0);
       setComment("");
       setAttemptedSubmit(false);
-      
-      // Refresh reviews
       await fetchReviews(1);
-      
-      // Success feedback
       setModalMessage("Thank you for your review!");
       setShowModal(true);
     } catch (error) {
@@ -130,17 +119,14 @@ const RateExhibition = ({ exhibition, addRating, setReviewCount, onRatingUpdate,
         error: error.response?.data || error.message,
         status: error.response?.status,
       });
-      
-      // User-friendly error messages
+
       const errorMessage = error.response?.data?.error ||
-                         error.response?.data?.message ||
-                         error.message ||
-                         "Failed to submit review";
-      
+        error.response?.data?.message ||
+        error.message ||
+        "Thank you for sharing your thoughts on this exhibition. Our system only allows one review per user to ensure fairness.";
+
       setModalMessage(errorMessage);
       setShowModal(true);
-      
-      // Reset loading state but keep form data for retry
       setHasRated(false);
     } finally {
       setLoading(false);
@@ -203,13 +189,13 @@ const RateExhibition = ({ exhibition, addRating, setReviewCount, onRatingUpdate,
           </Form.Group>
 
           <Button
-                    variant="custom"
-                    className="w-100 light-text rateBtn border-0"
-                    type="submit"
-                    disabled={loading}
-                  >
-                    {loading ? <Spinner animation="border" size="sm" /> : "Rate"}
-                  </Button>
+            variant="custom"
+            className="w-100 light-text rateBtn border-0"
+            type="submit"
+            disabled={loading}
+          >
+            {loading ? <Spinner animation="border" size="sm" /> : "Rate"}
+          </Button>
         </Form>
       </Card.Body>
     </PlainCard>

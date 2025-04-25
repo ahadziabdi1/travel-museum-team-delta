@@ -100,6 +100,19 @@ module.exports = {
         museum_id: null,
         createdAt: new Date(),
         updatedAt: new Date()
+      },
+      {
+        user_id: 7,
+        name: 'Visitor 3',
+        email: 'visitor3@example.com',
+        role: 'visitor',
+        pass_salt: salt6,
+        pass_hash: hash6,
+        is_verified: true,
+        is_blocked: false,
+        museum_id: null,
+        createdAt: new Date(),
+        updatedAt: new Date()
       }
     ]);
   },
