@@ -3,6 +3,7 @@ import { body, param } from 'express-validator';
 import * as userController from '../controllers/userController.js';
 import { Museum } from '../models/index.js';
 import upload from '../middleware/multer.js';
+import authMid from '../middleware/authMiddleware.js';
 
 const router = express.Router();
 
@@ -10,6 +11,7 @@ router.get('/', userController.getAllUsers);
 
 router.get(
   '/:id',
+  authMid.hasToken,
   param('id').isInt().withMessage('ID must be an integer'),
   userController.getUserById
 );
@@ -54,6 +56,7 @@ router.post(
 // UPDATE user
 router.put(
   '/:id',
+  authMid.hasToken, authMid.isAdmin,
   upload.single('profilePic'),
   [
     param('id').isInt().withMessage('ID must be an integer'),
@@ -85,6 +88,7 @@ router.put(
 // DELETE user
 router.delete(
   '/:id',
+  authMid.hasToken, authMid.isAdmin,
   param('id').isInt().withMessage('ID must be an integer'),
   userController.deleteUser
 );
