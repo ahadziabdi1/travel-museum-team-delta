@@ -8,7 +8,7 @@ import ContactForm from "@/components/common/contactForm/ContactForm";
 const ContactSection = () => {
     const faqData = [
         {
-            question: "Where is the museum located?",
+            question: "Where is museum located?",
             answer: "Our museum has multiple locations throughout the country, each offering a unique experience based on regional history, art, and cultural heritage. The main branch is situated in Zlatna Dolina, 71000 Sarajevo, nestled in the heart of the city’s cultural district. For detailed directions, parking availability, and nearby attractions, we recommend visiting our 'Museums' tab where each location is listed with interactive maps and opening hours."
         },
         {
@@ -85,24 +85,26 @@ const ContactSection = () => {
             <div className="text-white py-5">
                 <Row className="justify-content-center text-center">
                     <Col xs={12} md={10} lg={7}>
-                        <Title className="custTitle fw-bold fs-1 text-center mb-6 pb-4">Frequently Asked Questions</Title>
+                        <Title className="custTitle fw-bold fs-1 text-center mb-6 pb-4">
+                            Frequently Asked Questions
+                        </Title>
+
                         {faqData.map((item, index) => (
                             <Card key={index} className="mb-5 shadow-lg rounded-4">
                                 <Card.Header
                                     onClick={() => toggleCard(index)}
-                                    className="position-relative p-4 faq-toggle d-flex align-items-center"
-                                    style={{ cursor: 'pointer' }}
+                                    className="position-relative p-3 p-sm-4 faq-toggle d-flex align-items-center faq-header"
                                 >
-                                    <Card.Text className="fw-bold fs-4 text-dark mb-0 flex-grow-1 text-start">
+                                    <Card.Text className="fw-bold text-dark mb-0 flex-grow-1 text-start faq-question">
                                         {item.question}
                                     </Card.Text>
-                                    <Card.Text className="fs-3 text-dark ps-3">
+                                    <Card.Text className="text-dark ps-2 ps-sm-3 mb-0 faq-toggle-icon">
                                         {openIndex === index ? "−" : "+"}
                                     </Card.Text>
                                 </Card.Header>
 
                                 <div className={`faq-collapse-wrapper ${openIndex === index ? "open" : ""}`}>
-                                    <Card.Body className="text-muted fs-5 px-4 pb-4 justify-text">
+                                    <Card.Body className="text-muted fs-5 px-4 pb-4 justify-text faq-answer">
                                         {item.answer}
                                     </Card.Body>
                                 </div>
@@ -111,6 +113,7 @@ const ContactSection = () => {
                     </Col>
                 </Row>
             </div>
+
 
             <div className="text-white py-5 border backgroundCustom">
                 <Container>
