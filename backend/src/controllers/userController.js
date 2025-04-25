@@ -39,48 +39,45 @@ export async function getUserById(req, res, next) {
     return next(err);
   }
 }
-
 export async function createUser(req, res, next) {
   try {
+    // 1) validation
     const errors = validationResult(req);
     if (!errors.isEmpty()) {
       return res.status(400).json({ message: firstErrorMessage(errors) });
     }
 
+    // 2) sanitize & normalize body
     const body = { ...req.body };
-
-    if (body.museum_id == "") {
-      body.museum_id = null;
-    }
-
+    if (body.museum_id === "") body.museum_id = null;
     if (body.role === 'curator') {
-      if (!body.museum_id || isNaN(parseInt(body.museum_id))) {
+      if (!body.museum_id || isNaN(+body.museum_id)) {
         return res.status(400).json({ message: 'Curator must have a valid museum_id' });
       }
-      body.museum_id = parseInt(body.museum_id);
+      body.museum_id = +body.museum_id;
     } else {
       body.museum_id = null;
     }
 
+    // 3) handle picture: prefer file upload, else keep the pasted URL
     if (req.file) {
       body.profilePic_url = `/uploads/${req.file.filename}`;
+    } else if (body.profilePic_url) {
+      // user pasted a URL — leave it in body.profilePic_url
     }
 
+    // 4) create
     const newUser = await userService.createUser(body);
     return res.status(201).json(newUser);
 
   } catch (err) {
-    console.error("[CREATE USER ERROR]", err); // 🧠 PRAVI LOG
-
+    console.error("[CREATE USER ERROR]", err);
     if (err.name === "SequelizeValidationError") {
-      return res.status(400).json({ message: err.errors[0].message }); // korisna poruka
+      return res.status(400).json({ message: err.errors[0].message });
     }
-
     return res.status(500).json({ message: err.message });
   }
 }
-
-
 
 export async function updateUser(req, res, next) {
   try {
@@ -89,28 +86,33 @@ export async function updateUser(req, res, next) {
       return res.status(400).json({ message: firstErrorMessage(errors) });
     }
 
+    // 2) normalize body
     const body = { ...req.body };
-
     if (body.role === 'curator') {
-      if (!body.museum_id || isNaN(parseInt(body.museum_id))) {
+      if (!body.museum_id || isNaN(+body.museum_id)) {
         return res.status(400).json({ message: 'Curator must have a valid museum_id' });
       }
-      body.museum_id = parseInt(body.museum_id);
+      body.museum_id = +body.museum_id;
     } else {
       body.museum_id = null;
     }
 
-    console.log("Incoming createUser request:");
-    console.log("req.body:", req.body);
+    // 3) handle picture: file > URL > unchanged
     if (req.file) {
-      console.log("📷 Image uploaded:", req.file.originalname);
+      body.profilePic_url = `/uploads/${req.file.filename}`;
+    } else if (body.profilePic_url === undefined) {
+      // user didn’t touch the URL field → don’t overwrite it
+      delete body.profilePic_url;
     }
 
     const updated = await userService.updateUser(req.params.id, body);
-    if (!updated) return res.status(404).json({ message: "User not found" });
-
+    if (!updated) {
+      return res.status(404).json({ message: 'User not found' });
+    }
     return res.status(200).json(updated);
+
   } catch (err) {
+    console.error("[UPDATE USER ERROR]", err);
     return res.status(500).json({ message: err.message });
   }
 }

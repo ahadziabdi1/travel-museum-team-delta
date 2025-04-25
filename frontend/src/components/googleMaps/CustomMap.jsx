@@ -2,7 +2,6 @@ import React, { useState, useEffect, useCallback } from "react";
 import axios from "axios";
 import { GoogleMap, LoadScript, Marker, InfoWindow } from "@react-google-maps/api";
 import Description from "../common/description/Description";
-
 const center = {
   lat: 43.8563,  // for Sarajevo
   lng: 18.4131,
@@ -10,41 +9,34 @@ const center = {
 const containerStyle = {
   width: "100%",
   height: "610px",
-  // display: "flex",
-  // justifyContent: "center", 
-  // alignItems: "center",  
-  // marginTop: "100px",   
-  //margin: "0 auto 50px"
 };
+
 const CustomMap = () => {
   const [selectedMarker, setSelectedMarker] = useState(null);
   const [googleMaps, setGoogleMaps] = useState(null);
   const [museums, setMuseums] = useState([]);
-
   const onLoad = useCallback((map) => {
     const google = window.google;
     if (google) {
-      setGoogleMaps(google);  
+      setGoogleMaps(google);
     }
   }, []);
-
   useEffect(() => {
-    axios.get("http://localhost:5050/api/museums")  
+    axios.get("http://localhost:5050/api/museums")
       .then(response => {
-        setMuseums(response.data.data); 
+        setMuseums(response.data.data);
       })
       .catch(error => {
         console.error("Failed to fetch museums:", error);
       });
   }, []);
-
   return (
-    <GoogleMap 
+    <GoogleMap
       mapContainerStyle={containerStyle}
       center={center}
       zoom={2}
       onLoad={onLoad}
-      // mapTypeId="1e32b6f0cf4d7434"
+    // mapTypeId="1e32b6f0cf4d7434"
     >
       {museums.map((museum) => (
         <Marker
@@ -63,7 +55,6 @@ const CustomMap = () => {
           }}
         />
       ))}
-  
       {selectedMarker && (
         <InfoWindow
           position={{
@@ -83,5 +74,4 @@ const CustomMap = () => {
     </GoogleMap>
   );
 };
-
 export default CustomMap;

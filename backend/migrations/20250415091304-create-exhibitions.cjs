@@ -32,6 +32,10 @@ module.exports = {
         type: Sequelize.TEXT,
         allowNull: true
       },
+      is_published: {
+        type: Sequelize.BOOLEAN,
+        defaultValue: false
+      },
       createdAt: {
         type: Sequelize.DATE,
         defaultValue: Sequelize.literal('CURRENT_TIMESTAMP')

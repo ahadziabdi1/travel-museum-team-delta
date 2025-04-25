@@ -12,7 +12,8 @@ const FilterSection = ({
   onClearFilters,
   onAddClick,
   filterValues,
-  searchKey
+  searchKey,
+  addDisabled // ← add this
 }) => {
   const filters = filterConfig[section] || [];
 
@@ -60,6 +61,7 @@ const FilterSection = ({
             size="lg"
             className="px-4 py-2 h-100"
             onClick={onAddClick}
+            disabled={addDisabled}
           >
             Add
           </Button>

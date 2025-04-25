@@ -39,7 +39,7 @@ const ExhibitionsPage = () => {
       }
     };
 
-    handleResize(); // Initial call
+    handleResize();
     window.addEventListener("resize", handleResize);
 
     return () => window.removeEventListener("resize", handleResize);
@@ -78,21 +78,29 @@ const ExhibitionsPage = () => {
       );
     });
 
+    socketRef.current.on("exhibitionCreated", (newExhibition) => {
+      setExhibitions((prev) => [newExhibition, ...prev]);
+    });
 
-  socketRef.current.on("exhibitionCreated", (newExhibition) => {
-    setExhibitions((prev) => [newExhibition, ...prev]);
-  });
+    socketRef.current.on("exhibitionUpdated", (updatedExhibition) => {
+      setExhibitions((prev) =>
+        prev.map((ex) =>
+          ex.exhibition_id === updatedExhibition.exhibition_id
+            ? updatedExhibition
+            : ex
+        )
+      );
+    });
 
-  socketRef.current.on("exhibitionUpdated", (updatedExhibition) => {
-    setExhibitions((prev) =>
-      prev.map((ex) =>
-        ex.exhibition_id === updatedExhibition.exhibition_id
-          ? updatedExhibition
-          : ex
-      )
-    );
-  });
-
+    socketRef.current.on("exhibitionPublished", (publishedExhibition) => {
+      setExhibitions((prev) =>
+        prev.map((ex) =>
+          ex.exhibition_id === publishedExhibition.exhibition_id
+            ? { ...ex, published: true }
+            : ex
+        )
+      );
+    });
 
     return () => {
       socketRef.current.disconnect();
@@ -138,8 +146,8 @@ const ExhibitionsPage = () => {
                 }}
                 variant="custom"
                 className={`fw-medium border-0 transition dark-text cursor-pointer text-center px-2 px-sm-3 py-1 py-sm-2 ${selectedFilter === filter
-                    ? "filterActive dark-text rounded-0 pb-1"
-                    : ""
+                  ? "filterActive dark-text rounded-0 pb-1"
+                  : ""
                   }`}
               >
                 {filter}
@@ -174,9 +182,9 @@ const ExhibitionsPage = () => {
                 <ExhibitionBlock
                   key={exhibition.exhibition_id}
                   id={exhibition.exhibition_id}
-                  images={exhibition.images}
+                  images={Array.isArray(exhibition.images) ? exhibition.images : []}
                   name={exhibition.exhibition_name}
-                  date={`${exhibition.start_date.slice(0, 10)} - ${exhibition.end_date.slice(0, 10)}`}
+                  date={`${exhibition.start_date.slice(0, 10).replace(/-/g, '/')} - ${exhibition.end_date.slice(0, 10).replace(/-/g, '/')}`}
                   description={exhibition.exhibition_description}
                   onDelete={deleteExhibition}
                 />
