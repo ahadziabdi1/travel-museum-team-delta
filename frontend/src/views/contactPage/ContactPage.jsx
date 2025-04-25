@@ -91,16 +91,19 @@ const ContactSection = () => {
                             <Card key={index} className="mb-5 shadow-lg rounded-4">
                                 <Card.Header
                                     onClick={() => toggleCard(index)}
-                                    className="position-relative p-4 faq-toggle"
+                                    className="position-relative p-4 faq-toggle d-flex align-items-center"
+                                    style={{ cursor: 'pointer' }}
                                 >
-                                    <Card.Text className="fw-bold fs-5 text-dark">{item.question}</Card.Text>
-                                    <Card.Text className="fs-3 text-dark position-absolute end-0 top-50 translate-middle-y pe-4">
+                                    <Card.Text className="fw-bold fs-5 text-dark mb-0 flex-grow-1 text-start">
+                                        {item.question}
+                                    </Card.Text>
+                                    <Card.Text className="fs-3 text-dark ps-3">
                                         {openIndex === index ? "−" : "+"}
                                     </Card.Text>
                                 </Card.Header>
 
                                 <div className={`faq-collapse-wrapper ${openIndex === index ? "open" : ""}`}>
-                                    <Card.Body className="text-muted fs-6 px-4 pb-4">
+                                    <Card.Body className="text-muted fs-6 px-4 pb-4 justify-text">
                                         {item.answer}
                                     </Card.Body>
                                 </div>
