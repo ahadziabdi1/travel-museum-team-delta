@@ -57,7 +57,7 @@ export const createMuseum = async (req, res) => {
         longitude,
         museumPic_url
       });
-  
+      req.io?.emit('museumCreated', newMuseum); 
       res.status(201).json(newMuseum);
     } catch (error) {
       console.error("[CREATE MUSEUM ERROR]", error);
@@ -106,6 +106,7 @@ export const createMuseum = async (req, res) => {
   
       const updated = await museumService.updateMuseum(id, updateData);
       if (updated) {
+        req.io?.emit('museumUpdated', updated);
         return res.status(200).json(updated);
       }
       return res.status(404).json({ error: 'Museum not found' });
@@ -126,6 +127,7 @@ export const deleteMuseum = async (req, res) => {
     try {
         const result = await museumService.deleteMuseum(id);
         if (result) {
+          req.io?.emit('museumDeleted', id);
             res.status(200).json({ message: 'Museum deleted' });
         } else {
             res.status(404).json({ message: 'Museum not found' });

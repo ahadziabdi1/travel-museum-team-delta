@@ -25,7 +25,7 @@ const MuseumForm = ({ defaultValues = {}, onSave, onCancel, readOnly = false }) 
     museumPicFile: null
   });
   const [isSubmitting, setIsSubmitting] = useState(false);
-
+  //commmon sto handluje izmeje genericno + wrapper prop proslijedim dodatnu funkciju, wrapper koji ce handlati promjene, museumform pozove "kostur"
   const handleChange = e => {
     const { name, value } = e.target;
     setFormData(prev => ({ ...prev, [name]: value }));

@@ -9,10 +9,15 @@ import {
   selectFormReadOnly
 } from "@features/ui/UISelectors";
 import { openForm, closeForm } from "@features/ui/UISlice";
-import { selectUser, selectUserRole } from "@features/auth/AuthSelectors";
+import {
+  selectUser,
+  selectUserRole
+} from "@features/auth/AuthSelectors";
 
+// Components
 import { Container, Row, Col } from "react-bootstrap";
 import TitleText from "@common/sectionTitle/SectionTitle";
+import DashboardOverview from "./dashboardOverview/DashboardOverview";
 import FilterSection from "./filters/FilterSection";
 import Table from "./table/Table";
 import PaginationComponent from "@common/PaginationComponent/PaginationComponent";
@@ -20,12 +25,9 @@ import LogisticsPage from "@/components/dashboard/workspace/logistics/logisticsS
 import UserForm from "./modifyForms/userform/UserForm";
 import MuseumForm from "./modifyForms/museumform/MuseumForm";
 
+// API
 import { getUsers, createUser, updateUser } from "@/api/UserApi";
-import {
-  getMuseums,
-  createMuseum,
-  updateMuseum
-} from "@/api/MuseumApi";
+import { getMuseums, createMuseum, updateMuseum } from "@/api/MuseumApi";
 
 const Workspace = () => {
   const dispatch = useDispatch();
@@ -37,42 +39,39 @@ const Workspace = () => {
   const selectedEntity = useSelector(selectSelectedEntity);
   const readOnly = useSelector(selectFormReadOnly);
 
-  // filters & search
   const [filters, setFilters] = useState({});
   const [searchQuery, setSearchQuery] = useState("");
   const [searchKey, setSearchKey] = useState(Date.now());
 
-  // pagination
   const itemsPerPage = 10;
   const [currentPage, setCurrentPage] = useState(1);
   const [totalItems, setTotalItems] = useState(0);
   const [rows, setRows] = useState([]);
 
-  // ── close form whenever the sidebar tab changes
   useEffect(() => {
     dispatch(closeForm());
   }, [selected, dispatch]);
 
-  // fetch page depending on selected tab
   const fetchPage = useCallback(
     (page) => {
       if (selected === "users") {
         getUsers(page, itemsPerPage, filters, searchQuery)
-          .then(res => {
+          .then((res) => {
             setRows(res.data.users);
             setTotalItems(res.data.total);
           })
           .catch(() => toast.error("Failed to fetch users"));
       } else if (selected === "museums") {
-        getMuseums(1, 9999, searchQuery)
-          .then(res => {
-            const allMuseums = role === "curator"
-              ? res.data.filter(m => m.museum_id === user.museum_id)
-              : res.data;
-  
+        getMuseums(1, 9999, searchQuery) // fetch all, paginate frontend
+          .then((res) => {
+            const allMuseums =
+              role === "curator"
+                ? res.data.filter((m) => m.museum_id === user.museum_id)
+                : res.data;
+
             const start = (page - 1) * itemsPerPage;
             const paginated = allMuseums.slice(start, start + itemsPerPage);
-  
+
             setRows(paginated);
             setTotalItems(allMuseums.length);
           })
@@ -81,8 +80,7 @@ const Workspace = () => {
     },
     [selected, filters, searchQuery, role, user.museum_id, itemsPerPage]
   );
-  
-  // initial + refetch when page, tab, filters or search change
+
   useEffect(() => {
     fetchPage(currentPage);
   }, [selected, currentPage, fetchPage]);
@@ -91,8 +89,7 @@ const Workspace = () => {
     setCurrentPage(1);
   }, [selected, filters, searchQuery]);
 
-  // ── handle create vs update (reset page to 1 on create only)
-  const handleSave = formData => {
+  const handleSave = (formData) => {
     if (selected === "users") {
       const isEdit = !!selectedEntity?.user_id;
       const apiCall = isEdit
@@ -105,7 +102,9 @@ const Workspace = () => {
           if (!isEdit) setCurrentPage(1);
           fetchPage(isEdit ? currentPage : 1);
         })
-        .catch(err => { throw err; });
+        .catch((err) => {
+          throw err;
+        });
     } else if (selected === "museums") {
       const isEdit = !!selectedEntity?.museum_id;
       const apiCall = isEdit
@@ -118,7 +117,9 @@ const Workspace = () => {
           if (!isEdit) setCurrentPage(1);
           fetchPage(isEdit ? currentPage : 1);
         })
-        .catch(err => { throw err; });
+        .catch((err) => {
+          throw err;
+        });
     }
   };
 
@@ -136,11 +137,12 @@ const Workspace = () => {
         <Col xs={12} lg={11} xl={10}>
           {selected === "logistics" ? (
             <LogisticsPage />
+          ) : selected === "dashboard" ? (
+            <DashboardOverview role={role} user={user} />
           ) : (
             <>
               <TitleText className="mb-4">{selected}</TitleText>
 
-              {/* conditionally render forms */}
               {formVisible && selected === "users" && formType === "users" && (
                 <UserForm
                   defaultValues={selectedEntity || {}}
@@ -158,17 +160,18 @@ const Workspace = () => {
                 />
               )}
 
-              {/* Filters + Add */}
               <FilterSection
                 section={selected}
-                onSearch={q => setSearchQuery(q)}
-                onChange={q => setSearchQuery(q)}
+                onSearch={(q) => setSearchQuery(q)}
+                onChange={(q) => setSearchQuery(q)}
                 onClearFilters={() => {
                   setFilters({});
                   setSearchQuery("");
                   setSearchKey(Date.now());
                 }}
-                onFilterChange={(k, v) => setFilters(prev => ({ ...prev, [k]: v }))}
+                onFilterChange={(k, v) =>
+                  setFilters((prev) => ({ ...prev, [k]: v }))
+                }
                 onAddClick={handleAddClick}
                 filterValues={filters}
                 searchKey={searchKey}
@@ -179,7 +182,6 @@ const Workspace = () => {
                 searchPlaceholder="Search…"
               />
 
-              {/* Data Table */}
               <div className="p-3 bg-white rounded shadow-sm overflow-auto">
                 <Table
                   flag={selected}
@@ -187,30 +189,32 @@ const Workspace = () => {
                   actionsDisabled={formVisible}
                   role={role}
                   user={user}
-                  onEdit={row =>
-                    dispatch(openForm({ formType: selected, data: row, readOnly: false }))
-                  }
-                  onBlock={updatedRow => {
-                    setRows(prev =>
-                      prev.map(r =>
-                        // if user table, match by user_id
+                  onEdit={(row) =>
+                    dispatch(
+                      openForm({ formType: selected, data: row, readOnly: false })
+                    )
+                  } //workspace tabela koja će nadograditi table.jsx, kompleksnija logika i funkcionalnosti će se prenijeti u novu komponenta, subfolder
+                  onBlock={(updatedRow) => {
+                    setRows((prev) =>
+                      prev.map((r) =>
                         selected === "users" && r.user_id === updatedRow.user_id
                           ? updatedRow
-                          // if museums table, match by museum_id
-                          : selected === "museums" && r.museum_id === updatedRow.museum_id
-                            ? updatedRow
-                            : r
+                          : selected === "museums" &&
+                            r.museum_id === updatedRow.museum_id
+                          ? updatedRow
+                          : r
                       )
                     );
                   }}
-                  onDelete={deletedRow => {
-                    setRows(prev => prev.filter(r => r.museum_id !== deletedRow.museum_id));
-                    setTotalItems(prev => prev - 1);
+                  onDelete={(deletedRow) => {
+                    setRows((prev) =>
+                      prev.filter((r) => r.museum_id !== deletedRow.museum_id)
+                    );
+                    setTotalItems((prev) => prev - 1);
                   }}
                 />
               </div>
 
-              {/* Pagination */}
               {totalItems > itemsPerPage && (
                 <div className="d-flex justify-content-center mt-4">
                   <PaginationComponent
