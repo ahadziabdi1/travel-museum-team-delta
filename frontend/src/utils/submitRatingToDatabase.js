@@ -2,19 +2,16 @@ import axios from 'axios';
 
 export const submitRatingToDatabase = async (ratingData) => {
   try {
-    console.log("Submitting this data to API:", ratingData); 
-    const response = await axios.post(
-      'http://localhost:5050/api/reviews',
-      {
-        user_id: ratingData.userId,
-        exhibition_id: ratingData.exhibition_id,
-        rating: ratingData.rating,
-        comment: ratingData.comment,
-      }
-    );
-    return { message: "success", data: response.data };
+    const response = await axios.post('http://localhost:5050/api/reviews', {
+      exhibition_id: ratingData.exhibition_id,
+      user_id: ratingData.userId,  // Make sure this matches your backend expectation
+      rating: ratingData.rating,
+      comment: ratingData.comment,
+      date: ratingData.date
+    });
+    return response.data;
   } catch (error) {
-    console.error("Error submitting rating to DB:", error.response?.data || error.message);
+    console.error('Error submitting rating to DB:', error.response?.data);
     throw error;
   }
 };
