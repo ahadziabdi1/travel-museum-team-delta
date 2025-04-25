@@ -25,6 +25,7 @@ app.use(
 app.use(compression());
 app.use(cors());
 app.use(express.json());
+app.use('/uploads', express.static('uploads'));
 
 // Placeholder, will be set in index.js
 let ioInstance = null;

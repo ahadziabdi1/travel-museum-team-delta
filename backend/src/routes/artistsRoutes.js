@@ -1,4 +1,5 @@
 import express from 'express';
+import multer from 'multer'; 
 import {
   createArtist,
   getArtists,
@@ -8,11 +9,12 @@ import {
 } from '../controllers/artistsController.js';
 
 const router = express.Router();
+const upload = multer({ dest: 'uploads/' });
 
-router.post('/', createArtist);
 router.get('/', getArtists);
 router.get('/:id', getArtistById);
-router.put('/:id', updateArtist);
+router.post('/', upload.single('file'), createArtist);
+router.put('/:id', upload.single('file'), updateArtist);
 router.delete('/:id', deleteArtist);
 
 export default router;
