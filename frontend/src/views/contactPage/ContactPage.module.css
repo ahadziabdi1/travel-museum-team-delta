@@ -1,27 +1,22 @@
-/* FAQ Card Styling */
 .faq-toggle {
   cursor: pointer;
   flex-wrap: wrap;
 }
 
-/* Question text (default for small screens) */
 .faq-question {
   font-size: 1.125rem; /* ~fs-5 */
 }
 
-/* Toggle icon (+ / −) */
 .faq-toggle-icon {
   font-size: 1.25rem; /* ~fs-5 */
 }
 
-/* FAQ Answer styling */
 .faq-answer {
   font-size: 1rem; /* fs-6 */
   line-height: 1.6;
   text-align: justify;
 }
 
-/* Collapse animation */
 .faq-collapse-wrapper {
   overflow: hidden;
   transition: max-height 0.4s ease;
@@ -29,20 +24,17 @@
 }
 
 .faq-collapse-wrapper.open {
-  max-height: 2000px; /* ensures full content shows */
+  max-height: 2000px; 
 }
 
-/* Title styling (if needed globally) */
 .custTitle {
   color: var(--primary-dark);
 }
 
-/* Optional background wrapper */
 .backgroundCustom {
   background-color: #f7f7f7;
 }
 
-/* Medium screens and up */
 @media (min-width: 576px) {
   .faq-question {
     font-size: 1.5rem; /* fs-4 */
