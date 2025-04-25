@@ -1,6 +1,4 @@
 import * as exhibitionService from '../services/exhibitionsService.js';
-
-import db from '../models/index.js'; // Sequelize models
 import { validationResult } from 'express-validator';
 import { getPaintingsByExhibition as getPaintingsByExhibitionService } from '../services/exhibitionsService.js';
 

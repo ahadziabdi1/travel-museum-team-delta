@@ -56,7 +56,6 @@ export const getExhibitions = async ({ page = 1, limit = 10, filter, search }) =
 
 
 export const getExhibitionById = async (id) => {
-    // Fetch the exhibition with the associated museum details
     const exhibition = await Exhibition.findByPk(id, {
         include: [
             {
@@ -77,7 +76,6 @@ export const getExhibitionById = async (id) => {
         throw new Error('Exhibition not found');
     }
 
-    // Return the exhibition along with the museum name
     return {
         exhibition_id: exhibition.exhibition_id,
         exhibition_name: exhibition.exhibition_name,
@@ -124,7 +122,6 @@ export const createExhibition = async (exhibitionData) => {
 export const updateExhibition = async (id, exhibitionData) => {
     const { exhibition_name, exhibition_description, start_date, end_date } = exhibitionData;
 
-    // Fetch the existing exhibition to compare
     const existingExhibition = await Exhibition.findByPk(id);
     if (!existingExhibition) {
         throw new Error('Exhibition not found.');
