@@ -39,9 +39,8 @@ const ContactSection = () => {
                 <Row className="text-center mb-5">
                     <Col>
                         <Title className="custTitle fw-bold fs-1">Get In Touch!</Title>
-                        <Card.Text className="text-muted fs-5 px-3 px-md-5">
-                            Whether you’re searching for a new engineering partner or starting a new career, we would love to hear from you.
-                            Contact us if you have any questions about our company or products.
+                        <Card.Text className="text-muted fs-4 px-3 px-md-5">
+                            Whether you're planning your next cultural adventure or simply curious about our collections, we're here to help. Reach out to us with any questions about exhibitions, tours, or museum experiences.
                         </Card.Text>
                     </Col>
                 </Row>
@@ -53,7 +52,7 @@ const ContactSection = () => {
                                 <IconImage iconClass="geo-alt-fill" />
                             </Card.Title>
 
-                            <Card.Text className="text-muted mt-3">
+                            <Card.Text className="fs-5 text-muted mt-3">
                                 Zlatna Dolina, 71000 Sarajevo
                             </Card.Text>
                         </Card>
@@ -64,7 +63,7 @@ const ContactSection = () => {
                             <Card.Title className="fs-1 text-dark">
                                 <IconImage iconClass="envelope" />
                             </Card.Title>
-                            <Card.Text className="text-muted mt-3">
+                            <Card.Text className="fs-5 text-muted mt-3">
                                 teamdelta@gmail.com
                             </Card.Text>
                         </Card>
@@ -75,7 +74,7 @@ const ContactSection = () => {
                             <Card.Title className="fs-1 text-dark">
                                 <IconImage iconClass="telephone" />
                             </Card.Title>
-                            <Card.Text className="text-muted mt-3">
+                            <Card.Text className="fs-5 text-muted mt-3">
                                 +225 883
                             </Card.Text>
                         </Card>
@@ -94,7 +93,7 @@ const ContactSection = () => {
                                     className="position-relative p-4 faq-toggle d-flex align-items-center"
                                     style={{ cursor: 'pointer' }}
                                 >
-                                    <Card.Text className="fw-bold fs-5 text-dark mb-0 flex-grow-1 text-start">
+                                    <Card.Text className="fw-bold fs-4 text-dark mb-0 flex-grow-1 text-start">
                                         {item.question}
                                     </Card.Text>
                                     <Card.Text className="fs-3 text-dark ps-3">
@@ -103,7 +102,7 @@ const ContactSection = () => {
                                 </Card.Header>
 
                                 <div className={`faq-collapse-wrapper ${openIndex === index ? "open" : ""}`}>
-                                    <Card.Body className="text-muted fs-6 px-4 pb-4 justify-text">
+                                    <Card.Body className="text-muted fs-5 px-4 pb-4 justify-text">
                                         {item.answer}
                                     </Card.Body>
                                 </div>
@@ -118,7 +117,7 @@ const ContactSection = () => {
                     <Row className="text-center mb-5">
                         <Col>
                             <Title className="custTitle fs-1 p-1">Still didn't get your answer? Hit us up!</Title>
-                            <Card.Text className="fs-5 text-muted">
+                            <Card.Text className="fs-4 text-muted">
                                 Stay updated with the latest news, events, and product launches. Subscribe to our newsletter for weekly updates.
                             </Card.Text>
                         </Col>
