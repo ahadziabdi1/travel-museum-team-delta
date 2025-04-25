@@ -41,5 +41,5 @@ app.get('/', (req, res) => {
   res.send('API is working');
 });
 
-app.use('/', authRoutes);
+app.use('/api/', authRoutes);
 export default app;

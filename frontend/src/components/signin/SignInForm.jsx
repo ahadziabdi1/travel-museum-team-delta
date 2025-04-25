@@ -21,7 +21,7 @@ const SignInForm = () => {
     }
 
     try {
-      const res = await axios.post("http://localhost:5050/auth/login", {
+      const res = await axios.post("http://localhost:5050/api/auth/login", {
         email,
         password,
       });
