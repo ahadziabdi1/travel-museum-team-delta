@@ -1,8 +1,20 @@
 import React, { useState, useEffect, useRef, useCallback } from 'react';
 import { Carousel, Container, Row, Col } from 'react-bootstrap';
 import { Link } from 'react-router-dom';
+import { Card } from 'react-bootstrap';
 
-const CustomCarousel = ({ images, linkTo = '', fullWidth = false, interval = 4000, className = "" }) => {
+
+const CustomCarousel = ({
+  images,
+  linkTo = '',
+  fullWidth = false,
+  interval = 4000,
+  className = "",
+  exhibitionName = "",
+  startDate = "",
+  endDate = "",
+  showOverlay = false
+}) => {
   const [index, setIndex] = useState(0);
   const intervalRef = useRef(null);
 
@@ -39,29 +51,41 @@ const CustomCarousel = ({ images, linkTo = '', fullWidth = false, interval = 400
               controls={filteredImages.length > 1}
               indicators={filteredImages.length > 1}
             >
-              {filteredImages.map((src, idx) => (
-                <Carousel.Item key={`${src}-${idx}`}>
-                  <div className={`ratio ${fullWidth ? 'ratio-21x9' : 'ratio-16x9'}`}>
-                    {linkTo ? (
-                      <Link to={linkTo} className="d-block w-100 h-100">
-                        <img
-                          src={src}
-                          className={`img-fluid w-100 h-100 object-fit-cover ${className}`}
-                          alt={`Slide ${idx + 1}`}
-                          loading="lazy"
-                        />
-                      </Link>
-                    ) : (
-                      <img
-                        src={src}
-                        className={`img-fluid w-100 h-100 object-fit-cover ${className}`}
-                        alt={`Slide ${idx + 1}`}
-                        loading="lazy"
-                      />
-                    )}
-                  </div>
-                </Carousel.Item>
-              ))}
+{filteredImages.map((src, idx) => (
+  <Carousel.Item key={`${src}-${idx}`}>
+    <div className={`ratio ${fullWidth ? 'ratio-21x9' : 'ratio-16x9'} position-relative`}>
+      {linkTo ? (
+        <Link to={linkTo} className="d-block w-100 h-100">
+          <img
+            src={src}
+            className={`img-fluid w-100 h-100 object-fit-cover ${className}`}
+            alt={`Slide ${idx + 1}`}
+            loading="lazy"
+          />
+        </Link>
+      ) : (
+        <img
+          src={src}
+          className={`img-fluid w-100 h-100 object-fit-cover ${className}`}
+          alt={`Slide ${idx + 1}`}
+          loading="lazy"
+        />
+      )}
+      {showOverlay && ( // Only render if showOverlay is true
+        <Card className="position-absolute top-0 start-0 w-100 h-100 d-flex flex-column align-items-center justify-content-center bg-dark bg-opacity-50 border-0">
+          <Card.Body className="text-center text-white d-flex flex-column justify-content-center align-items-center h-100">
+            <Card.Title as="h2" className="display-5 fw-bold mb-3">
+              {exhibitionName}
+            </Card.Title>
+            <Card.Text className="fs-5">
+              {`${startDate.slice(0, 10).replace(/-/g, '/')} - ${endDate.slice(0, 10).replace(/-/g, '/')}`}
+            </Card.Text>
+          </Card.Body>
+        </Card>
+      )}
+    </div>
+  </Carousel.Item>
+))}
             </Carousel>
           </div>
         </Col>
