@@ -47,5 +47,9 @@ The system includes models, migrations, seeders, authentication, file uploads, a
 ### Naming Conventions
 - React components: `CamelCase` (e.g., `UserProfile.jsx`)
 - Folders: all lowercase, one word if possible (e.g., `dashboard`, `profile`)
+<<<<<<< HEAD
 - Hooks: lowercase for the folder (`hooks`), inside: camelCase file names for most (e.g., `useAuth.js`)
 
+=======
+- Hooks: lowercase for the folder (`hooks`), inside: camelCase file names for most (e.g., `useAuth.js`)
+>>>>>>> 1b1991b (Create README.md)
