@@ -30,7 +30,7 @@ const authSlice = createSlice({
   },
 });
 
-// ✅ Add these
+
 export const selectIsAuthenticated = (state) => state.auth.isAuthenticated;
 export const selectCurrentUser = (state) => state.auth.user;
 export const selectUserRole = (state) => state.auth.user?.role;

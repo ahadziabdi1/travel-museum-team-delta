@@ -11,7 +11,8 @@ import {
 import { openForm, closeForm } from "@features/ui/UISlice";
 import {
   selectUser,
-  selectUserRole
+  selectUserRole,
+  selectMuseumId
 } from "@features/auth/AuthSelectors";
 
 // Components
@@ -34,6 +35,7 @@ const Workspace = () => {
   const selected = useSelector(selectSelectedTab);
   const user = useSelector(selectUser);
   const role = useSelector(selectUserRole);
+  const museumId = useSelector(selectMuseumId);
   const formVisible = useSelector(selectFormVisible);
   const formType = useSelector(selectFormType);
   const selectedEntity = useSelector(selectSelectedEntity);
@@ -51,7 +53,7 @@ const Workspace = () => {
   useEffect(() => {
     dispatch(closeForm());
   }, [selected, dispatch]);
-
+  console.log("🧑‍💻 current Redux user:", user);
   const fetchPage = useCallback(
     (page) => {
       if (selected === "users") {
@@ -62,24 +64,25 @@ const Workspace = () => {
           })
           .catch(() => toast.error("Failed to fetch users"));
       } else if (selected === "museums") {
-        getMuseums(1, 9999, searchQuery) // fetch all, paginate frontend
+        getMuseums(1, 9999, searchQuery)
           .then((res) => {
+            // — filter only if you’re a curator
             const allMuseums =
               role === "curator"
-                ? res.data.filter((m) => m.museum_id === user.museum_id)
+                ? res.data.filter(
+                  m => String(m.museum_id) === String(museumId)
+                )
                 : res.data;
 
+            // — then paginate and set state as before
             const start = (page - 1) * itemsPerPage;
-            const paginated = allMuseums.slice(start, start + itemsPerPage);
-
-            setRows(paginated);
+            setRows(allMuseums.slice(start, start + itemsPerPage));
             setTotalItems(allMuseums.length);
           })
           .catch(() => toast.error("Failed to fetch museums"));
       }
     },
-    [selected, filters, searchQuery, role, user.museum_id, itemsPerPage]
-  );
+    [selected, filters, searchQuery, role, museumId, itemsPerPage]);
 
   useEffect(() => {
     fetchPage(currentPage);
@@ -201,8 +204,8 @@ const Workspace = () => {
                           ? updatedRow
                           : selected === "museums" &&
                             r.museum_id === updatedRow.museum_id
-                          ? updatedRow
-                          : r
+                            ? updatedRow
+                            : r
                       )
                     );
                   }}
