@@ -49,7 +49,7 @@ export const findReviewsByExhibition = async (exhibitionId) => {
         include: [{
             model: User,
             as: "author",
-            attributes: ["name"],
+            attributes: ["user_id", "name"],
             required: false
         }],
         order: [["review_id", "DESC"]],

@@ -1,21 +1,34 @@
 import axios from 'axios';
 
-export const submitRatingToDatabase = async (ratingData) => {
+export const submitRatingToDatabase = async (ratingData, token) => {
   try {
-    console.log("Submitting this data to API:", ratingData); 
+    const payload = {
+      user_id: ratingData.userId,
+      exhibition_id: ratingData.exhibition_id,
+      rating: ratingData.rating,
+      comment: ratingData.comment || null
+    };
+
+    console.log("Final payload being sent:", payload);
+
     const response = await axios.post(
       'http://localhost:5050/api/reviews',
+      payload,
       {
-        user_id: ratingData.userId,
-        exhibition_id: ratingData.exhibition_id,
-        rating: ratingData.rating,
-        comment: ratingData.comment,
+        headers: {
+          'Authorization': `Bearer ${token}`,
+          'Content-Type': 'application/json'
+        }
       }
     );
-    return { message: "success", data: response.data };
+
+    return response.data;
   } catch (error) {
-    console.error("Error submitting rating to DB:", error.response?.data || error.message);
-    throw error;
+    console.error("Full error response:", {
+      status: error.response?.status,
+      data: error.response?.data,
+      config: error.config
+    });
+    throw new Error(error.response?.data?.message || "Thank you for sharing your thoughts on this exhibition. Our system only allows one review per user to ensure fairness.");
   }
 };
-
