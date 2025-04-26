@@ -50,7 +50,7 @@ Technologies Used:
 ## B A C K E N D
 
 
-Install backend dependencies:
+### Install backend dependencies:
 
 cd backend
 npm install
@@ -66,8 +66,11 @@ npm install nodemon
 npm install webpack webpack-cli
 
 
-Create a .env file in /backend:
+### Create a .env file in /backend:
 
+### Create a `.env` file in `/backend`:
+
+```.env
 DB_USER=your_db_user
 DB_PASSWORD=your_db_password
 DB_NAME=your_db_name
@@ -75,16 +78,16 @@ DB_HOST=localhost
 DB_DIALECT=postgres
 JWT_SECRET=your_jwt_secret
 PORT=your_backend_port
+```
 
-
-Run Sequelize migrations and seeders:
+### Run Sequelize migrations and seeders:
 
 npx sequelize db:migrate:undo:all
 npx sequelize db:seed:undo:all
 npx sequelize db:migrate
 npx sequelize-cli db:seed --seed seeders/20250420-master-seeder.cjs (master seeder created to make an order of migrating and seeding)
 
-Start the development server:
+### Start the development server:
 
 npm start
 (Note: nodemon, babel, and webpack are used for smoother development and ES6+ compatibility.)
@@ -93,7 +96,7 @@ npm start
 ## F R O N T E N D
 
 
-Install frontend dependencies:
+### Install frontend dependencies:
 
 cd frontend
 npm install
@@ -105,11 +108,11 @@ npm install socket.io-client
 npm install react-toastify
 
 
-Install important libraries:
+### Install important libraries:
 
 npm install react-bootstrap bootstrap react-icons axios react-router-dom
 
 
-Start the Vite development server:
+### Start the Vite development server:
 
 npm run dev
