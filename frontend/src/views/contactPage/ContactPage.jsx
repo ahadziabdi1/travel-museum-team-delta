@@ -2,7 +2,7 @@ import React, { useState } from "react";
 import IconImage from "@/components/common/IconImage/IconImage";
 import { Container, Row, Col, Card } from "react-bootstrap";
 import Title from "@/components/common/Title";
-import CustomMap from "@/components/googleMaps/CustomMap";
+import CustomMapAll from "@/components/googleMaps/CustomMapAll";
 import ContactForm from "@/components/common/contactForm/ContactForm";
 
 const ContactSection = () => {
@@ -128,7 +128,7 @@ const ContactSection = () => {
             </div>
 
             <div>
-                <CustomMap />
+                <CustomMapAll />
             </div>
         </>
     );

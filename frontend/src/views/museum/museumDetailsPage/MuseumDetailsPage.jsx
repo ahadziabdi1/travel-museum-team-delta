@@ -2,7 +2,7 @@ import React, { useEffect, useState, useRef } from "react";
 import { useParams } from "react-router-dom";
 import { Container, Row, Col, Image, Card, Spinner } from "react-bootstrap";
 import Title from "@/components/common/Title";
-import CustomMap from "@/components/googleMaps/CustomMap";
+import CustomMapSingle from "@/components/googleMaps/CustomMapSingle";
 import Description from "@/components/common/description/Description";
 import Label from "@/components/common/Label";
 import axios from "axios";
@@ -141,7 +141,7 @@ const MuseumDetailsPage = () => {
           Find me on the map!
         </div>
         <div className="custom-map-wrapper">
-          <CustomMap lat={museum.latitude} lng={museum.longitude} />
+          <CustomMapSingle lat={museum.latitude} lng={museum.longitude} />
         </div>
       </div>
     </>

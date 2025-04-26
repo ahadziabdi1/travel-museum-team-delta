@@ -7,7 +7,7 @@ import LandingPageIcons from '../../components/landingSections/landingIcons/Land
 import TextImage from '../../components/landingSections/textImage/TextImage';
 import StatsSection from '../../components/landingSections/statsSection/StatsSection';
 import LandingContactForm from '../../components/landingSections/landingContactForm/LandingContactForm';
-import CustomMap from '../../components/googleMaps/CustomMap';
+import CustomMapAll from '../../components/googleMaps/CustomMapAll';
 import ContactForm from '@/components/common/contactForm/ContactForm';
 
 const API_BASE = import.meta.env.VITE_API_BASE_URL || "http://localhost:5050";
@@ -88,7 +88,7 @@ function LandingPage() {
       <TextImage />
       <StatsSection />
       <ContactForm />
-      <CustomMap />
+      <CustomMapAll />
     </div>
   );
 }
