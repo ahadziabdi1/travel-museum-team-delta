@@ -47,7 +47,7 @@ Technologies Used:
 - Webpack (server bundling)
 
 
-# B A C K E N D
+## B A C K E N D
 
 
 Install backend dependencies:
@@ -90,7 +90,7 @@ npm start
 (Note: nodemon, babel, and webpack are used for smoother development and ES6+ compatibility.)
 
 
-# F R O N T E N D
+## F R O N T E N D
 
 
 Install frontend dependencies:
