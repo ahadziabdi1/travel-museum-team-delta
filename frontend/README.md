@@ -18,7 +18,8 @@ We implemented models, migrations, seeders, authentication, file uploads, and a 
 
 Technologies Used:
 
-Frontend:
+### Frontend
+
 - React (Vite setup)
 - React Bootstrap (UI components)
 - Bootstrap 5 (styling)
@@ -29,7 +30,7 @@ Frontend:
 - Custom Hooks
 - ESLint & Prettier (code linting and formatting)
 
-Backend:
+### Backend
 
 - Node.js + Express.js
 - Sequelize (ORM for PostgreSQL)
@@ -46,13 +47,23 @@ Backend:
 - Webpack (server bundling)
 
 
-B A C K E N D
+# B A C K E N D
 
 
 Install backend dependencies:
 
 cd backend
 npm install
+npm install express
+npm install sequelize
+npm install jsonwebtoken
+npm install dotenv
+npm install multer
+npm install socket.io
+npm install express-validator
+npm install bcrypt
+npm install nodemon
+npm install webpack webpack-cli
 
 
 Create a .env file in /backend:
@@ -79,13 +90,19 @@ npm start
 (Note: nodemon, babel, and webpack are used for smoother development and ES6+ compatibility.)
 
 
-F R O N T E N D
+# F R O N T E N D
 
 
 Install frontend dependencies:
 
 cd frontend
 npm install
+npm install react-bootstrap bootstrap
+npm install react-router-dom
+npm install axios
+npm install react-icons
+npm install socket.io-client
+npm install react-toastify
 
 
 Install important libraries:
