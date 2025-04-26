@@ -1,4 +1,4 @@
-# Travek Museum
+# Travel Museum
 
 
 This project is a full-stack application for managing and exploring virtual travel museums.
