@@ -18,17 +18,6 @@ We implemented models, migrations, seeders, authentication, file uploads, and a 
 
 Technologies Used:
 
-### Frontend
-
-- React (Vite setup)
-- React Bootstrap (UI components)
-- Bootstrap 5 (styling)
-- React Icons (react-icons package)
-- Axios (API communication)
-- React Router DOM (routing)
-- Context API (state management)
-- Custom Hooks
-- ESLint & Prettier (code linting and formatting)
 
 ### Backend
 
@@ -45,6 +34,19 @@ Technologies Used:
 - nodemon (development server)
 - Babel (ES6+ support in Node)
 - Webpack (server bundling)
+
+  
+### Frontend
+
+- React (Vite setup)
+- React Bootstrap (UI components)
+- Bootstrap 5 (styling)
+- React Icons (react-icons package)
+- Axios (API communication)
+- React Router DOM (routing)
+- Context API (state management)
+- Custom Hooks
+- ESLint & Prettier (code linting and formatting)
 
 
 ## B A C K E N D
