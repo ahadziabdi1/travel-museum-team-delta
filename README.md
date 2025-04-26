@@ -1,6 +1,5 @@
 # Travek Museum
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
 
 This project is a full-stack application for managing and exploring virtual travel museums.
 It is built using React + Vite (frontend) and Node.js + Express (backend), with a PostgreSQL database.
