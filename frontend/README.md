@@ -87,8 +87,9 @@ PORT=your_backend_port
 npx sequelize db:migrate:undo:all
 npx sequelize db:seed:undo:all
 npx sequelize db:migrate
-npx sequelize-cli db:seed --seed seeders/20250420-master-seeder.cjs (master seeder created to make an order of migrating and seeding)
+npx sequelize-cli db:seed --seed seeders/20250420-master-seeder.cjs
 ```
+ (master seeder created to make an order of migrating and seeding)
 
 ### Start the development server:
 
