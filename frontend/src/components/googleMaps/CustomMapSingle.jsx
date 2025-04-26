@@ -2,7 +2,7 @@ import { GoogleMap, Marker } from "@react-google-maps/api";
 
 const containerStyle = {
   width: "100%",
-  height: "700px",
+  height: "550px",
 };
 
 const CustomMapSingle = ({ lat, lng }) => {
