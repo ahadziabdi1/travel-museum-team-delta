@@ -4,12 +4,15 @@ import cookieParser from 'cookie-parser';
 import cors from 'cors';
 import helmet from 'helmet';
 import compression from 'compression';
+
 import userRoutes from './routes/userRoutes.js';
 import paintingsRoutes from './routes/paintingsRoutes.js';
 import exhibitionRoutes from './routes/exhibitionsRoutes.js';
 import museumRoutes from './routes/museumRoutes.js';
 import reviewRoutes from './routes/reviewsRoutes.js';
+import statisticsRoutes from './routes/statisticsRoutes.js'
 import authRoutes from './routes/authRoutes.js';
+
 
 const app = express();
 app.use(cors({
@@ -47,6 +50,7 @@ app.use('/api/paintings', paintingsRoutes);
 app.use('/api/exhibitions', exhibitionRoutes);
 app.use('/api/museums', museumRoutes);
 app.use('/api/reviews', reviewRoutes);
+app.use('/api/statistics', statisticsRoutes);
 app.use('/uploads', express.static('uploads'));
 
 

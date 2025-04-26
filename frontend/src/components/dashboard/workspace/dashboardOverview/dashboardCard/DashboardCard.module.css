@@ -1,0 +1,27 @@
+.dashboard-card {
+  transition: background-color 0.2s ease-in-out;
+}
+
+.dashboard-card:hover {
+  background-color: #f8f9fa;
+}
+
+.dashboard-icon-wrapper {
+  color: var(--accent-dark);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.view-section-link {
+  font-weight: 500;
+  color: var(--accent-dark);
+  transition: transform 0.25s ease, color 0.25s ease;
+  cursor: pointer;
+  display: inline-block;
+}
+
+.view-section-link:hover {
+  transform: scale(1.05);
+  color: var(--primary-accent);
+}

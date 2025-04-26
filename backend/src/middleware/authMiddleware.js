@@ -18,6 +18,13 @@ const hasToken = (req, res, next) => {
       req.email = decoded.email;
       req.name = decoded.name;
       req.role = decoded.role;
+      //farise morao sam lp 
+      req.user = {
+        id: decoded.id,
+        email: decoded.email,
+        name: decoded.name,
+        role: decoded.role
+      };
   
       next(); 
     });

@@ -35,7 +35,7 @@ const Table = ({ flag, data, role = "admin", user = {}, onEdit, onBlock, onDelet
   };
 
 
-  // ── NEW: delete handler for museums
+  // ── NEW: delete handler for museums -- handle delete univerzalan, ne samo za muzej, generički poziv gdje se proslijedi muzej, paintings i sl
   const handleDeleteMuseum = async (row) => {
     if (actionsDisabled) return;
     try {

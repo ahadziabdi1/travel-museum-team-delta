@@ -68,6 +68,7 @@ export async function createUser(req, res, next) {
 
     // 4) create
     const newUser = await userService.createUser(body);
+    req.io?.emit("userCreated", newUser); 
     return res.status(201).json(newUser);
 
   } catch (err) {
@@ -86,7 +87,6 @@ export async function updateUser(req, res, next) {
       return res.status(400).json({ message: firstErrorMessage(errors) });
     }
 
-    // 2) normalize body
     const body = { ...req.body };
     if (body.role === 'curator') {
       if (!body.museum_id || isNaN(+body.museum_id)) {
@@ -97,20 +97,17 @@ export async function updateUser(req, res, next) {
       body.museum_id = null;
     }
 
-    // 3) handle picture: file > URL > unchanged
     if (req.file) {
       body.profilePic_url = `/uploads/${req.file.filename}`;
     } else if (body.profilePic_url === undefined) {
-      // user didn’t touch the URL field → don’t overwrite it
       delete body.profilePic_url;
     }
 
     const updated = await userService.updateUser(req.params.id, body);
-    if (!updated) {
-      return res.status(404).json({ message: 'User not found' });
-    }
-    return res.status(200).json(updated);
+    if (!updated) return res.status(404).json({ message: 'User not found' });
 
+    req.io?.emit("userUpdated", updated); 
+    return res.status(200).json(updated);
   } catch (err) {
     console.error("[UPDATE USER ERROR]", err);
     return res.status(500).json({ message: err.message });
@@ -123,6 +120,7 @@ export async function deleteUser(req, res, next) {
     if (count === 0) {
       return res.status(404).json({ message: 'User not found' });
     }
+    req.io?.emit("userDeleted", req.params.id);
     return res.status(200).json({ message: 'User successfully deleted' });
   } catch (err) {
     console.error('[DELETE USER ERROR]', err);
@@ -134,6 +132,8 @@ export async function toggleBlockUser(req, res, next) {
   try {
     const user = await userService.toggleBlock(req.params.id);
     if (!user) return res.status(404).json({ message: 'User not found' });
+
+    req.io?.emit("userToggledBlocked", user); 
 
     return res.status(200).json({
       message: `User ${user.is_blocked ? 'blocked' : 'unblocked'}`,

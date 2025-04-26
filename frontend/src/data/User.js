@@ -3,7 +3,7 @@ const user = {
     "name": "Amina Srna",
     "email": "amina@gmail.com",
     "password": "nekasifra",
-    "role": "admin",
+    "role": "curator",
     "profilePic_url": "nekaslika.jpg",
     "museum_id": 1, 
     "is_verified": true,

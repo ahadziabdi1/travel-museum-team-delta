@@ -1,8 +1,7 @@
 import React, { useState } from "react";
 import { Button, Form, Container, Row, Col } from "react-bootstrap";
-import TitleText from "../../common/sectionTitle/SectionTitle";
 
-const ContactForm = () => {
+const LandingContactForm = () => {
     const [formData, setFormData] = useState({ name: "", email: "", message: "" });
 
     const handleChange = (e) => {
@@ -21,14 +20,40 @@ const ContactForm = () => {
     };
 
     return (
-        <Container className="py-5">
-            <div className="cardCustom card p-4 border-0">
-                <TitleText className="text-center mb-4 collaborate_text">Wanna collaborate?</TitleText>
-                <Form onSubmit={handleSubmit}>
+        <div className="p-4">
+            <Form onSubmit={handleSubmit}>
+                <Container className="form-container pt-5 border-1 border-dark">
+                    <Row className="justify-content-center mb-4">
+                        <Col xs={12} md={5} lg={5} className="mb-3 mb-md-0">
+                            <Form.Group controlId="formName">
+                                <Form.Control
+                                    name="name"
+                                    type="text"
+                                    placeholder="Name"
+                                    value={formData.name}
+                                    onChange={handleChange}
+                                    className="form-control-md fs-4 border-1 border-dark"
+                                />
+                            </Form.Group>
+                        </Col>
+                        <Col xs={12} md={5} lg={5} className="mb-3 mb-md-0">
+                            <Form.Group controlId="formEmail">
+                                <Form.Control
+                                    name="email"
+                                    type="email"
+                                    placeholder="Email"
+                                    value={formData.email}
+                                    onChange={handleChange}
+                                    className="form-control-md fs-4 border-1 border-dark"
+                                    required
+                                />
+                            </Form.Group>
+                        </Col>
+                    </Row>
+
                     <Row className="justify-content-center mb-4">
                         <Col xs={12} md={10} lg={10}>
                             <Form.Group controlId="formMessage">
-                                <Form.Label>Message</Form.Label>
                                 <Form.Control
                                     name="message"
                                     as="textarea"
@@ -36,53 +61,24 @@ const ContactForm = () => {
                                     placeholder="Type your message..."
                                     value={formData.message}
                                     onChange={handleChange}
-                                    className="form-control-lg fs-6"
+                                    className="form-control-md fs-4 border-1 border-dark"
                                 />
                             </Form.Group>
                         </Col>
                     </Row>
+                </Container>
 
-                    <Row className="justify-content-center mb-4">
-                        <Col xs={12} md={5} className="mb-3 mb-md-0">
-                            <Form.Group controlId="formName">
-                                <Form.Label>Name</Form.Label>
-                                <Form.Control
-                                    name="name"
-                                    type="text"
-                                    placeholder="Your Name"
-                                    value={formData.name}
-                                    onChange={handleChange}
-                                    className="form-control-lg fs-6"
-                                />
-                            </Form.Group>
-                        </Col>
-                        <Col xs={12} md={5}>
-                            <Form.Group controlId="formEmail">
-                                <Form.Label>Email</Form.Label>
-                                <Form.Control
-                                    name="email"
-                                    type="email"
-                                    placeholder="Your Email"
-                                    value={formData.email}
-                                    onChange={handleChange}
-                                    className="form-control-lg fs-6"
-                                    required
-                                />
-                            </Form.Group>
-                        </Col>
-                    </Row>
-
-                    <Row className="justify-content-center mt-4">
-                        <Col xs="auto">
-                            <Button variant="dark" type="submit" className="py-2 px-4 mt-4">
-                                Submit
-                            </Button>
-                        </Col>
-                    </Row>
-                </Form>
-            </div>
-        </Container>
+                <Row className="justify-content-center mt-4">
+                    <Col xs="auto">
+                        <Button variant="dark" type="submit" className="py-2 px-4 mt-4 btn-lg">
+                            Submit
+                        </Button>
+                    </Col>
+                </Row>
+            </Form>
+            
+        </div>
     );
 };
 
-export default ContactForm;
+export default LandingContactForm;
