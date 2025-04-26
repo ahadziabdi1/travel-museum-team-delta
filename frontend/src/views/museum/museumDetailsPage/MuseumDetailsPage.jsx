@@ -56,7 +56,6 @@ const MuseumDetailsPage = () => {
 
   return (
     <>
-      {/* Hero image + title overlay */}
       <Container fluid className="p-0">
         <Row>
           <Col className="position-relative">
@@ -74,15 +73,13 @@ const MuseumDetailsPage = () => {
         </Row>
       </Container>
 
-      {/* About / Info cards */}
       <Container fluid className="bg-light pt-5 pb-5 px-3 px-md-5">
         <Row className="justify-content-center p-4 text-center">
           <Col lg={12} xl={12}>
             <Row className="gx-5 gy-4 align-items-stretch">
-              {/* Description */}
               <Col xs={12} lg={7}>
                 <Card className="p-5 bg-white shadow rounded-4 h-100">
-                  <Title className="museumDetailName mb-4 text-center">
+                  <Title className="museumDetailName mb-4 text-center fs-3">
                     About the Museum
                   </Title>
                   <Description className="text-muted">
@@ -91,21 +88,18 @@ const MuseumDetailsPage = () => {
                 </Card>
               </Col>
 
-              {/* Details */}
               <Col xs={12} lg={5}>
                 <div className="d-flex flex-column gap-3 h-100">
-                  {/* Location */}
                   <Card
                     className="p-5 bg-white shadow rounded-3 hover-card h-100 clickable-card"
                     onClick={scrollToMap}
                   >
-                    <Label className="fw-semibold mb-2">Location</Label>
-                    <Card.Text className="text-muted mb-0">
+                    <Label className="fw-semibold mb-2 fs-4">Location</Label>
+                    <Card.Text className="text-muted mb-0 fs-5">
                       {museum.museum_location}
                     </Card.Text>
                   </Card>
 
-                  {/* Website */}
                   {museum.website ? (
                     <a
                       href={museum.website}
@@ -114,8 +108,8 @@ const MuseumDetailsPage = () => {
                       className="text-decoration-none text-reset"
                     >
                       <Card className="p-5 bg-white shadow rounded-3 hover-card h-100">
-                        <Label className="fw-semibold mb-2">Website</Label>
-                        <Card.Text className="text-muted mb-0">
+                        <Label className="fw-semibold mb-2 fs-4">Website</Label>
+                        <Card.Text className="text-muted mb-0 fs-5">
                           Visit Website
                         </Card.Text>
                       </Card>
@@ -129,10 +123,9 @@ const MuseumDetailsPage = () => {
                     </Card>
                   )}
 
-                  {/* Contact */}
                   <Card className="p-5 bg-white shadow rounded-3 hover-card h-100">
-                    <Label className="fw-semibold mb-2">Contact</Label>
-                    <Card.Text className="text-muted mb-0">
+                    <Label className="fw-semibold mb-2 fs-4">Contact</Label>
+                    <Card.Text className="text-muted mb-0 fs-5">
                       {museum.contact || "No contact available"}
                     </Card.Text>
                   </Card>
@@ -143,7 +136,6 @@ const MuseumDetailsPage = () => {
         </Row>
       </Container>
 
-      {/* Map section */}
       <div ref={mapRef} className="map-container position-relative">
         <div className="position-absolute top-10 start-50 translate-middle-x text-white bg-dark bg-opacity-50 shadow rounded fw-bold px-4 py-2 map-overlay-text fs-4">
           Find me on the map!
