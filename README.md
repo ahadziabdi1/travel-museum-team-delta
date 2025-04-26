@@ -1,6 +1,9 @@
 # 🌍 Travel Museum
 
+<<<<<<< HEAD
 Travel Museum is a full-stack web application for managing and exploring virtual travel museums.
+=======
+>>>>>>> a7bcfdf (Update README.md)
 
 It is built using **React + Vite** (frontend) and **Node.js + Express** (backend), with a **PostgreSQL** database.  
 The system includes models, migrations, seeders, authentication, file uploads, and a responsive visitor interface.
