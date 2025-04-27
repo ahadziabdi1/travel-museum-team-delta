@@ -1,4 +1,4 @@
-import * as artistService from '../services/artists.service.js';
+import * as artistService from '../services/artistsService.js';
 
 export const getArtists = async (req, res) => {
     try {
