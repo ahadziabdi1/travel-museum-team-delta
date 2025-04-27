@@ -1,7 +1,8 @@
-/* .responsive-card-wrapper {
-    max-width: 500px;
-} */
+.no-scrollbar {
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+}
 
-/* .responsive-img-wrapper {
-    max-height: 500px;
-} */
+.no-scrollbar::-webkit-scrollbar {
+    display: none;
+}

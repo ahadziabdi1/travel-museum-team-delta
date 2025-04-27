@@ -30,7 +30,7 @@
 @import '../components/dashboard/workspace/logistics/logisticsForm/LogisticsForm.module.css';
 @import '../components/paintings/paintingDetails/PaintingDetails.module.css';
 @import '../components/imageUploader/ImageUploader.model.css';
-@import '../components/dashboard/workspace/modifyForms/userForm/UserForm.module.css';  
+@import '../components/dashboard/workspace/modifyForms/userForm/UserForm.module.css';
 @import '../components/dashboard/workspace/modifyForms/userForm/UserForm.module.css';
 @import '../components/dashboard/workspace/modifyForms/museumForm/MuseumForm.module.css';
 @import '../components/common//dropDownFilter/DropDownFilter.module.css';
@@ -53,7 +53,9 @@
   --color3: #C79A75;
 }
 
-html, body, #root {
+html,
+body,
+#root {
   height: auto;
   min-height: 100%;
   height: auto;
@@ -62,9 +64,8 @@ html, body, #root {
 
 
 
-body
-
-body, html {
+body body,
+html {
   overflow-x: hidden;
 }
 
@@ -127,4 +128,21 @@ body {
 .dropdown-menu .active {
   background-color: transparent !important;
   color: var(--primary-accent) !important;
+}
+
+.paintings-scroll-container {
+  overflow-x: scroll;
+  scroll-behavior: smooth;
+  -webkit-overflow-scrolling: touch;
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.paintings-scroll-container::-webkit-scrollbar {
+  display: none;
+}
+
+.painting-item {
+  width: 600px;
+  flex-shrink: 0;
 }
