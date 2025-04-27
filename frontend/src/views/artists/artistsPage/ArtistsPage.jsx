@@ -130,9 +130,9 @@ function ArtistPage() {
 
   return (
     <Container fluid className="pt-3">
-      <Row className="m-2">
+      <Row className="m-2 mb-3">
         <Col>
-          <PageTitle>Artists</PageTitle>
+          <PageTitle>Discover & Explore Artists</PageTitle>
           {!isConnected && (
             <div className="text-warning small">
               Realtime updates disconnected - refreshing may be delayed
@@ -143,7 +143,7 @@ function ArtistPage() {
 
       {loading ? (
         <div className="text-center my-5">
-          <p>Loading artists...</p>
+          Loading artists...
         </div>
       ) : error ? (
         <div className="alert alert-danger">{error}</div>
