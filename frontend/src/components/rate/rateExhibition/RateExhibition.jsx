@@ -106,8 +106,6 @@ const RateExhibition = ({ exhibition, addRating, setReviewCount, onRatingUpdate,
       await fetchReviews(1);
       setModalMessage("Thank you for your review!");
       setShowModal(true);
-
-      // Reset form fields after successful submission
       setRating(0);
       setHover(0);
       setComment("");
@@ -123,8 +121,11 @@ const RateExhibition = ({ exhibition, addRating, setReviewCount, onRatingUpdate,
 
   const handleCloseModal = () => {
     setShowModal(false);
-    // Only reset attemptedSubmit if it wasn't a successful submission
-    if (!modalMessage.includes("Thank you")) {
+
+    if (!modalMessage.includes("Thank you") || modalMessage.includes("only allows one review")) {
+      setRating(0);
+      setHover(0);
+      setComment("");
       setAttemptedSubmit(false);
     }
   };
