@@ -16,6 +16,7 @@
 @import '../components/dashboard/workspace/table/Table.module.css';
 @import '../components/exhibition/Exhibition.module.css';
 @import '../components/artistCard/ArtistsCard.module.css';
+@import '../views/artists/artistDetailsPage/ArtistDetailsPage.module.css';
 @import '../components/signin/Signin.module.css';
 @import '../components/signup/SignupForm.module.css';
 @import '../components/museumSection/museumCard/MuseumCard.module.css';

@@ -7,6 +7,8 @@ import PlainCard from "@/components/common/plainCard/PlainCard";
 const ArtistDetails = () => {
     const { artist_id } = useParams();
     const artist = artistData.find((a) => a.artist_id === parseInt(artist_id));
+    const [firstName, ...lastNameParts] = artist.name.split(' ');
+    const lastName = lastNameParts.join(' ');
 
     const scrollRef = useRef();
 
@@ -41,38 +43,39 @@ const ArtistDetails = () => {
 
     return (
         <Container fluid className="p-0">
-            {/* Artist Info Section */}
-            <PlainCard className="mb-5 p-5 border-0 shadow-sm">
-                <Row className="align-items-center">
-                    <Col lg={6}>
-                        <Card.Title className="display-1 fw-bold mb-4 dark-text">{artist.name}</Card.Title>
-                        <Card.Text className="mb-2 text-muted fs-5">Nationality: {artist.nationality}</Card.Text>
-                        <Card.Text className="mb-2 text-muted fs-5">Born: {artist.birthDate}</Card.Text>
-                        {artist.deathDate && (
-                            <Card.Text className="mb-2 text-muted fs-5">Death: {artist.deathDate}</Card.Text>
-                        )}
-                    </Col>
-                    <Col lg={6}>
-                        <div className="ratio ratio-1x1 rounded-4 overflow-hidden">
-                            <Image
+            <Container className="d-flex align-items-center justify-content-center py-5">
+                <Row className="justify-content-center text-center">
+                    <Col md="auto">
+                        <Card.Body>
+                            <Card.Text className="text-muted fs-5">
+                                {artist.birthDate} {artist.deathDate ? `- ${artist.deathDate}` : ''}
+                            </Card.Text>
+                            <Card.Title className="fw-bold mb-4 display-1">
+                                {firstName} {lastName}
+                            </Card.Title>
+                            <Card.Img
+                                variant="top"
                                 src={artist.imageUrl}
                                 alt={artist.name}
-                                fluid
+                                className="rounded-circle mx-auto mb-3 shadow artist-image"
                             />
-                        </div>
+                        </Card.Body>
                     </Col>
                 </Row>
-            </PlainCard>
+            </Container>
+            <Row>
+                <Col xs={12}>
+                    <Card className="w-100 p-5 border-0 shadow-sm bg-light dark-text">
+                        <Card.Body className="d-flex justify-content-center">
+                            <Col xs={12} md={8} lg={8}>
+                                <Card.Title className="mb-3 fs-2 text-center">Biography</Card.Title>
+                                <Card.Text>{artist.biography}</Card.Text>
+                            </Col>
+                        </Card.Body>
+                    </Card>
+                </Col>
+            </Row>
 
-            {/* Biography Section */}
-            <Card className="w-100 p-5 border-0 shadow-sm bg-light dark-text">
-                <Card.Body>
-                    <Card.Title className="mb-3 fs-2 text-center">Biography</Card.Title>
-                    <Card.Text>{artist.biography}</Card.Text>
-                </Card.Body>
-            </Card>
-
-            {/* Paintings Section */}
             <PlainCard className="w-100 p-5 border-0 shadow-sm mt-5">
                 <Card.Body>
                     <Card.Title className="mb-4 fs-2">Paintings</Card.Title>
