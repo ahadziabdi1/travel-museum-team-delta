@@ -33,7 +33,8 @@ package-lock.json
 *.sw?
 
 
-backend/.env	
+backend/.env
+backend/uploads/
 frontend/package-lock.json	
 backend/package-lock.json	
 node_modules/
