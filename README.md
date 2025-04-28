@@ -1,116 +1,50 @@
-# Travel Museum
+# 🌍 Travel Museum
 
+Travel Museum is a full-stack web application for managing and exploring virtual travel museums.
 
-This project is a full-stack application for managing and exploring virtual travel museums.
-It is built using React + Vite (frontend) and Node.js + Express (backend), with a PostgreSQL database.
-We implemented models, migrations, seeders, authentication, file uploads, and a responsive museum visitor interface.
+It is built using **React + Vite** (frontend) and **Node.js + Express** (backend), with a **PostgreSQL** database.  
+The system includes models, migrations, seeders, authentication, file uploads, and a responsive visitor interface.
 
-Technologies Used:
+---
+
+## 🚀 Technologies Used
 
 ### Backend
-
 - Node.js + Express.js
-- Sequelize (ORM for PostgreSQL)
-- PostgreSQL (Database)
-- Sequelize CLI (for migrations and seeders)
-- bcrypt (password hashing)
-- jsonwebtoken (JWT authentication)
-- dotenv (environment variables)
-- cors (Cross-Origin Resource Sharing)
-- express-validator (input validation)
-- multer (file uploads - images for museums, artists, etc.)
-- nodemon (development server)
-- Babel (ES6+ support in Node)
-- Webpack (server bundling)
+- Sequelize ORM (PostgreSQL)
+- JWT Authentication
+- Input Validation (express-validator)
+- File Uploads (multer)
+- Development Tools: Nodemon, Babel, Webpack
 
-  
 ### Frontend
-
 - React (Vite setup)
-- React Bootstrap (UI components)
-- Bootstrap 5 (styling)
-- React Icons (react-icons package)
+- React Bootstrap + Bootstrap 5
 - Axios (API communication)
+- Socket.IO (live updates for notifications and statistics)
+- Redux for global state management
 - React Router DOM (routing)
-- Context API (state management)
-- Custom Hooks
-- ESLint & Prettier (code linting and formatting)
+- React Icons
+- React Toast
+- ESLint & Prettier (code quality)
 
+---
 
-## B A C K E N D
+## 📚 Project Structure
 
+- [`/backend`](./backend/README.md) – Backend setup, migrations, database, server instructions
+- [`/frontend`](./frontend/README.md) – Frontend setup, dependencies, development server instructions
 
-### Install backend dependencies:
+---
 
-```
-cd backend
-npm install
-npm install express
-npm install sequelize
-npm install jsonwebtoken
-npm install dotenv
-npm install multer
-npm install socket.io
-npm install express-validator
-npm install bcrypt
-npm install nodemon
-npm install webpack webpack-cli
-```
+## 🛠️ Project Conventions
 
-### Create a `.env` file in `/backend`:
+### Git Branching Strategy
+- `feature/` – for new features (e.g., `feature/x.x.x-login-page`)
+- `fix/` – for bug fixes (e.g., `fix/x.x.x-navbar-layout`)
+- `component/` – for new or updated components (e.g., `component/x.x.x-profile-card`)
 
-```.env
-DB_USER=your_db_user
-DB_PASSWORD=your_db_password
-DB_NAME=your_db_name
-DB_HOST=localhost
-DB_DIALECT=postgres
-JWT_SECRET=your_jwt_secret
-PORT=your_backend_port
-```
-
-### Run Sequelize migrations and seeders:
-
-```
-npx sequelize db:migrate:undo:all
-npx sequelize db:seed:undo:all
-npx sequelize db:migrate
-npx sequelize-cli db:seed --seed seeders/20250420-master-seeder.cjs
-```
- (master seeder created to make an order of migrating and seeding)
-
-### Start the development server:
-
-```
-npm start
-```
-(Note: nodemon, babel, and webpack are used for smoother development and ES6+ compatibility.)
-
-
-## F R O N T E N D
-
-
-### Install frontend dependencies:
-
-```
-cd frontend
-npm install
-npm install react-bootstrap bootstrap
-npm install react-router-dom
-npm install axios
-npm install react-icons
-npm install socket.io-client
-npm install react-toastify
-```
-
-### Install important libraries:
-
-```
-npm install react-bootstrap bootstrap react-icons axios react-router-dom
-```
-
-### Start the Vite development server:
-
-```
-npm run dev
-```
+### Naming Conventions
+- React components: `CamelCase` (e.g., `UserProfile.jsx`)
+- Folders: all lowercase, one word if possible (e.g., `dashboard`, `profile`)
+- Hooks: lowercase for the folder (`hooks`), inside: camelCase file names for most (e.g., `useAuth.js`)
