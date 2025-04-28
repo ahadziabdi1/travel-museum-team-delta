@@ -109,11 +109,15 @@ export default function Sidebar() {
         <Image src={logo} height={55} alt="Logo" />
       </Link>
 
-      <Nav className="flex-column flex-grow-1">{renderLinks(mainLinks)}</Nav>
+    
+      <Nav className="flex-column flex-grow-1">
+  {renderLinks(mainLinks)}
+</Nav>
 
-      <div className="mt-auto pt-4">
-        <Nav className="flex-column">{renderLinks(bottomLinks)}</Nav>
-      </div>
+<div className="mt-auto pt-4">
+  <Nav className="flex-column">{renderLinks(bottomLinks)}</Nav>
+</div>
+
     </Container>
   );
 

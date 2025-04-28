@@ -1,52 +1,46 @@
+
 .museum-hero-img {
-    max-height: 95vh;
-    object-fit: cover;
-    opacity: 0.90;
+  max-height: 95vh;
+  object-fit: cover;
+  opacity: 0.90;
 }
-
 .tracking-wide {
-    letter-spacing: 1.8px;
+  letter-spacing: 1.8px;
 }
-
 .custom-map-wrapper {
-    width: 100vw;
-    height: 60vh;
+  width: 100%;
+  height: 100%;
+  margin: 0; /* No margin */
+  padding: 0; /* No padding */
 }
-
 .custom-map-container {
-    width: 100%;
-    height: 100%;
+  width: 100%;
+  height: 100%;
 }
-
 .museumDetailName {
-    color: var(--primary-dark);
-    font-size: x-large;
+  color: var(--primary-dark);
+  font-size: x-large;
 }
-
 .explore-overlay-text {
-    text-shadow: 2px 2px 6px rgba(0, 0, 0, 0.7);
-    z-index: 1;
+  text-shadow: 2px 2px 6px rgba(0, 0, 0, 0.7);
+  z-index: 1;
 }
-
 .hover-card {
-    transition: transform 0.3s ease, box-shadow 0.3s ease;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
 }
-
 .hover-card:hover {
-    transform: scale(1.03);
-    box-shadow: 0 3rem 1.5rem rgba(0, 0, 0, 0.15);
+  transform: scale(1.03);
+  box-shadow: 0 3rem 1.5rem rgba(0, 0, 0, 0.15);
 }
-
 .map-container {
-    position: relative;
-    width: 100vw;
-    height: 60vh;
-    margin: 0;
-    padding: 0;
+  position: relative;
+  width: 100%; /* Full width */
+  height: 60vh; /* Adjust this as needed */
+  margin: 0; /* No margin */
+  padding: 0; /* No padding */
 }
-
 .map-overlay-text {
-    font-size: 1.75rem;
-    z-index: 10;
-    top: 1rem;
+  font-size: 1.75rem;
+  z-index: 10;
+  top: 1rem; /* Position of overlay text */
 }

@@ -1,7 +1,7 @@
 import { createSlice } from "@reduxjs/toolkit";
 
 const initialState = {
-  selectedTab: "exhibitions",
+  selectedTab: "dashboard",
   isSidebarOpen: true,
   activeModal: null,
 

@@ -1,5 +1,6 @@
 import express from 'express';
 import { body, param } from 'express-validator';
+import authMiddleware from '../middleware/authMiddleware.js';
 import PaintingsController from '../controllers/paintingsController.js';
 
 const router = express.Router();
@@ -66,4 +67,13 @@ router.delete(
     param('id').isInt().withMessage('ID must be an integer'),
     PaintingsController.deletePainting
 );
+
+router.get(
+    '/by-user/:userId',
+    authMiddleware.hasToken,
+    PaintingsController.getPaintingsByUser
+  );
+  
+
+
 export default router;

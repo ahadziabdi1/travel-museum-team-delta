@@ -4,23 +4,27 @@ import { Container, Card, Row, Col, Button, Badge } from "react-bootstrap";
 import RateExhibition from "@components/rate/rateExhibition/RateExhibition";
 import { useRatings } from "@/hooks/useRatings";
 import { FaStar } from "react-icons/fa";
-import user from "@data/User";
+import { getCurrentUser, isLoggedIn } from "@/data/auth";
 
 const ExhibitionBlock = ({ exhibition }) => {
   const [showRating, setShowRating] = useState(false);
   const { ratings, average, addRating } = useRatings(exhibition.exhibition_id);
-  const [currentUser] = useState(user);
   const [, setReviewCount] = useState(0);
   const [averageRating, setAverageRating] = useState(0);
   const [totalReviews, setTotalReviews] = useState(0);
 
   const toggleRating = () => setShowRating((prev) => !prev);
 
+  const currentUser = getCurrentUser();
+  const loggedIn = isLoggedIn();
+
+
   const isCustomer =
-    currentUser?.is_logged &&
-    currentUser?.role !== "admin" &&
-    currentUser?.role !== "curator" &&
+    loggedIn &&
+    currentUser?.role === "visitor" &&
+    currentUser?.is_verified &&
     !currentUser?.is_blocked;
+
 
   const toggleButtonLabel = showRating
     ? isCustomer
@@ -89,6 +93,7 @@ const ExhibitionBlock = ({ exhibition }) => {
                 addRating={addRating}
                 setReviewCount={setReviewCount}
                 onRatingUpdate={handleRatingUpdate}
+                currentUser={currentUser}
               />
             </Col>
           </Row>

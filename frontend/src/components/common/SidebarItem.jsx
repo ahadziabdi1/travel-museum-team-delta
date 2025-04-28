@@ -1,14 +1,24 @@
 import React from "react";
+import { useNavigate } from "react-router-dom";
 import IconImage from "./IconImage/IconImage";
 import ChevronIcon from "./ChevronIcon";
 
 const SidebarItem = ({ item, isActive, onClick, hasSubmenu, isOpen }) => {
+  const navigate = useNavigate();
+
+  const handleClick = () => {
+    if (item.path) {
+      navigate(item.path);
+    }
+    onClick(item.key, hasSubmenu); 
+  };
+
   return (
     <div
       className={`navItem d-flex align-items-center justify-content-between px-3 py-2 w-100 ${
         isActive ? "active" : ""
       }`}
-      onClick={() => onClick(item.key, hasSubmenu)}
+      onClick={handleClick}
       role="button"
       aria-haspopup={hasSubmenu}
       aria-expanded={hasSubmenu ? isOpen : undefined}

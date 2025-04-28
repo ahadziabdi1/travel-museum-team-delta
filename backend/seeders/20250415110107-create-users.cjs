@@ -24,7 +24,6 @@ module.exports = {
 
     await queryInterface.bulkInsert('users', [
       {
-        user_id: 1,
         name: 'Admin User',
         email: 'admin@example.com',
         role: 'admin',
@@ -37,7 +36,6 @@ module.exports = {
         updatedAt: new Date()
       },
       {
-        user_id: 2,
         name: 'Curator Louvre',
         email: 'curator1@example.com',
         role: 'curator',
@@ -50,7 +48,6 @@ module.exports = {
         updatedAt: new Date()
       },
       {
-        user_id: 3,
         name: 'Curator MET',
         email: 'curator2@example.com',
         role: 'curator',
@@ -63,7 +60,6 @@ module.exports = {
         updatedAt: new Date()
       },
       {
-        user_id: 4,
         name: 'Curator Rijks',
         email: 'curator3@example.com',
         role: 'curator',
@@ -76,7 +72,6 @@ module.exports = {
         updatedAt: new Date()
       },
       {
-        user_id: 5,
         name: 'Visitor 1',
         email: 'visitor1@example.com',
         role: 'visitor',
@@ -89,9 +84,20 @@ module.exports = {
         updatedAt: new Date()
       },
       {
-        user_id: 6,
         name: 'Visitor 2',
         email: 'visitor2@example.com',
+        role: 'visitor',
+        pass_salt: salt6,
+        pass_hash: hash6,
+        is_verified: true,
+        is_blocked: false,
+        museum_id: null,
+        createdAt: new Date(),
+        updatedAt: new Date()
+      },
+      {
+        name: 'Visitor 3',
+        email: 'visitor3@example.com',
         role: 'visitor',
         pass_salt: salt6,
         pass_hash: hash6,

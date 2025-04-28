@@ -16,6 +16,7 @@ import Footer from "@/components/footer/Footer";
 import MuseumPage from "@/views/museum/museumsPage/MuseumsPage";
 import MuseumDetailsPage from "@/views/museum/museumDetailsPage/MuseumDetailsPage";
 import SignupPage from "@/views/signupPage/SignupPage";
+import ContactPage from "@/views/ContactPage/ContactPage"
 
 export default function AppRouter() {
   const location = useLocation();
@@ -44,6 +45,7 @@ export default function AppRouter() {
         <Route path="/paintings/:id" element={<PaintingDetailsPage />} />
         <Route path="/museums" element={<MuseumPage />} />
         <Route path="/museum/:id" element={<MuseumDetailsPage />} />
+        <Route path="/contact" element={<ContactPage />} />
       </Routes>
       {!noFooterRoutes.includes(location.pathname) && <Footer />}
     </>
