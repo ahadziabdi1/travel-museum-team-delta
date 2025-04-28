@@ -1,5 +1,4 @@
 # env
-backend/.env
 frontend/.env
 frontend/.env.production
 
@@ -34,3 +33,5 @@ package-lock.json
 *.sw?
 
 backend/uploads/
+backend/.env
+frontend/package-lock.json
