@@ -32,6 +32,9 @@ package-lock.json
 *.sln
 *.sw?
 
-backend/uploads/
-backend/.env
-frontend/package-lock.json
+
+backend/.env	
+frontend/package-lock.json	
+backend/package-lock.json	
+node_modules/
+
