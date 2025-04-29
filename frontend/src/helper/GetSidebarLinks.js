@@ -22,7 +22,7 @@ export function getSidebarLinks(role = "curator") {
     mainLinks.push({ name: "Edit", key: "edit", icon: "pencil-square" });
   }
 
-  const bottomLinks = [{ name: "Home", key: "home", icon: "house" }];
+  const bottomLinks = [{ name: "Home", key: "home", icon: "house", path: "/" }];
 
   return { mainLinks, bottomLinks };
 }

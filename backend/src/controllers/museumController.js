@@ -25,7 +25,6 @@ export const getMuseumById = async (req, res) => {
     res.status(500).json({ message: 'Error retrieving museum', error: error.message });
   }
 };
-
 export const createMuseum = async (req, res) => {
   // 1) pull everything from req.body, including lat/long and any pasted URL
   const {
@@ -56,7 +55,7 @@ export const createMuseum = async (req, res) => {
       longitude,
       museumPic_url
     });
-
+    req.io?.emit('museumCreated', newMuseum);
     res.status(201).json(newMuseum);
   } catch (error) {
     console.error("[CREATE MUSEUM ERROR]", error);
@@ -66,6 +65,7 @@ export const createMuseum = async (req, res) => {
     res.status(500).json({ error: 'Internal server error' });
   }
 };
+
 
 export const updateMuseum = async (req, res) => {
   const { id } = req.params;
@@ -104,6 +104,7 @@ export const updateMuseum = async (req, res) => {
 
     const updated = await museumService.updateMuseum(id, updateData);
     if (updated) {
+      req.io?.emit('museumUpdated', updated);
       return res.status(200).json(updated);
     }
     return res.status(404).json({ error: 'Museum not found' });
@@ -121,6 +122,7 @@ export const deleteMuseum = async (req, res) => {
   try {
     const result = await museumService.deleteMuseum(id);
     if (result) {
+      req.io?.emit('museumDeleted', id);
       res.status(200).json({ message: 'Museum deleted' });
     } else {
       res.status(404).json({ message: 'Museum not found' });

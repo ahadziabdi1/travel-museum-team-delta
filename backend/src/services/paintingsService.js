@@ -56,6 +56,17 @@ const paintingsService = {
       throw error;
     }
   },
+
+
+  async getPaintingsByUser (userId) {
+    return await Painting.findAll({
+      where: { created_by: userId },
+      order: [['created_at', 'DESC']],
+    });
+  }
+  
+  
+
 };
 
 export default paintingsService;

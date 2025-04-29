@@ -25,7 +25,7 @@ const MuseumForm = ({ defaultValues = {}, onSave, onCancel, readOnly = false }) 
     museumPicFile: null
   });
   const [isSubmitting, setIsSubmitting] = useState(false);
-
+  //commmon sto handluje izmeje genericno + wrapper prop proslijedim dodatnu funkciju, wrapper koji ce handlati promjene, museumform pozove "kostur"
   const handleChange = e => {
     const { name, value } = e.target;
     setFormData(prev => ({ ...prev, [name]: value }));
@@ -84,7 +84,7 @@ const MuseumForm = ({ defaultValues = {}, onSave, onCancel, readOnly = false }) 
           <Row className="stretch-row d-flex align-items-stretch py-3">
             {/* IMAGE UPLOADER */}
             <Col md={4} className="stretch-col d-flex flex-column px-3">
-              <div className="image-upload-container">
+              <div className="image-upload-container flex-grow-1 d-flex align-items-center justify-content-center">
                 <ImageUploader
                   imageUrl={formData.museumPic_url}
                   onImageChange={handleImageChange}

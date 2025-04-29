@@ -1,12 +1,19 @@
-# React + Vite
+# 🎨 Travel Museum – Frontend
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Frontend client for the Travel Museum project, developed with **React**, **Vite**, and **Redux Toolkit** for state management.
 
-Currently, two official plugins are available:
+---
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react/README.md) uses [Babel](https://babeljs.io/) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+## 📦 Setup Instructions
 
-## Expanding the ESLint configuration
+### 1. Install Dependencies
 
-If you are developing a production application, we recommend using TypeScript and enable type-aware lint rules. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+```bash
+cd frontend
+npm install
+npm install react-bootstrap bootstrap react-router-dom axios react-icons socket.io-client react-toastify @reduxjs/toolkit react-redux @react-google-maps/api jwt-decode lodash
+
+.env file for use
+VITE_BASE_URL=baseUrl
+
+Command for starting frontend "npm run dev"
