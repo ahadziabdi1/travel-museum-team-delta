@@ -34,7 +34,6 @@ const RateExhibition = ({ exhibition, addRating, setReviewCount, onRatingUpdate,
     }
   }, [currentUser, reviews]);
 
-
   const fetchReviews = useCallback(async (page) => {
     try {
       setReviewsLoading(true);
@@ -78,10 +77,8 @@ const RateExhibition = ({ exhibition, addRating, setReviewCount, onRatingUpdate,
       return;
     }
 
-    const userId = currentUserData.id;
-
     if (hasRated) {
-      setModalMessage("You have already submitted a review for this exhibition");
+      setModalMessage("Thank you for sharing your thoughts on this exhibition. Our system only allows one review per user to ensure fairness.");
       setShowModal(true);
       return;
     }
@@ -94,40 +91,29 @@ const RateExhibition = ({ exhibition, addRating, setReviewCount, onRatingUpdate,
 
     const ratingData = {
       exhibition_id: exhibition.exhibition_id,
-      userId: userId,
+      userId: currentUserData.id,
       userName: currentUserData.name,
       rating,
       comment,
       date: new Date().toISOString(),
     };
 
-    console.log("Submitting rating data:", ratingData);
-
     setLoading(true);
     try {
       await submitRatingToDatabase(ratingData, currentUserData.token);
       addRating(ratingData);
       setHasRated(true);
-      setRating(0);
-      setComment("");
-      setAttemptedSubmit(false);
       await fetchReviews(1);
       setModalMessage("Thank you for your review!");
       setShowModal(true);
+      setRating(0);
+      setHover(0);
+      setComment("");
+      setAttemptedSubmit(false);
     } catch (error) {
-      console.error("Rating submission failed:", {
-        error: error.response?.data || error.message,
-        status: error.response?.status,
-      });
-
-      const errorMessage = error.response?.data?.error ||
-        error.response?.data?.message ||
-        error.message ||
-        "Thank you for sharing your thoughts on this exhibition. Our system only allows one review per user to ensure fairness.";
-
-      setModalMessage(errorMessage);
+      console.error("Rating submission failed:", error);
+      setModalMessage(error.response?.data?.error || "Failed to submit rating. Please try again.");
       setShowModal(true);
-      setHasRated(false);
     } finally {
       setLoading(false);
     }
@@ -135,10 +121,13 @@ const RateExhibition = ({ exhibition, addRating, setReviewCount, onRatingUpdate,
 
   const handleCloseModal = () => {
     setShowModal(false);
-    setRating(0);
-    setHover(0);
-    setComment("");
-    setAttemptedSubmit(false);
+
+    if (!modalMessage.includes("Thank you") || modalMessage.includes("only allows one review")) {
+      setRating(0);
+      setHover(0);
+      setComment("");
+      setAttemptedSubmit(false);
+    }
   };
 
   const renderRatingForm = () => (
@@ -151,8 +140,8 @@ const RateExhibition = ({ exhibition, addRating, setReviewCount, onRatingUpdate,
                 <div
                   key={star}
                   className="mx-1 cursor-pointer"
-                  onClick={() => !hasRated && setRating(star)}
-                  onMouseEnter={() => !hasRated && setHover(star)}
+                  onClick={() => setRating(star)}
+                  onMouseEnter={() => setHover(star)}
                   onMouseLeave={() => setHover(0)}
                 >
                   {star <= (hover || rating) ? (
@@ -163,11 +152,6 @@ const RateExhibition = ({ exhibition, addRating, setReviewCount, onRatingUpdate,
                 </div>
               ))}
             </div>
-            {hasRated && (
-              <div className="text-center small text-muted mt-2">
-                You've already rated this exhibition
-              </div>
-            )}
           </Form.Group>
 
           <Form.Group className="mb-3" controlId="comment">
@@ -180,7 +164,6 @@ const RateExhibition = ({ exhibition, addRating, setReviewCount, onRatingUpdate,
                 onChange={(e) => setComment(e.target.value.slice(0, maxCommentChars))}
                 className="form-control no-resize"
                 placeholder="Share your thoughts about this exhibition..."
-                disabled={hasRated}
               />
               <Badge bg="none" className="position-absolute bottom-0 end-0 count-text">
                 {comment.length}/{maxCommentChars}
