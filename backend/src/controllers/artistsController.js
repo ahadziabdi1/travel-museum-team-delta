@@ -31,7 +31,7 @@ export const createArtist = async (req, res) => {
             birth_year,
             death_year,
             nationality,
-            artist_description,
+            biography,
             artistPic_url: bodyPicUrl
         } = req.body;
 
@@ -45,7 +45,7 @@ export const createArtist = async (req, res) => {
             birth_year,
             death_year,
             nationality,
-            artist_description,
+            biography,
             artistPic_url
         };
 
@@ -92,7 +92,7 @@ export const updateArtist = async (req, res) => {
             birth_year,
             death_year,
             nationality,
-            artist_description,
+            biography,
             artistPic_url: bodyPicUrl
         } = req.body;
 
@@ -116,7 +116,7 @@ export const updateArtist = async (req, res) => {
             birth_year: birth_year || currentArtist.birth_year,
             death_year: death_year !== undefined ? death_year : currentArtist.death_year,
             nationality: nationality || currentArtist.nationality,
-            artist_description: artist_description || currentArtist.artist_description,
+            biography: biography || currentArtist.biography,
             artistPic_url
         };
 

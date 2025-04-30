@@ -60,7 +60,7 @@ export const validateCreateArtist = (data, req) => {
                 return true;
             }
         },
-        artist_description: {
+        biography: {
             message: 'Description is required',
             validate: (value) => {
                 if (isEmpty(value)) return 'Description cannot be empty';
@@ -141,9 +141,9 @@ export const validateUpdateArtist = (data) => {
         }
     }
 
-    if (data.artist_description !== undefined) {
-        if (isEmpty(data.artist_description)) {
-            errors.artist_description = 'Description cannot be empty';
+    if (data.biography !== undefined) {
+        if (isEmpty(data.biography)) {
+            errors.biography = 'Description cannot be empty';
         }
     }
 
