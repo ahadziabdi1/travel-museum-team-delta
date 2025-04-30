@@ -49,7 +49,6 @@ export const getAllPaintings = async (req, res) => {
   }
 };
 
-
 export const getPaintingById = async (req, res) => {
   const { id } = req.params;
 

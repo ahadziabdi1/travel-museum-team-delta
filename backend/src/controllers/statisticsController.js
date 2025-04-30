@@ -4,8 +4,6 @@ export const getStatistics = async (req, res) => {
   try {
     const user = req.user; 
 
-    console.log("Token data from middleware:", user); // for debugging, don't touch
-
     const data = await statisticsService.getStatisticsData(user);
 
     res.status(200).json(data);

@@ -1,19 +1,16 @@
 import { Op } from 'sequelize';
 import { Painting, Artist } from '../models/index.js';
-import { Sequelize } from 'sequelize'; 
-
+import { Sequelize } from 'sequelize';
 const paintingsService = {
   async getAllPaintings(page = 1, limit = 5, search = "", whereClause = {}) {
     const offset = (page - 1) * limit;
     const queryWhereClause = { ...whereClause };
-  
     // Apply the search query filter to the painting title or description
     if (search) {
       queryWhereClause[Op.or] = [
         { painting_title: { [Op.iLike]: `%${search}%` } }
       ];
     }
-  
     const { rows, count } = await Painting.findAndCountAll({
       where: queryWhereClause,
       offset,
@@ -25,14 +22,11 @@ const paintingsService = {
         attributes: ['artist_name']
       }
     });
-  
     return {
       data: rows,
       total: count
     };
   },
-  
-
   async getPaintingById(id) {
     return await Painting.findByPk(id, {
       include: {
@@ -42,7 +36,6 @@ const paintingsService = {
       }
     });
   },
-
   async createPainting(data) {
     const exists = await Painting.findOne({
       where: {
@@ -62,11 +55,9 @@ const paintingsService = {
     }
     return await Painting.create(data);
   },
-
   async updatePainting(id, data) {
     const painting = await Painting.findByPk(id);
     if (!painting) return null;
-
     if (data.painting_title || data.paintingPic_url) {
       const conflict = await Painting.findOne({
         where: {
@@ -86,15 +77,12 @@ const paintingsService = {
         }
       }
     }
-
     await painting.update(data);
     return painting;
   },
-
   async deletePainting(id) {
     return await Painting.destroy({ where: { painting_id: id } });
   },
-
   async getPaintingsByUser(userId, page = 1, limit = 5) {
     const offset = (page - 1) * limit;
     const { rows, count } = await Painting.findAndCountAll({
@@ -113,7 +101,6 @@ const paintingsService = {
       total: count
     };
   },
-
   async getUniqueStyles() {
     return await Painting.findAll({
       attributes: [
@@ -122,5 +109,4 @@ const paintingsService = {
     }).then(styles => styles.map(s => s.style));
   }
 };
-
 export default paintingsService;

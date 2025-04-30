@@ -1,5 +1,3 @@
-// src/pages/PaintingsPage.js
-
 import React, { useState, useEffect } from "react";
 import { Container, Row, Col } from "react-bootstrap";
 import PaintingsCard from "@/components/paintings/PaintingsCard/PaintingsCard";
@@ -10,8 +8,6 @@ import SearchBar from "@/components/common/searchBar/SearchBar"; // Import the n
 import PaginationComponent from "@/components/common/paginationComponent/PaginationComponent";
 import { getAllPaintings, getDistinctStyles } from "@/api/PaintingApi";
 import DropdownFilter from "@/components/common/dropDownFilter/DropDownFilter";
-
-
 const PaintingsPage = () => {
     const [paintings, setPaintings] = useState([]);
     const [loading, setLoading] = useState(true);
@@ -21,19 +17,15 @@ const PaintingsPage = () => {
     const [currentPage, setCurrentPage] = useState(1);
     const [totalPaintings, setTotalPaintings] = useState(0);
     const [styles, setStyles] = useState([]);
-
     const paintingsPerPage = 6;
-
     // Handle dropdown change
     const handleStyleChange = (selectedValue) => {
         setActiveStyle(selectedValue || "All");
     };
-
     // Reset page on filter/search change
     useEffect(() => {
         setCurrentPage(1);
     }, [searchQuery, activeStyle]);
-
     // Fetch all distinct styles
     useEffect(() => {
         const fetchStyles = async () => {
@@ -48,10 +40,8 @@ const PaintingsPage = () => {
                 console.error("Error fetching styles:", err);
             }
         };
-
         fetchStyles();
     }, []);
-
     // Fetch paintings with filters and pagination
     useEffect(() => {
         const fetchPaintings = async () => {
@@ -68,10 +58,8 @@ const PaintingsPage = () => {
                 setLoading(false);
             }
         };
-
         fetchPaintings();
     }, [currentPage, searchQuery, activeStyle]);
-
     return (
         <>
             <Container className="mt-5">
@@ -84,14 +72,12 @@ const PaintingsPage = () => {
                             <Col xs={12} className="d-flex justify-content-end">
                                 <div className="d-flex w-100 gap-3">
                                     <div className="flex-fill">
-                                    
                                         <SearchBar
                                             onChange={setSearchQuery}  // Passing setSearchQuery as the onChange function
                                             searchQuery={searchQuery}
                                             placeholder="Search for paintings..."
                                             className="custom-search-bar"  // Optional: You can add any custom classes here
                                         />
-
                                     </div>
                                     <div className="d-flex justify-content-end">
                                         <div className="flex-fill custom-dropdown-wrapper">
@@ -103,7 +89,6 @@ const PaintingsPage = () => {
                                                     options={styles}
                                                     className="custom-dropdown"  // Ensure this is applied to your dropdown
                                                 />
-
                                             </FilterHeader>
                                         </div>
                                     </div>
@@ -113,7 +98,6 @@ const PaintingsPage = () => {
                     </Col>
                 </Row>
             </Container>
-
             <Container className="mt-5">
                 {loading ? (
                     <div className="text-center mt-5">Loading...</div>
@@ -136,7 +120,6 @@ const PaintingsPage = () => {
                                 <Col className="text-center mt-4">No paintings found.</Col>
                             </Row>
                         )}
-
                         <PaginationComponent
                             totalPages={Math.ceil(totalPaintings / paintingsPerPage)}
                             currentPage={currentPage}
@@ -149,5 +132,4 @@ const PaintingsPage = () => {
         </>
     );
 };
-
 export default PaintingsPage;

@@ -3,7 +3,7 @@ import { Container, Row, Col, Image, Card } from 'react-bootstrap';
 import user from '../../../data/User';
 import profileImage from '../../../assets/images/Profile.jpg';
 import ProfileField from '../../common/ProfileField';
-import Button from '../../common/Button';
+import Button from '../../common/button/Button';
 import Title from '../../common/Title';
 
 const UserProfile = () => {

@@ -15,6 +15,7 @@ import statisticsRoutes from './routes/statisticsRoutes.js'
 import authRoutes from './routes/authRoutes.js';
 
 
+
 const app = express();
 app.use(cors({
   origin: 'http://localhost:3000',  
@@ -55,6 +56,7 @@ app.use('/api/reviews', reviewRoutes);
 app.use('/api/statistics', statisticsRoutes);
 app.use('/uploads', express.static('uploads'));
 app.use('/api/artists', artistRoutes);
+
 
 
 app.get('/', (req, res) => {
