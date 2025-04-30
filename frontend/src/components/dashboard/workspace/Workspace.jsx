@@ -53,14 +53,14 @@ const Workspace = () => {
   useEffect(() => {
     dispatch(closeForm());
   }, [selected, dispatch]);
-  console.log("🧑‍💻 current Redux user:", user);
   const fetchPage = useCallback(
     (page) => {
       if (selected === "users") {
-        getUsers(page, itemsPerPage, filters, searchQuery)
+        getUsers(page, itemsPerPage, { ...filters, search: searchQuery })
           .then((res) => {
-            setRows(res.data.users);
-            setTotalItems(res.data.total);
+            const { users, total } = res.data.data;
+            setRows(users);
+            setTotalItems(total);
           })
           .catch(() => toast.error("Failed to fetch users"));
       } else if (selected === "museums") {

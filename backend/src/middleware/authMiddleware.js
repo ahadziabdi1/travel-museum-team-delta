@@ -4,46 +4,52 @@ import errorHandler from '/src/utils/errorHandler.js';
 import { NotLoggedIn, Unauthorized } from '/src/utils/errors.js';
 
 const hasToken = (req, res, next) => {
-    const authHeader = req.headers['authorization'];
-    const token = authHeader?.startsWith('Bearer ') 
-      ? authHeader.split(' ')[1] 
-      : req.cookies?.token;
-  
-    if (!token) throw new NotLoggedIn('User not authenticated!');
-  
-    jwt.verify(token, config.jwtSecret, (err, decoded) => {
-      if (err) return next(new Unauthorized('Invalid token!'));
-  
-      req.id = decoded.id;
-      req.email = decoded.email;
-      req.name = decoded.name;
-      req.role = decoded.role;
-      //farise morao sam lp 
-      req.user = {
-        id: decoded.id,
-        email: decoded.email,
-        name: decoded.name,
-        role: decoded.role
-      };
-  
-      next(); 
-    });
-  };
-  
+  const authHeader = req.headers['authorization'];
+  const token = authHeader?.startsWith('Bearer ')
+    ? authHeader.split(' ')[1]
+    : req.cookies?.token;
 
+  if (!token) throw new NotLoggedIn('User not authenticated!');
 
-  const isAdmin = (req, res, next) => {
-    const { id } = req.params;
-    // console.log('User role:', req.role);
-    // console.log('User ID from token:', req.id);
-    // console.log('Requested ID from params:', id);
+  jwt.verify(token, config.jwtSecret, (err, decoded) => {
+    if (err) return next(new Unauthorized('Invalid token!'));
 
-    if (!(req.role === 'admin' || req.id == id)) {
-        throw new Unauthorized('You do not have permission to access this resource!');
-    }
+    req.id = decoded.id;
+    req.email = decoded.email;
+    req.name = decoded.name;
+    req.role = decoded.role;
+    req.museum_id = decoded.museum_id;
+    req.user = {
+      id: decoded.id,
+      email: decoded.email,
+      name: decoded.name,
+      role: decoded.role,
+      museum_id: decoded.museum_id
+    };
+
     next();
+  });
 };
 
 
 
-export default { hasToken: errorHandler(hasToken), isAdmin: errorHandler(isAdmin) };
+const ensureAdmin = (req, res, next) => {
+  if (req.role !== 'admin') {
+    throw new Unauthorized('Forbidden: admin only');
+  }
+  next();
+};
+
+const ensureSelfOrAdmin = (req, res, next) => {
+  const targetId = Number(req.params.id);
+  if (req.role === 'admin' || req.user.id === targetId) {
+    return next();
+  }
+  throw new Unauthorized('Forbidden: can only access your own resource');
+};
+
+export default {
+  hasToken: errorHandler(hasToken),
+  ensureAdmin: errorHandler(ensureAdmin),
+  ensureSelfOrAdmin: errorHandler(ensureSelfOrAdmin),
+};

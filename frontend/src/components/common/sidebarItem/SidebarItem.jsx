@@ -1,7 +1,7 @@
 import React from "react";
 import { useNavigate } from "react-router-dom";
-import IconImage from "./IconImage/IconImage";
-import ChevronIcon from "./ChevronIcon";
+import IconImage from "@common/IconImage/IconImage";
+import ChevronIcon from "@common/chevronIcon/ChevronIcon";
 
 const SidebarItem = ({ item, isActive, onClick, hasSubmenu, isOpen }) => {
   const navigate = useNavigate();
