@@ -52,7 +52,7 @@ const MuseumDetailsPage = () => {
     ? isAbsoluteUrl(museum.museumPic_url)
       ? museum.museumPic_url
       : `${API_BASE}${museum.museumPic_url}`
-    : "/placeholder.png"; 
+    : "/placeholder.png";
 
   return (
     <>
@@ -78,7 +78,7 @@ const MuseumDetailsPage = () => {
           <Col lg={12} xl={12}>
             <Row className="gx-5 gy-4 align-items-stretch">
               <Col xs={12} lg={7}>
-                <Card className="p-5 bg-white shadow rounded-4 h-100">
+                <Card className="p-5 bg-white shadow rounded-4 h-100 d-flex flex-column justify-content-center">
                   <Title className="museumDetailName mb-4 text-center fs-3">
                     About the Museum
                   </Title>
@@ -87,47 +87,44 @@ const MuseumDetailsPage = () => {
                   </Description>
                 </Card>
               </Col>
-
               <Col xs={12} lg={5}>
-                <div className="d-flex flex-column gap-3 h-100">
-                  <Card
-                    className="p-5 bg-white shadow rounded-3 hover-card h-100 clickable-card"
-                    onClick={scrollToMap}
-                  >
-                    <Label className="fw-semibold mb-2 fs-4">Location</Label>
-                    <Card.Text className="text-muted mb-0 fs-5">
-                      {museum.museum_location}
-                    </Card.Text>
+                <div className="d-flex flex-column h-100 gap-3">
+                  <Card className="bg-white shadow rounded-4 flex-grow-1 d-flex justify-content-center align-items-center text-center p-5 clickable-card" onClick={scrollToMap}>
+                    <div>
+                      <Label className="fw-semibold mb-2 fs-4">Location</Label>
+                      <Card.Text className="text-muted mb-0 fs-5">
+                        {museum.museum_location}
+                      </Card.Text>
+                    </div>
                   </Card>
-
                   {museum.website ? (
-                    <a
-                      href={museum.website}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="text-decoration-none text-reset"
-                    >
-                      <Card className="p-5 bg-white shadow rounded-3 hover-card h-100">
-                        <Label className="fw-semibold mb-2 fs-4">Website</Label>
-                        <Card.Text className="text-muted mb-0 fs-5">
-                          Visit Website
-                        </Card.Text>
+                    <a href={museum.website} target="_blank" rel="noopener noreferrer" className="text-decoration-none text-reset flex-grow-1 d-flex">
+                      <Card className="bg-white shadow rounded-4 flex-grow-1 d-flex justify-content-center align-items-center text-center p-5 w-100">
+                        <div>
+                          <Label className="fw-semibold mb-2 fs-4">Website</Label>
+                          <Card.Text className="text-muted mb-0 fs-5">
+                            Visit Website
+                          </Card.Text>
+                        </div>
                       </Card>
                     </a>
                   ) : (
-                    <Card className="p-5 bg-white shadow rounded-3 hover-card h-100">
-                      <Label className="fw-semibold mb-2">Website</Label>
-                      <Card.Text className="text-muted mb-0">
-                        Website not available
-                      </Card.Text>
+                    <Card className="bg-white shadow rounded-4 flex-grow-1 d-flex justify-content-center align-items-center text-center p-5">
+                      <div>
+                        <Label className="fw-semibold mb-2 fs-4">Website</Label>
+                        <Card.Text className="text-muted mb-0 fs-5">
+                          Website not available
+                        </Card.Text>
+                      </div>
                     </Card>
                   )}
-
-                  <Card className="p-5 bg-white shadow rounded-3 hover-card h-100">
-                    <Label className="fw-semibold mb-2 fs-4">Contact</Label>
-                    <Card.Text className="text-muted mb-0 fs-5">
-                      {museum.contact || "No contact available"}
-                    </Card.Text>
+                  <Card className="bg-white shadow rounded-4 flex-grow-1 d-flex justify-content-center align-items-center text-center p-5">
+                    <div>
+                      <Label className="fw-semibold mb-2 fs-4">Contact</Label>
+                      <Card.Text className="text-muted mb-0 fs-5">
+                        {museum.contact || "No contact available"}
+                      </Card.Text>
+                    </div>
                   </Card>
                 </div>
               </Col>

@@ -60,14 +60,11 @@ body,
 #root {
   height: auto;
   min-height: 100%;
-  height: auto;
-  min-height: 100%;
 }
 
+body
 
-
-body body,
-html {
+body, html {
   overflow-x: hidden;
 }
 

@@ -313,17 +313,6 @@ module.exports = {
         is_published: true
       },
       {
-        user_id: 1,
-        museum_id: 1,
-        exhibition_name: 'Cybernetic Art',
-        start_date: new Date('2025-10-01'),
-        end_date: new Date('2025-12-01'),
-        exhibition_description: 'Art inspired by cybernetics, exploring the relationship between humans and machines.',
-        createdAt: new Date(),
-        updatedAt: new Date(),
-        is_published: true
-      },
-      {
         user_id: 5,
         museum_id: 5,
         exhibition_name: 'Post-Humanism and the Future',
