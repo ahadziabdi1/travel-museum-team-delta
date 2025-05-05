@@ -4,7 +4,7 @@ import PaintingsCard from "@/components/paintings/PaintingsCard/PaintingsCard";
 import CustomHr from "@/components/common/HR";
 import FilterHeader from "@/components/paintings/FilterHeader/FilterHeader";
 import PageTitle from "@/components/common/PageTitle";
-import SearchBar from "@/components/common/searchBar/SearchBar"; // Import the new SearchBar component
+import SearchBar from "@/components/common/searchBar/SearchBar"; 
 import PaginationComponent from "@/components/common/paginationComponent/PaginationComponent";
 import { getAllPaintings, getDistinctStyles } from "@/api/PaintingApi";
 import DropdownFilter from "@/components/common/dropDownFilter/DropDownFilter";
@@ -18,15 +18,15 @@ const PaintingsPage = () => {
     const [totalPaintings, setTotalPaintings] = useState(0);
     const [styles, setStyles] = useState([]);
     const paintingsPerPage = 6;
-    // Handle dropdown change
+
     const handleStyleChange = (selectedValue) => {
         setActiveStyle(selectedValue || "All");
     };
-    // Reset page on filter/search change
+    
     useEffect(() => {
         setCurrentPage(1);
     }, [searchQuery, activeStyle]);
-    // Fetch all distinct styles
+   
     useEffect(() => {
         const fetchStyles = async () => {
             try {
@@ -42,14 +42,14 @@ const PaintingsPage = () => {
         };
         fetchStyles();
     }, []);
-    // Fetch paintings with filters and pagination
+    
     useEffect(() => {
         const fetchPaintings = async () => {
             try {
                 setLoading(true);
                 const styleValue = activeStyle === "All" ? "" : activeStyle;
                 const data = await getAllPaintings(currentPage, paintingsPerPage, searchQuery, styleValue);
-                console.log(data); // Debugging line
+                console.log(data); 
                 setPaintings(data.data);
                 setTotalPaintings(data.total);
                 setLoading(false);
@@ -73,10 +73,10 @@ const PaintingsPage = () => {
                                 <div className="d-flex w-100 gap-3">
                                     <div className="flex-fill">
                                         <SearchBar
-                                            onChange={setSearchQuery}  // Passing setSearchQuery as the onChange function
+                                            onChange={setSearchQuery}  
                                             searchQuery={searchQuery}
                                             placeholder="Search for paintings..."
-                                            className="custom-search-bar"  // Optional: You can add any custom classes here
+                                            className="custom-search-bar"  
                                         />
                                     </div>
                                     <div className="d-flex justify-content-end">
@@ -87,7 +87,7 @@ const PaintingsPage = () => {
                                                     value={activeStyle}
                                                     onChange={handleStyleChange}
                                                     options={styles}
-                                                    className="custom-dropdown"  // Ensure this is applied to your dropdown
+                                                    className="custom-dropdown"  
                                                 />
                                             </FilterHeader>
                                         </div>

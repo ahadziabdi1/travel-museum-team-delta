@@ -9,7 +9,7 @@
     font-weight: bold;
     gap: 0.5rem;
 }
-/* Icon beside title */
+
 .title-icon {
     font-size: 1.8rem;
     color:var(--primary-accent) !important;
