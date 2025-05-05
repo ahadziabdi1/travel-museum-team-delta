@@ -8,13 +8,13 @@ function ArtistCard({ artist }) {
       to={`/artists/${artist.artist_id}`}
       className="text-decoration-none text-dark"
     >
-      <Card className="artist-card border-0 mb-4 bg-transparent rounded overflow-hidden">
+      <Card className="border-0 mb-4 bg-transparent rounded overflow-hidden">
         <div className="artist-image-wrapper position-relative w-100">
           <Card.Img
             variant="top"
             src={artist.artistPic_url}
             alt={`${artist.artist_name}`}
-            className="zoom-on-hover position-absolute top-0 start-0 w-100 h-100 object-fit-cover"
+            className="position-absolute top-0 start-0 w-100 h-100 object-fit-cover"
           />
         </div>
         <Card.Body className="px-1 pt-2">

@@ -1,0 +1,10 @@
+.favorites-image-wrapper {
+    aspect-ratio: 2 / 3;
+    overflow: hidden;
+    min-height: 250px;
+    max-height: 450px;
+}
+
+.cursor-pointer {
+    cursor: pointer;
+}

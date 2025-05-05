@@ -1,7 +1,3 @@
-.artist-image-wrapper img:hover {
-  transform: scale(1.05);
-}
-
 .artist-image-wrapper {
   aspect-ratio: 2 / 3;
   overflow: hidden;

@@ -13,8 +13,7 @@ import reviewRoutes from './routes/reviewsRoutes.js';
 import artistRoutes from './routes/artistsRoutes.js';
 import statisticsRoutes from './routes/statisticsRoutes.js'
 import authRoutes from './routes/authRoutes.js';
-
-
+import favoritesRoutes from './routes/favoritesRoutes.js';
 
 const app = express();
 app.use(cors({
@@ -56,6 +55,7 @@ app.use('/api/reviews', reviewRoutes);
 app.use('/api/statistics', statisticsRoutes);
 app.use('/uploads', express.static('uploads'));
 app.use('/api/artists', artistRoutes);
+app.use('/api/favorites', favoritesRoutes);
 
 
 

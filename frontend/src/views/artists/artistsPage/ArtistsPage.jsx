@@ -129,7 +129,7 @@ function ArtistPage() {
   }, [currentPage]);
 
   return (
-    <Container fluid className="pt-3">
+    <Container fluid className="pt-3 pb-3">
       <Row className="m-2 mb-3">
         <Col>
           <PageTitle>Discover & Explore Artists</PageTitle>

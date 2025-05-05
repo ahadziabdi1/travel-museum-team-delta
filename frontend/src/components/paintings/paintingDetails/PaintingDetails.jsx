@@ -3,9 +3,15 @@ import { Container, Row, Col, Image, Card, Button } from "react-bootstrap";
 import Label from "@/components/common/Label";
 import IconImageClick from "@/components/common/IconImage/IconImageClick";
 import Description from "../../common/description/Description";
+import { useFavorites } from "@/hooks/useFavorites";
 
-const PaintingDetails = ({ paintingPic_url, painting_title, artist, year, painting_location, painting_description, style }) => {
+const PaintingDetails = ({ paintingId, paintingPic_url, painting_title, artist, year, painting_location, painting_description, style }) => {
   const [isOpen, setIsOpen] = useState(false);
+  const { addFavorite } = useFavorites();
+
+  const handleBookmarkClick = () => {
+    addFavorite(paintingId);
+  };
 
   const handleImageClick = () => {
     setIsOpen(true);
@@ -19,7 +25,7 @@ const PaintingDetails = ({ paintingPic_url, painting_title, artist, year, painti
     <>
       <Container className="my-5">
         <Card className="border p-4 bg-transparent shadow-sm position-relative bg_custom painting_details_card">
-          <IconImageClick iconClass="bookmark" />
+          <IconImageClick iconClass="bookmark" onClick={handleBookmarkClick} />
           <Row>
             <Col xs={12} md={4} className="mb-4 mb-md-0 center_picture">
               <Image
