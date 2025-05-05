@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from "react";
-import { useParams } from "react-router-dom";
+import { useParams, Link } from "react-router-dom";
 import { Container, Row, Col, Image, Card, Spinner, Alert } from "react-bootstrap";
 import PlainCard from "@/components/common/plainCard/PlainCard";
 import HorizontalScrollGallery from "@/components/horizontalScrollGallery/HorizontalScrollGallery";
@@ -59,7 +59,7 @@ const ArtistDetails = () => {
     const lastName = lastNameParts.join(" ");
 
     const paintings = artist?.paintings?.map(p => ({
-        ...p,
+        id: p.painting_id, 
         imageUrl: p.paintingPic_url,
         title: p.painting_title || 'Untitled',
     })) || [];
@@ -102,12 +102,21 @@ const ArtistDetails = () => {
             <PlainCard className="w-100 p-3 p-md-5 border-0 shadow-sm mt-3 mt-md-5">
                 <Card.Body>
                     <Card.Title className="mb-3 mb-md-4 fs-3 fs-md-2">Paintings</Card.Title>
-                    {/* <HorizontalScrollGallery
-                        items={artist.paintings || []}
-                    /> */}
-
-                    <HorizontalScrollGallery items={paintings} />
-
+                    <HorizontalScrollGallery
+                        items={paintings}
+                        renderItem={(item) => (
+                            <Link to={`/paintings/${item.id}`} className="text-decoration-none">
+                                <div className="ratio ratio-4x3 overflow-hidden rounded-3">
+                                    <Image
+                                        src={item.imageUrl}
+                                        alt={item.title}
+                                        fluid
+                                        className="w-100 h-100 object-fit-cover"
+                                    />
+                                </div>
+                            </Link>
+                        )}
+                    />
                 </Card.Body>
             </PlainCard>
         </Container>
