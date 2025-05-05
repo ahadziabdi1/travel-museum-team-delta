@@ -39,7 +39,7 @@ export const addFavorite = async (req, res) => {
 export const getFavoritesPaginated = async (req, res) => {
   const { user_id } = req.params;
   const page = parseInt(req.query.page) || 1;
-  const limit = parseInt(req.query.limit) || 10;
+  const limit = parseInt(req.query.limit) || 20;
   const offset = (page - 1) * limit;
 
   try {
@@ -47,19 +47,20 @@ export const getFavoritesPaginated = async (req, res) => {
       where: { user_id },
       include: [Painting],
       limit,
-      offset
+      offset,
     });
 
     res.json({
       success: true,
       data: rows,
-      meta: { total: count, page, limit }
+      meta: { total: count, page, limit },
     });
   } catch (error) {
     console.error('Error:', error);
     res.status(500).json({ success: false, error: 'Server error' });
   }
 };
+
 
 export const getAllFavorites = async (req, res) => {
   const { user_id } = req.params;

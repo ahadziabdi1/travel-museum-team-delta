@@ -1,15 +1,18 @@
-import React, { useEffect, useState } from "react";
-import { useFavorites } from "@/hooks/useFavorites";
-import { getCurrentUser, isLoggedIn } from "@/data/auth";
-import { Card, Container, Row, Col, Spinner, Alert } from "react-bootstrap";
-import { useNavigate } from "react-router-dom";
-import PageTitle from "@/components/common/PageTitle";
-import { BsBookmarkFill, BsBookmark } from "react-icons/bs";
+import React, { useState, useEffect } from 'react';
+import { useNavigate } from 'react-router-dom';
+import { useFavorites } from '@/hooks/useFavorites';
+import { getCurrentUser, isLoggedIn } from '@/data/auth';
+import { Card, Container, Row, Col, Spinner, Alert } from 'react-bootstrap';
+import PageTitle from '@/components/common/PageTitle';
+import { BsBookmarkFill, BsBookmark } from 'react-icons/bs';
+import PaginationComponent from '@/components/common/paginationComponent/PaginationComponent';
+
+const FAVORITES_PER_PAGE = 20;
 
 const FavoritesPage = () => {
     const navigate = useNavigate();
     const [userId, setUserId] = useState(null);
-    const [hoveredId, setHoveredId] = useState(null);
+    const [currentPage, setCurrentPage] = useState(1);
 
     useEffect(() => {
         if (isLoggedIn()) {
@@ -20,7 +23,8 @@ const FavoritesPage = () => {
         }
     }, [navigate]);
 
-    const { favorites, loading, error, removeFavorite } = useFavorites(userId);
+    // Fetch paginated favorites using the `useFavorites` hook
+    const { favorites, loading, error, removeFavorite, totalPages } = useFavorites(userId, currentPage, FAVORITES_PER_PAGE);
 
     const handleBookmarkClick = (paintingId) => {
         removeFavorite(paintingId);
@@ -53,48 +57,43 @@ const FavoritesPage = () => {
                 <PageTitle>Your Favorite Paintings</PageTitle>
             </Row>
             {favorites.length === 0 ? (
-                <Alert variant="info">
-                    You haven't added any favorites yet.
-                </Alert>
+                <Alert variant="info">You haven't added any favorites yet.</Alert>
             ) : (
-                <Row xs={1} sm={2} md={3} lg={4} className="g-4 px-3">
-                    {favorites.map((painting) => (
-                        <Col key={painting.id}>
-                            <Card className="favorites-image-wrapper position-relative w-100 border-0">
-                                <Card.Img
-                                    src={painting.imageUrl}
-                                    alt={painting.title}
-                                    className="position-absolute top-0 start-0 w-100 h-100 object-fit-cover"
-                                />
-                            </Card>
-                            <Card.Body className="d-flex align-items-center px-1 pt-2">
-                                <Card.Title className="fs-5 mb-0 dark-text me-2">
-                                    {painting.title}
-                                </Card.Title>
-                                <div
-                                    className="ms-auto"
-                                    onMouseEnter={() => setHoveredId(painting.id)}
-                                    onMouseLeave={() => setHoveredId(null)}
-                                >
-                                    {hoveredId === painting.id ? (
-                                        <BsBookmark
-                                            color="#FFD700"
-                                            className="cursor-pointer"
-                                            onClick={() => handleBookmarkClick(painting.id)}
-                                        />
-                                    ) : (
-                                        <BsBookmarkFill
-                                            color="#FFD700"
-                                            className="cursor-pointer"
-                                            onClick={() => handleBookmarkClick(painting.id)}
-                                        />
-                                    )}
-                                </div>
+                <>
+                    <Row xs={1} sm={2} md={3} lg={4} className="g-4 px-3">
+                        {favorites.map((painting) => (
+                            <Col key={painting.id}>
+                                <Card className="favorites-image-wrapper position-relative w-100 bg-white rounded shadow-sm border-0 overflow-hidden">
+                                    <Card.Img
+                                        src={painting.imageUrl}
+                                        alt={painting.title}
+                                        className="position-absolute top-0 start-0 w-100 h-100 object-fit-cover"
+                                    />
+                                    <Card.Body className="position-absolute bottom-0 start-0 w-100 d-flex justify-content-between align-items-center p-3 bg-white bg-opacity-100">
+                                        <Card.Title className="fs-6 mb-0 text-truncate">{painting.title}</Card.Title>
+                                        <div>
+                                            <BsBookmarkFill
+                                                color="#FFD700"
+                                                className="cursor-pointer"
+                                                onClick={() => handleBookmarkClick(painting.id)}
+                                            />
+                                        </div>
+                                    </Card.Body>
+                                </Card>
+                            </Col>
+                        ))}
+                    </Row>
 
-                            </Card.Body>
-                        </Col>
-                    ))}
-                </Row>
+                    {totalPages > 1 && (
+                        <div className="w-100 d-flex justify-content-center mt-3 mt-sm-4">
+                            <PaginationComponent
+                                totalPages={totalPages}
+                                currentPage={currentPage}
+                                setCurrentPage={setCurrentPage}
+                            />
+                        </div>
+                    )}
+                </>
             )}
         </Container>
     );
