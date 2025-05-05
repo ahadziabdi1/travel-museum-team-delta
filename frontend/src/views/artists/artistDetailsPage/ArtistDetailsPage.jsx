@@ -1,32 +1,68 @@
-import React from "react";
+import React, { useEffect, useState } from "react";
 import { useParams } from "react-router-dom";
-import { artistData } from "@data/ArtistsData";
-import { Container, Row, Col, Image, Card } from "react-bootstrap";
+import { Container, Row, Col, Image, Card, Spinner, Alert } from "react-bootstrap";
 import PlainCard from "@/components/common/plainCard/PlainCard";
 import HorizontalScrollGallery from "@/components/horizontalScrollGallery/HorizontalScrollGallery";
 
 const ArtistDetails = () => {
     const { artist_id } = useParams();
-    const artist = artistData.find((a) => a.artist_id === parseInt(artist_id));
-    const [firstName, ...lastNameParts] = artist.name.split(' ');
-    const lastName = lastNameParts.join(' ');
+    const [artist, setArtist] = useState(null);
+    const [loading, setLoading] = useState(true);
+    const [error, setError] = useState(null);
 
+    useEffect(() => {
+        const fetchArtist = async () => {
+            try {
+                const response = await fetch(`http://localhost:5050/api/artists/${artist_id}`);
+                if (!response.ok) throw new Error("Failed to fetch artist data");
+                const data = await response.json();
+                setArtist(data);
+            } catch (err) {
+                setError(err.message);
+            } finally {
+                setLoading(false);
+            }
+        };
 
-    if (!artist) {
+        fetchArtist();
+    }, [artist_id]);
+
+    if (loading) {
         return (
-            <Container fluid className="p-3 p-md-5">
-                <Row className="justify-content-center">
-                    <Col xs={12} md={8} className="text-center">
-                        <Card className="p-3 p-md-4 shadow-sm">
-                            <Card.Body>
-                                <Card.Title>Artist not found</Card.Title>
-                            </Card.Body>
-                        </Card>
-                    </Col>
-                </Row>
+            <Container className="text-center p-5">
+                <Spinner animation="border" />
             </Container>
         );
     }
+
+    if (error) {
+        return (
+            <Container className="p-5">
+                <Alert variant="danger">Error: {error}</Alert>
+            </Container>
+        );
+    }
+
+    if (!artist) {
+        return (
+            <Container className="p-5 text-center">
+                <Card>
+                    <Card.Body>
+                        <Card.Title>Artist not found</Card.Title>
+                    </Card.Body>
+                </Card>
+            </Container>
+        );
+    }
+
+    const [firstName, ...lastNameParts] = artist.artist_name.split(" ");
+    const lastName = lastNameParts.join(" ");
+
+    const paintings = artist?.paintings?.map(p => ({
+        ...p,
+        imageUrl: p.paintingPic_url,
+        title: p.painting_title || 'Untitled',
+    })) || [];
 
     return (
         <Container fluid className="px-0">
@@ -35,15 +71,14 @@ const ArtistDetails = () => {
                     <Col xs={12} md={10} lg={8}>
                         <Card.Body className="px-2 px-md-0">
                             <Card.Text className="text-muted fs-6 fs-md-5">
-                                {artist.birthDate} {artist.deathDate ? `- ${artist.deathDate}` : ''}
+                                {artist.birth_year} {artist.death_year ? `- ${artist.death_year}` : ""}
                             </Card.Text>
-                            <Card.Title className="fw-bold mb-3 mb-md-4 display-4 display-md-1">
-                                {firstName} <span className="d-inline-block">{lastName}</span>
-                            </Card.Title>
+                            <Card.Title className="fw-bold mb-3 mb-md-4 display-4 display-md-1 dark-text">
+                                {firstName} <div style={{ display: "inline-block" }}>{lastName}</div>                            </Card.Title>
                             <div className="d-flex justify-content-center">
                                 <Image
-                                    src={artist.imageUrl}
-                                    alt={artist.name}
+                                    src={artist.artistPic_url}
+                                    alt={artist.artist_name}
                                     className="rounded-circle mx-auto shadow artist-image"
                                     fluid
                                 />
@@ -67,9 +102,12 @@ const ArtistDetails = () => {
             <PlainCard className="w-100 p-3 p-md-5 border-0 shadow-sm mt-3 mt-md-5">
                 <Card.Body>
                     <Card.Title className="mb-3 mb-md-4 fs-3 fs-md-2">Paintings</Card.Title>
-                    <HorizontalScrollGallery
-                        items={[...artist.paintings, ...artist.paintings, ...artist.paintings]}
-                    />
+                    {/* <HorizontalScrollGallery
+                        items={artist.paintings || []}
+                    /> */}
+
+                    <HorizontalScrollGallery items={paintings} />
+
                 </Card.Body>
             </PlainCard>
         </Container>

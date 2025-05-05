@@ -1,4 +1,5 @@
 import Artist from '../models/artists.model.js';
+import Painting from '../models/paintings.model.js';
 import { Op } from 'sequelize';
 
 // Helper functions
@@ -206,9 +207,23 @@ export const getAllArtists = async (page = 1, limit = 20, search, nationality) =
     };
 };
 
-export const getArtist = async (id) => {
-    return await Artist.findByPk(id);
+export const getArtistById = async (id) => {
+    const artist = await Artist.findByPk(id, {
+        include: [
+            {
+                model: Painting,
+                as: 'paintings',
+            },
+        ],
+    });
+
+    if (!artist) {
+        throw new Error('Artist not found');
+    }
+
+    return artist;
 };
+
 
 export const createArtist = async (artistData) => {
     const existingArtist = await Artist.findOne({
@@ -272,7 +287,7 @@ export const deleteArtist = async (id) => {
     }
 
     const artistData = artist.get({ plain: true });
-    
+
     const deleted = await Artist.destroy({
         where: { artist_id: id }
     });
