@@ -1,8 +1,5 @@
-<<<<<<< HEAD
-// src/controllers/userController.js
 import userService from "../services/userService.js";
 
-/** Register a new visitor or curator */
 export async function createUser(req, res, next) {
   try {
     const body = { ...req.body };
