@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import axios from "axios";
+import API from "@/api/AxiosInstance";
 import { Form, Button } from "react-bootstrap";
 import { Eye, EyeSlash } from "react-bootstrap-icons";
 import { Link, useNavigate } from "react-router-dom";
@@ -21,7 +21,7 @@ const SignInForm = () => {
     }
 
     try {
-      const res = await axios.post("http://localhost:5050/api/auth/login", {
+      const res = await API.post("/auth/login", {
         email,
         password,
       });

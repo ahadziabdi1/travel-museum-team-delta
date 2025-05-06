@@ -13,7 +13,6 @@
 @import '../components/paintings/FilterHeader/FilterHeader.module.css';
 @import '../components/dashboard/sideBar/SideBar.module.css';
 @import '../components/dashboard/workspace/Workspace.module.css';
-@import '../components/dashboard/workspace/table/Table.module.css';
 @import '../components/exhibition/Exhibition.module.css';
 @import '../components/artistCard/ArtistsCard.module.css';
 @import '../components/signin/Signin.module.css';
@@ -30,9 +29,6 @@
 @import '../components/dashboard/workspace/logistics/logisticsForm/LogisticsForm.module.css';
 @import '../components/paintings/paintingDetails/PaintingDetails.module.css';
 @import '../components/imageUploader/ImageUploader.model.css';
-@import '../components/dashboard/workspace/modifyForms/userForm/UserForm.module.css';
-@import '../components/dashboard/workspace/modifyForms/userForm/UserForm.module.css';
-@import '../components/dashboard/workspace/modifyForms/museumForm/MuseumForm.module.css';
 @import '../components/common//dropDownFilter/DropDownFilter.module.css';
 @import '../components/dashboard/workspace/filters/FilterCard/FilterCard.module.css';
 @import '../components/museumSection/museumDetails/MuseumDetails.module.css';
@@ -40,6 +36,9 @@
 @import '../components/dashboard/workspace/dashboardOverview/DashBoardOverview.module.css';
 @import '../components/dashboard/workspace/dashboardOverview/dashboardCard/DashboardCard.module.css';
 @import '../views/contactPage/ContactPage.module.css';
+@import '../components/common/genericTable/GenericTable.module.css';
+@import '../components/common/genericForm/GenericForm.module.css';
+@import '../components/dashboard/workspace/filters/FilterSection.module.css';
 
 
 :root {
@@ -125,4 +124,8 @@ body {
 .dropdown-menu .active {
   background-color: transparent !important;
   color: var(--primary-accent) !important;
+}
+
+.filter-btn.search-bar.w-100 {
+  width: auto !important;
 }

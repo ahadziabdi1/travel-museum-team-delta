@@ -3,98 +3,87 @@ import React, { useRef, useEffect, useState } from "react";
 import { Form, Modal, Button } from "react-bootstrap";
 import { FaTrash } from "react-icons/fa";
 
+
 const BACKEND_ORIGIN = `${window.location.protocol}//${window.location.hostname}:5050`;
 
-export default function ImageUploader({ imageUrl, onImageChange, readOnly = false, }) {
+export default function ImageUploader({ imageUrl, onImageChange, readOnly = false }) {
   const fileInputRef = useRef();
   const [src, setSrc] = useState("");
   const [showConfirm, setShowConfirm] = useState(false);
 
   useEffect(() => {
-    if (!imageUrl) {
-      setSrc("");
-      return;
-    }
+    if (!imageUrl) return setSrc("");
     const absolute = /^[a-zA-Z][a-zA-Z\d+\-.]*:/.test(imageUrl);
-    const full = absolute ? imageUrl : `${BACKEND_ORIGIN}${imageUrl}`;
-    setSrc(full);
+    setSrc(absolute ? imageUrl : `${BACKEND_ORIGIN}${imageUrl}`);
   }, [imageUrl]);
 
-  const pickFile = () => {
-    if (readOnly) return;
-    fileInputRef.current.click();
-  };
-  const onSelect = (e) => {
+  const pickFile = () => { if (!readOnly) fileInputRef.current.click(); };
+  const onSelect = e => {
     const file = e.target.files[0];
     if (!file) return;
     onImageChange(file, URL.createObjectURL(file));
   };
 
-  const handleRemoveClick = (e) => {
-    e.stopPropagation();
-    setShowConfirm(true);
+  const askRemove = e => { e.stopPropagation(); setShowConfirm(true); };
+  const confirmRemove = () => { onImageChange(null, ""); setShowConfirm(false); };
+  const cancelRemove = () => setShowConfirm(false);
+
+  const handleUrlPaste = e => {
+    onImageChange(null, e.target.value);
   };
-  const handleConfirmRemove = () => {
-    onImageChange(null, "");
-    setShowConfirm(false);
-  };
-  const handleCancelRemove = () => setShowConfirm(false);
 
   return (
     <>
-      <div className="image-upload-container" onClick={pickFile}>
-        {src ? (
-          <>
-            <img
-              src={src}
-              alt="Preview"
-              onError={() => onImageChange(null, "")}
-            />
-            {!readOnly && (
-              <div className="remove-overlay" onClick={handleRemoveClick}>
-                <FaTrash />
-              </div>
-            )}
-          </>
-        ) : (
-          <div className="upload-placeholder">Insert Image</div>
+      <div className="uploader-wrapper d-flex flex-column h-100">
+        <div
+          className="image-box flex-grow-1 w-100 position-relative mb-2"
+          onClick={pickFile}
+        >
+          {src ? (
+            <>
+              <img src={src} alt="Preview" className="w-100 h-100 object-fit-cover" />
+              {!readOnly && (
+                <div className="remove-overlay" onClick={askRemove}>
+                  <FaTrash size="1.2rem" color="white" />
+                </div>
+              )}
+            </>
+          ) : (
+            <div className="placeholder d-flex align-items-center justify-content-center h-100 text-muted">
+              Insert Image
+            </div>
+          )}
+        </div>
+
+        {/* only show URL input when there is no image */}
+        {!readOnly && !src && (
+          <Form.Control
+            type="text"
+            placeholder="Paste image URL..."
+            onChange={handleUrlPaste}
+          />
+        )}
+
+        {/* hidden file input */}
+        {!readOnly && (
+          <Form.Control
+            type="file"
+            accept="image/*"
+            ref={fileInputRef}
+            onChange={onSelect}
+            className="d-none"
+          />
         )}
       </div>
 
-      {!src && !readOnly && (
-        <Form.Control
-          type="file"
-          accept="image/*"
-          ref={fileInputRef}
-          onChange={onSelect}
-          className="d-none"
-        />
-      )}
-
-      <Modal
-        show={showConfirm}
-        onHide={handleCancelRemove}
-        centered
-        className="shadow-lg p-3"
-      >
-        <Modal.Header
-          closeButton
-          className="museum-header align-items-center justify-content-center dark-text border-0"
-        >
-          <Modal.Title className="museum-title dark-text">
-            Confirm Remove
-          </Modal.Title>
+      <Modal show={showConfirm} onHide={cancelRemove} centered>
+        <Modal.Header closeButton>
+          <Modal.Title>Remove Image?</Modal.Title>
         </Modal.Header>
-        <Modal.Body className="museum-body dark-text">
-          Are you sure you want to remove this image?
-        </Modal.Body>
-        <Modal.Footer className="museum-footer border-0">
-          <Button variant="outline-secondary" onClick={handleCancelRemove}>
-            Stay
-          </Button>
-          <Button variant="danger" onClick={handleConfirmRemove}>
-            Remove
-          </Button>
+        <Modal.Body>Are you sure you want to delete this image?</Modal.Body>
+        <Modal.Footer>
+          <Button variant="secondary" onClick={cancelRemove}>Cancel</Button>
+          <Button className="btn-brown" onClick={confirmRemove}>Delete</Button>
         </Modal.Footer>
       </Modal>
     </>
