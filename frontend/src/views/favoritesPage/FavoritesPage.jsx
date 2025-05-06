@@ -13,6 +13,7 @@ const FavoritesPage = () => {
     const navigate = useNavigate();
     const [userId, setUserId] = useState(null);
     const [currentPage, setCurrentPage] = useState(1);
+    const [hoveredPainting, setHoveredPainting] = useState(null);
 
     useEffect(() => {
         if (isLoggedIn()) {
@@ -71,12 +72,23 @@ const FavoritesPage = () => {
                                     />
                                     <Card.Body className="position-absolute bottom-0 start-0 w-100 d-flex justify-content-between align-items-center p-3 bg-white bg-opacity-100">
                                         <Card.Title className="fs-6 mb-0 text-truncate">{painting.title}</Card.Title>
-                                        <div>
-                                            <BsBookmarkFill
-                                                color="#FFD700"
-                                                className="cursor-pointer"
-                                                onClick={() => handleBookmarkClick(painting.id)}
-                                            />
+                                        <div
+                                            onMouseEnter={() => setHoveredPainting(painting.id)}
+                                            onMouseLeave={() => setHoveredPainting(null)}
+                                        >
+                                            {hoveredPainting === painting.id ? (
+                                                <BsBookmark
+                                                    color="#FFD700"
+                                                    className="cursor-pointer"
+                                                    onClick={() => handleBookmarkClick(painting.id)}
+                                                />
+                                            ) : (
+                                                <BsBookmarkFill
+                                                    color="#FFD700"
+                                                    className="cursor-pointer"
+                                                    onClick={() => handleBookmarkClick(painting.id)}
+                                                />
+                                            )}
                                         </div>
                                     </Card.Body>
                                 </Card>
