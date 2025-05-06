@@ -1,4 +1,3 @@
-// src/components/dashboard/workspace/museums/useMuseums.js
 import { useState, useCallback } from "react";
 import { toast } from "react-toastify";
 import { getMuseums } from "@/api/MuseumApi";
@@ -10,7 +9,6 @@ export function useMuseums() {
   const [error,   setError]   = useState("");
 
   const fetchMuseums = useCallback(
-    // exactly the same signature as useUsers
     async (page = 1, pageSize = 10, filters = {}, search = "") => {
       void filters; 
       setLoading(true);

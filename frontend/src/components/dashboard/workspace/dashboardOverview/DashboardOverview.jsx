@@ -8,7 +8,6 @@ export default function DashboardOverview({ role }) {
 
   if (loading) return <Spinner animation="border" className="my-4" />;
 
-  // If there was an error, fall back to zeroes
   const stats = error
     ? { users: 0, exhibitions: 0, museums: 0, paintings: 0, reviews: 0 }
     : fetched;

@@ -1,4 +1,3 @@
-// src/components/dashboard/workspace/Workspace.jsx
 import React, { useEffect } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { Container, Row, Col } from "react-bootstrap";
@@ -9,7 +8,7 @@ import { selectCurrentUser } from "@features/auth/AuthSelectors";
 import DashboardOverview from "./dashboardOverview/DashboardOverview";
 import LogisticsPage from "./logistics/logisticsSection/Logistics";
 import UserSection from "./users/UserSection";
-import MuseumSection from "./museums/MuseumSection"; // when ready
+import MuseumSection from "./museums/MuseumSection"; 
 
 export default function Workspace() {
   const dispatch = useDispatch();

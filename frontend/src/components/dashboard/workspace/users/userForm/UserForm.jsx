@@ -1,4 +1,3 @@
-// src/components/dashboard/workspace/users/userForm/UserForm.jsx
 import React from "react";
 import GenericForm from "@/components/common/GenericForm/GenericForm";
 import { userPayload } from "@helper/BuildPayload";

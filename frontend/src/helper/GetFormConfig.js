@@ -84,7 +84,7 @@ export function getFormConfig(flag, defaults = {}) {
             type: "number",
             min: -90,
             max: 90,
-            step: "any",          // ← allow decimals
+            step: "any",          //  allow decimals
             required: true,
             grid: 6,
           },
@@ -94,7 +94,7 @@ export function getFormConfig(flag, defaults = {}) {
             type: "number",
             min: -180,
             max: 180,
-            step: "any",          // ← allow decimals
+            step: "any",          //  allow decimals
             required: true,
             grid: 6,
           },

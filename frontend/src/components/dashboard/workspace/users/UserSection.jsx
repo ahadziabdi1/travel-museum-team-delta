@@ -1,4 +1,3 @@
-// src/components/dashboard/workspace/users/UserSection.jsx
 import React, { useEffect, useState } from "react";
 import { useSelector, useDispatch } from "react-redux";
 import {
@@ -69,13 +68,12 @@ export default function UserSection() {
     onBlock: () => fetchUsers(page, pageSize, filters, search),
   });
 
-  // when user clicks the block icon, open our modal
+  // when user clicks the block icon, open  modal
   const onBlockClick = (user) => {
     setBlockTarget(user);
     setShowBlockModal(true);
   };
 
-  // confirm and actually block/unblock
   const confirmBlock = async () => {
     await handleToggleBlock(blockTarget);
     setShowBlockModal(false);
@@ -129,7 +127,7 @@ export default function UserSection() {
             columns={columns}
             data={data}
             onEdit={handleEdit}
-            onBlock={onBlockClick}           // use our modal
+            onBlock={onBlockClick}       
             rowKeyFn={(r) => r.user_id}
             isLoading={loading}
             error={error}

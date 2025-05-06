@@ -1,4 +1,3 @@
-// src/components/dashboard/workspace/museums/MuseumSection.jsx
 import React, { useEffect, useState } from "react";
 import { useSelector, useDispatch } from "react-redux";
 import {
@@ -24,18 +23,18 @@ import Pagination from "@common/PaginationComponent/PaginationComponent";
 import ConfirmModal from "@common/confirmModal/ConfrimModal";
 
 export default function MuseumSection() {
-  const dispatch    = useDispatch();
+  const dispatch = useDispatch();
   const formVisible = useSelector(selectFormVisible);
-  const formType    = useSelector(selectFormType);
-  const selected    = useSelector(selectSelectedEntity);
-  const readOnly    = useSelector(selectFormReadOnly);
+  const formType = useSelector(selectFormType);
+  const selected = useSelector(selectSelectedEntity);
+  const readOnly = useSelector(selectFormReadOnly);
   const currentUser = useSelector(selectCurrentUser);
 
-  const [filters, setFilters]     = useState({});
-  const [search, setSearch]       = useState("");
+  const [filters, setFilters] = useState({});
+  const [search, setSearch] = useState("");
   const [searchKey, setSearchKey] = useState(0);
-  const [page, setPage]           = useState(1);
-  const pageSize                  = 10;
+  const [page, setPage] = useState(1);
+  const pageSize = 10;
 
   const { museums, total, loading, error, fetchMuseums } = useMuseums();
 
@@ -67,7 +66,7 @@ export default function MuseumSection() {
 
   // state for delete‐confirmation
   const [showDeleteModal, setShowDeleteModal] = useState(false);
-  const [toDelete, setToDelete]               = useState(null);
+  const [toDelete, setToDelete] = useState(null);
 
   const onDeleteClick = (row) => {
     setToDelete(row);
@@ -142,19 +141,19 @@ export default function MuseumSection() {
         </Card.Body>
       </Card>
 
-      {/* one shared, reusable delete‐confirmation modal */}
-          <ConfirmModal
-       show={showDeleteModal}
-       title="Delete Museum?"
-       onCancel={() => setShowDeleteModal(false)}
-       onConfirm={confirmDelete}
-       confirmText="Delete"
-       cancelText="Cancel"
-       confirmVariant="brown"
-     >
-       Are you sure you want to delete{" "}
-       <strong>{toDelete?.museum_name}</strong>?
-     </ConfirmModal>
+
+      <ConfirmModal
+        show={showDeleteModal}
+        title="Delete Museum?"
+        onCancel={() => setShowDeleteModal(false)}
+        onConfirm={confirmDelete}
+        confirmText="Delete"
+        cancelText="Cancel"
+        confirmVariant="brown"
+      >
+        Are you sure you want to delete{" "}
+        <strong>{toDelete?.museum_name}</strong>?
+      </ConfirmModal>
     </>
   );
 }

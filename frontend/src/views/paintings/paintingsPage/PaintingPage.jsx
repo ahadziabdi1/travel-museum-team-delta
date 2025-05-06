@@ -50,7 +50,7 @@ const PaintingsPage = () => {
                 setLoading(true);
                 const styleValue = activeStyle === "All" ? "" : activeStyle;
                 const data = await getAllPaintings(currentPage, paintingsPerPage, searchQuery, styleValue);
-                console.log(data); // Debugging line
+                console.log(data); 
                 setPaintings(data.data);
                 setTotalPaintings(data.total);
                 setLoading(false);
