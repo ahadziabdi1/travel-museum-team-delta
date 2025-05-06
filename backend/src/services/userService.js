@@ -1,5 +1,3 @@
-// src/services/userService.js
-
 import { Op } from 'sequelize';
 import { User } from '../models/index.js';
 

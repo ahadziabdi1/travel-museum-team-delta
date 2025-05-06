@@ -55,11 +55,10 @@ app.use('/api/museums', museumRoutes);
 app.use('/api/reviews', reviewRoutes);
 app.use('/uploads', express.static('uploads'));
 app.use('/api/artists', artistRoutes);
-<<<<<<< HEAD
 app.use('/api/statistics', statisticsRoutes);
-=======
 
->>>>>>> 046e7c3ac99f9e5dd9fa4b69b881850f650624c9
+
+
 
 
 app.get('/', (req, res) => {
