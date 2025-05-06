@@ -2,7 +2,7 @@ import React, { useEffect, useState } from "react";
 import axios from "axios";
 import { useParams } from "react-router-dom";
 import PaintingDetails from "@/components/paintings/paintingDetails/PaintingDetails";
-import { getCurrentUser } from "@/data/auth"; // ✅ Import this
+import { getCurrentUser } from "@/data/auth";
 
 const PaintingDetailsPage = () => {
   const { id: painting_id } = useParams();
@@ -10,8 +10,8 @@ const PaintingDetailsPage = () => {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
 
-  const user = getCurrentUser(); 
-  const userId = user?.id;        
+  const user = getCurrentUser();
+  const userId = user?.id;
 
   useEffect(() => {
     axios
@@ -31,7 +31,7 @@ const PaintingDetailsPage = () => {
   if (!paintings) return <div className="text-center mt-5">No paintings found</div>;
 
   return (
-<PaintingDetails {...paintings} userId={userId} paintingId={painting_id} />
+    <PaintingDetails {...paintings} userId={userId} paintingId={painting_id} />
   );
 };
 

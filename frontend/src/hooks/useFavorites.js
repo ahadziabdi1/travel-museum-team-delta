@@ -1,24 +1,40 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useCallback } from "react";
 import axios from "axios";
 
 export const useFavorites = (userId, page = 1, limit = 20) => {
-  const [state, setState] = useState({
-    favorites: [],
-    loading: false,
-    error: null,
-    totalPages: 1,
-    isMutating: false
-  });
+    const [state, setState] = useState({
+      favorites: [],
+      loading: true,
+      error: null,
+      totalPages: 1,
+      isMutating: false,
+      initialized: false
+    });
 
-  const normalizeId = (id) => String(id);
-
-  const fetchFavorites = async (id, page, limit) => {
-    if (!id) {
-      setState(prev => ({ ...prev, error: new Error("Invalid user ID") }));
-      return;
+  const normalizeId = (id) => {
+    // Handle null/undefined
+    if (id == null) return 'null';
+    
+    // Convert to string and trim
+    const strId = String(id).trim();
+    
+    // If it's a number string, parse it to ensure consistent format
+    if (/^\d+$/.test(strId)) {
+      return parseInt(strId, 10).toString();
     }
+    
+    return strId;
+  };
 
-    setState(prev => ({ ...prev, loading: true, error: null }));
+  const fetchFavorites = useCallback(async (id, page, limit, keepExisting = false) => {
+    if (!id) return;
+
+    setState(prev => ({ 
+      ...prev, 
+      loading: true, 
+      error: null,
+      isMutating: true // Add this to prevent race conditions
+    }));
 
     try {
       const res = await axios.get(`http://localhost:5050/api/favorites/user/${id}?page=${page}&limit=${limit}`);
@@ -27,10 +43,18 @@ export const useFavorites = (userId, page = 1, limit = 20) => {
         throw new Error("Invalid response structure");
       }
 
-      const favoriteItems = res.data.data;
-      const total = res.data.meta?.total || 1;
+      // Enhanced duplicate detection with composite key
+      const seenIds = new Set();
+      const uniqueFavorites = res.data.data.filter(item => {
+        const compositeKey = `${normalizeId(item.painting_id)}-${item.Painting?.paintingPic_url || ''}`;
+        if (seenIds.has(compositeKey)) {
+          return false;
+        }
+        seenIds.add(compositeKey);
+        return true;
+      });
 
-      const formattedFavorites = favoriteItems.map(item => ({
+      const processedFavorites = uniqueFavorites.map(item => ({
         id: normalizeId(item.painting_id),
         title: item.Painting?.painting_title || 'Untitled',
         artist: item.Painting?.artist_id || 'Unknown',
@@ -43,110 +67,87 @@ export const useFavorites = (userId, page = 1, limit = 20) => {
 
       setState(prev => ({
         ...prev,
-        favorites: formattedFavorites,
-        totalPages: Math.ceil(total / limit),
-        loading: false
+        favorites: keepExisting ? [...prev.favorites, ...processedFavorites] : processedFavorites,
+        totalPages: Math.ceil((res.data.meta?.total || 1) / limit),
+        loading: false,
+        isMutating: false,
+        initialized: true
       }));
     } catch (err) {
       console.error("Error fetching favorites:", err);
       setState(prev => ({
         ...prev,
         error: err,
-        favorites: [],
-        loading: false
+        loading: false,
+        isMutating: false,
+        initialized: true
       }));
     }
-  };
+  }, []);
 
   const removeFavorite = async (paintingId) => {
     try {
-      if (!userId) throw new Error("No user ID available");
-      if (!paintingId) throw new Error("No painting ID provided");
+      if (!userId || !paintingId || state.isMutating) return;
 
-      setState(prev => ({ ...prev, isMutating: true }));
-      
+      // Optimistic update
+      setState(prev => ({
+        ...prev,
+        isMutating: true,
+        favorites: prev.favorites.filter(p => normalizeId(p.id) !== normalizeId(paintingId))
+      }));
+
       await axios.delete(`http://localhost:5050/api/favorites/${userId}/${paintingId}`);
       
-      setState(prev => ({
-        ...prev,
-        favorites: prev.favorites.filter(p => normalizeId(p.id) !== normalizeId(paintingId)),
-        isMutating: false
-      }));
-      
-      return true;
+      // No need to refetch if optimistic update worked
     } catch (err) {
       console.error("Error removing favorite:", err);
-      setState(prev => ({
-        ...prev,
-        error: err,
-        isMutating: false
-      }));
-      throw err;
+      // Revert by refetching
+      await fetchFavorites(userId, page, limit);
+    } finally {
+      setState(prev => ({ ...prev, isMutating: false }));
     }
   };
 
   const addFavorite = async (paintingId) => {
     try {
-      if (!userId) throw new Error("No user ID available");
-      if (!paintingId) throw new Error("No painting ID provided");
+      if (!userId || !paintingId || state.isMutating) return;
+      if (state.favorites.some(f => normalizeId(f.id) === normalizeId(paintingId))) return;
 
       setState(prev => ({ ...prev, isMutating: true }));
 
-      const res = await axios.post(`http://localhost:5050/api/favorites`, {
+      await axios.post(`http://localhost:5050/api/favorites`, {
         user_id: userId,
         painting_id: paintingId,
       });
 
-      const paintingData = res.data?.data?.Painting;
-
-      const newFavorite = {
-        id: normalizeId(paintingId),
-        title: paintingData?.painting_title || "Untitled",
-        artist: paintingData?.artist_id || "Unknown",
-        year: paintingData?.year || "Unknown",
-        style: paintingData?.style || "Unknown",
-        imageUrl: paintingData?.paintingPic_url || "",
-        description: paintingData?.painting_description || "",
-        location: paintingData?.painting_location || "Unknown",
-      };
-
-      setState(prev => ({
-        ...prev,
-        favorites: [newFavorite, ...prev.favorites.filter(p => normalizeId(p.id) !== normalizeId(paintingId))],
-        isMutating: false
-      }));
-
-      return newFavorite;
+      // Refetch to ensure we have all painting data
+      await fetchFavorites(userId, 1, limit); // Always go to first page when adding
     } catch (err) {
-      console.error("Error adding favorite:", err.response?.data || err.message);
-      setState(prev => ({
-        ...prev,
-        error: err,
-        isMutating: false
-      }));
-      throw err;
+      console.error("Error adding favorite:", err);
+    } finally {
+      setState(prev => ({ ...prev, isMutating: false }));
     }
   };
 
   useEffect(() => {
     if (userId) {
       fetchFavorites(userId, page, limit);
-    } else {
-      setState(prev => ({ ...prev, favorites: [], error: null }));
     }
-  }, [userId, page, limit]);
+  }, [userId, page, limit, fetchFavorites]);
 
-  return { 
-    favorites: state.favorites, 
-    loading: state.loading, 
-    error: state.error, 
-    removeFavorite, 
-    addFavorite, 
+  const isFavorite = useCallback((paintingId) => {
+    return state.favorites.some(fav => normalizeId(fav.id) === normalizeId(paintingId));
+  }, [state.favorites]);
+
+  return {
+    favorites: state.favorites,
+    loading: state.loading,
+    error: state.error,
+    removeFavorite,
+    addFavorite,
     totalPages: state.totalPages,
     isMutating: state.isMutating,
-    refetch: () => fetchFavorites(userId, page, limit),
-    isFavorite: (paintingId) => {
-      return state.favorites.some(fav => normalizeId(fav.id) === normalizeId(paintingId));
-    }
+    initialized: state.initialized,
+    isFavorite
   };
 };

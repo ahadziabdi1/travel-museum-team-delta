@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from "react";
+import React, { useState } from "react";
 import { Container, Row, Col, Image, Card, Button, Spinner } from "react-bootstrap";
 import { BsBookmark, BsBookmarkFill } from "react-icons/bs";
 import Label from "@/components/common/Label";
@@ -17,46 +17,40 @@ const PaintingDetails = ({
   userId
 }) => {
   const [isOpen, setIsOpen] = useState(false);
-  const { 
-    favorites, 
-    addFavorite, 
-    removeFavorite, 
-    isLoading: isFavoritesLoading,
-    isFavorite: isPaintingFavorite, // Use the isFavorite function from useFavorites
-    refetch: refetchFavorites // Add refetch capability
+  const {
+    isFavorite,
+    addFavorite,
+    removeFavorite,
+    isMutating,
+    initialized
   } = useFavorites(userId);
-  const [isProcessing, setIsProcessing] = useState(false);
-
-  // Use the isFavorite function from useFavorites for consistent checking
-  const isFavorite = isPaintingFavorite(paintingId);
 
   const handleBookmarkClick = async () => {
-    if (isFavoritesLoading || isProcessing) return;
-    
-    setIsProcessing(true);
+    if (isMutating || !initialized) return;
+
     try {
-      if (isFavorite) {
+      if (isFavorite(paintingId)) {
         await removeFavorite(paintingId);
       } else {
         await addFavorite(paintingId);
       }
-      // Refetch favorites after update to ensure consistency
-      await refetchFavorites();
     } catch (error) {
       console.error("Failed to update favorites:", error);
-    } finally {
-      setIsProcessing(false);
     }
   };
 
-  // Add useEffect to log state changes
-  useEffect(() => {
-    console.log('Painting ID:', paintingId, 'Is favorite:', isFavorite);
-    console.log('Current favorites:', favorites);
-  }, [paintingId, isFavorite, favorites]);
-
   const handleImageClick = () => setIsOpen(true);
   const handleCloseClick = () => setIsOpen(false);
+
+  if (!initialized) {
+    return (
+      <div className="d-flex justify-content-center my-5">
+        <Spinner animation="border" role="status">
+          <span className="visually-hidden">Loading...</span>
+        </Spinner>
+      </div>
+    );
+  }
 
   return (
     <>
@@ -66,19 +60,19 @@ const PaintingDetails = ({
             className="position-absolute top-0 end-0 p-3"
             onClick={handleBookmarkClick}
             style={{
-              cursor: "pointer",
+              cursor: isMutating ? "not-allowed" : "pointer",
               fontSize: "1.8rem",
-              color: isFavorite ? "#007bff" : "#6c757d",
+              color: isFavorite(paintingId) ? "#FFD700" : "#6c757d",
               zIndex: 10,
-              opacity: isProcessing ? 0.7 : 1
+              opacity: isMutating ? 0.7 : 1
             }}
-            title={isFavorite ? "Remove from favorites" : "Add to favorites"}
-            aria-label={isFavorite ? "Remove from favorites" : "Add to favorites"}
+            title={isFavorite(paintingId) ? "Remove from favorites" : "Add to favorites"}
+            aria-label={isFavorite(paintingId) ? "Remove from favorites" : "Add to favorites"}
           >
-            {isProcessing ? (
+            {isMutating ? (
               <Spinner animation="border" size="sm" />
-            ) : isFavorite ? (
-              <BsBookmarkFill className="text-primary" />
+            ) : isFavorite(paintingId) ? (
+              <BsBookmarkFill className="text-warning" />
             ) : (
               <BsBookmark />
             )}
@@ -98,22 +92,22 @@ const PaintingDetails = ({
               <Label className="painting_details_title">{painting_title}</Label>
               <Card.Text>
                 <span className="fw-bold painting_details_artist">Artist:</span>{" "}
-                {artist.artist_name}
+                {artist?.artist_name || "Unknown"}
               </Card.Text>
               <Card.Text>
                 <span className="fw-bold painting_details_year">Year:</span>{" "}
-                {year}
+                {year || "Unknown"}
               </Card.Text>
               <Card.Text>
                 <span className="fw-bold painting_details_location">Location:</span>{" "}
-                {painting_location}
+                {painting_location || "Unknown"}
               </Card.Text>
               <Card.Text>
                 <span className="fw-bold painting_details_style">Style:</span>{" "}
-                {style}
+                {style || "Unknown"}
               </Card.Text>
               <Description className="painting_details_description descCustom">
-                <span className="fw-bold">Description:</span> {painting_description}
+                <span className="fw-bold">Description:</span> {painting_description || "No description."}
               </Description>
             </Col>
           </Row>

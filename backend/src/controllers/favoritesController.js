@@ -11,7 +11,6 @@ const validateFavorite = [
 
 // Add to favorites (with validation inside controller)
 export const addFavorite = async (req, res) => {
-  // Run validation on the incoming request
   const errors = validationResult(req);
   if (!errors.isEmpty()) {
     return res.status(400).json({ errors: errors.array() });
@@ -20,21 +19,50 @@ export const addFavorite = async (req, res) => {
   const { user_id, painting_id } = req.body;
 
   try {
-    const [favorite, created] = await Favorite.findOrCreate({
-      where: { user_id, painting_id }
+    // First check if the painting exists
+    const painting = await Painting.findByPk(painting_id);
+    if (!painting) {
+      return res.status(404).json({ 
+        success: false, 
+        error: 'Painting not found' 
+      });
+    }
+
+    // Check if favorite already exists
+    const existing = await Favorite.findOne({ 
+      where: { user_id, painting_id } 
     });
 
-    res.status(created ? 201 : 200).json({
+    if (existing) {
+      return res.status(200).json({ 
+        success: true,
+        data: existing,
+        message: 'Already in favorites'
+      });
+    }
+
+    // Create new favorite
+    const favorite = await Favorite.create({ user_id, painting_id });
+    
+    // Include the painting data in the response
+    const favoriteWithPainting = await Favorite.findByPk(favorite.id, {
+      include: [Painting]
+    });
+
+    res.status(201).json({
       success: true,
-      data: favorite,
-      message: created ? 'Added to favorites' : 'Already in favorites'
+      data: favoriteWithPainting,
+      message: 'Added to favorites'
     });
   } catch (error) {
     console.error('Error:', error);
-    res.status(500).json({ success: false, error: 'Server error' });
+    res.status(500).json({ 
+      success: false, 
+      error: 'Server error',
+      details: error.message 
+    });
   }
 };
-
 
 export const getFavoritesPaginated = async (req, res) => {
   const { user_id } = req.params;
@@ -45,22 +73,37 @@ export const getFavoritesPaginated = async (req, res) => {
   try {
     const { count, rows } = await Favorite.findAndCountAll({
       where: { user_id },
-      include: [Painting],
+      include: [{
+        model: Painting,
+        required: true // Ensures we only get favorites with existing paintings
+      }],
       limit,
       offset,
+      order: [['createdAt', 'DESC']] // Newest favorites first
     });
+
+    // Filter out any potential null paintings (shouldn't happen with required: true)
+    const validFavorites = rows.filter(fav => fav.Painting !== null);
 
     res.json({
       success: true,
-      data: rows,
-      meta: { total: count, page, limit },
+      data: validFavorites,
+      meta: { 
+        total: count, 
+        page, 
+        limit,
+        totalPages: Math.ceil(count / limit)
+      },
     });
   } catch (error) {
     console.error('Error:', error);
-    res.status(500).json({ success: false, error: 'Server error' });
+    res.status(500).json({ 
+      success: false, 
+      error: 'Server error',
+      details: error.message 
+    });
   }
 };
-
 
 export const getAllFavorites = async (req, res) => {
   const { user_id } = req.params;
@@ -82,17 +125,38 @@ export const removeFavorite = async (req, res) => {
   const { userId, paintingId } = req.params;  
 
   try {
+    // Verify the painting exists first
+    const painting = await Painting.findByPk(paintingId);
+    if (!painting) {
+      return res.status(404).json({ 
+        success: false, 
+        message: 'Painting not found' 
+      });
+    }
+
     const deleted = await Favorite.destroy({
       where: { user_id: userId, painting_id: paintingId },
     });
 
     if (deleted) {
-      res.status(200).json({ success: true, message: 'Favorite removed' });
+      res.status(200).json({ 
+        success: true, 
+        message: 'Favorite removed',
+        removedPaintingId: paintingId 
+      });
     } else {
-      res.status(404).json({ success: false, message: 'Favorite not found' });
+      res.status(404).json({ 
+        success: false, 
+        message: 'Favorite not found' 
+      });
     }
   } catch (err) {
-    res.status(500).json({ success: false, error: 'Server error' });
+    console.error('Error:', err);
+    res.status(500).json({ 
+      success: false, 
+      error: 'Server error',
+      details: err.message 
+    });
   }
 };
 
