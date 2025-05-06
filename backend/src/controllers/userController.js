@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 // src/controllers/userController.js
 import userService from "../services/userService.js";
 
@@ -61,6 +62,7 @@ export async function getAllUsers(req, res, next) {
   }
 }
 
+
 /** Fetch one user by ID (admin or self) */
 export async function getUserById(req, res, next) {
   try {
@@ -69,10 +71,12 @@ export async function getUserById(req, res, next) {
       return res.status(404).json({ error: "User not found" });
     }
     return res.status(200).json({ message: "Fetched user", data: user });
+
   } catch (err) {
     next(err);
   }
 }
+
 
 /** Fetch your own profile */
 export async function getCurrentUser(req, res, next) {
@@ -84,6 +88,7 @@ export async function getCurrentUser(req, res, next) {
 export async function updateUser(req, res, next) {
   try {
     const body = { ...req.body };
+
     // normalize booleans
     body.is_verified = body.is_verified === "true" || body.is_verified === true;
     body.is_blocked  = body.is_blocked  === "true" || body.is_blocked  === true;
@@ -104,7 +109,9 @@ export async function updateUser(req, res, next) {
       return res
         .status(400)
         .json({ error: "Curator must have a museum selected" });
+
     }
+    if (req.file) body.profilePic_url = `/uploads/${req.file.filename}`;
 
     const updated = await userService.updateUser(req.params.id, body);
     if (!updated) {
@@ -112,6 +119,7 @@ export async function updateUser(req, res, next) {
     }
 
     const obj = updated.get({ plain: true });
+
     delete obj.pass_hash;
     delete obj.pass_salt;
     delete obj.password;
@@ -127,15 +135,19 @@ export async function updateUser(req, res, next) {
     ) {
       return res.status(400).json({ error: err.message });
     }
+
     next(err);
   }
 }
 
+
 /** Update your own profile */
+
 export async function updateCurrentUser(req, res, next) {
   req.params.id = req.user.id;
   return updateUser(req, res, next);
 }
+
 
 /** Delete any user */
 export async function deleteUser(req, res, next) {
@@ -146,16 +158,20 @@ export async function deleteUser(req, res, next) {
     }
     req.io?.emit("userDeleted", req.params.id);
     return res.status(200).json({ message: "User deleted successfully" });
+
   } catch (err) {
     next(err);
   }
 }
 
+
 /** Delete your own account */
+
 export async function deleteCurrentUser(req, res, next) {
   req.params.id = req.user.id;
   return deleteUser(req, res, next);
 }
+
 
 /** Toggle block/unblock user */
 export async function toggleBlockUser(req, res, next) {
@@ -172,6 +188,7 @@ export async function toggleBlockUser(req, res, next) {
       .json({
         message: `User ${obj.is_blocked ? "blocked" : "unblocked"} successfully`,
         data: obj,
+
       });
   } catch (err) {
     next(err);

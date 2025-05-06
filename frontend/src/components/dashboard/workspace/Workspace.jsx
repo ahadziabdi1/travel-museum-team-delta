@@ -19,7 +19,6 @@ export default function Workspace() {
   useEffect(() => {
     dispatch(closeForm());
   }, [selected, dispatch]);
-
   return (
     <Container fluid className="py-4">
       <Row className="justify-content-center">

@@ -9,7 +9,11 @@
     font-weight: bold;
     gap: 0.5rem;
 }
+<<<<<<< HEAD
 /* Icon beside title */
+=======
+
+>>>>>>> 046e7c3ac99f9e5dd9fa4b69b881850f650624c9
 .title-icon {
     font-size: 1.8rem;
     color:var(--primary-accent) !important;

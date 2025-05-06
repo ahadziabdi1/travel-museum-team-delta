@@ -1,4 +1,8 @@
 import Artist from '../models/artists.model.js';
+<<<<<<< HEAD
+=======
+import Painting from '../models/paintings.model.js';
+>>>>>>> 046e7c3ac99f9e5dd9fa4b69b881850f650624c9
 import { Op } from 'sequelize';
 
 // Helper functions
@@ -206,10 +210,31 @@ export const getAllArtists = async (page = 1, limit = 20, search, nationality) =
     };
 };
 
+<<<<<<< HEAD
 export const getArtist = async (id) => {
     return await Artist.findByPk(id);
 };
 
+=======
+export const getArtistById = async (id) => {
+    const artist = await Artist.findByPk(id, {
+        include: [
+            {
+                model: Painting,
+                as: 'paintings',
+            },
+        ],
+    });
+
+    if (!artist) {
+        throw new Error('Artist not found');
+    }
+
+    return artist;
+};
+
+
+>>>>>>> 046e7c3ac99f9e5dd9fa4b69b881850f650624c9
 export const createArtist = async (artistData) => {
     const existingArtist = await Artist.findOne({
         where: { artist_name: artistData.artist_name }
@@ -272,7 +297,11 @@ export const deleteArtist = async (id) => {
     }
 
     const artistData = artist.get({ plain: true });
+<<<<<<< HEAD
     
+=======
+
+>>>>>>> 046e7c3ac99f9e5dd9fa4b69b881850f650624c9
     const deleted = await Artist.destroy({
         where: { artist_id: id }
     });

@@ -9,10 +9,14 @@ const hasToken = (req, res, next) => {
     ? authHeader.split(' ')[1]
     : req.cookies?.token;
 
+<<<<<<< HEAD
     if (!token) {
       console.log('No token found');
       return res.status(401).json({ error: true, message: 'User not authenticated!' });
     }
+=======
+  if (!token) throw new NotLoggedIn('User not authenticated!');
+>>>>>>> 046e7c3ac99f9e5dd9fa4b69b881850f650624c9
 
   jwt.verify(token, config.jwtSecret, (err, decoded) => {
     if (err) return next(new Unauthorized('Invalid token!'));

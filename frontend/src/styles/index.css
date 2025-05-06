@@ -15,6 +15,7 @@
 @import '../components/dashboard/workspace/Workspace.module.css';
 @import '../components/exhibition/Exhibition.module.css';
 @import '../components/artistCard/ArtistsCard.module.css';
+@import '../views/artists/artistDetailsPage/ArtistDetailsPage.module.css';
 @import '../components/signin/Signin.module.css';
 @import '../components/signup/SignupForm.module.css';
 @import '../components/museumSection/museumCard/MuseumCard.module.css';
@@ -39,6 +40,8 @@
 @import '../components/common/genericTable/GenericTable.module.css';
 @import '../components/common/genericForm/GenericForm.module.css';
 @import '../components/dashboard/workspace/filters/FilterSection.module.css';
+@import '../components/horizontalScrollGallery/HorizontalScrollGallery.module.css';
+
 
 
 :root {
@@ -126,6 +129,18 @@ body {
   color: var(--primary-accent) !important;
 }
 
+
 .filter-btn.search-bar.w-100 {
   width: auto !important;
+}
+.paintings-scroll-container {
+  overflow-x: scroll;
+  scroll-behavior: smooth;
+  -webkit-overflow-scrolling: touch;
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.paintings-scroll-container::-webkit-scrollbar {
+  display: none;
 }

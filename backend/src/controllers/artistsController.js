@@ -1,4 +1,8 @@
 import * as artistService from '../services/artistsService.js';
+<<<<<<< HEAD
+=======
+import { Artist, Painting } from '../models/index.js';
+>>>>>>> 046e7c3ac99f9e5dd9fa4b69b881850f650624c9
 
 export const getArtists = async (req, res) => {
     try {
@@ -13,6 +17,7 @@ export const getArtists = async (req, res) => {
 
 export const getArtistById = async (req, res) => {
     try {
+<<<<<<< HEAD
         const artist = await artistService.getArtist(req.params.id);
         if (!artist) {
             return res.status(404).json({ error: 'Artist not found' });
@@ -20,6 +25,19 @@ export const getArtistById = async (req, res) => {
         return res.status(200).json(artist);
     } catch (error) {
         return res.status(500).json({ error: error.message });
+=======
+        const artist = await artistService.getArtistById(req.params.id);
+        if (!artist) {
+            return res.status(404).json({ error: 'Artist not found' });
+        }
+        res.json(artist);
+    } catch (error) {
+        if (error.message === 'Artist not found') {
+            res.status(404).json({ error: error.message });
+        } else {
+            res.status(500).json({ error: error.message });
+        }
+>>>>>>> 046e7c3ac99f9e5dd9fa4b69b881850f650624c9
     }
 };
 
@@ -59,7 +77,11 @@ export const createArtist = async (req, res) => {
         }
 
         const artist = await artistService.createArtist(artistData);
+<<<<<<< HEAD
         
+=======
+
+>>>>>>> 046e7c3ac99f9e5dd9fa4b69b881850f650624c9
         req.io.emit('artist:created', artist);
         return res.status(201).json({
             success: true,
@@ -96,7 +118,11 @@ export const updateArtist = async (req, res) => {
             artistPic_url: bodyPicUrl
         } = req.body;
 
+<<<<<<< HEAD
         const currentArtist = await artistService.getArtist(id);
+=======
+        const currentArtist = await artistService.getArtistById(id);
+>>>>>>> 046e7c3ac99f9e5dd9fa4b69b881850f650624c9
         if (!currentArtist) {
             return res.status(404).json({ error: 'Artist not found' });
         }
@@ -166,18 +192,51 @@ export const getArtistsByUserId = async (req, res) => {
 export const deleteArtist = async (req, res) => {
     try {
         const artistData = await artistService.deleteArtist(req.params.id);
+<<<<<<< HEAD
         req.io.emit('artist:deleted', { 
+=======
+        req.io.emit('artist:deleted', {
+>>>>>>> 046e7c3ac99f9e5dd9fa4b69b881850f650624c9
             artist_id: req.params.id,
             artist: artistData
         });
         return res.status(200).json({ success: true, message: 'Artist successfully deleted' });
     } catch (error) {
         if (error.status) {
+<<<<<<< HEAD
             return res.status(error.status).json({ 
                 success: false, 
                 message: error.message 
+=======
+            return res.status(error.status).json({
+                success: false,
+                message: error.message
+>>>>>>> 046e7c3ac99f9e5dd9fa4b69b881850f650624c9
             });
         }
         return res.status(500).json({ error: error.message });
     }
+<<<<<<< HEAD
+=======
+};
+
+export const getPaintingsByArtistId = async (req, res) => {
+    const { id } = req.params;
+    try {
+        const paintings = await Painting.findAll({
+            where: { artist_id: id },
+            include: [
+                {
+                    model: Artist,
+                    as: 'artist',
+                    attributes: ['artist_name']
+                }
+            ]
+        });
+        res.json(paintings);
+    } catch (error) {
+        console.error('Error fetching paintings for artist:', error);
+        res.status(500).json({ message: 'Failed to fetch paintings' });
+    }
+>>>>>>> 046e7c3ac99f9e5dd9fa4b69b881850f650624c9
 };
