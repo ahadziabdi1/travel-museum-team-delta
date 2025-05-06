@@ -16,6 +16,7 @@
 @import '../components/dashboard/workspace/table/Table.module.css';
 @import '../components/exhibition/Exhibition.module.css';
 @import '../components/artistCard/ArtistsCard.module.css';
+@import '../views/artists/artistDetailsPage/ArtistDetailsPage.module.css';
 @import '../components/signin/Signin.module.css';
 @import '../components/signup/SignupForm.module.css';
 @import '../components/museumSection/museumCard/MuseumCard.module.css';
@@ -40,6 +41,7 @@
 @import '../components/dashboard/workspace/dashboardOverview/DashBoardOverview.module.css';
 @import '../components/dashboard/workspace/dashboardOverview/dashboardCard/DashboardCard.module.css';
 @import '../views/contactPage/ContactPage.module.css';
+@import '../components/horizontalScrollGallery/HorizontalScrollGallery.module.css';
 
 
 :root {
@@ -125,4 +127,16 @@ body {
 .dropdown-menu .active {
   background-color: transparent !important;
   color: var(--primary-accent) !important;
+}
+
+.paintings-scroll-container {
+  overflow-x: scroll;
+  scroll-behavior: smooth;
+  -webkit-overflow-scrolling: touch;
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.paintings-scroll-container::-webkit-scrollbar {
+  display: none;
 }
