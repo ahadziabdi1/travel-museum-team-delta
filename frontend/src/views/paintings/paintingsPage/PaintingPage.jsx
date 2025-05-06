@@ -4,11 +4,7 @@ import PaintingsCard from "@/components/paintings/PaintingsCard/PaintingsCard";
 import CustomHr from "@/components/common/HR";
 import FilterHeader from "@/components/paintings/FilterHeader/FilterHeader";
 import PageTitle from "@/components/common/PageTitle";
-<<<<<<< HEAD
-import SearchBar from "@/components/common/searchBar/SearchBar"; // Import the new SearchBar component
-=======
 import SearchBar from "@/components/common/searchBar/SearchBar"; 
->>>>>>> 046e7c3ac99f9e5dd9fa4b69b881850f650624c9
 import PaginationComponent from "@/components/common/paginationComponent/PaginationComponent";
 import { getAllPaintings, getDistinctStyles } from "@/api/PaintingApi";
 import DropdownFilter from "@/components/common/dropDownFilter/DropDownFilter";
@@ -22,17 +18,7 @@ const PaintingsPage = () => {
     const [totalPaintings, setTotalPaintings] = useState(0);
     const [styles, setStyles] = useState([]);
     const paintingsPerPage = 6;
-<<<<<<< HEAD
-    // Handle dropdown change
-    const handleStyleChange = (selectedValue) => {
-        setActiveStyle(selectedValue || "All");
-    };
-    // Reset page on filter/search change
-    useEffect(() => {
-        setCurrentPage(1);
-    }, [searchQuery, activeStyle]);
-    // Fetch all distinct styles
-=======
+
 
     const handleStyleChange = (selectedValue) => {
         setActiveStyle(selectedValue || "All");
@@ -42,7 +28,6 @@ const PaintingsPage = () => {
         setCurrentPage(1);
     }, [searchQuery, activeStyle]);
    
->>>>>>> 046e7c3ac99f9e5dd9fa4b69b881850f650624c9
     useEffect(() => {
         const fetchStyles = async () => {
             try {
@@ -58,22 +43,14 @@ const PaintingsPage = () => {
         };
         fetchStyles();
     }, []);
-<<<<<<< HEAD
-    // Fetch paintings with filters and pagination
-=======
-    
->>>>>>> 046e7c3ac99f9e5dd9fa4b69b881850f650624c9
+
     useEffect(() => {
         const fetchPaintings = async () => {
             try {
                 setLoading(true);
                 const styleValue = activeStyle === "All" ? "" : activeStyle;
                 const data = await getAllPaintings(currentPage, paintingsPerPage, searchQuery, styleValue);
-<<<<<<< HEAD
                 console.log(data); // Debugging line
-=======
-                console.log(data); 
->>>>>>> 046e7c3ac99f9e5dd9fa4b69b881850f650624c9
                 setPaintings(data.data);
                 setTotalPaintings(data.total);
                 setLoading(false);
@@ -97,17 +74,11 @@ const PaintingsPage = () => {
                                 <div className="d-flex w-100 gap-3">
                                     <div className="flex-fill">
                                         <SearchBar
-<<<<<<< HEAD
-                                            onChange={setSearchQuery}  // Passing setSearchQuery as the onChange function
-                                            searchQuery={searchQuery}
-                                            placeholder="Search for paintings..."
-                                            className="custom-search-bar"  // Optional: You can add any custom classes here
-=======
+
                                             onChange={setSearchQuery}  
                                             searchQuery={searchQuery}
                                             placeholder="Search for paintings..."
                                             className="custom-search-bar"  
->>>>>>> 046e7c3ac99f9e5dd9fa4b69b881850f650624c9
                                         />
                                     </div>
                                     <div className="d-flex justify-content-end">
@@ -118,11 +89,8 @@ const PaintingsPage = () => {
                                                     value={activeStyle}
                                                     onChange={handleStyleChange}
                                                     options={styles}
-<<<<<<< HEAD
-                                                    className="custom-dropdown"  // Ensure this is applied to your dropdown
-=======
+
                                                     className="custom-dropdown"  
->>>>>>> 046e7c3ac99f9e5dd9fa4b69b881850f650624c9
                                                 />
                                             </FilterHeader>
                                         </div>
