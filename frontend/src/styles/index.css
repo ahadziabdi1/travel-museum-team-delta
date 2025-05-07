@@ -25,7 +25,6 @@
 @import '../components/landingSections/statsSection/StatsSection.module.css';
 @import '../components/landingSections/textImage/TextImage.module.css';
 @import '../components/profile/profileReview/ProfileReview.module.css';
-@import '../components/profile/userProfile/UserProfile.module.css';
 @import '../components/footer/Footer.module.css';
 @import '../components/dashboard/workspace/logistics/logisticsForm/LogisticsForm.module.css';
 @import '../components/paintings/paintingDetails/PaintingDetails.module.css';
@@ -40,6 +39,7 @@
 @import '../components/common/genericTable/GenericTable.module.css';
 @import '../components/common/genericForm/GenericForm.module.css';
 @import '../components/dashboard/workspace/filters/FilterSection.module.css';
+@import '../views/profilePage/ProfilePage.module.css';
 @import '../components/horizontalScrollGallery/HorizontalScrollGallery.module.css';
 
 
