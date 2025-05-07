@@ -6,10 +6,10 @@ const userService = {
   async getUserById(id) {
     return User.findByPk(id, {
       attributes: [
-        'user_id','name','email','role',
-        'profilePic_url','museum_id',
-        'is_verified','is_blocked',
-        'activity','failed_attempts','updatedAt'
+        'user_id', 'name', 'email', 'role',
+        'profilePic_url', 'museum_id',
+        'is_verified', 'is_blocked',
+        'activity', 'failed_attempts', 'updatedAt'
       ]
     });
   },
@@ -37,27 +37,27 @@ const userService = {
 
     if (filters.search) {
       where[Op.or] = [
-        { name:  { [Op.iLike]: `%${filters.search}%` } },
+        { name: { [Op.iLike]: `%${filters.search}%` } },
         { email: { [Op.iLike]: `%${filters.search}%` } }
       ];
     }
-    if (filters.role && filters.role !== 'all')       where.role        = filters.role;
-    if (filters.is_verified && filters.is_verified!=='all')
+    if (filters.role && filters.role !== 'all') where.role = filters.role;
+    if (filters.is_verified && filters.is_verified !== 'all')
       where.is_verified = filters.is_verified === 'true';
-    if (filters.is_blocked && filters.is_blocked!=='all')
-      where.is_blocked  = filters.is_blocked  === 'true';
-    if (filters.museum_id && filters.museum_id!=='all')
-      where.museum_id   = parseInt(filters.museum_id, 10);
+    if (filters.is_blocked && filters.is_blocked !== 'all')
+      where.is_blocked = filters.is_blocked === 'true';
+    if (filters.museum_id && filters.museum_id !== 'all')
+      where.museum_id = parseInt(filters.museum_id, 10);
 
     const { count, rows } = await User.findAndCountAll({
       where,
       attributes: [
-        'user_id','name','email','role',
-        'profilePic_url','museum_id',
-        'is_verified','is_blocked',
-        'activity','failed_attempts','updatedAt'
+        'user_id', 'name', 'email', 'role',
+        'profilePic_url', 'museum_id',
+        'is_verified', 'is_blocked',
+        'activity', 'failed_attempts', 'updatedAt'
       ],
-      order: [['createdAt','DESC']],
+      order: [['createdAt', 'DESC']],
       limit, offset
     });
 
@@ -74,7 +74,7 @@ const userService = {
         where: {
           [Op.or]: [
             data.email ? { email: data.email } : null,
-            data.name  ? { name:  data.name  } : null
+            data.name ? { name: data.name } : null
           ].filter(Boolean),
           user_id: { [Op.ne]: id }
         }
@@ -105,7 +105,50 @@ const userService = {
     user.is_blocked = !user.is_blocked;
     await user.save();
     return user;
+  },
+
+  /** Set verification token and expiry for a user */
+  async setVerificationToken(userId, token, expiry) {
+    const user = await User.findByPk(userId);
+    if (!user) return null;
+    user.resetToken = token;
+    user.resetTokenExpiry = expiry;
+    await user.save();
+    return user;
+  },
+
+  /** Verify user by token */
+  async verifyUserByToken(token) {
+    const user = await User.findOne({
+      where: {
+        verificationToken: token,
+        verificationTokenExpiry: {
+          [Op.gt]: new Date() // check if token is still valid
+        }
+      }
+    });
+  
+    if (!user) return null;
+  
+    user.is_verified = true;
+    user.verificationToken = null;
+    user.verificationTokenExpiry = null;
+    await user.save();
+  
+    return user;
+  },
+  async markUserVerified(userId) {
+    return User.update(
+      { is_verified: true, verificationToken: null, verificationTokenExpiry: null },
+      { where: { user_id: userId } } 
+    );
+  },
+  
+  async getUserByEmail(email) {
+    return User.findOne({ where: { email } });
   }
+  
+
 };
 
 export default userService;

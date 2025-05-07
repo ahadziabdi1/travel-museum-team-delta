@@ -7,6 +7,8 @@ import { Link, useNavigate } from 'react-router-dom';
 import { createUser } from '../../api/UserApi.js'; 
 import { toast } from 'react-toastify';
 
+
+
 const SignUpForm = () => {
   const [email, setEmail] = useState('');
   const [emailError, setEmailError] = useState('');
@@ -16,33 +18,34 @@ const SignUpForm = () => {
   const [name, setName] = useState('');
   const [confirmPassword, setConfirmPassword] = useState('');
   const [confirmPasswordError, setConfirmPasswordError] = useState('');
-  const navigate = useNavigate(); // to navigate programmatically
+  const navigate = useNavigate(); 
 
   const handleSubmit = async (e) => {
     e.preventDefault();
-
+  
     const emailError = validateEmail(email);
     setEmailError(emailError);
-
+  
     const passwordError = validatePassword(password);
     setPasswordError(passwordError);
-
+  
     const confirmError = password !== confirmPassword ? 'Passwords do not match' : '';
     setConfirmPasswordError(confirmError);
-
+  
     if (!emailError && !passwordError && !confirmError) {
       try {
+
         const userData = { name, email, password };
-        await createUser(userData); 
+        const response = await createUser(userData);
         clearForm();
-        navigate('/signin'); 
-        toast.success('Registration successful! Please sign in.');
+        navigate('/confirm-code', { state: { email } });
       } catch (err) {
-        console.error('Registration error:', err);
-        toast.error('Registration failed. Please try again.'); 
+        console.log('Registration error:', err);
+        toast.error('Registration failed. Please try again.');
       }
     }
   };
+  
 
   const handlePasswordChange = (e) => {
     setPassword(e.target.value);

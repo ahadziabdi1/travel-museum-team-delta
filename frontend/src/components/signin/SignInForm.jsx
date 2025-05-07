@@ -26,24 +26,30 @@ const SignInForm = () => {
         password,
       });
       console.log(res.data);
-      console.log(res.user);
-      const userData = res.data?.data;
 
+      const userData = res.data?.data;
+      console.log(userData);
       if (userData?.token) {
+        // Check if the user is verified
+        if (!userData.is_verified) {
+          toast.error("Your account is not verified. Please check your email for the verification code.");
+          return;  // Prevent login
+        }
+
         localStorage.setItem("token", userData.token);
         localStorage.setItem("user", JSON.stringify(userData));
+        
         setTimeout(() => {
           navigate("/");
           window.location.reload();
         });
       } else {
-        toast.error("Login failed. Please try again.");
+        toast.error("Invalid credentials! Please try again.");
       }
 
     } catch (err) {
       console.error(err);
       setTimeout(() => {
-        // window.location.reload();
         toast.error("Invalid credentials or server error!");
       }, 2000);
     }
