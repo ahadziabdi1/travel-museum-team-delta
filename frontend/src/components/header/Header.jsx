@@ -10,10 +10,9 @@ function Header() {
     const navigate = useNavigate();
     const location = useLocation();
 
-    const user = getCurrentUser(); // e.g., { name, role, email, id }
+    const user = getCurrentUser();
     const loggedIn = isLoggedIn();
 
-    // 👇 Function to highlight active nav link
     const isActive = (path) => {
         if (Array.isArray(path)) {
             return path.some(p => location.pathname.startsWith(p));
@@ -34,7 +33,6 @@ function Header() {
             console.error("Logout failed", error);
         }
     };
-
 
     return (
         <>
@@ -116,7 +114,10 @@ function Header() {
                                     </Dropdown.Toggle>
                                     <Dropdown.Menu>
                                         <Dropdown.Item as={Link} to="/profile">My Profile</Dropdown.Item>
-                                        <Dropdown.Item as={Link} to="/favorites">Favorites</Dropdown.Item>
+                                        {/* Only show Favorites for non-admin and non-curator users */}
+                                        {(user.role !== "admin" && user.role !== "curator") && (
+                                            <Dropdown.Item as={Link} to="/favorites">Favorites</Dropdown.Item>
+                                        )}
                                         <Dropdown.Item onClick={() => setShowLogoutModal(true)}>Sign Out</Dropdown.Item>
                                     </Dropdown.Menu>
                                 </Dropdown>

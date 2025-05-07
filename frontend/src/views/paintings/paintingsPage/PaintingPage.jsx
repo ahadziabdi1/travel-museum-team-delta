@@ -1,7 +1,6 @@
 import React, { useState, useEffect } from "react";
 import { Container, Row, Col } from "react-bootstrap";
 import PaintingsCard from "@/components/paintings/paintingsCard/PaintingsCard";
-import CustomHr from "@/components/common/HR";
 import FilterHeader from "@/components/paintings/filterHeader/FilterHeader";
 import PageTitle from "@/components/common/PageTitle";
 import SearchBar from "@/components/common/searchBar/SearchBar";
@@ -54,7 +53,6 @@ const PaintingsPage = () => {
                 setLoading(true);
                 const styleValue = activeStyle === "All" ? "" : activeStyle;
                 const data = await getAllPaintings(currentPage, paintingsPerPage, searchQuery, styleValue);
-                console.log(data); // Debugging line
                 setPaintings(data.data);
                 setTotalPaintings(data.total);
                 setLoading(false);
@@ -129,9 +127,9 @@ const PaintingsPage = () => {
                                 ))}
                             </Row>
                         ) : (
-                            <Row>
-                                <Col className="text-center mt-4">No paintings found.</Col>
-                            </Row>
+                            <div className="dark-text text-center my-5 text-muted fs-5">
+                                No paintings found.
+                            </div>
                         )}
                         <PaginationComponent
                             totalPages={Math.ceil(totalPaintings / paintingsPerPage)}
@@ -140,7 +138,6 @@ const PaintingsPage = () => {
                         />
                     </>
                 )}
-                <CustomHr />
             </Container>
         </>
     );
