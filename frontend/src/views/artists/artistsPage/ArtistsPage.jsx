@@ -2,6 +2,7 @@ import React, { useState, useEffect } from "react";
 import axios from "axios";
 import { io } from "socket.io-client";
 import { toast } from "react-toastify";
+import { useSearchParams, useLocation } from "react-router-dom";
 import ArtistCard from "@/components/artistCard/ArtistCard";
 import { Row, Col, Container } from "react-bootstrap";
 import PageTitle from "@/components/common/PageTitle";
@@ -11,14 +12,34 @@ const ARTISTS_PER_PAGE = 20;
 const API_BASE = import.meta.env.VITE_API_BASE_URL || "http://localhost:5050";
 
 function ArtistPage() {
+  const [searchParams] = useSearchParams();
+  const location = useLocation();
   const [artists, setArtists] = useState([]);
   const [totalPages, setTotalPages] = useState(1);
-  const [currentPage, setCurrentPage] = useState(1);
+  const [currentPage, setCurrentPage] = useState(
+    parseInt(searchParams.get("page")) || 1
+  );
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
   const [socket, setSocket] = useState(null);
   const [isConnected, setIsConnected] = useState(false);
 
+  // Update URL when page changes
+  const handlePageChange = (page) => {
+    setCurrentPage(page);
+    // Create new URL with updated page parameter
+    const newSearchParams = new URLSearchParams(searchParams);
+    newSearchParams.set("page", page);
+    // Use replace to avoid adding to browser history
+    window.history.replaceState(
+      {},
+      "",
+      `${location.pathname}?${newSearchParams.toString()}`
+    );
+    window.scrollTo(0, 0);
+  };
+
+  // Socket.io connection
   useEffect(() => {
     const newSocket = io(API_BASE, {
       reconnectionAttempts: 5,
@@ -31,6 +52,7 @@ function ArtistPage() {
     };
   }, []);
 
+  // Socket event handlers
   useEffect(() => {
     if (!socket) return;
 
@@ -71,11 +93,12 @@ function ArtistPage() {
     const handleArtistDeleted = (data) => {
       toast.warning(`Artist deleted: ${data.artist?.artist_name || 'Unknown artist'}`);
       setArtists((prev) => {
-        const updatedArtists = prev.filter((artist) => artist.artist_id !== data.artist_id);
+        const updatedArtists = prev.filter(
+          (artist) => artist.artist_id !== data.artist_id
+        );
 
         if (updatedArtists.length < ARTISTS_PER_PAGE && currentPage < totalPages) {
-          setCurrentPage(currentPage + 1);
-          setTimeout(() => setCurrentPage(currentPage), 0);
+          handlePageChange(currentPage + 1);
         }
 
         return updatedArtists;
@@ -97,8 +120,9 @@ function ArtistPage() {
       socket.off("artist:updated", handleArtistUpdated);
       socket.off("artist:deleted", handleArtistDeleted);
     };
-  }, [socket, currentPage]);
+  }, [socket, currentPage, totalPages]);
 
+  // Fetch artists data
   useEffect(() => {
     const fetchArtists = async () => {
       try {
@@ -110,7 +134,7 @@ function ArtistPage() {
           },
         });
 
-        if (res.data && res.data.artists) {
+        if (res.data?.artists) {
           setArtists(res.data.artists);
           setTotalPages(res.data.totalPages);
         } else {
@@ -142,9 +166,7 @@ function ArtistPage() {
       </Row>
 
       {loading ? (
-        <div className="text-center my-5">
-          Loading artists...
-        </div>
+        <div className="text-center my-5">Loading artists...</div>
       ) : error ? (
         <div className="alert alert-danger">{error}</div>
       ) : artists.length === 0 ? (
@@ -154,7 +176,10 @@ function ArtistPage() {
           <Row xs={1} sm={2} md={3} lg={4} className="g-4 px-3">
             {artists.map((artist) => (
               <Col key={artist.artist_id}>
-                <ArtistCard artist={artist} />
+                <ArtistCard
+                  artist={artist}
+                  currentPage={currentPage}
+                />
               </Col>
             ))}
           </Row>
@@ -164,7 +189,7 @@ function ArtistPage() {
               <PaginationComponent
                 totalPages={totalPages}
                 currentPage={currentPage}
-                setCurrentPage={setCurrentPage}
+                setCurrentPage={handlePageChange}
               />
             </div>
           )}

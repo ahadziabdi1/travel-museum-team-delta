@@ -1,32 +1,37 @@
 import React, { useState, useEffect } from "react";
 import { Container, Row, Col } from "react-bootstrap";
-import PaintingsCard from "@/components/paintings/PaintingsCard/PaintingsCard";
+import PaintingsCard from "@/components/paintings/paintingsCard/PaintingsCard";
 import CustomHr from "@/components/common/HR";
-import FilterHeader from "@/components/paintings/FilterHeader/FilterHeader";
+import FilterHeader from "@/components/paintings/filterHeader/FilterHeader";
 import PageTitle from "@/components/common/PageTitle";
-import SearchBar from "@/components/common/searchBar/SearchBar"; // Import the new SearchBar component
+import SearchBar from "@/components/common/searchBar/SearchBar";
 import PaginationComponent from "@/components/common/paginationComponent/PaginationComponent";
 import { getAllPaintings, getDistinctStyles } from "@/api/PaintingApi";
 import DropdownFilter from "@/components/common/dropDownFilter/DropDownFilter";
+import { useSearchParams } from 'react-router-dom';
+
 const PaintingsPage = () => {
     const [paintings, setPaintings] = useState([]);
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState(null);
     const [searchQuery, setSearchQuery] = useState("");
     const [activeStyle, setActiveStyle] = useState("All");
-    const [currentPage, setCurrentPage] = useState(1);
     const [totalPaintings, setTotalPaintings] = useState(0);
     const [styles, setStyles] = useState([]);
     const paintingsPerPage = 6;
-    // Handle dropdown change
+    const [searchParams, setSearchParams] = useSearchParams();
+    const [currentPage, setCurrentPage] = useState(
+        parseInt(searchParams.get('page')) || 1
+    );
+
     const handleStyleChange = (selectedValue) => {
         setActiveStyle(selectedValue || "All");
     };
-    // Reset page on filter/search change
+
     useEffect(() => {
         setCurrentPage(1);
     }, [searchQuery, activeStyle]);
-    // Fetch all distinct styles
+
     useEffect(() => {
         const fetchStyles = async () => {
             try {
@@ -42,7 +47,7 @@ const PaintingsPage = () => {
         };
         fetchStyles();
     }, []);
-    // Fetch paintings with filters and pagination
+
     useEffect(() => {
         const fetchPaintings = async () => {
             try {
@@ -60,6 +65,14 @@ const PaintingsPage = () => {
         };
         fetchPaintings();
     }, [currentPage, searchQuery, activeStyle]);
+
+    const handlePageChange = (page) => {
+        setCurrentPage(page);
+        const newSearchParams = new URLSearchParams(searchParams);
+        newSearchParams.set('page', page);
+        setSearchParams(newSearchParams);
+    };
+
     return (
         <>
             <Container className="mt-5">
@@ -73,10 +86,10 @@ const PaintingsPage = () => {
                                 <div className="d-flex w-100 gap-3">
                                     <div className="flex-fill">
                                         <SearchBar
-                                            onChange={setSearchQuery}  // Passing setSearchQuery as the onChange function
+                                            onChange={setSearchQuery}
                                             searchQuery={searchQuery}
                                             placeholder="Search for paintings..."
-                                            className="custom-search-bar"  // Optional: You can add any custom classes here
+                                            className="custom-search-bar"
                                         />
                                     </div>
                                     <div className="d-flex justify-content-end">
@@ -87,7 +100,7 @@ const PaintingsPage = () => {
                                                     value={activeStyle}
                                                     onChange={handleStyleChange}
                                                     options={styles}
-                                                    className="custom-dropdown"  // Ensure this is applied to your dropdown
+                                                    className="custom-dropdown"
                                                 />
                                             </FilterHeader>
                                         </div>
@@ -123,7 +136,7 @@ const PaintingsPage = () => {
                         <PaginationComponent
                             totalPages={Math.ceil(totalPaintings / paintingsPerPage)}
                             currentPage={currentPage}
-                            setCurrentPage={setCurrentPage}
+                            setCurrentPage={handlePageChange}
                         />
                     </>
                 )}

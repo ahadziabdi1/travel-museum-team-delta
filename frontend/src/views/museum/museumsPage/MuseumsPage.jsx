@@ -4,13 +4,20 @@ import MuseumCard from "@/components/museumSection/museumCard/MuseumCard";
 import PaginationComponent from "@components/common/paginationComponent/PaginationComponent";
 import axios from 'axios';
 import Title from "@/components/common/Title";
+import { useSearchParams } from "react-router-dom";
+
 const MuseumsPage = () => {
   const [museums, setMuseums] = useState([]);
   const [totalMuseums, setTotalMuseums] = useState(0);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
-  const [currentPage, setCurrentPage] = useState(1);
+  const [searchParams, setSearchParams] = useSearchParams();
+
+  const initialPage = parseInt(searchParams.get('page')) || 1;
+  const [currentPage, setCurrentPage] = useState(initialPage);
+
   const museumsPerPage = 5;
+
   useEffect(() => {
     const fetchMuseums = async () => {
       setLoading(true);
@@ -26,13 +33,24 @@ const MuseumsPage = () => {
     };
     fetchMuseums();
   }, [currentPage]);
+
+  const handlePageChange = (page) => {
+    setCurrentPage(page);
+    const newSearchParams = new URLSearchParams(searchParams);
+    newSearchParams.set('page', page);
+    setSearchParams(newSearchParams);
+  };
+
   const totalPages = Math.ceil(totalMuseums / museumsPerPage);
+
   if (loading) {
     return <div>Loading...</div>;
   }
+
   if (error) {
     return <div>Error: {error}</div>;
   }
+
   return (
     <Container fluid className="pt-3 pb-5">
       <div className="centered-content">
@@ -49,6 +67,7 @@ const MuseumsPage = () => {
                 name={museum.museum_name}
                 location={museum.museum_location}
                 image={museum.museumPic_url}
+                currentPage={currentPage} // Pass current page to MuseumCard
               />
             </Col>
           ))}
@@ -59,11 +78,12 @@ const MuseumsPage = () => {
           <PaginationComponent
             totalPages={totalPages}
             currentPage={currentPage}
-            setCurrentPage={setCurrentPage}
+            setCurrentPage={handlePageChange}
           />
         </div>
       )}
     </Container>
   );
 };
+
 export default MuseumsPage;
