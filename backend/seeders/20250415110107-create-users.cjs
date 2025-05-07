@@ -36,6 +36,8 @@ module.exports = {
         updatedAt: new Date(),
         verificationToken: null,
         verificationTokenExpiry: null,
+        passwordResetCode: null,
+        passwordResetCodeExpiry: null
 
       },
       {
@@ -51,6 +53,8 @@ module.exports = {
         updatedAt: new Date(),
         verificationToken: null,
         verificationTokenExpiry: null,
+        passwordResetCode: null,
+        passwordResetCodeExpiry: null
 
       },
       {
@@ -66,7 +70,8 @@ module.exports = {
         updatedAt: new Date(),
         verificationToken: null,
         verificationTokenExpiry: null,
-
+        passwordResetCode: null,
+        passwordResetCodeExpiry: null
       },
       {
         name: 'Curator Rijks',
@@ -81,7 +86,8 @@ module.exports = {
         updatedAt: new Date(),
         verificationToken: null,
         verificationTokenExpiry: null,
-
+        passwordResetCode: null,
+        passwordResetCodeExpiry: null
       },
       {
         name: 'Visitor 1',
@@ -96,7 +102,8 @@ module.exports = {
         updatedAt: new Date(),
         verificationToken: null,
         verificationTokenExpiry: null,
-
+        passwordResetCode: null,
+        passwordResetCodeExpiry: null
       },
       {
         name: 'Visitor 2',
@@ -111,7 +118,8 @@ module.exports = {
         updatedAt: new Date(),
         verificationToken: null,
         verificationTokenExpiry: null,
-
+        passwordResetCode: null,
+        passwordResetCodeExpiry: null
       },
       {
         name: 'Visitor 3',
@@ -126,7 +134,8 @@ module.exports = {
         updatedAt: new Date(),
         verificationToken: null,
         verificationTokenExpiry: null,
-
+        passwordResetCode: null,
+        passwordResetCodeExpiry: null
       }
     ]);
   },

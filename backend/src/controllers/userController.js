@@ -1,7 +1,6 @@
 import userService from '../services/userService.js';
 import { sendMail } from '../services/mail_service.js';
-import { getUserByEmail } from '../services/userService.js';
-
+import bcrypt from 'bcryptjs';
 
 /** Register a new visitor or curator  */
 export async function createUser(req, res, next) {
@@ -190,5 +189,76 @@ export async function verifyCode(req, res, next) {
     next(err);
   }
 }
+export async function sendPasswordResetCode(req, res, next) {
+  try {
+    const { email } = req.body;
+    const user = await userService.getUserByEmail(email);
+    if (!user) return res.status(404).json({ message: 'User not found' });
+
+    const resetCode = Math.floor(100000 + Math.random() * 900000).toString();
+    const expiry = new Date(Date.now() + 15 * 60 * 1000); // 15 minutes
+
+    await userService.updateUser(user.user_id, {
+      passwordResetCode: resetCode,
+      passwordResetCodeExpiry: expiry,
+    });
+
+    const emailContent = `
+      <div style="font-family: Arial, sans-serif; background-color: #f9f9f9; padding: 20px;">
+        <h2>Password Reset Code</h2>
+        <p>Use the code below to reset your password. It will expire in 15 minutes.</p>
+        <div style="font-size: 24px; font-weight: bold; color: #007bff;">${resetCode}</div>
+      </div>
+    `;
+
+    await sendMail(email, 'Password Reset Code - Art Museum App', emailContent);
+    return res.status(200).json({ message: 'Reset code sent to your email.' });
+  } catch (err) {
+    next(err);
+  }
+}
+
+export async function verifyPasswordResetCode(req, res, next) {
+  try {
+    const { email, code } = req.body;
+    const user = await userService.getUserByEmail(email);
+
+    if (
+      !user ||
+      user.passwordResetCode !== code ||
+      new Date() > user.passwordResetCodeExpiry
+    ) {
+      return res.status(400).json({ message: 'Invalid or expired code.' });
+    }
+
+    return res.status(200).json({ message: 'Code verified. You can reset your password.' });
+  } catch (err) {
+    next(err);
+  }
+}
+export async function resetPasswordWithCode(req, res, next) {
+  try {
+    const { email, code, newPassword } = req.body;
+    
+    const user = await userService.getUserByEmail(email);
+    if (!user) {
+      return res.status(404).json({ message: 'User not found' });
+    }
+    if (user.passwordResetCode !== code) {
+      return res.status(400).json({ message: 'Invalid code' });
+    }
+
+    const salt = await bcrypt.genSalt(10);
+    user.pass_salt = salt;
+    user.pass_hash = await bcrypt.hash(newPassword, salt);
+
+    await userService.updateUser(user.user_id, { pass_hash: user.pass_hash, pass_salt: user.pass_salt });
+
+    return res.status(200).json({ message: 'Password reset successfully' });
+  } catch (err) {
+    next(err);
+  }
+}
+
 
 

@@ -18,11 +18,13 @@ import MuseumDetailsPage from "@/views/museum/museumDetailsPage/MuseumDetailsPag
 import SignupPage from "@/views/signupPage/SignUpPage/SignupPage";
 import ContactPage from "@/views/ContactPage/ContactPage";
 import ConfirmCodeWrapper from "@/components/signup/confirmCode/ConfirmCodeWrapper";
+import ForgotPasswordPage from "@/views/signinPage/ForgotPassword/ForgotPasswordPage";
+import ResetPasswordPage from "@/views/signinPage/ForgotPassword/ResetPasswordPage";
 
 export default function AppRouter() {
   const location = useLocation();
-  const noHeaderRoutes = ['/signin', '/dashboard', '/signup', '/confirm-code'];
-  const noFooterRoutes = ['/signin', '/dashboard', '/signup', '/confirm-code'];
+  const noHeaderRoutes = ['/signin', '/dashboard', '/signup', '/confirm-code', '/forgot-password', '/reset-password'];
+  const noFooterRoutes = ['/signin', '/dashboard', '/signup', '/confirm-code', '/forgot-password', '/reset-password'];
   return (
     <>
       {!noHeaderRoutes.includes(location.pathname) && <Header />}
@@ -48,6 +50,8 @@ export default function AppRouter() {
         <Route path="/museums" element={<MuseumPage />} />
         <Route path="/museum/:id" element={<MuseumDetailsPage />} />
         <Route path="/contact" element={<ContactPage />} />
+        <Route path="forgot-password" element={<ForgotPasswordPage />} />
+        <Route path="reset-password" element={<ResetPasswordPage />} />
       </Routes>
       {!noFooterRoutes.includes(location.pathname) && <Footer />}
     </>

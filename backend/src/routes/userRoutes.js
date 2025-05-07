@@ -13,6 +13,11 @@ router.post('/', upload.single('profilePic'),userController.createUser);
 router.get('/verify/:token', userController.verifyEmail);
 router.post('/verify-code', userController.verifyCode);
 
+router.post('/send-reset-code', userController.sendPasswordResetCode);  
+router.post('/verify-reset-code', userController.verifyPasswordResetCode);  
+
+router.post('/reset-password', userController.resetPasswordWithCode);
+
 
 // Protected: all routes below require a valid JWT 
 router.use(authMid.hasToken);

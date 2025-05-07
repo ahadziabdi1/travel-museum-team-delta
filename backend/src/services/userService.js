@@ -127,27 +127,37 @@ const userService = {
         }
       }
     });
-  
+
     if (!user) return null;
-  
+
     user.is_verified = true;
     user.verificationToken = null;
     user.verificationTokenExpiry = null;
     await user.save();
-  
+
     return user;
   },
   async markUserVerified(userId) {
     return User.update(
       { is_verified: true, verificationToken: null, verificationTokenExpiry: null },
-      { where: { user_id: userId } } 
+      { where: { user_id: userId } }
     );
   },
-  
+
   async getUserByEmail(email) {
     return User.findOne({ where: { email } });
+  },
+  //import { hashPassword } from '../utils/passwordUtils.js'; // adjust path as needed
+
+  async updatePassword(userId, plainPassword) {
+    const { pass_hash, pass_salt } = await hashPassword(plainPassword);
+    return User.update(
+      { pass_hash, pass_salt },
+      { where: { user_id: userId } }
+    );
   }
-  
+
+
 
 };
 
