@@ -14,7 +14,8 @@ const PaintingDetails = ({
   painting_location,
   painting_description,
   style,
-  userId
+  userId,
+  userRole
 }) => {
   const [isOpen, setIsOpen] = useState(false);
   const {
@@ -26,6 +27,8 @@ const PaintingDetails = ({
   } = useFavorites(userId);
 
   const handleBookmarkClick = async () => {
+    if (!userId) return;
+
     if (isMutating || !initialized) return;
 
     try {
@@ -56,28 +59,28 @@ const PaintingDetails = ({
     <>
       <Container className="my-5">
         <Card className="border p-4 bg-transparent shadow-sm position-relative bg_custom painting_details_card">
-          <div
-            className="position-absolute top-0 end-0 p-3"
-            onClick={handleBookmarkClick}
-            style={{
-              cursor: isMutating ? "not-allowed" : "pointer",
-              fontSize: "1.8rem",
-              color: isFavorite(paintingId) ? "#FFD700" : "#6c757d",
-              zIndex: 10,
-              opacity: isMutating ? 0.7 : 1
-            }}
-            title={isFavorite(paintingId) ? "Remove from favorites" : "Add to favorites"}
-            aria-label={isFavorite(paintingId) ? "Remove from favorites" : "Add to favorites"}
-          >
-            {isMutating ? (
-              <Spinner animation="border" size="sm" />
-            ) : isFavorite(paintingId) ? (
-              <BsBookmarkFill className="text-warning" />
-            ) : (
-              <BsBookmark />
-            )}
-          </div>
-
+          {userId && userRole !== "admin" && userRole !== "curator" && (
+            <div
+              className="position-absolute top-0 end-0 p-3"
+              onClick={handleBookmarkClick}
+              style={{
+                cursor: isMutating ? "not-allowed" : "pointer",
+                fontSize: "1.8rem",
+                color: isFavorite(paintingId) ? "#FFD700" : "#6c757d",
+                zIndex: 10,
+                opacity: isMutating ? 0.7 : 1
+              }}
+              title={isFavorite(paintingId) ? "Remove from favorites" : "Add to favorites"}
+            >
+              {isMutating ? (
+                <Spinner animation="border" size="sm" />
+              ) : isFavorite(paintingId) ? (
+                <BsBookmarkFill className="text-warning" />
+              ) : (
+                <BsBookmark />
+              )}
+            </div>
+          )}
           <Row>
             <Col xs={12} md={4} className="mb-4 mb-md-0 center_picture">
               <Image

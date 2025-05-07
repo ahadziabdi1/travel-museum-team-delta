@@ -4,30 +4,35 @@ import axios from "axios";
 export const useFavorites = (userId, page = 1, limit = 20) => {
     const [state, setState] = useState({
         favorites: [],
-        loading: true,
+        loading: false, // Start with false since we check userId first
         error: null,
         totalPages: 1,
         isMutating: false,
-        initialized: false
+        initialized: true // Start as true for non-logged-in users
     });
 
     const normalizeId = (id) => {
-        // Handle null/undefined
         if (id == null) return 'null';
-
-        // Convert to string and trim
         const strId = String(id).trim();
-
-        // If it's a number string, parse it to ensure consistent format
         if (/^\d+$/.test(strId)) {
             return parseInt(strId, 10).toString();
         }
-
         return strId;
     };
 
     const fetchFavorites = useCallback(async (id, page, limit, keepExisting = false) => {
-        if (!id) return;
+        if (!id) {
+            // If no user ID, treat as empty favorites
+            setState(prev => ({
+                ...prev,
+                favorites: [],
+                loading: false,
+                error: null,
+                isMutating: false,
+                initialized: true
+            }));
+            return;
+        }
 
         setState(prev => ({
             ...prev,
@@ -43,13 +48,10 @@ export const useFavorites = (userId, page = 1, limit = 20) => {
                 throw new Error("Invalid response structure");
             }
 
-            // Enhanced duplicate detection with composite key
             const seenIds = new Set();
             const uniqueFavorites = res.data.data.filter(item => {
                 const compositeKey = `${normalizeId(item.painting_id)}-${item.Painting?.paintingPic_url || ''}`;
-                if (seenIds.has(compositeKey)) {
-                    return false;
-                }
+                if (seenIds.has(compositeKey)) return false;
                 seenIds.add(compositeKey);
                 return true;
             });
@@ -126,14 +128,24 @@ export const useFavorites = (userId, page = 1, limit = 20) => {
     };
 
     useEffect(() => {
+        // Only fetch if we have a userId
         if (userId) {
             fetchFavorites(userId, page, limit);
+        } else {
+            // No user - immediately set as initialized with empty favorites
+            setState(prev => ({
+                ...prev,
+                favorites: [],
+                initialized: true,
+                loading: false
+            }));
         }
     }, [userId, page, limit, fetchFavorites]);
 
     const isFavorite = useCallback((paintingId) => {
+        if (!userId) return false; // Not logged in can't have favorites
         return state.favorites.some(fav => normalizeId(fav.id) === normalizeId(paintingId));
-    }, [state.favorites]);
+    }, [state.favorites, userId]);
 
     return {
         favorites: state.favorites,
