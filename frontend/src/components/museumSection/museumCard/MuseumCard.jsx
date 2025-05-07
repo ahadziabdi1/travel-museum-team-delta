@@ -8,13 +8,17 @@ function isAbsoluteUrl(url) {
   return /^[a-z][a-z0-9+.-]*:\/\//i.test(url);
 }
 
-const MuseumCard = ({ id, name, location, image }) => {
+const MuseumCard = ({ id, name, location, image, currentPage }) => {
   const navigate = useNavigate();
   const src = image
     ? isAbsoluteUrl(image)
       ? image
       : `${API_BASE}${image}`
     : "";
+
+  const handleViewMore = () => {
+    navigate(`/museum/${id}?fromPage=${currentPage}`);
+  };
 
   return (
     <div className="centered-content">
@@ -46,7 +50,7 @@ const MuseumCard = ({ id, name, location, image }) => {
             <div className="d-flex justify-content-end mt-4">
               <Button
                 className="viewMoreBtn px-3 py-2"
-                onClick={() => navigate(`/museum/${id}`)}
+                onClick={handleViewMore}
                 variant="custom"
               >
                 View More

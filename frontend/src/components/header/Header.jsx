@@ -10,10 +10,9 @@ function Header() {
     const navigate = useNavigate();
     const location = useLocation();
 
-    const user = getCurrentUser(); // e.g., { name, role, email, id }
+    const user = getCurrentUser();
     const loggedIn = isLoggedIn();
 
-    // 👇 Function to highlight active nav link
     const isActive = (path) => {
         if (Array.isArray(path)) {
             return path.some(p => location.pathname.startsWith(p));
@@ -23,18 +22,17 @@ function Header() {
 
     const handleLogout = async () => {
         try {
-          await axios.post("http://localhost:5050/api/auth/logout", {}, { withCredentials: true });
-          localStorage.removeItem("token");
-          localStorage.removeItem("user");
-      
-          setShowLogoutModal(false);
-          navigate("/");
-          window.location.reload(); 
+            await axios.post("http://localhost:5050/api/auth/logout", {}, { withCredentials: true });
+            localStorage.removeItem("token");
+            localStorage.removeItem("user");
+
+            setShowLogoutModal(false);
+            navigate("/");
+            window.location.reload();
         } catch (error) {
-          console.error("Logout failed", error);
+            console.error("Logout failed", error);
         }
-      };
-      
+    };
 
     return (
         <>
@@ -116,7 +114,10 @@ function Header() {
                                     </Dropdown.Toggle>
                                     <Dropdown.Menu>
                                         <Dropdown.Item as={Link} to="/profile">My Profile</Dropdown.Item>
-                                        <Dropdown.Item as={Link} to="/favorites">Favorites</Dropdown.Item>
+                                        {/* Only show Favorites for non-admin and non-curator users */}
+                                        {(user.role !== "admin" && user.role !== "curator") && (
+                                            <Dropdown.Item as={Link} to="/favorites">Favorites</Dropdown.Item>
+                                        )}
                                         <Dropdown.Item onClick={() => setShowLogoutModal(true)}>Sign Out</Dropdown.Item>
                                     </Dropdown.Menu>
                                 </Dropdown>

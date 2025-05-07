@@ -1,29 +1,36 @@
 import React, { useState, useEffect } from "react";
 import { Container, Row, Col } from "react-bootstrap";
-import PaintingsCard from "@/components/paintings/PaintingsCard/PaintingsCard";
-import CustomHr from "@/components/common/HR";
-import FilterHeader from "@/components/paintings/FilterHeader/FilterHeader";
+import PaintingsCard from "@/components/paintings/paintingsCard/PaintingsCard";
+import FilterHeader from "@/components/paintings/filterHeader/FilterHeader";
 import PageTitle from "@/components/common/PageTitle";
 import SearchBar from "@/components/common/searchBar/SearchBar";
 import PaginationComponent from "@/components/common/paginationComponent/PaginationComponent";
 import { getAllPaintings, getDistinctStyles } from "@/api/PaintingApi";
 import DropdownFilter from "@/components/common/dropDownFilter/DropDownFilter";
+import { useSearchParams } from 'react-router-dom';
+
 const PaintingsPage = () => {
     const [paintings, setPaintings] = useState([]);
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState(null);
     const [searchQuery, setSearchQuery] = useState("");
     const [activeStyle, setActiveStyle] = useState("All");
-    const [currentPage, setCurrentPage] = useState(1);
     const [totalPaintings, setTotalPaintings] = useState(0);
     const [styles, setStyles] = useState([]);
     const paintingsPerPage = 6;
+    const [searchParams, setSearchParams] = useSearchParams();
+    const [currentPage, setCurrentPage] = useState(
+        parseInt(searchParams.get('page')) || 1
+    );
+
     const handleStyleChange = (selectedValue) => {
         setActiveStyle(selectedValue || "All");
     };
+
     useEffect(() => {
         setCurrentPage(1);
     }, [searchQuery, activeStyle]);
+
     useEffect(() => {
         const fetchStyles = async () => {
             try {
@@ -45,7 +52,6 @@ const PaintingsPage = () => {
                 setLoading(true);
                 const styleValue = activeStyle === "All" ? "" : activeStyle;
                 const data = await getAllPaintings(currentPage, paintingsPerPage, searchQuery, styleValue);
-                console.log(data);
                 setPaintings(data.data);
                 setTotalPaintings(data.total);
                 setLoading(false);
@@ -56,6 +62,14 @@ const PaintingsPage = () => {
         };
         fetchPaintings();
     }, [currentPage, searchQuery, activeStyle]);
+
+    const handlePageChange = (page) => {
+        setCurrentPage(page);
+        const newSearchParams = new URLSearchParams(searchParams);
+        newSearchParams.set('page', page);
+        setSearchParams(newSearchParams);
+    };
+
     return (
         <>
             <Container className="mt-5">
@@ -112,18 +126,17 @@ const PaintingsPage = () => {
                                 ))}
                             </Row>
                         ) : (
-                            <Row>
-                                <Col className="text-center mt-4">No paintings found.</Col>
-                            </Row>
+                            <div className="dark-text text-center my-5 text-muted fs-5">
+                                No paintings found.
+                            </div>
                         )}
                         <PaginationComponent
                             totalPages={Math.ceil(totalPaintings / paintingsPerPage)}
                             currentPage={currentPage}
-                            setCurrentPage={setCurrentPage}
+                            setCurrentPage={handlePageChange}
                         />
                     </>
                 )}
-                <CustomHr />
             </Container>
         </>
     );
