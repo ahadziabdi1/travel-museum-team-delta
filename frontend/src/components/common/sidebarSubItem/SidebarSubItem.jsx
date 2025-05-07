@@ -1,6 +1,5 @@
 import React from "react";
-import IconImage from "./IconImage/IconImage";
-
+import IconImage from "@common/IconImage/IconImage";
 const SidebarSubItem = ({ sub, isActive, onClick }) => {
   return (
     <div

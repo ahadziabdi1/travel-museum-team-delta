@@ -1,11 +1,23 @@
-import API from "./api";
+import API from "./AxiosInstance";
 
 // Get all paintings
-export const getAllPaintings = async () => {
-  const response = await API.get("/paintings");
-  return response.data;
+export const getAllPaintings = async (page = 1, limit = 6, search = "", style = "All") => {
+  const params = { page, limit, search };
+
+  if (!style || style.toLowerCase() === "all") {
+    const response = await API.get(`/paintings`, { params });
+    return response.data;
+  } else {
+    const response = await API.get(`/paintings/style/${style}`, { params });
+    return response.data;
+  }
 };
 
+
+export const getDistinctStyles = async () => {
+  const response = await API.get("/paintings/unique");
+  return response.data;
+}
 // Get one painting by ID
 export const getPaintingById = async (id) => {
   const response = await API.get(`/paintings/${id}`);

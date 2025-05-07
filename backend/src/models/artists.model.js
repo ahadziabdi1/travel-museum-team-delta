@@ -23,7 +23,7 @@ Artist.associate = (models) => {
 
     Artist.hasMany(models.Painting, {
         foreignKey: 'artist_id',
-        as: 'paintings', 
+        as: 'paintings',
         onDelete: 'CASCADE'
     });
 };
