@@ -1,23 +1,55 @@
 import userService from '../services/userService.js';
+import { sendMail } from '../services/mail_service.js';
+import { getUserByEmail } from '../services/userService.js';
 
-/** Register a new visitor or curator - Faris */
+
+/** Register a new visitor or curator  */
 export async function createUser(req, res, next) {
   try {
     const body = { ...req.body };
+
     if (body.museum_id === '') body.museum_id = null;
     if (body.role === 'curator' && !body.museum_id) {
       return res.status(400).json({ message: 'Curator must have museum_id' });
     }
     if (req.file) body.profilePic_url = `/uploads/${req.file.filename}`;
 
+    const verificationCode = Math.floor(100000 + Math.random() * 900000).toString();
+    body.verificationToken = verificationCode;
+    body.verificationTokenExpiry = new Date(Date.now() + 15 * 60 * 1000); // 15 minutes
+
     const newUser = await userService.createUser(body);
     const obj = newUser.get({ plain: true });
     delete obj.pass_hash; delete obj.pass_salt; delete obj.password;
 
+    const greeting = `
+      <div style="font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background-color: #f4f7f6; padding: 40px; border-radius: 15px; max-width: 650px; margin: auto; box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);">
+  <div style="background-color: #ffffff; border-radius: 15px; padding: 30px; box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);">
+    <h2 style="font-size: 24px; color: #007bff; text-align: center; margin-bottom: 20px;">Hello ${obj.name},</h2>
+    <p style="font-size: 16px; color: #555555; text-align: center; line-height: 1.6;">
+      Thank you for registering! We're excited to have you on board. To get started, please enter the verification code below.
+    </p>
+    <div style="margin-top: 30px; text-align: center;">
+      <div style="font-size: 32px; font-weight: bold; background-color: #007bff; color: #ffffff; padding: 15px 25px; border-radius: 10px; display: inline-block; box-shadow: 0 4px 8px rgba(0, 0, 0, 0.05);">
+        ${verificationCode}
+      </div>
+    </div>
+    <p style="font-size: 16px; color: #555555; text-align: center; margin-top: 20px; line-height: 1.6;">
+      Please enter this code on the verification page to complete the activation of your account.
+    </p>
+    <div style="text-align: center; margin-top: 30px;">
+      <p style="font-size: 14px; color: #888888;">If you did not request this email, please ignore it.</p>
+    </div>
+  </div>
+</div>
+    `;
+
+    await sendMail(obj.email, 'Verify your email - Art Museum App', greeting);
+
     req.io?.emit('userCreated', obj);
     return res
       .status(201)
-      .json({ message: 'User created successfully', data: obj });
+      .json({ message: 'User created successfully. Please verify your email.', data: obj });
   } catch (err) {
     next(err);
   }
@@ -26,9 +58,9 @@ export async function createUser(req, res, next) {
 /** Paginated & filtered list (admin only) */
 export async function getAllUsers(req, res, next) {
   try {
-    const page  = Math.max(1, parseInt(req.query.page, 10)  || 1);
+    const page = Math.max(1, parseInt(req.query.page, 10) || 1);
     const limit = Math.max(1, parseInt(req.query.limit, 10) || 10);
-    const { page:_, limit:__, ...filters } = req.query;
+    const { page: _, limit: __, ...filters } = req.query;
 
     const { total, users } = await userService.getUsersPaginated(
       page, limit, filters
@@ -129,3 +161,34 @@ export async function toggleBlockUser(req, res, next) {
     next(err);
   }
 }
+
+export async function verifyEmail(req, res, next) {
+  try {
+    const token = req.params.token;
+    console.log('Token:', token);
+    const user = await userService.verifyUserByToken(token);
+    if (!user) return res.status(400).json({ message: 'Invalid or expired token' });
+
+    res.status(200).json({ message: 'Email successfully verified' });
+  } catch (err) {
+    next(err);
+  }
+}
+/** Verify email using code (after signup) */
+export async function verifyCode(req, res, next) {
+  try {
+    const { email, code } = req.body;
+    const user = await userService.getUserByEmail(email);
+    if (!user || user.verificationToken !== code || new Date() > user.verificationTokenExpiry) {
+      return res.status(400).json({ message: 'Invalid or expired code' });
+    }
+
+    // Mark the user as verified
+    await userService.markUserVerified(user.user_id);
+    return res.status(200).json({ message: 'Email verified successfully' });
+  } catch (err) {
+    next(err);
+  }
+}
+
+

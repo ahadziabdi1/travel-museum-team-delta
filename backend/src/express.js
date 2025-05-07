@@ -17,8 +17,8 @@ import favoritesRoutes from './routes/favoritesRoutes.js';
 
 const app = express();
 app.use(cors({
-  origin: 'http://localhost:3000',  
-  credentials: true                
+  origin: 'http://localhost:3000',
+  credentials: true
 }));
 
 // Middlewares
@@ -52,12 +52,10 @@ app.use('/api/paintings', paintingsRoutes);
 app.use('/api/exhibitions', exhibitionRoutes);
 app.use('/api/museums', museumRoutes);
 app.use('/api/reviews', reviewRoutes);
-app.use('/api/statistics', statisticsRoutes);
 app.use('/uploads', express.static('uploads'));
 app.use('/api/artists', artistRoutes);
 app.use('/api/favorites', favoritesRoutes);
-
-
+app.use('/api/statistics', statisticsRoutes);
 
 app.get('/', (req, res) => {
   res.send('API is working');

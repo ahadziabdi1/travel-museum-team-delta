@@ -1,6 +1,7 @@
 import API from "./AxiosInstance";
 // — Public registration Faris—
 export const createUser          = (data) => API.post("/users", data);
+export const verifyCode = ({ email, code }) => API.post("/users/verify-code", { email, code });
 
 // — Self-service (any authenticated user) Amina—
 export const getCurrentUser      = () => API.get("/users/me");
@@ -16,13 +17,4 @@ export const deleteUser          = (id) => API.delete(`/users/${id}`);
 export const toggleBlockUser     = (id) => API.patch(`/users/${id}/block`);
 export const getUsers = (page = 1, limit = 10, filters = {}) => {
   return API.get("/users", { params: { page, limit, ...filters } });
-
-
-
-
-
-
-
-
-
 };

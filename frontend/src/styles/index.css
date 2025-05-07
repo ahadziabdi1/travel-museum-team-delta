@@ -13,9 +13,9 @@
 @import '../components/paintings/FilterHeader/FilterHeader.module.css';
 @import '../components/dashboard/sideBar/SideBar.module.css';
 @import '../components/dashboard/workspace/Workspace.module.css';
-@import '../components/dashboard/workspace/table/Table.module.css';
 @import '../components/exhibition/Exhibition.module.css';
 @import '../components/artistCard/ArtistsCard.module.css';
+@import '../views/artists/artistDetailsPage/ArtistDetailsPage.module.css';
 @import '../components/signin/Signin.module.css';
 @import '../components/signup/SignupForm.module.css';
 @import '../components/museumSection/museumCard/MuseumCard.module.css';
@@ -25,14 +25,10 @@
 @import '../components/landingSections/statsSection/StatsSection.module.css';
 @import '../components/landingSections/textImage/TextImage.module.css';
 @import '../components/profile/profileReview/ProfileReview.module.css';
-@import '../components/profile/userProfile/UserProfile.module.css';
 @import '../components/footer/Footer.module.css';
 @import '../components/dashboard/workspace/logistics/logisticsForm/LogisticsForm.module.css';
 @import '../components/paintings/paintingDetails/PaintingDetails.module.css';
 @import '../components/imageUploader/ImageUploader.model.css';
-@import '../components/dashboard/workspace/modifyForms/userForm/UserForm.module.css';
-@import '../components/dashboard/workspace/modifyForms/userForm/UserForm.module.css';
-@import '../components/dashboard/workspace/modifyForms/museumForm/MuseumForm.module.css';
 @import '../components/common//dropDownFilter/DropDownFilter.module.css';
 @import '../components/dashboard/workspace/filters/FilterCard/FilterCard.module.css';
 @import '../components/museumSection/museumDetails/MuseumDetails.module.css';
@@ -41,6 +37,12 @@
 @import '../components/dashboard/workspace/dashboardOverview/dashboardCard/DashboardCard.module.css';
 @import '../views/contactPage/ContactPage.module.css';
 @import '../views/favoritesPage/FavoritesPage.module.css';
+@import '../components/common/genericTable/GenericTable.module.css';
+@import '../components/common/genericForm/GenericForm.module.css';
+@import '../components/dashboard/workspace/filters/FilterSection.module.css';
+@import '../views/profilePage/ProfilePage.module.css';
+@import '../components/horizontalScrollGallery/HorizontalScrollGallery.module.css';
+
 
 
 :root {
@@ -125,4 +127,20 @@ body {
 .dropdown-menu .active {
   background-color: transparent !important;
   color: var(--primary-accent) !important;
+}
+
+
+.filter-btn.search-bar.w-100 {
+  width: auto !important;
+}
+.paintings-scroll-container {
+  overflow-x: scroll;
+  scroll-behavior: smooth;
+  -webkit-overflow-scrolling: touch;
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.paintings-scroll-container::-webkit-scrollbar {
+  display: none;
 }

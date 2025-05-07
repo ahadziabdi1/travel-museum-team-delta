@@ -15,7 +15,7 @@ import Header from "../components/header/Header";
 import Footer from "@/components/footer/Footer";
 import MuseumPage from "@/views/museum/museumsPage/MuseumsPage";
 import MuseumDetailsPage from "@/views/museum/museumDetailsPage/MuseumDetailsPage";
-import SignupPage from "@/views/signupPage/SignupPage";
+import SignupPage from "@/views/signupPage/SignUpPage/SignupPage";
 import ContactPage from "@/views/ContactPage/ContactPage";
 import FavoritesPage from "@/views/favoritesPage/FavoritesPage";
 

@@ -46,7 +46,6 @@ const PaintingsPage = () => {
         };
         fetchStyles();
     }, []);
-
     useEffect(() => {
         const fetchPaintings = async () => {
             try {

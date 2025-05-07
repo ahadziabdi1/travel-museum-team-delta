@@ -1,6 +1,7 @@
 import path from 'path';
 import nodeExternals from 'webpack-node-externals';
 
+
 const CURRENT_WORKING_DIR = process.cwd();
 
 const config = {
@@ -24,6 +25,7 @@ const config = {
       }
     ]
   }
+  
 };
 
 export default config;

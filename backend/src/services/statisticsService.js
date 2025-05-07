@@ -1,7 +1,6 @@
 import { User, Exhibition, Painting, Museum, Review } from "../models/index.js";
 
 export const getStatisticsData = async (user) => {
-    console.log("Fetching statistics for user:", user?.id, user?.role);
   if (!user || !user.role) {
     return {
       users: 0,

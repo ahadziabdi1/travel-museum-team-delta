@@ -25,7 +25,9 @@ const User = sequelize.define('User', {
     is_verified: { type: DataTypes.BOOLEAN, defaultValue: false },
     is_blocked: { type: DataTypes.BOOLEAN, defaultValue: false },
     activity: DataTypes.DATE,
-    failed_attempts: { type: DataTypes.INTEGER, defaultValue: 0 }
+    failed_attempts: { type: DataTypes.INTEGER, defaultValue: 0 },
+    verificationToken: { type: DataTypes.STRING, allowNull: true },
+    verificationTokenExpiry: { type: DataTypes.DATE, allowNull: true }
 },
     {
         tableName: 'users',

@@ -9,6 +9,11 @@ const router = express.Router();
 
 router.post('/', upload.single('profilePic'),userController.createUser);
 
+
+router.get('/verify/:token', userController.verifyEmail);
+router.post('/verify-code', userController.verifyCode);
+
+
 // Protected: all routes below require a valid JWT 
 router.use(authMid.hasToken);
 

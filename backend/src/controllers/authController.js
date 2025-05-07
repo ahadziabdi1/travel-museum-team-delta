@@ -14,7 +14,7 @@ const login = async (req, res) => {
     if (!isPasswordValid) throw new NotFoundError('Invalid password');
   
     const token = jwt.sign(
-      { id: user.user_id, name: user.name, role: user.role, email: user.email, museum_id: user.museum_id  },
+      { id: user.user_id, name: user.name, role: user.role, email: user.email, museum_id: user.museum_id, is_verified: user.is_verified },
       config.jwtSecret,
       { 
         expiresIn: Number(config.jwtExpiration),
@@ -35,6 +35,7 @@ const login = async (req, res) => {
         role: user.role,
         museum_id: user.museum_id, 
         token,
+        is_verified: user.is_verified
       },
     });
   };
