@@ -123,6 +123,47 @@ export function getFormConfig(flag, defaults = {}) {
             grid: 12,
           },
         ];
+        case "artists":
+          return [
+            {
+              name: "artist_name",
+              label: "Artist Name",
+              type: "text",
+              required: true,
+            },
+            {
+              name: "birth_year",
+              label: "Birth Year",
+              type: "number",
+              required: true,
+              placeholder: "e.g. 1881"
+            },
+            {
+              name: "death_year",
+              label: "Death Year",
+              type: "number",
+              required: false,
+              placeholder: "optional"
+            },
+            {
+              name: "nationality",
+              label: "Nationality",
+              type: "text",
+              required: true,
+            },
+            {
+              name: "biography",
+              label: "Biography",
+              type: "textarea",
+              required: true,
+            },
+            {
+              name: "artistPic_url",
+              label: "Artist Picture",
+              type: "file",
+              required: true,
+            },
+          ];
     default:
       return [];
   }

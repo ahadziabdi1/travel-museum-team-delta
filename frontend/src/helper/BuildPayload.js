@@ -37,3 +37,23 @@ export function userPayload(fd) {
   
     return form;
   }
+
+  export function artistPayload(fd) {
+    const form = new FormData();
+  
+    form.append("artist_name",  fd.artist_name);
+    form.append("birth_year",   fd.birth_year);
+    form.append("death_year",   fd.death_year ?? ""); // allow null-like empty input
+    form.append("nationality",  fd.nationality);
+    form.append("biography",    fd.biography);
+    form.append("user_id",      fd.user_id);
+  
+    if (fd.artistPicFile) {
+      form.append("artistPic", fd.artistPicFile);
+    }
+  
+    form.append("artistPic_url", fd.artistPic_url || "");
+  
+    return form;
+  }
+  
