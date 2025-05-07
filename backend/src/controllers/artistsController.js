@@ -181,3 +181,21 @@ export const deleteArtist = async (req, res) => {
         return res.status(500).json({ error: error.message });
     }
 };
+
+export const getDashboardArtists = async (req, res) => {
+    try {
+      const { page = 1, limit = 10, search, nationality } = req.query;
+      const result = await artistService.getArtistsForDashboard(
+        page,
+        limit,
+        search,
+        nationality,
+        req.user   
+      );
+      return res.status(200).json(result);
+    } catch (error) {
+      console.error('Error in getDashboardArtists:', error);
+      return res.status(500).json({ error: error.message });
+    }
+  };
+  

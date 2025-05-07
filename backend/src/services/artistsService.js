@@ -283,3 +283,48 @@ export const deleteArtist = async (id) => {
 
     return artistData;
 };
+
+export const getArtistsForDashboard = async (
+    page = 1,
+    limit = 20,
+    search,
+    nationality,
+    user      // { id, role, museum_id }
+  ) => {
+    const offset = (page - 1) * limit;
+    const whereClause = {};
+  
+    // text filters
+    if (search) {
+      whereClause[Op.or] = [{ artist_name: { [Op.iLike]: `%${search}%` } }];
+    }
+    if (nationality) {
+      whereClause.nationality = { [Op.iLike]: `%${nationality}%` };
+    }
+  
+    // ownership filter for curators
+    if (user.role === 'curator') {
+      whereClause[Op.or] = [
+        { user_id: user.id },
+        { museum_id: user.museum_id }
+      ];
+    }
+  
+    const totalItems = await Artist.count({ where: whereClause });
+    const artists    = await Artist.findAll({
+      where: whereClause,
+      limit:  parseInt(limit, 10),
+      offset: parseInt(offset, 10),
+      order:  [['artist_name', 'ASC']],
+    });
+  
+    return {
+      artists,
+      pagination: {
+        totalItems,
+        totalPages:  Math.ceil(totalItems / limit),
+        currentPage: Number(page),
+        itemsPerPage: Number(limit)
+      }
+    };
+  };
