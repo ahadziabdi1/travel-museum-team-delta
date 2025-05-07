@@ -107,6 +107,54 @@ const paintingsService = {
         [Sequelize.fn('DISTINCT', Sequelize.col('style')), 'style']
       ]
     }).then(styles => styles.map(s => s.style));
+  },
+
+  async getPaintingsForDashboard(
+    page = 1,
+    limit = 10,
+    search = '',
+    style,
+    museumId,
+    user      
+  ) {
+    
+    const offset = (page - 1) * limit;
+    const where = {};
+  
+    if (search) {
+      where[Op.or] = [{ painting_description: { [Op.iLike]: `%${search}%` } }];
+    }
+    if (style && style !== 'all') {
+      where.style = { [Op.iLike]: style };
+    }
+    if (museumId) {
+      where.museum_id = museumId;
+    }
+  
+    // curators only see their own or same-museum
+    if (user.role === 'curator') {
+      where[Op.or] = [
+        { created_by:   user.id },
+        { museum_id:    user.museum_id }
+      ];
+    }
+  
+    const { rows, count } = await Painting.findAndCountAll({
+      where,
+      offset,
+      limit,
+      order: [['painting_year', 'DESC']]
+    });
+  
+    return {
+      data: rows,
+      pagination: {
+        totalItems:  count,
+        totalPages:  Math.ceil(count / limit),
+        currentPage: Number(page),
+        itemsPerPage: Number(limit)
+      }
+    };
   }
 };
 export default paintingsService;

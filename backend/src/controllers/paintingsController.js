@@ -208,3 +208,16 @@ export const getPaintingsByStyle = async (req, res) => {
     res.status(500).json({ error: "Server error" });
   }
 };
+
+export const getDashboardPaintings = async (req, res) => {
+  try {
+    const { page = 1, limit = 10, search, style, museum_id } = req.query;
+    const result = await paintingService.getPaintingsForDashboard(
+      page, limit, search, style, museum_id, req.user
+    );
+    return res.status(200).json(result);
+  } catch (err) {
+    console.error('Error in getDashboardPaintings:', err);
+    return res.status(500).json({ error: err.message });
+  }
+};
