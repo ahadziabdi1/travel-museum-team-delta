@@ -14,16 +14,20 @@ import PaginationComponent from "@components/common/paginationComponent/Paginati
 import axios from "axios";
 import { io } from "socket.io-client";
 import { debounce } from "lodash";
+import { useSearchParams } from "react-router-dom";
 
 const ExhibitionsPage = () => {
   const [exhibitions, setExhibitions] = useState([]);
   const [selectedFilter, setSelectedFilter] = useState("All");
   const [searchQuery, setSearchQuery] = useState("");
-  const [currentPage, setCurrentPage] = useState(1);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
   const [totalPages, setTotalPages] = useState(1);
   const [placeholderText, setPlaceholderText] = useState("Search exhibitions");
+
+  const [searchParams, setSearchParams] = useSearchParams();
+  const initialPage = parseInt(searchParams.get('page')) || 1;
+  const [currentPage, setCurrentPage] = useState(initialPage);
 
   const exhibitionsPerPage = 5;
   const filters = ["All", "Past", "Ongoing", "Upcoming"];
@@ -132,6 +136,14 @@ const ExhibitionsPage = () => {
     handleSearchDebounced(value);
   };
 
+  const handlePageChange = (page) => {
+    setCurrentPage(page);
+    const newSearchParams = new URLSearchParams(searchParams);
+    newSearchParams.set('page', page);
+    setSearchParams(newSearchParams);
+  };
+
+
   return (
     <Container className="d-flex flex-column align-items-center justify-content-center px-3 px-sm-4 px-md-5">
       <Row className="align-items-center mt-3 mt-sm-4 mb-3 mb-sm-4 w-100 justify-content-between">
@@ -203,7 +215,7 @@ const ExhibitionsPage = () => {
               <PaginationComponent
                 totalPages={totalPages}
                 currentPage={currentPage}
-                setCurrentPage={setCurrentPage}
+                setCurrentPage={handlePageChange}
               />
             </div>
           )}
