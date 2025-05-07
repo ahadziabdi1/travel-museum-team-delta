@@ -115,14 +115,14 @@ export default function MuseumSection() {
               dispatch(openForm({ formType: "museums", data: null }))
             }
             filterValues={filters}
-            addDisabled={formVisible}
+            addDisabled={formVisible || currentUser.role === "curator"}
           />
 
           <GenericTable
             columns={columns}
             data={data}
             onEdit={handleEdit}
-            onDelete={onDeleteClick}
+            onDelete={currentUser.role === "curator" ? undefined : onDeleteClick}
             rowKeyFn={r => r.museum_id}
             isLoading={loading}
             error={error}
