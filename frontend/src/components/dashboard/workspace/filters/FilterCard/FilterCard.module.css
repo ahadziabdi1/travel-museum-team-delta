@@ -1,8 +1,10 @@
 :global(.filter-card) {
-  background-color: var(--primary-light);
-  border: 1px solid var(--primary-accent);
+  background: none !important;
+  border: none !important;
+  box-shadow: none !important;
 }
 
-:global(.filter-label) {
-  color: var(--primary-accent);
+.dropdownFilter .btn,
+.dropdownFilter select {
+  min-width: 9rem;
 }

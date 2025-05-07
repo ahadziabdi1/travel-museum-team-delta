@@ -15,13 +15,14 @@ import Header from "../components/header/Header";
 import Footer from "@/components/footer/Footer";
 import MuseumPage from "@/views/museum/museumsPage/MuseumsPage";
 import MuseumDetailsPage from "@/views/museum/museumDetailsPage/MuseumDetailsPage";
-import SignupPage from "@/views/signupPage/SignupPage";
-import ContactPage from "@/views/ContactPage/ContactPage"
+import SignupPage from "@/views/signupPage/SignUpPage/SignupPage";
+import ContactPage from "@/views/ContactPage/ContactPage";
+import ConfirmCodeWrapper from "@/components/signup/confirmCode/ConfirmCodeWrapper";
 
 export default function AppRouter() {
   const location = useLocation();
-  const noHeaderRoutes = ['/signin', '/dashboard', '/register'];
-  const noFooterRoutes = ['/signin', '/dashboard', '/register'];
+  const noHeaderRoutes = ['/signin', '/dashboard', '/signup', '/confirm-code'];
+  const noFooterRoutes = ['/signin', '/dashboard', '/signup', '/confirm-code'];
   return (
     <>
       {!noHeaderRoutes.includes(location.pathname) && <Header />}
@@ -34,12 +35,13 @@ export default function AppRouter() {
         <Route element={<ProtectedRoute allowedRoles={["admin", "curator"]} />}>
           <Route path="/dashboard" element={<DashboardPage />} />
         </Route>
-        <Route path="/artist/:artist_id" element={<ArtistDetails />} />
+        <Route path="/artists/:artist_id" element={<ArtistDetails />} />
         <Route path="/exhibitions" element={<ExhibitionsPage />} />
         <Route path="/exhibitions/:id" element={<ExhibitionDetailPage />} />
         <Route path="/artists" element={<ArtistPage />} />
         <Route path="/paintings" element={<PaintingsPage />} />
         <Route path="/signin" element={<SigninPage />} />
+        <Route path="/confirm-code" element={<ConfirmCodeWrapper />} />
         <Route path="/signup" element={<SignupPage />}/>
         <Route path="/profile" element={<ProfilePage />} />
         <Route path="/paintings/:id" element={<PaintingDetailsPage />} />

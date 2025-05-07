@@ -2,7 +2,7 @@ import React from 'react';
 import { Card, Row, Col, Image, Container } from 'react-bootstrap';
 import { useNavigate } from 'react-router-dom';
 import exhibitions from '../../../data/UserReviewData';
-import Button from '../../common/Button';
+import Button from '../../common/button/Button';
 import Title from '../../common/Title';
 
 const renderStars = (count) => (

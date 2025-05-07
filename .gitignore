@@ -1,4 +1,5 @@
 # env
+backend/.env
 frontend/.env
 frontend/.env.production
 
@@ -32,9 +33,11 @@ package-lock.json
 *.sln
 *.sw?
 
-
-backend/.env
 backend/uploads/
+<<<<<<< HEAD
 frontend/package-lock.json	
 backend/package-lock.json	
 node_modules/
+=======
+backen/.env
+>>>>>>> 0b1d9028a2ce5ae254aaf65fbb244040160ab351

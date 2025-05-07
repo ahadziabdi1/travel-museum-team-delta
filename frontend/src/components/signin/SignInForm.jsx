@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import axios from "axios";
+import API from "@/api/AxiosInstance";
 import { Form, Button } from "react-bootstrap";
 import { Eye, EyeSlash } from "react-bootstrap-icons";
 import { Link, useNavigate } from "react-router-dom";
@@ -21,29 +21,35 @@ const SignInForm = () => {
     }
 
     try {
-      const res = await axios.post("http://localhost:5050/api/auth/login", {
+      const res = await API.post("/auth/login", {
         email,
         password,
       });
       console.log(res.data);
-      console.log(res.user);
-      const userData = res.data?.data;
 
+      const userData = res.data?.data;
+      console.log(userData);
       if (userData?.token) {
+        // Check if the user is verified
+        if (!userData.is_verified) {
+          toast.error("Your account is not verified. Please check your email for the verification code.");
+          return;  // Prevent login
+        }
+
         localStorage.setItem("token", userData.token);
         localStorage.setItem("user", JSON.stringify(userData));
+        
         setTimeout(() => {
           navigate("/");
           window.location.reload();
         });
       } else {
-        toast.error("Login failed. Please try again.");
+        toast.error("Invalid credentials! Please try again.");
       }
 
     } catch (err) {
       console.error(err);
       setTimeout(() => {
-        // window.location.reload();
         toast.error("Invalid credentials or server error!");
       }, 2000);
     }

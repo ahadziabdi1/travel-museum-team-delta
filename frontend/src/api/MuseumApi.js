@@ -4,7 +4,6 @@ export const getMuseums = async (page = 1, limit = 10, search = "") => {
   const res = await API.get("/museums", {
     params: { page, limit, search }
   });
-  // { data: rows, total: count }
   return res.data;
 };
 

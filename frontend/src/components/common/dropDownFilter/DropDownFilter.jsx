@@ -1,21 +1,26 @@
 import React from "react";
 import { Dropdown } from "react-bootstrap";
-import "./DropdownFilter.module.css"; // just to activate scoped classes
+import "./DropdownFilter.module.css";
 
-const DropdownFilter = ({
+export default function DropdownFilter({
   label,
   value,
   options,
-  onChange
-}) => {
+  onChange,
+}) {
+  const selected = options.find((o) => o.value === value);
   return (
-    <Dropdown onSelect={onChange} className="me-2">
-      <Dropdown.Toggle className="dropdown-toggle-custom">
-        {value
-          ? options.find((opt) => opt.value === value)?.label
-          : label}
+    <Dropdown
+      onSelect={onChange}
+      className="dropdown-filter-wrapper"
+      align="start"
+    >
+      <Dropdown.Toggle
+        id="dropdown-filter-toggle"
+        className="dropdown-toggle-custom"
+      >
+        {selected ? selected.label : label}
       </Dropdown.Toggle>
-
       <Dropdown.Menu className="dropdown-menu-custom">
         {options.map((opt) => (
           <Dropdown.Item
@@ -29,6 +34,4 @@ const DropdownFilter = ({
       </Dropdown.Menu>
     </Dropdown>
   );
-};
-
-export default DropdownFilter;
+}

@@ -1,8 +1,12 @@
 import React from "react";
 
-const IconImage = ({ iconClass }) => {
+const IconImage = ({ iconClass, className = "" }) => {
   return (
-    <i className={`bi bi-${iconClass}`} role="img" aria-label={iconClass}></i>
+    <i
+      className={`bi bi-${iconClass} ${className}`}
+      role="img"
+      aria-label={iconClass}
+    />
   );
 };
 

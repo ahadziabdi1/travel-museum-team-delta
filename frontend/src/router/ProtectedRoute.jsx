@@ -1,10 +1,9 @@
-// components/router/ProtectedRoute.jsx
 import { Navigate, Outlet } from "react-router-dom";
 import { useSelector } from "react-redux";
 import {
   selectIsAuthenticated,
   selectUserRole,
-} from "@features/auth/AuthSlice";         // <-- make sure this path matches where your slice lives
+} from "@features/auth/AuthSlice";         
 export default function ProtectedRoute({ allowedRoles = [] }) {
   const isAuthenticated = useSelector(selectIsAuthenticated);
   const role = useSelector(selectUserRole);

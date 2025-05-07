@@ -48,7 +48,15 @@ module.exports = {
       updatedAt: {
         type: Sequelize.DATE,
         defaultValue: Sequelize.literal('CURRENT_TIMESTAMP')
-      }
+      },
+      verificationToken: { 
+        type: Sequelize.STRING, 
+        allowNull: true 
+      },
+      verificationTokenExpiry: { 
+        type: Sequelize.DATE, 
+        allowNull: true 
+      },
     });
   },
 

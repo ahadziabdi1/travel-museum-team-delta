@@ -1,79 +1,80 @@
-import React, { useEffect, useState, useContext } from "react";
-import { SocketContext } from "@/context/SocketContext";
-import { getStatistics } from "@/api/StatisticsApi";
-import DashboardCard from "../dashboardOverview/dashboardCard/DashboardCard";
-import { Row, Col } from "react-bootstrap";
+import React from "react";
+import { Row, Col, Spinner, Alert } from "react-bootstrap";
+import useStatistics from "@/hooks/useStatistics";
+import DashboardCard from "./dashboardCard/DashboardCard";
 
-const DashboardOverview = ({ role }) => {
-  const socket = useContext(SocketContext);
+export default function DashboardOverview({ role }) {
+  const { stats: fetched, loading, error } = useStatistics();
 
-  const [stats, setStats] = useState({
-    users: 0,
-    exhibitions: 0,
-    museums: 0,
-    paintings: 0,
-    reviews: 0,
-  });
+  if (loading) return <Spinner animation="border" className="my-4" />;
 
-  useEffect(() => {
-    getStatistics()
-      .then((data) => {
-        console.log("Initial stats:", data);
-        setStats(data);
-      })
-      .catch((err) => {
-        console.error("Failed to fetch initial statistics", err);
-      });
-  }, []);
-  
-
-  useEffect(() => {
-    const handleUpdate = (newStats) => {
-      console.log("Received stats:", newStats);
-      setStats(newStats);
-    };
-
-    socket.on("statistics_updated", handleUpdate);
-
-    return () => {
-      socket.off("statistics_updated", handleUpdate);
-    };
-  }, [socket]);
-
+  const stats = error
+    ? { users: 0, exhibitions: 0, museums: 0, paintings: 0, reviews: 0 }
+    : fetched;
+  const r = (role || "").toLowerCase();
   return (
     <Row className="g-3">
-      {role === "admin" && (
+      {r === "admin" && (
         <>
           <Col md={6} lg={3}>
-            <DashboardCard icon="people" label="Users" value={stats.users} tabKey="users" />
+            <DashboardCard 
+              icon="people" 
+              label="Users" 
+              value={stats.users}  
+              tabKey="users"/>
           </Col>
           <Col md={6} lg={3}>
-            <DashboardCard icon="easel" label="Exhibitions" value={stats.exhibitions} tabKey="exhibitions" />
+            <DashboardCard 
+              icon="easel" 
+              label="Exhibitions" 
+              value={stats.exhibitions} 
+              tabKey="exhibitions"/>
           </Col>
           <Col md={6} lg={3}>
-            <DashboardCard icon="bank" label="Museums" value={stats.museums} tabKey="museums" />
+            <DashboardCard 
+              icon="bank"  
+              label="Museums"  
+              value={stats.museums}  
+              tabKey="museums"/>
           </Col>
           <Col md={6} lg={3}>
-            <DashboardCard icon="brush" label="Paintings" value={stats.paintings} tabKey="paintings" />
+            <DashboardCard 
+              icon="brush" 
+              label="Paintings" 
+              value={stats.paintings} 
+              tabKey="paintings"/>
           </Col>
         </>
       )}
 
-      {role === "curator" && (
+      {r === "curator" && (
         <>
           <Col md={6} lg={4}>
-            <DashboardCard icon="easel" label="My Exhibitions" value={stats.exhibitions} tabKey="exhibitions" />
+            <DashboardCard
+              icon="easel"
+              label="My Exhibitions"
+              value={stats.exhibitions}
+              tabKey="exhibitions"
+            />
           </Col>
           <Col md={6} lg={4}>
-            <DashboardCard icon="brush" label="My Paintings" value={stats.paintings} tabKey="paintings" />
+            <DashboardCard
+              icon="brush"
+              label="My Paintings"
+              value={stats.paintings}
+              tabKey="paintings"
+            />
           </Col>
           <Col md={6} lg={4}>
-            <DashboardCard icon="chat-dots" label="Exhibition Reviews" value={stats.reviews} tabKey="exhibitions" />
+            <DashboardCard
+              icon="chat-dots"
+              label="Exhibition Reviews"
+              value={stats.reviews}
+              tabKey="exhibitions"
+            />
           </Col>
         </>
       )}
     </Row>
   );
-};
-
-export default DashboardOverview;
+}

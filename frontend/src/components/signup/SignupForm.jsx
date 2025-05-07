@@ -3,7 +3,11 @@ import { Form, Button } from 'react-bootstrap';
 import { Eye, EyeSlash } from 'react-bootstrap-icons';
 import { validatePassword } from '@/data/ValidatePassword.js';
 import { validateEmail } from '@/data/ValidateEmail.js';
-import { Link } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom'; 
+import { createUser } from '../../api/UserApi.js'; 
+import { toast } from 'react-toastify';
+
+
 
 const SignUpForm = () => {
   const [email, setEmail] = useState('');
@@ -14,26 +18,34 @@ const SignUpForm = () => {
   const [name, setName] = useState('');
   const [confirmPassword, setConfirmPassword] = useState('');
   const [confirmPasswordError, setConfirmPasswordError] = useState('');
+  const navigate = useNavigate(); 
 
-
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
-
+  
     const emailError = validateEmail(email);
     setEmailError(emailError);
-
+  
     const passwordError = validatePassword(password);
     setPasswordError(passwordError);
-
+  
     const confirmError = password !== confirmPassword ? 'Passwords do not match' : '';
     setConfirmPasswordError(confirmError);
-
+  
     if (!emailError && !passwordError && !confirmError) {
-      console.log('Form submitted with:', { email, password });
-      clearForm();
+      try {
+
+        const userData = { name, email, password };
+        const response = await createUser(userData);
+        clearForm();
+        navigate('/confirm-code', { state: { email } });
+      } catch (err) {
+        console.log('Registration error:', err);
+        toast.error('Registration failed. Please try again.');
+      }
     }
   };
-
+  
 
   const handlePasswordChange = (e) => {
     setPassword(e.target.value);
@@ -49,7 +61,6 @@ const SignUpForm = () => {
     setConfirmPasswordError('');
     setName('');
   };
-
 
   return (
     <Form onSubmit={handleSubmit} className="w-100">
@@ -107,7 +118,6 @@ const SignUpForm = () => {
         />
         {confirmPasswordError && <p className="text-danger">{confirmPasswordError}</p>}
       </Form.Group>
-
 
       <Button type="submit" className="w-100 registerButton">
         Register

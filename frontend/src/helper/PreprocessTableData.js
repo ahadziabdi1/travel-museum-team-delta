@@ -1,5 +1,3 @@
-// src/helper/PreprocessTableData.js
-
 // only filter “owned” items for curators
 function filterByCurator(rawData, user, flag) {
   if (flag === "museums") {
