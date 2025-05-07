@@ -4,59 +4,66 @@ import Museum from '../models/museums.model.js';
 import db from '../models/index.js';
 import { Op } from 'sequelize';
 
-export const getExhibitions = async ({ page = 1, limit = 10, filter, search }) => {
-    const today = new Date();
+export const getExhibitions = async (
+    { page = 1, limit = 10, filter, search }, user) => {
+
+    const today  = new Date();
     const offset = (page - 1) * limit;
-    let whereClause = { is_published: true };
-
+    const whereClause = { is_published: true };
+  
+    if (user?.role === 'curator') {
+      whereClause.museum_id = user.museum_id;
+    }
+  
     if (search) {
-        whereClause.exhibition_name = {
-            [Op.iLike]: `%${search}%`,
-        };
+      whereClause.exhibition_name = { [Op.iLike]: `%${search}%` };
     }
-
+  
     if (filter === 'Past') {
-        whereClause.end_date = { [Op.lt]: today };
+      whereClause.end_date = { [Op.lt]: today };
     } else if (filter === 'Ongoing') {
-        whereClause.start_date = { [Op.lte]: today };
-        whereClause.end_date = { [Op.gte]: today };
+      whereClause.start_date = { [Op.lte]: today };
+      whereClause.end_date   = { [Op.gte]: today };
     } else if (filter === 'Upcoming') {
-        whereClause.start_date = { [Op.gt]: today };
+      whereClause.start_date = { [Op.gt]: today };
     }
-
-    const count = await Exhibition.count({ where: whereClause });
+  
+    const totalExhibitions = await Exhibition.count({ where: whereClause });
     const rows = await Exhibition.findAll({
-        where: whereClause,
-        include: {
-            model: Painting,
-            as: 'paintings',
-            attributes: ['paintingPic_url'],
-            through: { attributes: [] },
-        },
-        limit,
-        offset,
-        order: [['start_date', 'DESC']],
+      where: whereClause,
+      include: {
+        model: Painting,
+        as: 'paintings',
+        attributes: ['paintingPic_url'],
+        through: { attributes: [] },
+      },
+      limit,
+      offset,
+      order: [['start_date', 'DESC']],
     });
-
-    const formatted = rows.map(ex => ({
-        exhibition_id: ex.exhibition_id,
-        exhibition_name: ex.exhibition_name,
-        start_date: ex.start_date,
-        end_date: ex.end_date,
-        exhibition_description: ex.exhibition_description,
-        images: ex.paintings.map(p => p.paintingPic_url),
+  
+    const exhibitions = rows.map(ex => ({
+      exhibition_id:          ex.exhibition_id,
+      exhibition_name:        ex.exhibition_name,
+      start_date:             ex.start_date,
+      end_date:               ex.end_date,
+      exhibition_description: ex.exhibition_description,
+      images:                 ex.paintings.map(p => p.paintingPic_url),
     }));
-
+  
     return {
-        exhibitions: formatted,
-        totalExhibitions: count,
-        totalPages: Math.ceil(count / limit),
+      exhibitions,
+      totalExhibitions,
+      totalPages:  Math.ceil(totalExhibitions / limit),
+      currentPage: parseInt(page, 10),
     };
-};
+  };
+
+
 
 
 export const getExhibitionById = async (id) => {
-    // Fetch the exhibition with the associated museum details
+
     const exhibition = await Exhibition.findByPk(id, {
         include: [
             {
@@ -77,7 +84,6 @@ export const getExhibitionById = async (id) => {
         throw new Error('Exhibition not found');
     }
 
-    // Return the exhibition along with the museum name
     return {
         exhibition_id: exhibition.exhibition_id,
         exhibition_name: exhibition.exhibition_name,
@@ -95,7 +101,6 @@ export const createExhibition = async (exhibitionData) => {
     const today = new Date();
     today.setHours(0, 0, 0, 0);
 
-    // Required fields validation
     if (!exhibition_name || !exhibition_description || !start_date || !end_date) {
         throw new Error('Exhibition must have a name, description, start date, and end date.');
     }
@@ -124,13 +129,11 @@ export const createExhibition = async (exhibitionData) => {
 export const updateExhibition = async (id, exhibitionData) => {
     const { exhibition_name, exhibition_description, start_date, end_date } = exhibitionData;
 
-    // Fetch the existing exhibition to compare
     const existingExhibition = await Exhibition.findByPk(id);
     if (!existingExhibition) {
         throw new Error('Exhibition not found.');
     }
 
-    // Validate fields: Ensure updated fields are not empty (only update if non-empty)
     if (exhibition_name !== undefined && exhibition_name.trim() === '') {
         throw new Error('Exhibition name cannot be empty.');
     }
@@ -147,12 +150,10 @@ export const updateExhibition = async (id, exhibitionData) => {
         throw new Error('Exhibition end date cannot be empty.');
     }
 
-    // Validate if end date is not before start date
     if (start_date && end_date && new Date(end_date) < new Date(start_date)) {
         throw new Error('End date cannot be before start date.');
     }
 
-    // Only update the fields that are provided
     const updatedExhibitionData = {
         exhibition_name: exhibition_name || existingExhibition.exhibition_name,
         exhibition_description: exhibition_description || existingExhibition.exhibition_description,

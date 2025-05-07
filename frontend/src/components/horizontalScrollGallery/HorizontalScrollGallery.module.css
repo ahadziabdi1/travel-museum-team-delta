@@ -1,0 +1,12 @@
+.no-scrollbar {
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+    display: none;
+}
+
+.painting-item {
+    width: min(100%, 600px);
+}

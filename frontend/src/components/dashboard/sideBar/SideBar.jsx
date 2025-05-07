@@ -3,8 +3,8 @@ import { Navbar, Nav, Container, Image, Button } from "react-bootstrap";
 import { Link } from "react-router-dom";
 import { useSelector, useDispatch } from "react-redux";
 
-import SidebarItem from "@common/SidebarItem";
-import SidebarSubItem from "@common/SidebarSubItem";
+import SidebarItem from "@common/sidebarItem/SidebarItem";
+import SidebarSubItem from "@/components/common/sidebarSubItem/SidebarSubItem";
 
 import useIsMobile from "@/hooks/useIsMobile";
 import useToggleMenu from "@/hooks/UseToggleMenu";
