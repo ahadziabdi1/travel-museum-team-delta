@@ -1,0 +1,55 @@
+/* shared for Clear + Add buttons */
+.filter-btn {
+  width: auto !important;
+  height: 55px;
+  max-width: fit-content;
+  padding: 0 1rem;
+  font-size: 1rem;
+  font-weight: 500;
+  border-radius: 0.5rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.075);
+  border: 1px solid currentColor;
+}
+
+.filter-btn.variant-outline-danger,
+.btn-outline-danger.filter-btn {
+  color: var(--bs-danger);
+  border-color: var(--bs-danger);
+}
+
+.btn-outline-brown.filter-btn,
+.filter-btn.btn-outline-brown {
+  color: var(--primary-accent);
+  border-color: var(--primary-accent);
+}
+.btn-outline-brown.filter-btn:hover,
+.btn-outline-brown.filter-btn:focus {
+  background-color: var(--primary-accent);
+  color: var(--primary-light);
+}
+
+.filter-btn.search-bar.w-100 {
+  width: auto !important;
+}
+
+.btn-outline-danger.filter-btn {
+  background-color: #fff !important;
+  color: var(--bs-danger) !important;
+  border-color: var(--bs-danger) !important;
+}
+
+.btn-outline-danger.filter-btn:hover,
+.btn-outline-danger.filter-btn:focus {
+  background-color: var(--bs-danger) !important;
+  color: var(--bs-light) !important;   
+  border-color: var(--bs-danger) !important;
+}
+
+/* Enlarge any icon inside a .filter-btn */
+.filter-btn svg {
+  width: 2.75rem !important;
+  height: 2.75rem !important;
+}

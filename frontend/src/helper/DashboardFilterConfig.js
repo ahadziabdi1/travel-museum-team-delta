@@ -1,5 +1,3 @@
-// src/helper/DashboardFilterConfig.js
-
 const filterConfig = {
   users: [
     {

@@ -53,9 +53,11 @@ app.use('/api/paintings', paintingsRoutes);
 app.use('/api/exhibitions', exhibitionRoutes);
 app.use('/api/museums', museumRoutes);
 app.use('/api/reviews', reviewRoutes);
-app.use('/api/statistics', statisticsRoutes);
 app.use('/uploads', express.static('uploads'));
 app.use('/api/artists', artistRoutes);
+app.use('/api/statistics', statisticsRoutes);
+
+
 
 
 

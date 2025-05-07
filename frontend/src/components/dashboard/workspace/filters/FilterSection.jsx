@@ -1,10 +1,11 @@
 import React from "react";
-import { Row, Col, Button } from "react-bootstrap";
+import { Row, Col, Button, Form } from "react-bootstrap";
 import SearchBar from "@common/searchBar/SearchBar";
 import filterConfig from "@helper/DashboardFilterConfig";
-import FilterCard from "../filters/FilterCard/FilterCard";
+import DropdownFilter from "@common/dropdownFilter/DropdownFilter";
+import IconImage from "@/components/common/IconImage/IconImage";
 
-const FilterSection = ({
+export default function FilterSection({
   section,
   onSearch,
   onChange,
@@ -13,62 +14,67 @@ const FilterSection = ({
   onAddClick,
   filterValues,
   searchKey,
-  addDisabled // ← add this
-}) => {
+  addDisabled,
+}) {
   const filters = filterConfig[section] || [];
+  const hasFilters = filters.length > 0;
 
   return (
-    <div className="wrapper mb-4">
-      <Row className="gx-3 gy-3 align-items-stretch">
-        {/* Search bar */}
-        <Col xs={12} md={4}>
-          <SearchBar
-            key={searchKey} // ← ovo prisiljava SearchBar da se rerenderuje i izbriše tekst
-            onSearch={onSearch}
-            onChange={onChange}
-            placeholder="Search"
-          />
-
-        </Col>
-
-        {/* FilterCard if exists */}
-        {filters.length > 0 && (
-          <Col xs="auto">
-            <FilterCard
-              filters={filters}
-              filterValues={filterValues}
-              onFilterChange={onFilterChange}
-              onClearFilters={onClearFilters}
-            />
+    <Row className="gx-3 gy-2 align-items-center mb-4">
+      {hasFilters && (
+        <>
+          <Col xs="auto" className="d-flex align-items-center">
+            <Form.Label className="mb-0 fw-semibold fs-5">
+              Filter by:
+            </Form.Label>
           </Col>
-        )}
 
-        {/* Spacer that pushes buttons to the right */}
-        <Col className="d-none d-md-block" />
+          {filters.map((f) => (
+            <Col xs="auto" key={f.key} className="d-flex align-items-center">
+              <DropdownFilter
+                label={f.label}
+                value={filterValues[f.key]}
+                options={f.options}
+                onChange={(v) => onFilterChange(f.key, v)}
+              />
+            </Col>
+          ))}
 
-        {/* Buttons aligned to the far right */}
-        <Col xs={12} md="auto" className="d-flex justify-content-end align-items-stretch gap-2">
-          <Button
-            variant="outline-brown"
-            size="lg"
-            className="px-4 py-2 h-100 text-decoration-none"
-            onClick={onClearFilters}
-          >
-            Clear filters
-          </Button>
-          <Button
-            variant="brown"
-            size="lg"
-            className="px-4 py-2 h-100"
-            onClick={onAddClick}
-            disabled={addDisabled}
-          >
-            Add
-          </Button>
-        </Col>
-      </Row>
-    </div>
+          <Col xs="auto" className="d-flex align-items-center">
+            <Button
+              variant="outline-danger"
+              className="filter-btn"
+              onClick={onClearFilters}
+              title="Clear filters"
+            >
+              <IconImage iconClass="x-lg" className="fs-5" />
+            </Button>
+
+          </Col>
+        </>
+      )}
+
+      <Col xs="auto" md="auto" className="ms-auto">
+        <SearchBar
+          className="filter-search w-auto mx-0"
+          key={searchKey}
+          onSearch={onSearch}
+          onChange={onChange}
+          placeholder="Search"
+        />
+      </Col>
+
+      <Col xs="auto" className="d-flex align-items-center">
+        <Button
+          variant="outline-brown"
+          className="filter-btn"
+          onClick={onAddClick}
+          disabled={addDisabled}
+          title="Add"
+        >
+          <IconImage iconClass="plus-lg" className="fs-5" />
+        </Button>
+      </Col>
+    </Row>
   );
-};
-
-export default FilterSection;
+}

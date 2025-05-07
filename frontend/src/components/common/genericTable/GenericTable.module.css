@@ -1,0 +1,57 @@
+/* 1) White card + rounded top */
+.generic-table-wrapper {
+  background-color: #fff;
+  border-radius: 6px;
+  overflow: hidden;
+}
+
+/* 2) Header background + divider */
+.generic-table thead {
+  background-color: #fafafa;
+  border-bottom: 3px solid #d9d9d9;
+}
+
+/* 3) Round only top corners of header row */
+.generic-table thead th:first-child {
+  border-top-left-radius: 6px;
+}
+.generic-table thead th:last-child {
+  border-top-right-radius: 6px;
+}
+
+/* 4) Remove default borders & set global font-size */
+.generic-table th,
+.generic-table td {
+  border: none;
+  font-size: 0.95rem;
+  vertical-align: middle;
+  padding: 0; /* we'll pad per‑cell */
+}
+
+/* 5) Row separator */
+.generic-table tbody tr + tr td {
+  border-top: 1px solid rgba(0, 0, 0, 0.1);
+}
+
+/* 6) Per‑cell padding & alignment */
+
+/* First column */
+.generic-table th.th-first,
+.generic-table td.td-first {
+  padding: 0.75rem 1rem 0.75rem 1.5rem; /* top/right/bottom/left */
+  text-align: left;
+}
+
+/* Middle columns */
+.generic-table th.th-center,
+.generic-table td.td-center {
+  padding: 0.75rem 1rem;
+  text-align: center;
+}
+
+/* Last column */
+.generic-table th.th-last,
+.generic-table td.td-last {
+  padding: 0.75rem 1.5rem 0.75rem 1rem;
+  text-align: right;
+}

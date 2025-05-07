@@ -6,8 +6,7 @@ import {
   getArtistById,
   updateArtist,
   getArtistsByUserId,
-  deleteArtist,
-  getPaintingsByArtistId
+  deleteArtist
 } from '../controllers/artistsController.js';
 
 const router = express.Router();
@@ -19,6 +18,5 @@ router.get('/:id', getArtistById);
 router.post('/', upload.single('artistImage'), createArtist);
 router.put('/:id', upload.single('artistImage'), updateArtist);
 router.delete('/:id', deleteArtist);
-router.get('/:id/paintings', getPaintingsByArtistId);
 
 export default router;
