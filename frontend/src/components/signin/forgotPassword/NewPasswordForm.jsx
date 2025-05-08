@@ -27,15 +27,11 @@ const NewPasswordForm = () => {
     }
 
     try {
-      await API.post("/users/reset-password", {
-        email,
-        code,
-        newPassword,
-      });
+      await API.post("/users/reset-password", { email, code, newPassword });
       toast.success("Password updated successfully!");
       setTimeout(() => {
         navigate("/signin");
-      }, 1500);
+      }, 1000);
     } catch (error) {
       toast.error(
         error.response?.data?.message || "Error resetting password."

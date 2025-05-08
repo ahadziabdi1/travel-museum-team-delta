@@ -39,7 +39,7 @@ const ForgotPasswordForm = () => {
         toast.success("Code verified! Redirecting to reset page...");
         setTimeout(() => {
           navigate("/reset-password", { state: { email, code } });
-        }, 500); // delay to allow toast to show
+        }, 500); 
         return;
       } catch (error) {
         toast.error(error.response?.data?.message || "Invalid code.");
