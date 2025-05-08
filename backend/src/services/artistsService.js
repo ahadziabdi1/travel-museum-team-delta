@@ -1,5 +1,5 @@
 import Artist from '../models/artists.model.js';
-import { Op } from 'sequelize';
+import { Op, fn, col } from 'sequelize';
 
 // Helper functions
 const isEmpty = (value) => {
@@ -272,7 +272,7 @@ export const deleteArtist = async (id) => {
     }
 
     const artistData = artist.get({ plain: true });
-    
+
     const deleted = await Artist.destroy({
         where: { artist_id: id }
     });
@@ -289,42 +289,47 @@ export const getArtistsForDashboard = async (
     limit = 20,
     search,
     nationality,
-    user      // { id, role, museum_id }
-  ) => {
+    user    // { id, role, museum_id }
+) => {
     const offset = (page - 1) * limit;
-    const whereClause = {};
-  
-    // text filters
-    if (search) {
-      whereClause[Op.or] = [{ artist_name: { [Op.iLike]: `%${search}%` } }];
-    }
-    if (nationality) {
-      whereClause.nationality = { [Op.iLike]: `%${nationality}%` };
-    }
-  
-    // ownership filter for curators
+    const where = {};
+
+    if (search) where[Op.or] = [{ artist_name: { [Op.iLike]: `%${search}%` } }];
+    if (nationality) where.nationality = { [Op.iLike]: `%${nationality}%` };
+
     if (user.role === 'curator') {
-      whereClause[Op.or] = [
-        { user_id: user.id },
-        { museum_id: user.museum_id }
-      ];
+        // only *their* artists
+        where.user_id = user.id;
     }
-  
-    const totalItems = await Artist.count({ where: whereClause });
-    const artists    = await Artist.findAll({
-      where: whereClause,
-      limit:  parseInt(limit, 10),
-      offset: parseInt(offset, 10),
-      order:  [['artist_name', 'ASC']],
+
+    const totalItems = await Artist.count({ where });
+    const artists = await Artist.findAll({
+        where,
+        limit,
+        offset,
+        order: [['artist_name', 'ASC']],
     });
-  
+
     return {
-      artists,
-      pagination: {
-        totalItems,
-        totalPages:  Math.ceil(totalItems / limit),
-        currentPage: Number(page),
-        itemsPerPage: Number(limit)
-      }
+        artists,
+        pagination: {
+            totalItems,
+            totalPages: Math.ceil(totalItems / limit),
+            currentPage: page,
+            itemsPerPage: limit,
+        }
     };
-  };
+};
+
+
+export const getNationalities = async () => {
+    const rawList = await Artist.findAll({
+        attributes: [[fn("DISTINCT", col("nationality")), "nationality"]],
+        order: [["nationality", "ASC"]],
+        raw: true
+    });
+
+    return rawList
+        .map((row) => row.nationality)
+        .filter((n) => !!n);
+};
