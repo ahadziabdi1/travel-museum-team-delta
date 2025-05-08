@@ -71,9 +71,9 @@ const filterConfig = {
     {
       key: "nationality",
       label: "Nationality",
-      options: [], // static fallback
+      options: [], 
       optionsFetcher: async () => {
-        const raw = await getAllNationalities(); // e.g. ['bosnian','italian',…]
+        const raw = await getAllNationalities(); 
         return [
           { label: "All", value: "" },
           ...raw.map((n) => ({

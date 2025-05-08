@@ -57,9 +57,9 @@ export const artistPayload = (form) => {
  
   if (form.artistPicFile) {
     fd.append("artistPic", form.artistPicFile);
-    fd.append("artistPic_url", ""); // 🔥 Always clear the URL when using file
+    fd.append("artistPic_url", ""); 
   } else {
-    fd.append("artistPic_url", form.artistPic_url || "null"); // 🔥 must append something
+    fd.append("artistPic_url", form.artistPic_url || "null"); 
   }
 
   for (let pair of fd.entries()) {

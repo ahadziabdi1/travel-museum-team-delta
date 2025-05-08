@@ -121,14 +121,14 @@ function ArtistPage() {
             // otherwise treat as upload path
             return `${API_BASE}${url}`;
           };
-        
+
           const fixed = res.data.artists.map((a) => ({
             ...a,
             artistPic_url: normalize(a.artistPic_url),
           }));
           setArtists(fixed);
           setTotalPages(res.data.totalPages);
-        }else {
+        } else {
           throw new Error("Invalid response format");
         }
       } catch (err) {
