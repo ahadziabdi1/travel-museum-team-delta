@@ -42,7 +42,7 @@
 @import '../components/dashboard/workspace/filters/FilterSection.module.css';
 @import '../views/profilePage/ProfilePage.module.css';
 @import '../components/horizontalScrollGallery/HorizontalScrollGallery.module.css';
-
+@import '../components/signin/forgotPassword/ForgotPasswordForm.module.css';
 
 
 :root {

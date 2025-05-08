@@ -64,6 +64,9 @@ const ConfirmCodePage = () => {
             <Button type="submit" className="w-100 registerButton">
               Confirm Code
             </Button>
+            <Button type="submit" className="w-100 back_register mt-3" onClick={() => navigate('/signup')}>
+              Back
+            </Button>
           </Form>
         </Col>
       </Row>

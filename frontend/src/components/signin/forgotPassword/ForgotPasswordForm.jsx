@@ -5,6 +5,7 @@ import { useNavigate } from "react-router-dom";
 import { toast, ToastContainer } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
 
+
 const ForgotPasswordForm = () => {
   const navigate = useNavigate();
   const [email, setEmail] = useState("");
@@ -76,6 +77,10 @@ const ForgotPasswordForm = () => {
 
         <Button type="submit" className="w-100 sign_in">
           {buttonText}
+        </Button>
+        
+        <Button type="submit" className="w-100 mt-3 back_button" onClick={() => navigate("/signin")}>
+          Back
         </Button>
       </Form>
     </>

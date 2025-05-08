@@ -15,7 +15,7 @@ export async function createUser(req, res, next) {
 
     const verificationCode = Math.floor(100000 + Math.random() * 900000).toString();
     body.verificationToken = verificationCode;
-    body.verificationTokenExpiry = new Date(Date.now() + 15 * 60 * 1000); // 15 minutes
+    body.verificationTokenExpiry = new Date(Date.now() + 15 * 60 * 1000); // 1 minute
 
     const newUser = await userService.createUser(body);
     const obj = newUser.get({ plain: true });
@@ -197,7 +197,7 @@ export async function sendPasswordResetCode(req, res, next) {
     if (!user) return res.status(404).json({ message: 'User not found' });
 
     const resetCode = Math.floor(100000 + Math.random() * 900000).toString();
-    const expiry = new Date(Date.now() + 15 * 60 * 1000); // 15 minutes
+    const expiry = new Date(Date.now() + 15 * 60 * 1000); // 1 minute
 
     await userService.updateUser(user.user_id, {
       passwordResetCode: resetCode,
@@ -205,12 +205,28 @@ export async function sendPasswordResetCode(req, res, next) {
     });
 
     const emailContent = `
-      <div style="font-family: Arial, sans-serif; background-color: #f9f9f9; padding: 20px;">
-        <h2>Password Reset Code</h2>
-        <p>Use the code below to reset your password. It will expire in 15 minutes.</p>
-        <div style="font-size: 24px; font-weight: bold; color: #007bff;">${resetCode}</div>
+  <div style="font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background-color: #f4f6f8; padding: 40px 20px; color: #333;">
+    <div style="max-width: 600px; margin: auto; background-color: #ffffff; border-radius: 8px; box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1); padding: 30px;">
+      <h2 style="color: #0056b3; margin-bottom: 20px;">🔐 Reset Your Password</h2>
+      <p style="font-size: 16px; line-height: 1.6;">
+        You requested to reset your password. Please use the verification code below to proceed. 
+        This code is valid for <strong>1 minute</strong>.
+      </p>
+      <div style="margin: 30px 0; text-align: center;">
+        <span style="display: inline-block; font-size: 32px; font-weight: bold; color: #007bff; letter-spacing: 2px; padding: 12px 24px; background-color: #e6f0ff; border-radius: 6px;">
+          ${resetCode}
+        </span>
       </div>
-    `;
+      <p style="font-size: 14px; color: #666;">
+        If you did not request a password reset, you can safely ignore this email.
+      </p>
+      <p style="font-size: 14px; color: #999; margin-top: 30px;">
+        – Your Travel Museum Team
+      </p>
+    </div>
+  </div>
+`;
+
 
     await sendMail(email, 'Password Reset Code - Art Museum App', emailContent);
     return res.status(200).json({ message: 'Reset code sent to your email.' });
@@ -240,7 +256,7 @@ export async function verifyPasswordResetCode(req, res, next) {
 export async function resetPasswordWithCode(req, res, next) {
   try {
     const { email, code, newPassword } = req.body;
-    
+
     const user = await userService.getUserByEmail(email);
     if (!user) {
       return res.status(404).json({ message: 'User not found' });

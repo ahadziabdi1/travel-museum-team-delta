@@ -68,6 +68,9 @@ const NewPasswordForm = () => {
         <Button type="submit" className="w-100 sign_in">
           Reset Password
         </Button>
+        <Button type="submit" className="w-100 back_button mt-3" onClick={() => navigate("/signin")}>
+          Back
+        </Button>
       </Form>
     </>
   );
