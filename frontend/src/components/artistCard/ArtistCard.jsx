@@ -1,9 +1,18 @@
 // src/components/artistCard/ArtistCard.jsx
 import React from "react";
 import Card from "react-bootstrap/Card";
-import { Link } from "react-router-dom";
+import { useNavigate } from "react-router-dom";
 
-// same base you use everywhere
+function ArtistCard({ artist, currentPage }) {
+
+  const navigate = useNavigate();
+
+  const handleClick = () => {
+    navigate(`/artists/${artist.artist_id}`, {
+      state: { from: `/artists?page=${currentPage}` },
+    });
+  };
+
 const API_BASE = import.meta.env.VITE_API_BASE_URL || "http://localhost:5050";
 
 // exactly the museum‐style helper

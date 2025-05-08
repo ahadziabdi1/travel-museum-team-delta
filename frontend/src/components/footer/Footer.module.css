@@ -6,6 +6,7 @@
   line-height: 30px;
   color: var(--button-color);
 }
+
 .contact-text h6 {
   line-height: 30px;
   color: var(--button-color);
@@ -21,14 +22,17 @@
   line-height: 30px;
   text-decoration: none;
 }
+
 .visit-links {
   color: var(--button-color);
 }
+
 .visit-links button {
   color: var(--button-color);
   line-height: 30px;
   text-decoration: none;
 }
+
 .visit-links a:hover {
   text-decoration: underline;
 }
@@ -41,4 +45,3 @@
   max-width: 60%;
   height: auto;
 }
-

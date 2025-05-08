@@ -33,7 +33,10 @@ module.exports = {
         is_blocked: false,
         museum_id: null,
         createdAt: new Date(),
-        updatedAt: new Date()
+        updatedAt: new Date(),
+        verificationToken: null,
+        verificationTokenExpiry: null,
+
       },
       {
         name: 'Curator Louvre',
@@ -45,7 +48,10 @@ module.exports = {
         is_blocked: false,
         museum_id: 1,
         createdAt: new Date(),
-        updatedAt: new Date()
+        updatedAt: new Date(),
+        verificationToken: null,
+        verificationTokenExpiry: null,
+
       },
       {
         name: 'Curator MET',
@@ -57,7 +63,10 @@ module.exports = {
         is_blocked: false,
         museum_id: 2,
         createdAt: new Date(),
-        updatedAt: new Date()
+        updatedAt: new Date(),
+        verificationToken: null,
+        verificationTokenExpiry: null,
+
       },
       {
         name: 'Curator Rijks',
@@ -69,7 +78,10 @@ module.exports = {
         is_blocked: false,
         museum_id: 4,
         createdAt: new Date(),
-        updatedAt: new Date()
+        updatedAt: new Date(),
+        verificationToken: null,
+        verificationTokenExpiry: null,
+
       },
       {
         name: 'Visitor 1',
@@ -81,7 +93,10 @@ module.exports = {
         is_blocked: false,
         museum_id: null,
         createdAt: new Date(),
-        updatedAt: new Date()
+        updatedAt: new Date(),
+        verificationToken: null,
+        verificationTokenExpiry: null,
+
       },
       {
         name: 'Visitor 2',
@@ -93,7 +108,10 @@ module.exports = {
         is_blocked: false,
         museum_id: null,
         createdAt: new Date(),
-        updatedAt: new Date()
+        updatedAt: new Date(),
+        verificationToken: null,
+        verificationTokenExpiry: null,
+
       },
       {
         name: 'Visitor 3',
@@ -105,7 +123,10 @@ module.exports = {
         is_blocked: false,
         museum_id: null,
         createdAt: new Date(),
-        updatedAt: new Date()
+        updatedAt: new Date(),
+        verificationToken: null,
+        verificationTokenExpiry: null,
+
       }
     ]);
   },
