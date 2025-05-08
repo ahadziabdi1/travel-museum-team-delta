@@ -59,7 +59,7 @@ const ArtistDetails = () => {
     const lastName = lastNameParts.join(" ");
 
     const paintings = artist?.paintings?.map(p => ({
-        id: p.painting_id, 
+        id: p.painting_id,
         imageUrl: p.paintingPic_url,
         title: p.painting_title || 'Untitled',
     })) || [];
@@ -74,7 +74,8 @@ const ArtistDetails = () => {
                                 {artist.birth_year} {artist.death_year ? `- ${artist.death_year}` : ""}
                             </Card.Text>
                             <Card.Title className="fw-bold mb-3 mb-md-4 display-4 display-md-1 dark-text">
-                                {firstName} <div style={{ display: "inline-block" }}>{lastName}</div>                            </Card.Title>
+                                {firstName} <div style={{ display: "inline-block" }}>{lastName}</div>                            
+                                </Card.Title>
                             <div className="d-flex justify-content-center">
                                 <Image
                                     src={artist.artistPic_url}

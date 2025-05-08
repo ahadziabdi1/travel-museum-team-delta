@@ -6,7 +6,7 @@ import {
   getArtistById,
   updateArtist,
   getArtistsByUserId,
-  deleteArtist
+  deleteArtist,
 } from '../controllers/artistsController.js';
 
 const router = express.Router();

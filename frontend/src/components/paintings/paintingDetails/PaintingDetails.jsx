@@ -5,89 +5,134 @@ import {
   Image,
   Button,
   Modal,
-  Stack
+  Spinner,
 } from "react-bootstrap";
-
-import IconImageClick from "@/components/common/IconImage/IconImageClick";
+import { BsBookmark, BsBookmarkFill } from "react-icons/bs";
+import { ArrowsAngleExpand } from "react-bootstrap-icons";
+import { useFavorites } from "@/hooks/useFavorites";
+import { BsX } from 'react-icons/bs';
+import { Link } from "react-router-dom";
+import PlainCard from "@/components/common/plainCard/PlainCard";
 
 const PaintingDetails = ({
+  paintingId,
   paintingPic_url,
   painting_title,
-  quote,
-  medium,
-  dimensions,
-  date,
-  artist
+  artist,
+  year,
+  painting_location,
+  painting_description,
+  style,
+  userId,
+  userRole
 }) => {
   const [isExpanded, setIsExpanded] = useState(false);
-  const [isFavorited, setIsFavorited] = useState(false);
 
-  const toggleFavorite = () => {
-    setIsFavorited((prev) => !prev);
-    // You could also call a prop or API here if needed
+  const {
+    isFavorite,
+    addFavorite,
+    removeFavorite,
+    isMutating,
+    initialized
+  } = useFavorites(userId);
+
+  const handleBookmarkClick = async () => {
+    if (!userId) return;
+    if (isMutating || !initialized) return;
+
+    try {
+      if (isFavorite(paintingId)) {
+        await removeFavorite(paintingId);
+      } else {
+        await addFavorite(paintingId);
+      }
+    } catch (error) {
+      console.error("Failed to update favorites:", error);
+    }
   };
 
+  if (!initialized) {
+    return (
+      <div className="d-flex justify-content-center my-5">
+        <Spinner animation="border" role="status" />
+      </div>
+    );
+  }
+
   return (
-    <Container className="py-5 d-flex flex-column align-items-center">
-      {/* Painting Main Card */}
-      <Card className="position-relative overflow-hidden border-0 rounded-4 shadow-lg w-100" style={{ maxWidth: '850px' }}>
-        <Card.Img src={paintingPic_url} className="w-100 rounded-4" style={{ opacity: 0.88 }} />
+    <Container className="py-4 d-flex flex-column align-items-center">
+      <Card
+        className="position-relative overflow-hidden border-0 rounded-4 shadow-lg w-100 paiting-card"
+      >
+        <Card.Img
+          src={paintingPic_url}
+          className="w-100 h-100 position-absolute top-0 start-0 object-fit-cover opacity-88 z-0"
+        />
+        <Card.ImgOverlay className="p-3 d-flex flex-column justify-content-between">
+          <div className="d-flex justify-content-between align-items-start w-100 position-relative mb-3">
+            <div className="col-4"></div>
 
-        {/* Top Buttons */}
-        <Card.ImgOverlay className="p-3 d-flex justify-content-between align-items-start">
-          <Button variant="light" size="sm" className="rounded-circle">←</Button>
-          <Button
-            variant="secondary"
-            size="sm"
-            onClick={() => setIsExpanded(true)}
-            className="rounded-pill px-3 fw-semibold"
-          >
-            ⤢ Expand
-          </Button>
-          <div className="d-flex gap-2">
-            <Button variant="light" size="sm" className="rounded-circle">⋯</Button>
-            <IconImageClick
-              iconClass={isFavorited ? "bookmark-fill" : "bookmark"}
-              onClick={toggleFavorite}
-              className="text-white"
-            />
+            <div className="position-absolute top-0 start-50 translate-middle-x">
+              <Button
+                variant="secondary"
+                size="sm"
+                onClick={() => setIsExpanded(true)}
+                className="rounded-pill px-3 py-1 d-flex align-items-center gap-2"
+              >
+                <ArrowsAngleExpand size={12} />
+                Expand
+              </Button>
+            </div>
+
+            <div className="text-end col-4">
+              {userId && userRole !== "admin" && userRole !== "curator" && (
+                <div
+                  className={`fs-3 ${isMutating ? "favorite-icon--disabled" : "favorite-icon--enabled"}`}
+                  onClick={handleBookmarkClick}
+                  title={isFavorite(paintingId) ? "Remove from favorites" : "Add to favorites"}
+                >
+                  {isMutating ? (
+                    <Spinner animation="border" size="sm" />
+                  ) : isFavorite(paintingId) ? (
+                    <BsBookmarkFill className="text-warning" />
+                  ) : (
+                    <BsBookmark className="text-light" />
+                  )}
+                </div>
+              )}
+            </div>
           </div>
-        </Card.ImgOverlay>
 
-        {/* Bottom Text Overlay */}
-        <Card.ImgOverlay className="d-flex flex-column justify-content-end p-4">
           <Card className="bg-dark bg-opacity-50 text-white p-3 rounded-4 border-0">
-            <Card.Title className="fs-4 fw-semibold mb-2">{painting_title}</Card.Title>
-            <Card.Text className="fst-italic mb-3">"{quote}"</Card.Text>
-            <Card.Text className="small text-white-50 mb-1">
-              Medium: {medium}
-            </Card.Text>
-            <Card.Text className="small text-white-50 mb-2">
-              Dimensions: {dimensions}
-            </Card.Text>
-            <div className="text-end text-white-50 small">{date}</div>
+            <div className="row flex-column-reverse flex-md-row">
+              <div className="col-md-9 mt-3 mt-md-0">
+                <Card.Subtitle className="fs-4 fw-bold mb-2 mt-2">{painting_title}</Card.Subtitle>
+                <Card.Text className="mb-1">Artist: {artist?.artist_name || "Unknown"}</Card.Text>
+                <Card.Text className="mb-1">Year: {year || "Unknown"}</Card.Text>
+                <Card.Text className="mb-1">Location: {painting_location || "Unknown"}</Card.Text>
+                <Card.Text className="mb-1">Style: {style || "Unknown"}</Card.Text>
+                <Card.Text className="mt-3">Description: {painting_description || "No description."}</Card.Text>
+              </div>
+
+              <div className="col-md-3 d-flex justify-content-center justify-content-md-end align-items-start mb-3 mb-md-0">
+                <Link
+                  to={`/artist/${artist.artist_id}`}
+                  className="text-decoration-none text-dark"
+                >
+                  <Image
+                    src={artist.picture}
+                    roundedCircle
+                    width={150}
+                    height={150}
+                    className="ms-md-3"
+                  />
+                </Link>
+              </div>
+            </div>
           </Card>
         </Card.ImgOverlay>
       </Card>
 
-      {/* Artist Info Card */}
-      <Card className="mt-4 py-2 px-3 d-flex flex-row align-items-center rounded-pill shadow-sm" style={{ maxWidth: '600px' }}>
-        <Image
-          src={artist.picture}
-          roundedCircle
-          width={50}
-          height={50}
-          className="me-3"
-        />
-        <Stack className="flex-grow-1">
-          <div className="fw-semibold">{artist.artist_name}</div>
-          <div className="text-muted small">{artist.years}</div>
-          <div className="text-muted small">{artist.location}</div>
-        </Stack>
-        <Button variant="light" size="sm" className="rounded-circle">⋯</Button>
-      </Card>
-
-      {/* Expand Modal */}
       <Modal
         show={isExpanded}
         onHide={() => setIsExpanded(false)}
@@ -98,15 +143,14 @@ const PaintingDetails = ({
           <Image
             src={paintingPic_url}
             fluid
-            className="w-100"
-            style={{ maxHeight: '90vh', objectFit: 'contain' }}
+            className="w-100 expanded-image"
           />
           <Button
             variant="light"
             onClick={() => setIsExpanded(false)}
-            className="position-absolute top-0 end-0 m-3"
+            className="position-absolute top-0 end-0 m-3 d-flex align-items-center justify-content-center p-2"
           >
-            ✕
+            <BsX size={20} />
           </Button>
         </Modal.Body>
       </Modal>

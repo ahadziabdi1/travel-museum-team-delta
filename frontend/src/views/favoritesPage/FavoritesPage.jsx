@@ -80,6 +80,10 @@ const FavoritesPage = () => {
         );
     }
 
+    const handleCardClick = (paintingId) => {
+        navigate(`/paintings/${paintingId}`);
+    }
+
     return (
         <Container fluid className="pt-3 pb-3">
             <Row className="m-2 mb-3">
@@ -93,7 +97,9 @@ const FavoritesPage = () => {
                     <Row xs={1} sm={2} md={3} lg={4} className="g-4 px-3">
                         {favorites.map((painting) => (
                             <Col key={painting.id}>
-                                <Card className="favorites-image-wrapper position-relative w-100 bg-white rounded shadow-sm border-0 overflow-hidden">
+                                <Card className="favorites-image-wrapper position-relative w-100 bg-white rounded shadow-sm border-0 overflow-hidden"
+                                    onClick={() => handleCardClick(painting.id)}
+                                >
                                     <Card.Img
                                         src={painting.imageUrl}
                                         alt={painting.title}
@@ -106,6 +112,8 @@ const FavoritesPage = () => {
                                         <div
                                             onMouseEnter={() => setHoveredPainting(painting.id)}
                                             onMouseLeave={() => setHoveredPainting(null)}
+                                            onClick={(e) => e.stopPropagation()} // Prevent card click when clicking bookmark
+
                                         >
                                             {hoveredPainting === painting.id ? (
                                                 <BsBookmark

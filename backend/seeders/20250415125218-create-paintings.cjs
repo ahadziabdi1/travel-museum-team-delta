@@ -10,7 +10,7 @@ module.exports = {
         medium: 'Oil on canvas',
         dimensions: '48 × 63 cm',
         painting_location: 'Musée Marmottan Monet, Paris',
-        painting_description: 'Depicts the port of Le Havre at sunrise, capturing the ephemeral effects of light and atmosphere.',
+        painting_description: 'Monet"s "Impression, Sunrise" (1872) captures Le Havre at dawn with loose brushstrokes. The orange sun shimmers on water, while misty blues blend with silhouetted boats. Initially mocked, its focus on light and atmosphere birthed the term "Impressionism." This oil painting (48x63cm) rejects detail for sensory immediacy, revolutionizing art. Now in Paris"s Musée Marmottan, it remains iconic for its hazy glow and modern industrial subject, proving fleeting moments could redefine beauty.',
         paintingPic_url: 'https://upload.wikimedia.org/wikipedia/commons/5/59/Monet_-_Impression%2C_Sunrise.jpg',
         favorite: false,
         style: 'Impressionism',
