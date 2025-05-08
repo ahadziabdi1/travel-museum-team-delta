@@ -6,6 +6,7 @@ import ArtistCard from "@/components/artistCard/ArtistCard";
 import { Row, Col, Container } from "react-bootstrap";
 import PageTitle from "@/components/common/PageTitle";
 import PaginationComponent from "@components/common/paginationComponent/PaginationComponent";
+import { normalizeUrl } from "@/utils/normalizeUrl";
 
 const ARTISTS_PER_PAGE = 20;
 const API_BASE = import.meta.env.VITE_API_BASE_URL || "http://localhost:5050";
@@ -109,23 +110,13 @@ function ArtistPage() {
             limit: ARTISTS_PER_PAGE,
           },
         });
-
+  
         if (res.data?.artists) {
-          const normalize = (url) => {
-            if (!url) return "/placeholder.png";
-            // matches http://, https://, //host, or www.
-            if (/^(?:[a-z][a-z0-9+.-]*:)?\/\//i.test(url) || /^www\./i.test(url)) {
-              // add https:// to bare www
-              return url.startsWith("www.") ? `https://${url}` : url;
-            }
-            // otherwise treat as upload path
-            return `${API_BASE}${url}`;
-          };
-
-          const fixed = res.data.artists.map((a) => ({
-            ...a,
-            artistPic_url: normalize(a.artistPic_url),
+          const fixed = res.data.artists.map((artist) => ({
+            ...artist,
+            artistPic_url: normalizeUrl(artist.artistPic_url),
           }));
+  
           setArtists(fixed);
           setTotalPages(res.data.totalPages);
         } else {
@@ -139,9 +130,10 @@ function ArtistPage() {
         setLoading(false);
       }
     };
-
+  
     fetchArtists();
   }, [currentPage]);
+  
 
   return (
     <Container fluid className="pt-3">
@@ -171,6 +163,7 @@ function ArtistPage() {
               <Col key={artist.artist_id}>
                 <ArtistCard artist={artist} />
               </Col>
+              
             ))}
           </Row>
 

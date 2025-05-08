@@ -34,7 +34,7 @@ export default function AppRouter() {
           <Route element={<ProtectedRoute allowedRoles={["admin", "curator"]} />}>
             <Route path="/dashboard" element={<DashboardPage />} />
           </Route>
-          <Route path="/artist/:artist_id" element={<ArtistDetails />} />
+          <Route path="/artists/:artist_id" element={<ArtistDetails />} />
           <Route path="/exhibitions" element={<ExhibitionsPage />} />
           <Route path="/exhibitions/:id" element={<ExhibitionDetailPage />} />
           <Route path="/artists" element={<ArtistPage />} />

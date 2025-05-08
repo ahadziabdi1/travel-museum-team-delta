@@ -1,34 +1,8 @@
-// src/components/artistCard/ArtistCard.jsx
 import React from "react";
 import Card from "react-bootstrap/Card";
-import { useNavigate } from "react-router-dom";
-
-function ArtistCard({ artist, currentPage }) {
-
-  const navigate = useNavigate();
-
-  const handleClick = () => {
-    navigate(`/artists/${artist.artist_id}`, {
-      state: { from: `/artists?page=${currentPage}` },
-    });
-  };
-
-const API_BASE = import.meta.env.VITE_API_BASE_URL || "http://localhost:5050";
-
-// exactly the museum‐style helper
-function isAbsoluteUrl(url) {
-  return /^[a-z][a-z0-9+.-]*:\/\//i.test(url);
-}
+import { Link } from "react-router-dom";
 
 export default function ArtistCard({ artist }) {
-  // normalize here
-  let imgSrc = "/placeholder.png";
-  if (artist.artistPic_url) {
-    imgSrc = isAbsoluteUrl(artist.artistPic_url)
-      ? artist.artistPic_url
-      : `${API_BASE}${artist.artistPic_url}`;
-  }
-
   return (
     <Link
       to={`/artists/${artist.artist_id}`}
@@ -38,7 +12,7 @@ export default function ArtistCard({ artist }) {
         <div className="artist-image-wrapper position-relative w-100">
           <Card.Img
             variant="top"
-            src={imgSrc}
+            src={artist.artistPic_url || "/placeholder.png"} 
             alt={artist.artist_name}
             className="zoom-on-hover position-absolute top-0 start-0 w-100 h-100 object-fit-cover"
           />
@@ -56,5 +30,7 @@ export default function ArtistCard({ artist }) {
         </Card.Body>
       </Card>
     </Link>
+    
   );
+  
 }

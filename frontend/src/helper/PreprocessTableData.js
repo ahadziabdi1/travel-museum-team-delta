@@ -52,7 +52,6 @@ export function getTableConfig(flag, rawData, role = "admin", user = {}) {
           { label: "Nationality", key: "nationality" },
           { label: "Birth Date",  key: "birth_year" },
           { label: "Death Date",  key: "death_year" },
-          { label: "Added By",    key: "creator.name" },
         ];
         break;
 

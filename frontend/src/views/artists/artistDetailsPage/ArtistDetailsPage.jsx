@@ -3,18 +3,19 @@ import { useParams, Link } from "react-router-dom";
 import { Container, Row, Col, Image, Card, Spinner, Alert } from "react-bootstrap";
 import PlainCard from "@/components/common/plainCard/PlainCard";
 import HorizontalScrollGallery from "@/components/horizontalScrollGallery/HorizontalScrollGallery";
+import { normalizeUrl } from "@/utils/normalizeUrl";
 const API_BASE = import.meta.env.VITE_API_BASE_URL || "http://localhost:5050";
 
 // same helper as in ArtistPage
-function normalizeUrl(url) {
-  if (!url) return "/placeholder.png";
-  // absolute if starts with http(s):// or // or bare www.
-  if (/^(?:[a-z][a-z0-9+.-]*:)?\/\//i.test(url) || /^www\./i.test(url)) {
-    return url.startsWith("www.") ? `https://${url}` : url;
-  }
-  // otherwise it's a local upload path
-  return `${API_BASE}${url}`;
-}
+// function normalizeUrl(url) {
+//   if (!url) return "/placeholder.png";
+//   // absolute if starts with http(s):// or // or bare www.
+//   if (/^(?:[a-z][a-z0-9+.-]*:)?\/\//i.test(url) || /^www\./i.test(url)) {
+//     return url.startsWith("www.") ? `https://${url}` : url;
+//   }
+//   // otherwise it's a local upload path
+//   return `${API_BASE}${url}`;
+// }
 const ArtistDetails = () => {
   const { artist_id } = useParams();
   const [artist, setArtist] = useState(null);
