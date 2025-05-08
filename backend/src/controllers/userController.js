@@ -178,8 +178,9 @@ export async function verifyCode(req, res, next) {
   try {
     const { email, code } = req.body;
     const user = await userService.getUserByEmail(email);
+    console.log('User:', user);
     if (!user || user.verificationToken !== code || new Date() > user.verificationTokenExpiry) {
-      return res.status(400).json({ message: 'Invalid or expired code' });
+      return res.status(400).json({ message: 'Invalid or expired codee..' });
     }
 
     // Mark the user as verified

@@ -20,6 +20,7 @@ import ContactPage from "@/views/ContactPage/ContactPage";
 import FavoritesPage from "@/views/favoritesPage/FavoritesPage";
 import ForgotPasswordPage from "@/views/signinPage/ForgotPassword/ForgotPasswordPage";
 import ResetPasswordPage from "@/views/signinPage/ForgotPassword/ResetPasswordPage";
+import ConfirmCodePage from "@/views/signupPage/ConfirmCode/ConfirmCodePage";
 
 export default function AppRouter() {
   const location = useLocation();
@@ -49,7 +50,8 @@ export default function AppRouter() {
           <Route path="/contact" element={<ContactPage />} />
           <Route path="/favorites" element={<FavoritesPage />} />
           <Route path="forgot-password" element={<ForgotPasswordPage />} />
-        <Route path="reset-password" element={<ResetPasswordPage />} />
+          <Route path="reset-password" element={<ResetPasswordPage />} />
+          <Route path="/confirm-code" element={<ConfirmCodePage />} />
       </Routes>
       </main>
 

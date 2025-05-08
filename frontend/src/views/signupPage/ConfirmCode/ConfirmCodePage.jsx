@@ -1,13 +1,23 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { Form, Button, Container, Row, Col } from 'react-bootstrap';
 import { toast } from 'react-toastify';
-import { verifyCode } from '../../api/UserApi';
-import { useNavigate } from 'react-router-dom';
+import { verifyCode } from '../../../api/UserApi';
+import { useNavigate, useLocation } from 'react-router-dom';
 import TitleText from '@/components/common/sectionTitle/SectionTitle'; 
 
 const ConfirmCodePage = () => {
   const [code, setCode] = useState('');
   const navigate = useNavigate();
+  const location = useLocation();
+
+  const email = location.state?.email;
+
+  useEffect(() => {
+    if (!email) {
+      toast.error('No email provided. Please register again.');
+      navigate('/signup');
+    }
+  }, [email, navigate]);
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -16,13 +26,16 @@ const ConfirmCodePage = () => {
       toast.success('Email verified successfully!');
       navigate('/signin');
     } catch (err) {
+      console.error('Verification error:', err);
       toast.error('Invalid or expired code.');
     }
   };
 
+  if (!email) return null;
+
   return (
-    <Container fluid className={`d-flex justify-content-center align-items-center vh-100 register_container`}>
-      <Row className={`shadow-lg bg-white rounded p-4 d-flex align-items-center registerBox`}>
+    <Container fluid className="d-flex justify-content-center align-items-center vh-100 register_container">
+      <Row className="shadow-lg bg-white rounded p-4 d-flex align-items-center registerBox">
         <Col md={6} className="d-flex justify-content-center align-items-center">
           <img
             src="src/assets/images/register.jpg" 
@@ -30,11 +43,12 @@ const ConfirmCodePage = () => {
             className="img-fluid rounded image-placeholder"
           />
         </Col>
+
         <Col md={6} className="p-4 d-flex flex-column align-items-center">
           <TitleText className="text-center mb-4 welcomeText1 font-family-sans-serif">
             Verify Your Email
           </TitleText>
-          
+
           <Form onSubmit={handleSubmit} className="w-100">
             <Form.Group controlId="reg_code" className="mb-3">
               <Form.Label className="form-label">Verification Code</Form.Label>
