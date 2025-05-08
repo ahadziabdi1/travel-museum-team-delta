@@ -4,15 +4,17 @@ function filterByCurator(rawData, user, flag) {
   }
 
   if (flag === "artists") {
-    return rawData.filter(item => item.user_id === user.user_id);
+    return rawData.filter(item => item.user_id === user.id);
   }
 
   return rawData.filter(
     item =>
-      item.addedById === user.user_id ||
+      // if you still want the fallback, switch addedById → user_id too:
+      item.user_id === user.id ||
       item.museum_id === user.museum_id
   );
 }
+
 export function getTableConfig(flag, rawData, role = "admin", user = {}) {
   let columns = [];
   let data = rawData;
@@ -44,14 +46,15 @@ export function getTableConfig(flag, rawData, role = "admin", user = {}) {
       ];
       break;
 
-    case "artists":
-      columns = [
-        { label: "Name", key: "artist_name", essential: true },
-        { label: "Nationality", key: "nationality" },
-        { label: "Birth Date", key: "birth_year" },
-        { label: "Death Date", key: "death_year" },
-      ];
-      break;
+      case "artists":
+        columns = [
+          { label: "Name",      key: "artist_name", essential: true },
+          { label: "Nationality", key: "nationality" },
+          { label: "Birth Date",  key: "birth_year" },
+          { label: "Death Date",  key: "death_year" },
+          { label: "Added By",    key: "creator.name" },
+        ];
+        break;
 
     case "exhibitions":
       columns = [

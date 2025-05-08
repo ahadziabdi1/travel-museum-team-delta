@@ -144,3 +144,19 @@ body {
 .paintings-scroll-container::-webkit-scrollbar {
   display: none;
 }
+
+
+.btn-outline-brown {
+  color: var(--primary-accent) !important;
+  border: 1px solid var(--primary-accent) !important;
+  background-color: transparent !important;
+}
+
+.btn-outline-brown:hover,
+.btn-outline-brown:focus,
+.btn-outline-brown:active {
+  background-color: var(--primary-accent) !important;
+  color: var(--primary-light) !important;
+  border-color: var(--primary-accent) !important;
+  box-shadow: none !important;
+}

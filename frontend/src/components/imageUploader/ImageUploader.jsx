@@ -40,7 +40,7 @@ export default function ImageUploader({ imageUrl, onImageChange, readOnly = fals
         >
           {src ? (
             <>
-              <img src={src} alt="Preview" className="w-100 h-100 object-fit-cover" />
+              <img src={src} alt="Preview" className="image-preview" />
               {!readOnly && (
                 <div className="remove-overlay" onClick={askRemove}>
                   <FaTrash size="1.2rem" color="white" />

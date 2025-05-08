@@ -1,4 +1,5 @@
-import React from "react";
+// src/components/dashboard/workspace/filters/FilterSection.jsx
+import React, { useState, useEffect } from "react";
 import { Row, Col, Button, Form } from "react-bootstrap";
 import SearchBar from "@common/searchBar/SearchBar";
 import filterConfig from "@helper/DashboardFilterConfig";
@@ -16,8 +17,27 @@ export default function FilterSection({
   searchKey,
   addDisabled,
 }) {
+  // static config for render
   const filters = filterConfig[section] || [];
   const hasFilters = filters.length > 0;
+
+  // dynamic store for any fetched options
+  const [dynamicOptions, setDynamicOptions] = useState({});
+
+  // run fetchers whenever `section` changes
+  useEffect(() => {
+    // recompute filters here so we don't close over the outer `filters`
+    const fs = filterConfig[section] || [];
+    fs.forEach((f) => {
+      if (typeof f.optionsFetcher === "function") {
+        f.optionsFetcher().then((opts) => {
+          setDynamicOptions((prev) => ({ ...prev, [f.key]: opts }));
+        });
+      }
+    });
+    // clear old dynamicOptions on section switch
+    return () => setDynamicOptions({});
+  }, [section]);  // ← only `section` listed, no ESLint warning
 
   return (
     <Row className="gx-3 gy-2 align-items-center mb-4">
@@ -29,16 +49,24 @@ export default function FilterSection({
             </Form.Label>
           </Col>
 
-          {filters.map((f) => (
-            <Col xs="auto" key={f.key} className="d-flex align-items-center">
-              <DropdownFilter
-                label={f.label}
-                value={filterValues[f.key]}
-                options={f.options}
-                onChange={(v) => onFilterChange(f.key, v)}
-              />
-            </Col>
-          ))}
+          {filters.map((f) => {
+            // use fetched if available, otherwise static, or empty array
+            const opts = dynamicOptions[f.key] ?? f.options ?? [];
+            return (
+              <Col
+                xs="auto"
+                key={f.key}
+                className="d-flex align-items-center"
+              >
+                <DropdownFilter
+                  label={f.label}
+                  value={filterValues[f.key]}
+                  options={opts}
+                  onChange={(v) => onFilterChange(f.key, v)}
+                />
+              </Col>
+            );
+          })}
 
           <Col xs="auto" className="d-flex align-items-center">
             <Button
@@ -49,7 +77,6 @@ export default function FilterSection({
             >
               <IconImage iconClass="x-lg" className="fs-5" />
             </Button>
-
           </Col>
         </>
       )}

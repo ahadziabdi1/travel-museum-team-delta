@@ -1,36 +1,33 @@
-import { useCallback, useState } from "react";
+import { useState, useCallback } from "react";
 import { fetchDashboardArtists } from "@/api/ArtistApi";
 
 export function useArtists() {
   const [artists, setArtists] = useState([]);
-  const [total, setTotal] = useState(0);
+  const [total,   setTotal]   = useState(0);
   const [loading, setLoading] = useState(false);
-  const [error, setError] = useState("");
+  const [error,   setError]   = useState("");
 
-  const fetchArtists = useCallback(async (page, limit, filters = {}, search = "") => {
-    try {
+  const fetchArtists = useCallback(
+    async (page = 1, pageSize = 10, filters = {}, search = "") => {
       setLoading(true);
-      const params = {
-        page,
-        limit,
-        search,
-        ...filters,
-      };
-      const response = await fetchDashboardArtists(params);
-      setArtists(response.artists);
-      setTotal(response.pagination?.totalItems || 0);
-    } catch (err) {
-      setError(err.response?.data?.error || err.message || "Failed to fetch artists");
-    } finally {
-      setLoading(false);
-    }
-  }, []);
+      setError("");
 
-  return {
-    artists,
-    total,
-    loading,
-    error,
-    fetchArtists,
-  };
+      try {
+        const params = { page, limit: pageSize, search, ...filters };
+        const { artists, pagination } = await fetchDashboardArtists(params);
+        setArtists(artists);
+        setTotal(pagination.totalItems);
+      } catch (err) {
+        console.error(err);
+        setError("Failed to fetch artists");
+        setArtists([]);
+        setTotal(0);
+      } finally {
+        setLoading(false);
+      }
+    },
+    []
+  );
+
+  return { artists, total, loading, error, fetchArtists };
 }
