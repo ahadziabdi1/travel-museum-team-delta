@@ -1,4 +1,3 @@
-// src/pages/ArtistPage.jsx
 import React, { useState, useEffect } from "react";
 import axios from "axios";
 import { io } from "socket.io-client";
@@ -11,11 +10,6 @@ import PaginationComponent from "@components/common/paginationComponent/Paginati
 const ARTISTS_PER_PAGE = 20;
 const API_BASE = import.meta.env.VITE_API_BASE_URL || "http://localhost:5050";
 
-// exactly the same helper you use in ArtistDetails
-function isAbsoluteUrl(url) {
-  return /^[a-z][a-z0-9+.-]*:\/\//i.test(url);
-}
-
 function ArtistPage() {
   const [artists, setArtists] = useState([]);
   const [totalPages, setTotalPages] = useState(1);
@@ -25,87 +19,127 @@ function ArtistPage() {
   const [socket, setSocket] = useState(null);
   const [isConnected, setIsConnected] = useState(false);
 
-  // socket.io init
   useEffect(() => {
     const newSocket = io(API_BASE, {
       reconnectionAttempts: 5,
       reconnectionDelay: 1000,
     });
     setSocket(newSocket);
-    return () => newSocket.close();
+
+    return () => {
+      newSocket.close();
+    };
   }, []);
 
-  // realtime handlers
   useEffect(() => {
     if (!socket) return;
-    const onConnect = () => setIsConnected(true);
-    const onDisconnect = () => setIsConnected(false);
-    const onError = (err) => {
-      console.error("Socket error:", err);
-      toast.error("Realtime disconnected");
-    };
-    const onCreated = (newArtist) => {
-      toast.success(`New artist: ${newArtist.artist_name}`);
-      setArtists((prev) =>
-        currentPage === 1
-          ? [newArtist, ...prev.slice(0, ARTISTS_PER_PAGE - 1)]
-          : prev
-      );
-    };
-    const onUpdated = (upd) => {
-      toast.info(`Updated: ${upd.artist_name}`);
-      setArtists((prev) =>
-        prev.map((a) => (a.artist_id === upd.artist_id ? upd : a))
-      );
-    };
-    const onDeleted = ({ artist_id, artist }) => {
-      toast.warning(`Deleted: ${artist?.artist_name || "?"}`);
-      setArtists((prev) => prev.filter((a) => a.artist_id !== artist_id));
+
+    const handleConnect = () => {
+      setIsConnected(true);
+      console.log("Socket connected");
     };
 
-    socket.on("connect", onConnect);
-    socket.on("disconnect", onDisconnect);
-    socket.on("connect_error", onError);
-    socket.on("artist:created", onCreated);
-    socket.on("artist:updated", onUpdated);
-    socket.on("artist:deleted", onDeleted);
+    const handleDisconnect = () => {
+      setIsConnected(false);
+      console.log("Socket disconnected");
+    };
+
+    const handleConnectError = (err) => {
+      console.error("Socket connection error:", err);
+      toast.error("Realtime connection failed. Updates may be delayed.");
+    };
+
+    const handleArtistCreated = (newArtist) => {
+      toast.success(`New artist added: ${newArtist.artist_name}`);
+      setArtists((prev) => {
+        if (currentPage === 1) {
+          return [newArtist, ...prev.slice(0, ARTISTS_PER_PAGE - 1)];
+        }
+        return prev;
+      });
+    };
+
+    const handleArtistUpdated = (updatedArtist) => {
+      toast.info(`Artist updated: ${updatedArtist.artist_name}`);
+      setArtists((prev) =>
+        prev.map((artist) =>
+          artist.artist_id === updatedArtist.artist_id ? updatedArtist : artist
+        )
+      );
+    };
+
+    const handleArtistDeleted = (data) => {
+      toast.warning(`Artist deleted: ${data.artist?.artist_name || 'Unknown artist'}`);
+      setArtists((prev) => {
+        const updatedArtists = prev.filter((artist) => artist.artist_id !== data.artist_id);
+
+        if (updatedArtists.length < ARTISTS_PER_PAGE && currentPage < totalPages) {
+          setCurrentPage(currentPage + 1);
+          setTimeout(() => setCurrentPage(currentPage), 0);
+        }
+
+        return updatedArtists;
+      });
+    };
+
+    socket.on("connect", handleConnect);
+    socket.on("disconnect", handleDisconnect);
+    socket.on("connect_error", handleConnectError);
+    socket.on("artist:created", handleArtistCreated);
+    socket.on("artist:updated", handleArtistUpdated);
+    socket.on("artist:deleted", handleArtistDeleted);
+
     return () => {
-      socket.off("connect", onConnect);
-      socket.off("disconnect", onDisconnect);
-      socket.off("connect_error", onError);
-      socket.off("artist:created", onCreated);
-      socket.off("artist:updated", onUpdated);
-      socket.off("artist:deleted", onDeleted);
+      socket.off("connect", handleConnect);
+      socket.off("disconnect", handleDisconnect);
+      socket.off("connect_error", handleConnectError);
+      socket.off("artist:created", handleArtistCreated);
+      socket.off("artist:updated", handleArtistUpdated);
+      socket.off("artist:deleted", handleArtistDeleted);
     };
   }, [socket, currentPage]);
 
-  // fetch & resolve image URLs
   useEffect(() => {
     const fetchArtists = async () => {
       try {
         setLoading(true);
         const res = await axios.get(`${API_BASE}/api/artists`, {
-          params: { page: currentPage, limit: ARTISTS_PER_PAGE },
+          params: {
+            page: currentPage,
+            limit: ARTISTS_PER_PAGE,
+          },
         });
-        if (!res.data?.artists) throw new Error("Bad format");
-        const fixed = res.data.artists.map((a) => ({
-          ...a,
-          artistPic_url: a.artistPic_url
-            ? isAbsoluteUrl(a.artistPic_url)
-              ? a.artistPic_url
-              : `${API_BASE}${a.artistPic_url}`
-            : "/placeholder.png",
-        }));
-        setArtists(fixed);
-        setTotalPages(res.data.totalPages);
-      } catch (e) {
-        console.error(e);
-        setError("Could not load artists");
+
+        if (res.data?.artists) {
+          const normalize = (url) => {
+            if (!url) return "/placeholder.png";
+            // matches http://, https://, //host, or www.
+            if (/^(?:[a-z][a-z0-9+.-]*:)?\/\//i.test(url) || /^www\./i.test(url)) {
+              // add https:// to bare www
+              return url.startsWith("www.") ? `https://${url}` : url;
+            }
+            // otherwise treat as upload path
+            return `${API_BASE}${url}`;
+          };
+        
+          const fixed = res.data.artists.map((a) => ({
+            ...a,
+            artistPic_url: normalize(a.artistPic_url),
+          }));
+          setArtists(fixed);
+          setTotalPages(res.data.totalPages);
+        }else {
+          throw new Error("Invalid response format");
+        }
+      } catch (err) {
+        console.error("Error fetching artists:", err);
+        setError("Could not load artists. Please try again later.");
         toast.error("Failed to load artists");
       } finally {
         setLoading(false);
       }
     };
+
     fetchArtists();
   }, [currentPage]);
 
@@ -116,14 +150,16 @@ function ArtistPage() {
           <PageTitle>Discover & Explore Artists</PageTitle>
           {!isConnected && (
             <div className="text-warning small">
-              Realtime updates disconnected
+              Realtime updates disconnected - refreshing may be delayed
             </div>
           )}
         </Col>
       </Row>
 
       {loading ? (
-        <div className="text-center my-5">Loading artists...</div>
+        <div className="text-center my-5">
+          Loading artists...
+        </div>
       ) : error ? (
         <div className="alert alert-danger">{error}</div>
       ) : artists.length === 0 ? (
@@ -137,6 +173,7 @@ function ArtistPage() {
               </Col>
             ))}
           </Row>
+
           {totalPages > 1 && (
             <div className="w-100 d-flex justify-content-center mt-3 mt-sm-4">
               <PaginationComponent

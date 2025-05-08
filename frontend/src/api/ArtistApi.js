@@ -1,7 +1,6 @@
 import API from "./AxiosInstance";
 
-// PUBLIC
-// List & filter artists
+// Public list for page
 export const fetchArtists = async (params = {}) => {
   const res = await API.get("/artists", { params });
   return res.data;
@@ -18,26 +17,18 @@ export const getAllNationalities = async () => {
   return res.data;
 };
 
-// PROTECTED
-// Dashboard (admin & curator only)
 
-// after
-
-
-// ── ADMIN only ────────────────────────────────────────────────────────────────
 export async function fetchDashboardArtists(params) {
   const res     = await API.get("/artists/dashboard", { params });
-  // controller returns { artists, pagination }
   return res.data.data || res.data;
 }
 
-// ── CURATOR only ─────────────────────────────────────────────────────────────
 export async function fetchArtistsByUser(userId, params) {
-  // hits GET /api/artists/user/:userId
   const res     = await API.get(`/artists/user/${userId}`, { params });
   return res.data.data || res.data;
 }
-// Create (admin & curator)
+
+
 export const createArtist = async (formData) => {
   const res = await API.post("/artists", formData, {
     headers: { "Content-Type": "multipart/form-data" }
