@@ -1,4 +1,6 @@
-import Artist from '../models/artists.model.js';
+import Artist from "../models/artists.model.js";
+import Painting from "../models/paintings.model.js";
+import User from "../models/users.model.js";
 import { Op, fn, col } from 'sequelize';
 
 // Helper functions
@@ -284,6 +286,7 @@ export const deleteArtist = async (id) => {
     return artistData;
 };
 
+
 export const getArtistsForDashboard = async (
     page = 1,
     limit = 20,
@@ -292,22 +295,47 @@ export const getArtistsForDashboard = async (
     user    // { id, role, museum_id }
 ) => {
     const offset = (page - 1) * limit;
-    const where = {};
 
-    if (search) where[Op.or] = [{ artist_name: { [Op.iLike]: `%${search}%` } }];
+    // 1) Base filters
+    const where = {};
+    if (search) where.artist_name = { [Op.iLike]: `%${search}%` };
     if (nationality) where.nationality = { [Op.iLike]: `%${nationality}%` };
 
-    if (user.role === 'curator') {
-        // only *their* artists
-        where.user_id = user.id;
+    // 2) Curator-only extra logic
+    if (user.role === "curator") {
+        // 1) Fetch distinct artist IDs from paintings *they* own
+        const rows = await Painting.findAll({
+            attributes: [[fn("DISTINCT", col("artist_id")), "artist_id"]],
+            where: { user_id: user.id },
+            raw: true
+        });
+        const paintingArtistIds = rows.map(r => r.artist_id);
+
+        // 2) Build an OR‐clause array only out of *real* conditions
+        const orClauses = [{ user_id: user.id }];
+        if (paintingArtistIds.length > 0) {
+            orClauses.push({ artist_id: { [Op.in]: paintingArtistIds } });
+        }
+        where[Op.or] = orClauses;
     }
 
+    // 3) Count & fetch with creator include
     const totalItems = await Artist.count({ where });
     const artists = await Artist.findAll({
         where,
+        include: [{
+            model: User,
+            as: "creator",
+            attributes: [
+                ["user_id", "id"],
+                "name"
+            ]
+        }],
         limit,
         offset,
-        order: [['artist_name', 'ASC']],
+        order: user.role === "curator"
+            ? [["createdAt", "DESC"]]
+            : [["artist_name", "ASC"]]
     });
 
     return {
@@ -316,11 +344,10 @@ export const getArtistsForDashboard = async (
             totalItems,
             totalPages: Math.ceil(totalItems / limit),
             currentPage: page,
-            itemsPerPage: limit,
+            itemsPerPage: limit
         }
     };
 };
-
 
 export const getNationalities = async () => {
     const rawList = await Artist.findAll({

@@ -1,5 +1,4 @@
 import * as artistService from '../services/artistsService.js';
-import Artist from '../models/artists.model.js';
 import { Op, fn, col } from 'sequelize';
 
 export const getArtists = async (req, res) => {
@@ -174,23 +173,25 @@ export const deleteArtist = async (req, res) => {
     }
 };
 
+
+// NEW DASHBOARD HANDLER
 export const getDashboardArtists = async (req, res) => {
-  try {
-    const { page = 1, limit = 20, search, nationality } = req.query;
-    // req.user provided by your auth middleware
-    const result = await artistService.getArtistsForDashboard(
-      Number(page),
-      Number(limit),
-      search,
-      nationality,
-      req.user
-    );
-    return res.json(result);
-  } catch (err) {
-    console.error(err);
-    return res.status(500).json({ error: err.message });
-  }
-};
+    try {
+      const { page = 1, limit = 20, search, nationality } = req.query;
+      const result = await artistService.getArtistsForDashboard(
+        Number(page),
+        Number(limit),
+        search,
+        nationality,
+        req.user
+      );
+      return res.status(200).json(result);
+    } catch (err) {
+      console.error("Dashboard artists error:", err);
+      return res.status(500).json({ error: err.message });
+    }
+  };
+
 
 
 
