@@ -3,12 +3,14 @@ import Carousel from "@components/common/carouselFade/CarouselFade";
 import { useNavigate } from "react-router-dom";
 import { Card, Button } from "react-bootstrap";
 import PlainCard from "@components/common/plainCard/PlainCard";
+import { useSearchParams } from "react-router-dom";
 
 const ExhibitionBlock = ({ images, name, date, description, id }) => {
   const navigate = useNavigate();
+  const [searchParams] = useSearchParams();
 
   const handleViewMore = () => {
-    navigate(`/exhibitions/${id}`);
+    navigate(`/exhibitions/${id}?fromPage=${searchParams.get('page') || 1}`);
   };
 
   const truncateText = (text, maxLength) => {
