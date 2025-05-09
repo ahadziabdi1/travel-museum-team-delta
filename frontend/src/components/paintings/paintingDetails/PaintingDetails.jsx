@@ -1,7 +1,7 @@
 import React, { useState } from "react";
 import { Container, Row, Col, Image, Card, Button, Spinner } from "react-bootstrap";
 import { BsBookmark, BsBookmarkFill } from "react-icons/bs";
-import Label from "@/components/common/Label";
+import Label from "@/components/common/label/Label";
 import Description from "@/components/common/description/Description";
 import { useFavorites } from "@/hooks/useFavorites";
 

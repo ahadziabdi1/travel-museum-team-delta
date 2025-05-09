@@ -23,7 +23,6 @@
 @import '../components/landingSections/landingIcons/landingIcons.module.css';
 @import '../components/landingSections/statsSection/StatsSection.module.css';
 @import '../components/landingSections/textImage/TextImage.module.css';
-@import '../components/profile/profileReview/ProfileReview.module.css';
 @import '../components/footer/Footer.module.css';
 @import '../components/dashboard/workspace/logistics/logisticsForm/LogisticsForm.module.css';
 @import '../components/paintings/paintingDetails/PaintingDetails.module.css';

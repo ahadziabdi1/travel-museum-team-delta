@@ -4,7 +4,7 @@ import { io } from "socket.io-client";
 import { toast } from "react-toastify";
 import ArtistCard from "@/components/artistCard/ArtistCard";
 import { Row, Col, Container } from "react-bootstrap";
-import PageTitle from "@/components/common/PageTitle";
+import PageTitle from "@/components/common/pageTitle/PageTitle";
 import PaginationComponent from "@components/common/paginationComponent/PaginationComponent";
 import { normalizeUrl } from "@/utils/normalizeUrl";
 

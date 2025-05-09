@@ -1,4 +1,7 @@
 import express from 'express';
+import authMid from '../middleware/authMiddleware.js';
+import * as reviewController from '../controllers/reviewsController.js';
+
 import {
   getAllReviews,
   getReviewById,
@@ -16,4 +19,5 @@ router.put('/:id', updateReview);
 router.delete('/:id', deleteReview);
 router.get('/exhibition/:exhibitionId', getReviewsByExhibition);
 router.get('/exhibition/:exhibitionId/summary', getReviewSummaryByExhibition);
+router.get('/user/me', authMid.hasToken, reviewController.getReviewsByUser);
 export default router;

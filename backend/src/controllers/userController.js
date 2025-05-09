@@ -1,7 +1,5 @@
 import userService from '../services/userService.js';
 import { sendMail } from '../services/mail_service.js';
-import { getUserByEmail } from '../services/userService.js';
-
 
 /** Register a new visitor or curator  */
 export async function createUser(req, res, next) {
@@ -24,24 +22,24 @@ export async function createUser(req, res, next) {
 
     const greeting = `
       <div style="font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background-color: #f4f7f6; padding: 40px; border-radius: 15px; max-width: 650px; margin: auto; box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);">
-  <div style="background-color: #ffffff; border-radius: 15px; padding: 30px; box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);">
-    <h2 style="font-size: 24px; color: #007bff; text-align: center; margin-bottom: 20px;">Hello ${obj.name},</h2>
-    <p style="font-size: 16px; color: #555555; text-align: center; line-height: 1.6;">
-      Thank you for registering! We're excited to have you on board. To get started, please enter the verification code below.
-    </p>
-    <div style="margin-top: 30px; text-align: center;">
-      <div style="font-size: 32px; font-weight: bold; background-color: #007bff; color: #ffffff; padding: 15px 25px; border-radius: 10px; display: inline-block; box-shadow: 0 4px 8px rgba(0, 0, 0, 0.05);">
-        ${verificationCode}
+        <div style="background-color: #ffffff; border-radius: 15px; padding: 30px; box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);">
+          <h2 style="font-size: 24px; color: #007bff; text-align: center; margin-bottom: 20px;">Hello ${obj.name},</h2>
+          <p style="font-size: 16px; color: #555555; text-align: center; line-height: 1.6;">
+            Thank you for registering! We're excited to have you on board. To get started, please enter the verification code below.
+          </p>
+          <div style="margin-top: 30px; text-align: center;">
+            <div style="font-size: 32px; font-weight: bold; background-color: #007bff; color: #ffffff; padding: 15px 25px; border-radius: 10px; display: inline-block; box-shadow: 0 4px 8px rgba(0, 0, 0, 0.05);">
+              ${verificationCode}
+            </div>
+          </div>
+          <p style="font-size: 16px; color: #555555; text-align: center; margin-top: 20px; line-height: 1.6;">
+            Please enter this code on the verification page to complete the activation of your account.
+          </p>
+          <div style="text-align: center; margin-top: 30px;">
+            <p style="font-size: 14px; color: #888888;">If you did not request this email, please ignore it.</p>
+          </div>
+        </div>
       </div>
-    </div>
-    <p style="font-size: 16px; color: #555555; text-align: center; margin-top: 20px; line-height: 1.6;">
-      Please enter this code on the verification page to complete the activation of your account.
-    </p>
-    <div style="text-align: center; margin-top: 30px;">
-      <p style="font-size: 14px; color: #888888;">If you did not request this email, please ignore it.</p>
-    </div>
-  </div>
-</div>
     `;
 
     await sendMail(obj.email, 'Verify your email - Art Museum App', greeting);
@@ -74,7 +72,7 @@ export async function getAllUsers(req, res, next) {
   }
 }
 
-/** Fetch one user by ID (admin or self) Amina */
+/** Fetch one user by ID (admin or self) */
 export async function getUserById(req, res, next) {
   try {
     const user = await userService.getUserById(req.params.id);
@@ -87,7 +85,7 @@ export async function getUserById(req, res, next) {
   }
 }
 
-/** Fetch your own profile Amina*/
+/** Fetch your own profile */
 export async function getCurrentUser(req, res, next) {
   req.params.id = req.user.id;
   return getUserById(req, res, next);
@@ -117,7 +115,7 @@ export async function updateUser(req, res, next) {
   }
 }
 
-/** Update your own profile Amina */
+/** Update your own profile */
 export async function updateCurrentUser(req, res, next) {
   req.params.id = req.user.id;
   return updateUser(req, res, next);
@@ -136,12 +134,13 @@ export async function deleteUser(req, res, next) {
   }
 }
 
-/** Delete your own account Amina*/
+/** Delete your own account */
 export async function deleteCurrentUser(req, res, next) {
   req.params.id = req.user.id;
   return deleteUser(req, res, next);
 }
 
+/** Toggle block/unblock a user */
 export async function toggleBlockUser(req, res, next) {
   try {
     const user = await userService.toggleBlock(req.params.id);
@@ -153,27 +152,25 @@ export async function toggleBlockUser(req, res, next) {
     req.io?.emit('userToggledBlocked', obj);
     return res
       .status(200)
-      .json({
-        message: `User ${obj.is_blocked ? 'blocked' : 'unblocked'} successfully`,
-        data: obj
-      });
+      .json({ message: `User ${obj.is_blocked ? 'blocked' : 'unblocked'} successfully`, data: obj });
   } catch (err) {
     next(err);
   }
 }
 
+/** Verify email by token */
 export async function verifyEmail(req, res, next) {
   try {
     const token = req.params.token;
-    console.log('Token:', token);
     const user = await userService.verifyUserByToken(token);
     if (!user) return res.status(400).json({ message: 'Invalid or expired token' });
 
-    res.status(200).json({ message: 'Email successfully verified' });
+    return res.status(200).json({ message: 'Email successfully verified' });
   } catch (err) {
     next(err);
   }
 }
+
 /** Verify email using code (after signup) */
 export async function verifyCode(req, res, next) {
   try {
@@ -183,7 +180,6 @@ export async function verifyCode(req, res, next) {
       return res.status(400).json({ message: 'Invalid or expired code' });
     }
 
-    // Mark the user as verified
     await userService.markUserVerified(user.user_id);
     return res.status(200).json({ message: 'Email verified successfully' });
   } catch (err) {
@@ -191,4 +187,22 @@ export async function verifyCode(req, res, next) {
   }
 }
 
+export async function changePassword(req, res, next) {
+  try {
+    const { currentPassword, newPassword, confirmPassword } = req.body;
 
+    if (!currentPassword || !newPassword || !confirmPassword) {
+      return res.status(400).json({ message: 'All fields are required' });
+    }
+    if (newPassword !== confirmPassword) {
+      return res.status(400).json({ message: 'New password and confirmation do not match' });
+    }
+
+    await userService.changePassword(req.user.id, currentPassword, newPassword);
+
+    return res.status(200).json({ message: 'Password changed successfully' });
+  } catch (err) {
+    if (err.status) return res.status(err.status).json({ message: err.message });
+    next(err);
+  }
+}
