@@ -18,9 +18,10 @@ import MuseumDetailsPage from "@/views/museum/museumDetailsPage/MuseumDetailsPag
 import SignupPage from "@/views/signupPage/SignUpPage/SignupPage";
 import ContactPage from "@/views/ContactPage/ContactPage";
 import FavoritesPage from "@/views/favoritesPage/FavoritesPage";
+import ConfirmCodePage from "@/views/signupPage/ConfirmCode/ConfirmCodePage";
 import ForgotPasswordPage from "@/views/signinPage/ForgotPassword/ForgotPasswordPage";
 import ResetPasswordPage from "@/views/signinPage/ForgotPassword/ResetPasswordPage";
-import ConfirmCodePage from "@/views/signupPage/ConfirmCode/ConfirmCodePage";
+
 
 export default function AppRouter() {
   const location = useLocation();
@@ -49,6 +50,7 @@ export default function AppRouter() {
           <Route path="/museum/:id" element={<MuseumDetailsPage />} />
           <Route path="/contact" element={<ContactPage />} />
           <Route path="/favorites" element={<FavoritesPage />} />
+          <Route path="/confirm-code" element={<ConfirmCodePage />} />
           <Route path="forgot-password" element={<ForgotPasswordPage />} />
           <Route path="reset-password" element={<ResetPasswordPage />} />
           <Route path="/confirm-code" element={<ConfirmCodePage />} />

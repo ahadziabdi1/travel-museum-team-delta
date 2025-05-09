@@ -3,7 +3,7 @@ import { useNavigate } from 'react-router-dom';
 import { useFavorites } from '@/hooks/useFavorites';
 import { getCurrentUser, isLoggedIn } from '@/data/auth';
 import { Card, Container, Row, Col, Spinner, Alert } from 'react-bootstrap';
-import PageTitle from '@/components/common/PageTitle';
+import PageTitle from '@/components/common/pageTitle/PageTitle';
 import { BsBookmarkFill, BsBookmark } from 'react-icons/bs';
 import PaginationComponent from '@/components/common/paginationComponent/PaginationComponent';
 

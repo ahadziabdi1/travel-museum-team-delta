@@ -1,4 +1,5 @@
 import { Op } from 'sequelize';
+import bcrypt from 'bcryptjs';
 import { User } from '../models/index.js';
 
 const userService = {
@@ -111,8 +112,8 @@ const userService = {
   async setVerificationToken(userId, token, expiry) {
     const user = await User.findByPk(userId);
     if (!user) return null;
-    user.resetToken = token;
-    user.resetTokenExpiry = expiry;
+    user.verificationToken = token;
+    user.verificationTokenExpiry = expiry;
     await user.save();
     return user;
   },
@@ -122,9 +123,7 @@ const userService = {
     const user = await User.findOne({
       where: {
         verificationToken: token,
-        verificationTokenExpiry: {
-          [Op.gt]: new Date() // check if token is still valid
-        }
+        verificationTokenExpiry: { [Op.gt]: new Date() }
       }
     });
 
@@ -137,6 +136,7 @@ const userService = {
 
     return user;
   },
+
   async markUserVerified(userId) {
     return User.update(
       { is_verified: true, verificationToken: null, verificationTokenExpiry: null },

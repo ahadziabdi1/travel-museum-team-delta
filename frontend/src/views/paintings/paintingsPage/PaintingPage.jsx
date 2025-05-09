@@ -2,7 +2,7 @@ import React, { useState, useEffect } from "react";
 import { Container, Row, Col } from "react-bootstrap";
 import PaintingsCard from "@/components/paintings/paintingsCard/PaintingsCard";
 import FilterHeader from "@/components/paintings/filterHeader/FilterHeader";
-import PageTitle from "@/components/common/PageTitle";
+import PageTitle from "@/components/common/pageTitle/PageTitle";
 import SearchBar from "@/components/common/searchBar/SearchBar";
 import PaginationComponent from "@/components/common/paginationComponent/PaginationComponent";
 import { getAllPaintings, getDistinctStyles } from "@/api/PaintingApi";

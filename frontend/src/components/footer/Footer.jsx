@@ -3,7 +3,7 @@ import { Button, Col, Container, Image, Row, Stack, Card } from 'react-bootstrap
 import logo from '../../assets/images/logo.png';
 import { Link } from 'react-router-dom';
 import IconImage from '../common/IconImage/IconImage';
-import Label from '../common/Label';
+import Label from '../common/label/Label';
 
 export default function Footer() {
     return (

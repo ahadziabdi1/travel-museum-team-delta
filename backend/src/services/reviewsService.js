@@ -1,5 +1,6 @@
 import Review from '../models/reviews.model.js';
 import User from '../models/users.model.js';
+import Exhibition from '../models/exhibitions.model.js';
 
 export const findAllReviews = async () => {
     return await Review.findAll();
@@ -72,3 +73,26 @@ export const getReviewSummary = async (exhibitionId) => {
         averageRating: parseFloat(averageRating)
     };
 };
+
+
+export const getReviewsByUser = async (userId) => {
+    return await Review.findAll({
+      where: { user_id: userId },
+      include: [
+        {
+          model: User,
+          as: 'author',
+          attributes: ['user_id', 'name']
+        },
+        {
+          model: Exhibition,
+          as: 'exhibition',
+          attributes: ['exhibition_id', 'exhibition_name']
+        }
+      ],
+      order: [['review_id', 'DESC']]
+    });
+  };
+  
+  
+  
