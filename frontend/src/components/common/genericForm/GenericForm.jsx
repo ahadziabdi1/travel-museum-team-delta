@@ -2,6 +2,7 @@
 import React, { useEffect, useState } from "react";
 import { Card, Form, Button } from "react-bootstrap";
 import ImageUploader from "@/components/ImageUploader/ImageUploader";
+import ComboInputGroup from "../comboInputGroup/ComboInputGroup";
 import { useFormState } from "@/hooks/useFormState";
 import { getFormConfig } from "@helper/GetFormConfig";
 import { toast } from "react-toastify";
@@ -21,12 +22,12 @@ export default function GenericForm({
   // initialize defaults for new records
   const initial = isNew
     ? {
-        ...defaultValues,
-        role: flag === "users" ? (defaultValues.role || "visitor") : defaultValues.role,
-        is_verified: true,
-        is_blocked: false,
-        failed_attempts: 0,
-      }
+      ...defaultValues,
+      role: flag === "users" ? (defaultValues?.role || "visitor") : defaultValues?.role,
+      is_verified: true,
+      is_blocked: false,
+      failed_attempts: 0,
+    }
     : { ...defaultValues };
 
   const fields = getFormConfig(flag, initial);
@@ -37,12 +38,18 @@ export default function GenericForm({
     fields.forEach((f) => {
       if (f.optionsFetcher) {
         f.optionsFetcher().then((list) => {
-          setDynOpts((o) => ({
-            ...o,
-            [f.name]: list.map((item) => ({
-              value: item.museum_id,
-              label: item.museum_name,
-            })),
+          const mapped = list.map((item) => {
+            if (typeof item === "string") {
+              return { value: item, label: item };
+            } else if (item.museum_id && item.museum_name) {
+              return { value: item.museum_id, label: item.museum_name };
+            } else {
+              return { value: item.value, label: item.label };
+            }
+          });
+          setDynOpts((prev) => ({
+            ...prev,
+            [f.name]: mapped,
           }));
         });
       }
@@ -54,13 +61,41 @@ export default function GenericForm({
       await onSave(payload);
       toast.success(isNew ? `${capital} created!` : `${capital} updated!`);
       onCancel();
+
+
+      // After saving, refresh options if new combo input was entered
+      fields.forEach((f) => {
+        if (f.type === "combo" && f.optionsFetcher) {
+          const existingLabels = (dynOpts[f.name] || []).map((opt) => opt.label.toLowerCase());
+          const currentValue = formData[f.name]?.toLowerCase();
+
+          if (currentValue && !existingLabels.includes(currentValue)) {
+            f.optionsFetcher().then((list) => {
+              setDynOpts((prev) => ({
+                ...prev,
+                [f.name]: list.map((item) => ({
+                  value: item,
+                  label: item,
+                })),
+              }));
+            });
+          }
+        }
+      });
+
     } catch (err) {
-      toast.error(
-        err.response?.data?.error ??
-        err.response?.data?.message ??
-        err.message ??
-        "Save failed"
-      );
+      if (flag === "artists" && err.response?.data?.errors) {
+        const firstKey = Object.keys(err.response.data.errors)[0];
+        const errorMessage = err.response.data.errors[firstKey];
+        toast.error(errorMessage);
+      } else {
+        toast.error(
+          err.response?.data?.error ??
+          err.response?.data?.message ??
+          err.message ??
+          "Save failed"
+        );
+      }
     }
   };
 
@@ -72,14 +107,33 @@ export default function GenericForm({
     handleSubmit,
   } = useFormState(initial, wrappedSave, { buildPayload });
 
-  const uploadField = flag === "users" ? "profilePicFile" : "museumPicFile";
-  const uploadUrl   = flag === "users" ? "profilePic_url"  : "museumPic_url";
+  let uploadField = "";
+  let uploadUrl = "";
+
+  if (flag === "users") {
+    uploadField = "profilePicFile";
+    uploadUrl = "profilePic_url";
+  } else if (flag === "museums") {
+    uploadField = "museumPicFile";
+    uploadUrl = "museumPic_url";
+  } else if (flag === "artists") {
+    uploadField = "artistPicFile";
+    uploadUrl = "artistPic_url";
+  }
   const [previewUrl, setPreviewUrl] = useState("");
   const onImageChange = (file, url) => {
     setPreviewUrl(url);
     handleFileChange(uploadField, file, url);
-    // clear any pasted‐in URL when a file is chosen (or vice versa)
-    handleChange({ target: { name: uploadUrl, value: file ? "" : "" } });
+
+    if (file) {
+      handleChange({ target: { name: uploadUrl, value: "" } }); // file inserted, clear URL
+    } else if (url) {
+      handleChange({ target: { name: uploadUrl, value: url } }); // URL pasted
+    } else {
+      // both cleared → send as empty
+      handleChange({ target: { name: uploadUrl, value: "" } });
+      handleFileChange(uploadField, null, null);
+    }
   };
 
   // split fields into rows of two
@@ -104,8 +158,14 @@ export default function GenericForm({
               <ImageUploader
                 imageUrl={previewUrl || formData[uploadUrl]}
                 onImageChange={onImageChange}
+                onImageDelete={() => {
+                  setPreviewUrl("");
+                  handleFileChange(uploadField, null, "");
+                  handleChange({ target: { name: uploadUrl, value: "null" } }); // Mark for deletion
+                }}
                 readOnly={readOnly}
               />
+
             </div>
 
             {/* RIGHT side: form inputs */}
@@ -219,8 +279,43 @@ export default function GenericForm({
                         </div>
                       );
                     }
+                    // 5) combo select (uses dynOpts for museums, f.options otherwise)
+                    if (f.type === "combo") {
+                      if (readOnly) {
+                        return (
+                          <div className="gf-input-col" key={f.name}>
+                            <Form.Group controlId={f.name}>
+                              <Form.Label>{f.label}</Form.Label>
+                              <Form.Control
+                                name={f.name}
+                                type="text"
+                                value={formData[f.name] ?? ""}
+                                readOnly
+                                disabled
+                              />
+                            </Form.Group>
+                          </div>
+                        );
+                      }
 
-                    // 5) fallback to text/number inputs
+                      // Otherwise, interactive combo:
+                      const opts = dynOpts[f.name] || [];
+                      return (
+                        <ComboInputGroup
+                          key={f.name}
+                          label={f.label}
+                          name={f.name}
+                          value={formData[f.name] ?? ""}
+                          onChange={handleChange}
+                          options={opts}
+                          disabled={false}
+                          required={!!f.required}
+                          variant="brown"
+                        />
+                      );
+                    }
+
+                    // 6) fallback to text/number inputs
                     return (
                       <div className="gf-input-col" key={f.name}>
                         <Form.Group controlId={f.name}>
@@ -237,6 +332,8 @@ export default function GenericForm({
                         </Form.Group>
                       </div>
                     );
+
+
                   })}
                 </div>
               ))}

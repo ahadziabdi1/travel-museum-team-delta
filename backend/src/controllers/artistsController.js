@@ -1,4 +1,6 @@
 import * as artistService from '../services/artistsService.js';
+import { Op, fn, col } from 'sequelize';
+import { Artist, Painting } from '../models/index.js';
 
 export const getArtists = async (req, res) => {
     try {
@@ -13,18 +15,26 @@ export const getArtists = async (req, res) => {
 
 export const getArtistById = async (req, res) => {
     try {
-        const artist = await artistService.getArtist(req.params.id);
+        const artist = await artistService.getArtistById(req.params.id);
         if (!artist) {
             return res.status(404).json({ error: 'Artist not found' });
         }
-        return res.status(200).json(artist);
+        // return res.status(200).json(artist);
+        res.json(artist)
     } catch (error) {
-        return res.status(500).json({ error: error.message });
+        // return res.status(500).json({ error: error.message });
+        if (error.message === 'Artist not found') {
+            res.status(404).json({ error: error.message });
+        } else {
+            res.status(500).json({ error: error.message });
+        }
     }
 };
 
 export const createArtist = async (req, res) => {
     try {
+        const clean = (value) => value === "" || value === "null" ? null : value;
+
         const {
             user_id,
             artist_name,
@@ -32,56 +42,44 @@ export const createArtist = async (req, res) => {
             death_year,
             nationality,
             biography,
-            artistPic_url: bodyPicUrl
+            artistPic_url: rawUrl
         } = req.body;
 
-        const artistPic_url = req.file
-            ? `/uploads/${req.file.filename}`
-            : (bodyPicUrl || null);
-
-        const artistData = {
+        // Normalize values
+        const cleanedData = {
             user_id,
             artist_name,
-            birth_year,
-            death_year,
+            birth_year: clean(birth_year),
+            death_year: clean(death_year),
             nationality,
             biography,
-            artistPic_url
+            artistPic_url: clean(rawUrl),
         };
 
-        const { isValid, errors } = artistService.validateCreateArtist(artistData, req);
-        if (!isValid) {
-            return res.status(422).json({
-                success: false,
-                message: 'Validation failed',
-                errors
-            });
+        // Handle uploaded file vs. URL
+        if (req.file) {
+            cleanedData.artistPic_url = `/uploads/${req.file.filename}`;
         }
 
-        const artist = await artistService.createArtist(artistData);
-        
-        req.io.emit('artist:created', artist);
-        return res.status(201).json({
-            success: true,
-            message: 'Artist created successfully',
-            data: artist
-        });
-    } catch (error) {
-        console.error('Error creating artist:', error);
-        if (error.status === 409) {
-            return res.status(409).json({
-                success: false,
-                message: error.message,
-                error: 'Artist name must be unique'
-            });
+        const { isValid, errors } = artistService.validateCreateArtist(cleanedData, req);
+        if (!isValid) {
+            return res.status(422).json({ success: false, message: "Validation failed", errors });
         }
-        return res.status(500).json({
-            success: false,
-            message: 'Internal server error',
-            error: error.message
-        });
+
+        const artist = await artistService.createArtist(cleanedData);
+        req.io.emit("artist:created", artist);
+
+        return res.status(201).json({ success: true, message: "Artist created successfully", data: artist });
+
+    } catch (error) {
+        console.error("Error creating artist:", error);
+        if (error.status === 409) {
+            return res.status(409).json({ success: false, error: "Artist name must be unique" });
+        }
+        return res.status(500).json({ success: false, error: error.message });
     }
 };
+
 
 export const updateArtist = async (req, res) => {
     try {
@@ -96,7 +94,7 @@ export const updateArtist = async (req, res) => {
             artistPic_url: bodyPicUrl
         } = req.body;
 
-        const currentArtist = await artistService.getArtist(id);
+        const currentArtist = await artistService.getArtistById(id);
         if (!currentArtist) {
             return res.status(404).json({ error: 'Artist not found' });
         }
@@ -166,18 +164,67 @@ export const getArtistsByUserId = async (req, res) => {
 export const deleteArtist = async (req, res) => {
     try {
         const artistData = await artistService.deleteArtist(req.params.id);
-        req.io.emit('artist:deleted', { 
+        req.io.emit('artist:deleted', {
             artist_id: req.params.id,
             artist: artistData
         });
         return res.status(200).json({ success: true, message: 'Artist successfully deleted' });
     } catch (error) {
         if (error.status) {
-            return res.status(error.status).json({ 
-                success: false, 
-                message: error.message 
+            return res.status(error.status).json({
+                success: false,
+                message: error.message
             });
         }
         return res.status(500).json({ error: error.message });
+    }
+};
+
+
+// NEW DASHBOARD HANDLER
+export const getDashboardArtists = async (req, res) => {
+    try {
+        const { page = 1, limit = 20, search, nationality } = req.query;
+        const result = await artistService.getArtistsForDashboard(
+            Number(page),
+            Number(limit),
+            search,
+            nationality,
+            req.user
+        );
+        return res.status(200).json(result);
+    } catch (err) {
+        console.error("Dashboard artists error:", err);
+        return res.status(500).json({ error: err.message });
+    }
+};
+
+export const getNationalities = async (req, res) => {
+    try {
+        const list = await artistService.getNationalities();
+        res.status(200).json(list);
+    } catch (error) {
+        console.error("Error in getNationalities:", error);
+        res.status(500).json({ error: "Failed to load nationalities" });
+    }
+};
+
+export const getPaintingsByArtistId = async (req, res) => {
+    const { id } = req.params;
+    try {
+        const paintings = await Painting.findAll({
+            where: { artist_id: id },
+            include: [
+                {
+                    model: Artist,
+                    as: 'artist',
+                    attributes: ['artist_name']
+                }
+            ]
+        });
+        res.json(paintings);
+    } catch (error) {
+        console.error('Error fetching paintings for artist:', error);
+        res.status(500).json({ message: 'Failed to fetch paintings' });
     }
 };

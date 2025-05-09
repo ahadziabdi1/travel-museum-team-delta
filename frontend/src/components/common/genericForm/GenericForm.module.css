@@ -11,3 +11,21 @@
   margin-bottom: 1rem;
 }
 .gf-input-col { flex: 1; }
+
+.gf-row {
+  display: flex;
+  align-items: stretch; /* stretch both columns equally */
+  gap: 1rem;
+}
+
+.gf-col-left,
+.gf-col-right {
+  display: flex;
+  flex-direction: column;
+}
+
+.gf-col-left img {
+  height: 100%;
+  object-fit: cover;
+  max-height: 100%; /* prevents overflow */
+}
