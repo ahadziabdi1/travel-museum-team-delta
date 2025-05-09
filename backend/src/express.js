@@ -14,6 +14,7 @@ import artistRoutes from './routes/artistsRoutes.js';
 import statisticsRoutes from './routes/statisticsRoutes.js'
 import authRoutes from './routes/authRoutes.js';
 import favoritesRoutes from './routes/favoritesRoutes.js';
+import paintingStatusRoutes from './routes/paintingStatusRoutes.js';
 
 const app = express();
 app.use(cors({
@@ -56,6 +57,7 @@ app.use('/uploads', express.static('uploads'));
 app.use('/api/artists', artistRoutes);
 app.use('/api/favorites', favoritesRoutes);
 app.use('/api/statistics', statisticsRoutes);
+app.use('/api/painting_status', paintingStatusRoutes);
 
 app.get('/', (req, res) => {
   res.send('API is working');
