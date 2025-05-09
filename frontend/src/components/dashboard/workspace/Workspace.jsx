@@ -9,12 +9,13 @@ import DashboardOverview from "./dashboardOverview/DashboardOverview";
 import LogisticsPage from "./logistics/logisticsSection/Logistics";
 import UserSection from "./users/UserSection";
 import MuseumSection from "./museums/MuseumSection"; 
+import ArtistSection from "./artists/ArtistSection"; 
 
 export default function Workspace() {
   const dispatch = useDispatch();
   const selected = useSelector(selectSelectedTab);
   const currentUser = useSelector(selectCurrentUser);
-  // close any open form when tab changes
+ 
   useEffect(() => {
     dispatch(closeForm());
   }, [selected, dispatch]);
@@ -34,7 +35,10 @@ export default function Workspace() {
             <LogisticsPage />
           )}
 
-          {selected === "museums" && <MuseumSection />} *
+          {selected === "museums" && <MuseumSection />} 
+          {selected === "artists" && (
+           <ArtistSection />
+          )}
         </Col>
       </Row>
     </Container>

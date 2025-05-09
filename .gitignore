@@ -34,4 +34,6 @@ package-lock.json
 *.sw?
 
 backend/uploads/
-backen/.env
+frontend/package-lock.json	
+backend/package-lock.json	
+node_modules/
