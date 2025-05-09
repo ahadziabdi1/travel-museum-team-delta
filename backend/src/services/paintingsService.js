@@ -110,7 +110,7 @@ const paintingsService = {
     }).then(styles => styles.map(s => s.style));
   },
 
-  async getDashboardPaintings(page, limit, search, artistId, user)   
+  async getDashboardPaintings(page, limit, search, artistId, user, style)   
    {
     const offset = (page - 1) * limit;
     const where  = {};
@@ -124,6 +124,13 @@ const paintingsService = {
     if (artistId) {
       where.artist_id = artistId;
     }
+
+
+   // apply style filter
+   if (style) {
+     where.style = { [Op.iLike]: `%${style}%` };
+   }
+
 
     // build include for curator restriction
     const include = [{

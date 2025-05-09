@@ -211,20 +211,32 @@ export const getPaintingsByStyle = async (req, res) => {
 
 
 export const getDashboardPaintings = async (req, res) => {
-  const page     = Number(req.query.page)  || 1;
-  const limit    = Number(req.query.limit) || 10;
-  const search   = req.query.search        || '';
-  const artistId = req.query.artistId;
-  // Now req.user is guaranteed to be defined
-  const user     = req.user;
+  // pull style alongside the others
+  const page     = parseInt(req.query.page,  10) || 1;
+  const limit    = parseInt(req.query.limit, 10) || 6;
+  const search   = req.query.search    || "";
+  const artistId = req.query.artistId;  
+  const style    = req.query.style;      
+
+  // build your user object
+  const user = req.user || {
+    id: req.id,
+    role: req.role,
+    museum_id: req.museum_id
+  };
 
   try {
     const result = await paintingService.getDashboardPaintings(
-      page, limit, search, artistId, user
+      page,
+      limit,
+      search,
+      artistId,
+      user,
+      style      
     );
     return res.json(result);
   } catch (err) {
-    console.error("Dashboard error:", err);
+    console.error(err);
     return res.status(500).json({ error: err.message });
   }
 };
