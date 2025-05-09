@@ -1,8 +1,11 @@
+// src/helper/DashboardFilterConfig.js
+import { getAllNationalities } from "@/api/ArtistApi";
+
 const filterConfig = {
   users: [
     {
       key: "role",
-      label: "Role",
+      label: "All",
       options: [
         { label: "All", value: "" },
         { label: "Visitor", value: "visitor" },
@@ -10,17 +13,8 @@ const filterConfig = {
         { label: "Admin", value: "admin" },
       ],
     },
-    // {
-    //   key: "registrationDate",
-    //   label: "Registration Date",
-    //   options: [
-    //     { label: "All", value: "" },
-    //     { label: "Last 7 days", value: "last7days" },
-    //     { label: "Last 30 days", value: "last30days" },
-    //     { label: "Last year", value: "lastYear" },
-    //   ],
-    // },
   ],
+
   exhibitions: [
     {
       key: "dateStatus",
@@ -29,10 +23,11 @@ const filterConfig = {
         { value: "all", label: "All" },
         { value: "past", label: "Past" },
         { value: "ongoing", label: "Ongoing" },
-        { value: "upcoming", label: "Upcoming" }
-      ]
-    }
+        { value: "upcoming", label: "Upcoming" },
+      ],
+    },
   ],
+
   paintings: [
     {
       key: "artist",
@@ -71,20 +66,22 @@ const filterConfig = {
       ],
     },
   ],
-  
+
   artists: [
     {
       key: "nationality",
       label: "Nationality",
-      options: [
-        { label: "All", value: "" },
-        { label: "American", value: "american" },
-        { label: "French", value: "french" },
-        { label: "Italian", value: "italian" },
-        { label: "Dutch", value: "dutch" },
-        { label: "Spanish", value: "spanish" },
-        { label: "Mexican", value: "mexican" },
-      ],
+      options: [], 
+      optionsFetcher: async () => {
+        const raw = await getAllNationalities(); 
+        return [
+          { label: "All", value: "" },
+          ...raw.map((n) => ({
+            label: n.charAt(0).toUpperCase() + n.slice(1),
+            value: n,
+          })),
+        ];
+      },
     },
   ],
 };

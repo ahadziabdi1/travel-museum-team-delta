@@ -1,5 +1,6 @@
 // src/helpers/getFormConfig.js
 import { getAllMuseums } from "@/api/MuseumApi";
+import { getAllNationalities } from "@/api/ArtistApi";
 
 export function getFormConfig(flag, defaults = {}) {
   switch (flag) {
@@ -123,6 +124,51 @@ export function getFormConfig(flag, defaults = {}) {
             grid: 12,
           },
         ];
+        case "artists":
+          return [
+            {
+              name: "artist_name",
+              label: "Artist Name",
+              type: "text",
+              required: true,
+            },
+            {
+              name: "birth_year",
+              label: "Birth Year",
+              type: "number",
+              required: true,
+            },
+            {
+              name: "death_year",
+              label: "Death Year",
+              type: "number",
+              required: false,
+            },
+            {
+              name: "nationality",
+              label: "Nationality",
+              type: "combo", // this is a special case to support both dropdown and new entry
+              required: true,
+              optionsFetcher: getAllNationalities, 
+            },
+            {
+              name: "biography",
+              label: "Biography",
+              type: "textarea",
+              required: true,
+            },
+            {
+              name: "artistPicFile",
+              label: "Upload Image",
+              type: "file",
+            },
+            {
+              name: "artistPic_url",
+              type: "file",
+              label: "Artist Picture",            
+            },
+          ];
+        
     default:
       return [];
   }

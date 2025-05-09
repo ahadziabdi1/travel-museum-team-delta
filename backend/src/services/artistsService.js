@@ -1,5 +1,7 @@
-import Artist from '../models/artists.model.js';
-import { Op } from 'sequelize';
+import Artist from "../models/artists.model.js";
+import Painting from "../models/paintings.model.js";
+import User from "../models/users.model.js";
+import { Op, fn, col } from 'sequelize';
 
 // Helper functions
 const isEmpty = (value) => {
@@ -206,8 +208,19 @@ export const getAllArtists = async (page = 1, limit = 20, search, nationality) =
     };
 };
 
-export const getArtist = async (id) => {
-    return await Artist.findByPk(id);
+export const getArtistById = async (id) => {
+    const artist = await Artist.findByPk(id, {
+        include: [
+            {
+                model: Painting,
+                as: 'paintings',
+            },
+        ],
+    });
+    if (!artist) {
+        throw new Error('Artist not found');
+    }
+    return artist;
 };
 
 export const createArtist = async (artistData) => {
@@ -272,7 +285,7 @@ export const deleteArtist = async (id) => {
     }
 
     const artistData = artist.get({ plain: true });
-    
+
     const deleted = await Artist.destroy({
         where: { artist_id: id }
     });
@@ -282,4 +295,79 @@ export const deleteArtist = async (id) => {
     }
 
     return artistData;
+};
+
+
+export const getArtistsForDashboard = async (
+    page = 1,
+    limit = 20,
+    search,
+    nationality,
+    user    // { id, role, museum_id }
+) => {
+    const offset = (page - 1) * limit;
+
+    // 1) Base filters
+    const where = {};
+    if (search) where.artist_name = { [Op.iLike]: `%${search}%` };
+    if (nationality) where.nationality = { [Op.iLike]: `%${nationality}%` };
+
+    // 2) Curator-only extra logic
+    if (user.role === "curator") {
+        // 1) Fetch distinct artist IDs from paintings *they* own
+        const rows = await Painting.findAll({
+            attributes: [[fn("DISTINCT", col("artist_id")), "artist_id"]],
+            where: { user_id: user.id },
+            raw: true
+        });
+        const paintingArtistIds = rows.map(r => r.artist_id);
+
+        // 2) Build an OR‐clause array only out of *real* conditions
+        const orClauses = [{ user_id: user.id }];
+        if (paintingArtistIds.length > 0) {
+            orClauses.push({ artist_id: { [Op.in]: paintingArtistIds } });
+        }
+        where[Op.or] = orClauses;
+    }
+
+    // 3) Count & fetch with creator include
+    const totalItems = await Artist.count({ where });
+    const artists = await Artist.findAll({
+        where,
+        include: [{
+            model: User,
+            as: "creator",
+            attributes: [
+                ["user_id", "id"],
+                "name"
+            ]
+        }],
+        limit,
+        offset,
+        order: user.role === "curator"
+            ? [["createdAt", "DESC"]]
+            : [["artist_name", "ASC"]]
+    });
+
+    return {
+        artists,
+        pagination: {
+            totalItems,
+            totalPages: Math.ceil(totalItems / limit),
+            currentPage: page,
+            itemsPerPage: limit
+        }
+    };
+};
+
+export const getNationalities = async () => {
+    const rawList = await Artist.findAll({
+        attributes: [[fn("DISTINCT", col("nationality")), "nationality"]],
+        order: [["nationality", "ASC"]],
+        raw: true
+    });
+
+    return rawList
+        .map((row) => row.nationality)
+        .filter((n) => !!n);
 };
