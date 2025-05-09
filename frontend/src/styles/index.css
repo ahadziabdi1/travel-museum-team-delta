@@ -20,7 +20,6 @@
 @import '../components/signup/SignupForm.module.css';
 @import '../components/museumSection/museumCard/MuseumCard.module.css';
 @import '../components/landingSections/aboutMuseum/AboutMuseum.module.css';
-/* @import '../components/common/contactForm/ContactForm.module.css'; */
 @import '../components/landingSections/landingIcons/landingIcons.module.css';
 @import '../components/landingSections/statsSection/StatsSection.module.css';
 @import '../components/landingSections/textImage/TextImage.module.css';
@@ -42,7 +41,6 @@
 @import '../components/dashboard/workspace/filters/FilterSection.module.css';
 @import '../views/profilePage/ProfilePage.module.css';
 @import '../components/horizontalScrollGallery/HorizontalScrollGallery.module.css';
-
 
 
 :root {
@@ -133,6 +131,7 @@ body {
 .filter-btn.search-bar.w-100 {
   width: auto !important;
 }
+
 .paintings-scroll-container {
   overflow-x: scroll;
   scroll-behavior: smooth;

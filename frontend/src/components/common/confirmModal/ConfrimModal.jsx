@@ -10,7 +10,7 @@ export default function ConfirmModal({
   onConfirm,
   onCancel,
   confirmText = "Delete",
-  cancelText  = "Cancel",
+  cancelText = "Cancel",
   confirmVariant = "danger",
 }) {
   return (
@@ -18,7 +18,6 @@ export default function ConfirmModal({
       show={show}
       onHide={onCancel}
       centered
-      // ← NO size prop here, so it uses the default medium width
     >
       <Modal.Header closeButton>
         <Modal.Title>{title}</Modal.Title>

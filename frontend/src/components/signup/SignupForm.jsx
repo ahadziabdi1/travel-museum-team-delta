@@ -3,11 +3,9 @@ import { Form, Button } from 'react-bootstrap';
 import { Eye, EyeSlash } from 'react-bootstrap-icons';
 import { validatePassword } from '@/data/ValidatePassword.js';
 import { validateEmail } from '@/data/ValidateEmail.js';
-import { Link, useNavigate } from 'react-router-dom'; 
-import { createUser } from '../../api/UserApi.js'; 
+import { Link, useNavigate } from 'react-router-dom';
+import { createUser } from '../../api/UserApi.js';
 import { toast } from 'react-toastify';
-
-
 
 const SignUpForm = () => {
   const [email, setEmail] = useState('');
@@ -18,20 +16,20 @@ const SignUpForm = () => {
   const [name, setName] = useState('');
   const [confirmPassword, setConfirmPassword] = useState('');
   const [confirmPasswordError, setConfirmPasswordError] = useState('');
-  const navigate = useNavigate(); 
+  const navigate = useNavigate();
 
   const handleSubmit = async (e) => {
     e.preventDefault();
-  
+
     const emailError = validateEmail(email);
     setEmailError(emailError);
-  
+
     const passwordError = validatePassword(password);
     setPasswordError(passwordError);
-  
+
     const confirmError = password !== confirmPassword ? 'Passwords do not match' : '';
     setConfirmPasswordError(confirmError);
-  
+
     if (!emailError && !passwordError && !confirmError) {
       try {
 
@@ -45,7 +43,6 @@ const SignUpForm = () => {
       }
     }
   };
-  
 
   const handlePasswordChange = (e) => {
     setPassword(e.target.value);
