@@ -46,14 +46,14 @@ export function getTableConfig(flag, rawData, role = "admin", user = {}) {
       ];
       break;
 
-      case "artists":
-        columns = [
-          { label: "Name",      key: "artist_name", essential: true },
-          { label: "Nationality", key: "nationality" },
-          { label: "Birth Date",  key: "birth_year" },
-          { label: "Death Date",  key: "death_year" },
-        ];
-        break;
+    case "artists":
+      columns = [
+        { label: "Name", key: "artist_name", essential: true },
+        { label: "Nationality", key: "nationality" },
+        { label: "Birth Date", key: "birth_year" },
+        { label: "Death Date", key: "death_year" },
+      ];
+      break;
 
     case "exhibitions":
       columns = [
@@ -68,13 +68,18 @@ export function getTableConfig(flag, rawData, role = "admin", user = {}) {
 
     case "paintings":
       columns = [
-        { label: "Title", key: "title", essential: true },
-        { label: "Artist", key: "artist" },
+        { label: "Title", key: "painting_title", essential: true },
+        {
+          label: "Artist",
+          key: "artist_name",
+          renderCell: row => row.artist?.artist_name ?? ""
+        },
         { label: "Style", key: "style" },
-        { label: "Exhibition", key: "exhibition" },
-        { label: "Location", key: "location" },
+        { label: "Dimensions", key: "dimensions" },
+        { label: "Location", key: "painting_location" },
       ];
       break;
+
 
     default:
       break;

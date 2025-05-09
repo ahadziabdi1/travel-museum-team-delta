@@ -1,7 +1,8 @@
 // src/helpers/getFormConfig.js
 import { getAllMuseums } from "@/api/MuseumApi";
-import { getAllNationalities } from "@/api/ArtistApi";
-
+import { getAllNationalities, fetchArtists } from "@/api/ArtistApi";
+import { getDistinctStyles } from "@/api/PaintingApi";
+import DimensionInput from "@/components/common/dimensionInput/DimensionInput";
 export function getFormConfig(flag, defaults = {}) {
   switch (flag) {
     case "users":
@@ -168,6 +169,70 @@ export function getFormConfig(flag, defaults = {}) {
               label: "Artist Picture",            
             },
           ];
+
+          case "paintings":
+  return [
+    {
+      name: "painting_title",
+      label: "Title",
+      type: "text",
+      required: true,
+      grid: 6,
+    },
+    {
+      name: "artist_id",
+      label: "Artist",
+      type: "select",
+      optionsFetcher: async () => {
+        // assume you have an endpoint to list all artists
+        const list = await fetchArtists({ limit: 1000 });
+        return list.artists.map(a => ({ value: a.artist_id, label: a.artist_name }));
+      },
+      required: true,
+      grid: 6,
+    },
+    {
+      name: "year",
+      label: "Year",
+      type: "number",
+      grid: 6,
+    },
+    {
+      name: "medium",
+      label: "Medium",
+      type: "text",
+      grid: 6,
+    },
+    {
+      name: "style",
+      label: "Style",
+      type: "combo",
+      optionsFetcher: getDistinctStyles,  // from your PaintingApi
+      grid: 6,
+    },
+    {
+      name: "dimensions",
+      label: "Dimensions (W × H cm)",
+      type: "custom",
+      grid: 6,
+      render: DimensionInput
+    },
+   
+    {
+      name: "paintingPicFile",
+      label: "Upload Image",
+      type: "file",
+      grid: 6,
+    },
+    {
+      name: "painting_description",
+      label: "Description",
+      type: "textarea",
+      grid: 12,
+    },
+  
+  ];
+
         
     default:
       return [];

@@ -297,7 +297,7 @@ export default function GenericForm({
                           </div>
                         );
                       }
-
+                    
                       // Otherwise, interactive combo:
                       const opts = dynOpts[f.name] || [];
                       return (
@@ -312,6 +312,15 @@ export default function GenericForm({
                           required={!!f.required}
                           variant="brown"
                         />
+                      );
+                    }
+
+                    if (f.type === "custom" && typeof f.render === "function") {
+                      return (
+                        <div className="gf-input-col" key={f.name}>
+                          {/** call the render function you defined in getFormConfig */}
+                          {f.render({ formData, handleChange })}
+                        </div>
                       );
                     }
 
@@ -332,7 +341,6 @@ export default function GenericForm({
                         </Form.Group>
                       </div>
                     );
-
 
                   })}
                 </div>

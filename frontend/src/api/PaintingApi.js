@@ -1,5 +1,4 @@
 import API from "./AxiosInstance";
-// PUBLIC
 // Get all paintings
 export const getAllPaintings = async (page = 1, limit = 6, search = "", style = "All") => {
   const params = { page, limit, search };
@@ -24,36 +23,20 @@ export const getPaintingById = async (id) => {
   return response.data;
 };
 // PROTECTED
-// Dashboard (admin & curator)
 export const fetchDashboardPaintings = async (params = {}) => {
-  const res = await API.get("/paintings/dashboard", { params });
-  return res.data;
+  const { data } = await API.get("/paintings/dashboard", { params });
+  return data;
 };
 
-// By‑user (admin or self)
-export const getPaintingsByUser = async (userId) => {
-  const res = await API.get(`/paintings/by-user/${userId}`);
-  return res.data;
+export const fetchPaintingsByUser = async (userId, params = {}) => {
+  const { data } = await API.get(`/paintings/by-user/${userId}`, { params });
+  return data;             
 };
+export const createPainting = formData =>
+  API.post("/paintings", formData, { headers: { "Content-Type": "multipart/form-data" } });
 
-// Create (admin & curator)
-export const createPainting = async (formData) => {
-  const res = await API.post("/paintings", formData, {
-    headers: { "Content-Type": "multipart/form-data" }
-  });
-  return res.data;
-};
+export const updatePainting = (id, formData) =>
+  API.put(`/paintings/${id}`, formData, { headers: { "Content-Type": "multipart/form-data" } });
 
-// Update (owner, admin, same‑museum)
-export const updatePainting = async (id, formData) => {
-  const res = await API.put(`/paintings/${id}`, formData, {
-    headers: { "Content-Type": "multipart/form-data" }
-  });
-  return res.data;
-};
-
-// Delete (owner, admin, same‑museum)
-export const deletePainting = async (id) => {
-  const res = await API.delete(`/paintings/${id}`);
-  return res.data;
-};
+export const deletePainting = id =>
+  API.delete(`/paintings/${id}`);

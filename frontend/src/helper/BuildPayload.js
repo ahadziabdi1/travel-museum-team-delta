@@ -69,3 +69,31 @@ export const artistPayload = (form) => {
   return fd;
 };
 
+export function paintingPayload(form) {
+  const fd = new FormData();
+  fd.append("painting_title",     form.painting_title);
+  fd.append("artist_id",          form.artist_id);
+  fd.append("year",               form.year);
+  if (form.medium)                fd.append("medium", form.medium);
+  if (form.style)                 fd.append("style", form.style);
+  // dimensions
+  const dims = `${form.width||""} × ${form.height||""}`;
+  fd.append("dimensions", dims);
+  if (form.painting_location)     fd.append("painting_location", form.painting_location);
+
+  // image file vs URL
+  if (form.paintingPicFile) {
+    fd.append("paintingPic", form.paintingPicFile);
+    fd.append("paintingPic_url", "");
+  } else {
+    fd.append("paintingPic_url", form.paintingPic_url||"");
+  }
+
+  if (form.painting_description)  fd.append("painting_description", form.painting_description);
+  fd.append("favorite", form.favorite==="true"?"true":"false");
+
+  const user = getCurrentUser();
+  if (user?.id)                   fd.append("user_id", user.id);
+
+  return fd;
+}

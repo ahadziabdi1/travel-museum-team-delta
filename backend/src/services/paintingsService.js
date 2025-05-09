@@ -1,6 +1,7 @@
 import { Op } from 'sequelize';
-import { Painting, Artist } from '../models/index.js';
+import { Painting, Artist, User } from "../models/index.js"; 
 import { Sequelize } from 'sequelize';
+
 const paintingsService = {
   async getAllPaintings(page = 1, limit = 5, search = "", whereClause = {}) {
     const offset = (page - 1) * limit;
@@ -109,45 +110,52 @@ const paintingsService = {
     }).then(styles => styles.map(s => s.style));
   },
 
-  async getPaintingsForDashboard(
-    page = 1,
-    limit = 10,
-    search = '',
-    style,
-    museumId,
-    user      
-  ) {
-    
+  async getDashboardPaintings(page, limit, search, artistId, user)   
+   {
     const offset = (page - 1) * limit;
-    const where = {};
-  
+    const where  = {};
+
     if (search) {
-      where[Op.or] = [{ painting_description: { [Op.iLike]: `%${search}%` } }];
-    }
-    if (style && style !== 'all') {
-      where.style = { [Op.iLike]: style };
-    }
-    if (museumId) {
-      where.museum_id = museumId;
-    }
-  
-    // curators only see their own or same-museum
-    if (user.role === 'curator') {
       where[Op.or] = [
-        { created_by:   user.id },
-        { museum_id:    user.museum_id }
+        { painting_title:       { [Op.iLike]: `%${search}%` } },
+        { painting_description: { [Op.iLike]: `%${search}%` } }
       ];
     }
-  
+    if (artistId) {
+      where.artist_id = artistId;
+    }
+
+    // build include for curator restriction
+    const include = [{
+      model:     Artist,
+      as:        "artist",
+      attributes: ["artist_name"]
+    }];
+
+    if (user.role === "curator") {
+      include.push({
+        model:     User,
+        as:        "createdBy",  // must match Painting.belongsTo(models.User, { as: 'createdBy' })
+        where: {
+          [Op.or]: [
+            { id:        user.id        },
+            { museum_id: user.museum_id }
+          ]
+        },
+        attributes: []  // we only need it for filtering
+      });
+    }
+
     const { rows, count } = await Painting.findAndCountAll({
       where,
       offset,
       limit,
-      order: [['painting_year', 'DESC']]
+      order: [["year", "DESC"]],
+      include
     });
-  
+
     return {
-      data: rows,
+      paintings: rows,
       pagination: {
         totalItems:  count,
         totalPages:  Math.ceil(count / limit),
@@ -155,6 +163,6 @@ const paintingsService = {
         itemsPerPage: Number(limit)
       }
     };
-  }
+  },
 };
 export default paintingsService;
