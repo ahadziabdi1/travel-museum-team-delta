@@ -43,5 +43,10 @@ Painting.associate = (models) => {
   Painting.hasMany(models.ExhibitionPainting, {
     foreignKey: 'painting_id'
   });
+
+  Painting.hasMany(models.PaintingStatus, {
+    foreignKey: 'painting_id',
+    as: 'statuses',
+  });
 };
 export default Painting;  
