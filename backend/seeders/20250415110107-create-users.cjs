@@ -114,6 +114,7 @@ module.exports = {
 
       },
       {
+        user_id: 7,
         name: 'Visitor 3',
         email: 'visitor3@example.com',
         role: 'visitor',
