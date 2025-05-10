@@ -3,7 +3,7 @@ import { Form, Button, Container, Card, Spinner, Badge, Row, Col, Modal } from "
 import { FaStar, FaRegStar } from "react-icons/fa";
 import { submitRatingToDatabase } from "@utils/submitRatingToDatabase";
 import axios from "axios";
-import ReviewList from "@components/rate/reviewlist/ReviewList";
+import ReviewList from "@/components/rate/reviewList/ReviewList";
 import PaginationComponent from "@common/paginationComponent/PaginationComponent";
 import PlainCard from "@common/plainCard/PlainCard";
 import { getCurrentUser } from "@data/auth";

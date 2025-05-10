@@ -4,7 +4,6 @@
   padding-right: 0;
 }
 
-
 .filter-dropdowns .dropdown-toggle {
   width: 100%;
   background-color: var(--primary-light) !important;
@@ -28,4 +27,3 @@
   color: var(--primary-light) !important;
   background-color: var(--primary-accent) !important;
 }
-

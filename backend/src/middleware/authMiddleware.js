@@ -5,15 +5,15 @@ import { NotLoggedIn, Unauthorized } from '/src/utils/errors.js';
 
 const hasToken = (req, res, next) => {
   const authHeader = req.headers['authorization'];
+
   const token = authHeader?.startsWith('Bearer ')
     ? authHeader.split(' ')[1]
     : req.cookies?.token;
 
-    if (!token) {
-      console.log('No token found');
-      return res.status(401).json({ error: true, message: 'User not authenticated!' });
-    }
-
+  if (!token) {
+    console.log('No token found');
+    return res.status(401).json({ error: true, message: 'User not authenticated!' });
+  }
 
   jwt.verify(token, config.jwtSecret, (err, decoded) => {
     if (err) return next(new Unauthorized('Invalid token!'));
@@ -34,6 +34,7 @@ const hasToken = (req, res, next) => {
     next();
   });
 };
+
 
 
 

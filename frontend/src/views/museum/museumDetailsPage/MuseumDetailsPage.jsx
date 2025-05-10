@@ -1,10 +1,10 @@
 import React, { useEffect, useState, useRef } from "react";
 import { useParams } from "react-router-dom";
 import { Container, Row, Col, Image, Card, Spinner } from "react-bootstrap";
-import Title from "@/components/common/Title";
+import Title from "@/components/common/title/Title";
 import CustomMapSingle from "@/components/googleMaps/CustomMapSingle";
 import Description from "@/components/common/description/Description";
-import Label from "@/components/common/Label";
+import Label from "@/components/common/label/Label";
 import axios from "axios";
 
 const API_BASE = import.meta.env.VITE_API_BASE_URL || "http://localhost:5050";

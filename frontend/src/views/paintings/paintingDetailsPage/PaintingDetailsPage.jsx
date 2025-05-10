@@ -45,9 +45,11 @@ const PaintingDetailsPage = () => {
       paintingId={painting.painting_id}
       paintingPic_url={painting.paintingPic_url}
       painting_title={painting.painting_title}
+      year={painting.year}
       artist={{
         artist_id: artist.artist_id,
         picture: artist.artistPic_url,
+        artist_name: artist.artist_name
       }}
       painting_location={painting.painting_location}
       painting_description={painting.painting_description}

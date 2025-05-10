@@ -10,7 +10,6 @@ export const getMuseums = async (page = 1, limit = 10, search = "") => {
 export const getAllMuseums = async () => {
   const res = await API.get("/museums?limit=1000");
   return res.data.data || [];   
-  //sve vraća sa limitom
 };
 
 export const createMuseum = (formData) => {

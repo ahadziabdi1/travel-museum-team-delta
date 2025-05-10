@@ -1,5 +1,5 @@
 import { DataTypes } from 'sequelize';
-import sequelize from '../config/sequelize.js';
+import sequelize from '../config/sequelize.js'; 
 
 const PaintingStatus = sequelize.define('PaintingStatus', {
     painting_status_id: { type: DataTypes.INTEGER, primaryKey: true, autoIncrement: true },
@@ -16,6 +16,6 @@ const PaintingStatus = sequelize.define('PaintingStatus', {
 
 PaintingStatus.associate = (models) => {
     PaintingStatus.belongsTo(models.Painting, { foreignKey: 'painting_id', as: 'painting' });
-  };
-  
+};
+
 export default PaintingStatus;

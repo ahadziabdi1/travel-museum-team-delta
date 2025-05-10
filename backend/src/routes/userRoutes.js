@@ -22,6 +22,9 @@ router.get('/me', userController.getCurrentUser);
 router.patch('/me', upload.single('profilePic'), userController.updateCurrentUser);
 router.delete('/me', userController.deleteCurrentUser);
 
+// Change password (self-service)
+router.patch('/change-password', authMid.hasToken, userController.changePassword);
+
 // List all users (admin only)
 router.get('/', authMid.ensureAdmin, userController.getAllUsers);
 // Get a user by ID (admin or the user themself)

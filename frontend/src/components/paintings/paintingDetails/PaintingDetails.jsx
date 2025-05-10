@@ -12,7 +12,6 @@ import { ArrowsAngleExpand } from "react-bootstrap-icons";
 import { useFavorites } from "@/hooks/useFavorites";
 import { BsX } from 'react-icons/bs';
 import { Link } from "react-router-dom";
-import PlainCard from "@/components/common/plainCard/PlainCard";
 
 const PaintingDetails = ({
   paintingId,

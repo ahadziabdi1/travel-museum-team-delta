@@ -1,4 +1,5 @@
 import { Op } from 'sequelize';
+import bcrypt from 'bcryptjs';
 import { User } from '../models/index.js';
 
 const userService = {
@@ -111,8 +112,8 @@ const userService = {
   async setVerificationToken(userId, token, expiry) {
     const user = await User.findByPk(userId);
     if (!user) return null;
-    user.resetToken = token;
-    user.resetTokenExpiry = expiry;
+    user.verificationToken = token;
+    user.verificationTokenExpiry = expiry;
     await user.save();
     return user;
   },
@@ -122,32 +123,49 @@ const userService = {
     const user = await User.findOne({
       where: {
         verificationToken: token,
-        verificationTokenExpiry: {
-          [Op.gt]: new Date() // check if token is still valid
-        }
+        verificationTokenExpiry: { [Op.gt]: new Date() }
       }
     });
-  
     if (!user) return null;
-  
     user.is_verified = true;
     user.verificationToken = null;
     user.verificationTokenExpiry = null;
     await user.save();
-  
     return user;
   },
+
   async markUserVerified(userId) {
     return User.update(
       { is_verified: true, verificationToken: null, verificationTokenExpiry: null },
-      { where: { user_id: userId } } 
+      { where: { user_id: userId } }
     );
   },
-  
+
   async getUserByEmail(email) {
     return User.findOne({ where: { email } });
+  },
+
+  async changePassword(userId, currentPassword, newPassword) {
+    const user = await User.findByPk(userId);
+    if (!user) {
+      const err = new Error('User not found');
+      err.status = 404;
+      throw err;
+    }
+
+    const matches = await bcrypt.compare(currentPassword, user.pass_hash);
+    if (!matches) {
+      const err = new Error('Current password is incorrect');
+      err.status = 400;
+      throw err;
+    }
+
+    user.password = newPassword;
+    await user.save();
+
+    return true;
   }
-  
+
 
 };
 
