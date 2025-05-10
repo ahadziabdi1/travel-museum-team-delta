@@ -145,7 +145,7 @@ const paintingsService = {
         as:        "createdBy",  // must match Painting.belongsTo(models.User, { as: 'createdBy' })
         where: {
           [Op.or]: [
-            { id:        user.id        },
+            { user_id:        user.id        },
             { museum_id: user.museum_id }
           ]
         },

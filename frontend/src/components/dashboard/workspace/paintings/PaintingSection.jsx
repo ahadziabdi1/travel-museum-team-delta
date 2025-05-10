@@ -23,17 +23,19 @@ import Pagination from "@common/PaginationComponent/PaginationComponent";
 import ConfirmModal from "@common/confirmModal/ConfrimModal";
 
 export default function PaintingSection() {
-  const dispatch    = useDispatch();
+  const dispatch = useDispatch();
   const formVisible = useSelector(selectFormVisible);
-  const formType    = useSelector(selectFormType);
-  const selected    = useSelector(selectSelectedEntity);
-  const readOnly    = useSelector(selectFormReadOnly);
+  const formType = useSelector(selectFormType);
+  const selected = useSelector(selectSelectedEntity);
+  const readOnly = useSelector(selectFormReadOnly);
   const currentUser = useSelector(selectCurrentUser);
 
   const [filters, setFilters] = useState({});
-  const [search,  setSearch]  = useState("");
-  const [page,    setPage]    = useState(1);
+  const [search, setSearch] = useState("");
+  const [searchKey, setSearchKey] = useState(0);
+  const [page, setPage] = useState(1);
   const pageSize = 10;
+
 
   const {
     paintings,
@@ -44,8 +46,14 @@ export default function PaintingSection() {
   } = usePaintings();
 
   useEffect(() => {
-    fetchPaintings(page, pageSize, filters, search);
-  }, [page, filters, search, fetchPaintings]);
+    fetchPaintings({ 
+      page, 
+      limit: pageSize, 
+      search, 
+      ...filters       // spreads in { artistId, style } 
+    });
+  }, [page, pageSize, search, filters, fetchPaintings]);
+  
 
   const handleSave = async (values) => {
     // PaintingForm already built the FormData for you
@@ -68,10 +76,10 @@ export default function PaintingSection() {
     onDelete: () => fetchPaintings(page, pageSize, filters, search),
   });
 
-  const [showDel, setShowDel]     = useState(false);
-  const [toDelete, setToDelete]   = useState(null);
-  const onDeleteClick = (row)     => { setToDelete(row); setShowDel(true); };
-  const confirmDelete = async ()  => {
+  const [showDel, setShowDel] = useState(false);
+  const [toDelete, setToDelete] = useState(null);
+  const onDeleteClick = (row) => { setToDelete(row); setShowDel(true); };
+  const confirmDelete = async () => {
     await handleDelete(toDelete);
     setShowDel(false);
     setToDelete(null);
@@ -102,13 +110,20 @@ export default function PaintingSection() {
           <FilterSection
             section="paintings"
             onSearch={setSearch}
-            onFilterChange={(k, v) => setFilters(f => ({ ...f, [k]: v }))}
-            onClearFilters={() => { setFilters({}); setSearch(""); }}
-            onAddClick={() => dispatch(openForm({ formType: "paintings" }))}
+            onChange={setSearch}
+            searchKey={searchKey}
+            onClearFilters={() => {
+              setFilters({});
+              setSearch("");
+              setSearchKey(Date.now());
+            }}
+            onFilterChange={(k, v) => setFilters((f) => ({ ...f, [k]: v }))}
+            onAddClick={() =>
+              dispatch(openForm({ formType: "paintings", data: null }))
+            }
             filterValues={filters}
             addDisabled={formVisible}
           />
-
           <GenericTable
             columns={columns}
             data={data}

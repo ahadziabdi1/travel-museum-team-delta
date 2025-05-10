@@ -75,7 +75,11 @@ export function getTableConfig(flag, rawData, role = "admin", user = {}) {
           renderCell: row => row.artist?.artist_name ?? ""
         },
         { label: "Style", key: "style" },
-        { label: "Dimensions", key: "dimensions" },
+        {
+          label: 'Dimensions', key: 'dimensions',
+          Cell: ({ value }) =>
+            value ? `${value.trim()} cm` : '—'
+        },
         { label: "Location", key: "painting_location" },
       ];
       break;

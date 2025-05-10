@@ -5,24 +5,30 @@ import { Painting } from '../models/index.js';
 export const createPainting = async (req, res) => {
   const {
     artist_id,
+    painting_title,
+    painting_year,      
+    medium,
+    dimensions,
     painting_description,
-    painting_year,
     painting_location,
     style,
     museum_id,
-    paintingPic_url: bodyPicUrl,
+    paintingPic_url: bodyPicUrl
   } = req.body;
 
   try {
     const paintingPic_url = req.file ? `/uploads/${req.file.filename}` : (bodyPicUrl || null);
     const newPainting = await paintingService.createPainting({
       artist_id,
+      painting_title,
+      painting_year,      
+      medium,
+      dimensions,
       painting_description,
-      painting_year,
       painting_location,
       style,
       museum_id,
-      paintingPic_url
+      paintingPic_url: bodyPicUrl
     });
 
     req.io?.emit('paintingCreated', newPainting);
@@ -78,8 +84,11 @@ export const updatePainting = async (req, res) => {
   const { id } = req.params;
   const {
     artist_id,
+    painting_title,
+    painting_year,      
+    medium,
+    dimensions,
     painting_description,
-    painting_year,
     painting_location,
     style,
     museum_id,
@@ -96,8 +105,11 @@ export const updatePainting = async (req, res) => {
 
     const updatedPainting = {
       artist_id,
+      painting_title,
+      painting_year,      // now matches the renamed front-end field
+      medium,
+      dimensions,
       painting_description,
-      painting_year,
       painting_location,
       style,
       museum_id,

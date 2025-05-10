@@ -9,12 +9,22 @@ export function usePaintings() {
   const [error,     setError]     = useState("");
 
   const fetchPaintings = useCallback(
-    async (page = 1, pageSize = 10, filters = {}, search = "") => {
+    /**
+     * @param {{ page?: number, limit?: number, search?: string, [filterKey: string]: any }} options
+     */
+    async (options = {}) => {
+      const {
+        page   = 1,
+        limit  = 10,
+        search = "",
+        ...filters       // any other keys become filters (e.g. artistId, style)
+      } = options;
+
       setLoading(true);
       setError("");
 
       try {
-        const params = { page, limit: pageSize, search, ...filters };
+        const params = { page, limit, search, ...filters };
         const { paintings, pagination } = await fetchDashboardPaintings(params);
 
         setPaintings(paintings);

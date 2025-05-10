@@ -28,8 +28,6 @@ export default function Workspace() {
 
           {selected === "users" && (<UserSection />)}
 
-          {/* {selected === "logistics" && (<LogisticsPage />)} */}
-
           {selected === "museums" && <MuseumSection />}
 
           {selected === "paintings" && (<PaintingSection />)}

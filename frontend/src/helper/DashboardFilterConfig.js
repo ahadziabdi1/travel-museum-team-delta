@@ -53,18 +53,6 @@ const filterConfig = {
         { label: "Contemporary", value: "Contemporary" },
       ],
     },
-    {
-      key: "exhibition",
-      label: "Exhibition",
-      options: [
-        { label: "All", value: "" },
-        { label: "Modern Echoes", value: "Modern Echoes" },
-        { label: "Origins Unveiled", value: "Origins Unveiled" },
-        { label: "Silent Geometry", value: "Silent Geometry" },
-        { label: "Fragments of Time", value: "Fragments of Time" },
-        { label: "Chromatic Horizons", value: "Chromatic Horizons" },
-      ],
-    },
   ],
 
   artists: [

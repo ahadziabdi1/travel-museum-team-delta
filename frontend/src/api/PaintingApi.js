@@ -25,7 +25,7 @@ export const getPaintingById = async (id) => {
 // PROTECTED
 export const fetchDashboardPaintings = async (params = {}) => {
   const { data } = await API.get("/paintings/dashboard", { params });
-  return data;
+  return data; 
 };
 
 export const fetchPaintingsByUser = async (userId, params = {}) => {

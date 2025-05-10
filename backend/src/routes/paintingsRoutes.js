@@ -14,7 +14,7 @@ router.get('/dashboard',authMiddleware.hasToken, ensureRole('admin', 'curator'),
 router.get('/unique', PaintingsController.getDistinctStyles);
 router.get("/style/:style", PaintingsController.getPaintingsByStyle);
 router.get('/:id', PaintingsController.getPaintingById);
-router.put('/:id',authMiddleware.hasToken, ensureAccess(Painting, 'id', { ownerField: 'created_by', museumField: 'museum_id' }), upload.single('paintingPic'), PaintingsController.updatePainting);
-router.delete('/:id',authMiddleware.hasToken,ensureAccess(Painting, 'id', { ownerField: 'created_by', museumField: 'museum_id' }), PaintingsController.deletePainting);
+router.put('/:id',authMiddleware.hasToken, ensureAccess(Painting, 'id', { ownerField: 'user_id', museumField: 'museum_id' }), upload.single('paintingPic'), PaintingsController.updatePainting);
+router.delete('/:id',authMiddleware.hasToken,ensureAccess(Painting, 'id', { ownerField: 'user_id', museumField: 'museum_id' }), PaintingsController.deletePainting);
 
 export default router;
