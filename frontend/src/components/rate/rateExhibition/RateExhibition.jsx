@@ -112,7 +112,7 @@ const RateExhibition = ({ exhibition, addRating, setReviewCount, onRatingUpdate,
       setAttemptedSubmit(false);
     } catch (error) {
       console.error("Rating submission failed:", error);
-      setModalMessage(error.response?.data?.error || "Failed to submit rating. Please try again.");
+      setModalMessage(error.response?.data?.error || "Thank you for sharing your thoughts on this exhibition. Our system only allows one review per user to ensure fairness.");
       setShowModal(true);
     } finally {
       setLoading(false);
