@@ -1,4 +1,5 @@
 import * as ReviewService from '../services/reviewsService.js';
+
 export const getAllReviews = async (req, res) => {
     try {
         const reviews = await ReviewService.findAllReviews();
@@ -7,6 +8,7 @@ export const getAllReviews = async (req, res) => {
         res.status(500).json({ error: 'Something went wrong' });
     }
 };
+
 export const getReviewById = async (req, res) => {
     try {
         const review = await ReviewService.findReviewById(req.params.id);
@@ -16,6 +18,7 @@ export const getReviewById = async (req, res) => {
         res.status(500).json({ error: 'Something went wrong' });
     }
 };
+
 export const createReview = async (req, res) => {
     try {
         const newReview = await ReviewService.createNewReview(req.body);
@@ -25,6 +28,7 @@ export const createReview = async (req, res) => {
         res.status(400).json({ error: error.message });
     }
 };
+
 export const updateReview = async (req, res) => {
     try {
         const updated = await ReviewService.updateExistingReview(req.params.id, req.body);
@@ -34,6 +38,7 @@ export const updateReview = async (req, res) => {
         res.status(400).json({ error: err.message });
     }
 };
+
 export const deleteReview = async (req, res) => {
     try {
         await ReviewService.deleteReviewById(req.params.id);
@@ -43,6 +48,7 @@ export const deleteReview = async (req, res) => {
         res.status(404).json({ error: err.message });
     }
 };
+
 export const getReviewsByExhibition = async (req, res) => {
     try {
         const { exhibitionId } = req.params;
@@ -117,6 +123,7 @@ export const getReviewsByExhibition = async (req, res) => {
         res.status(500).json({ error: "Failed to fetch reviews.", details: error.message });
     }
 };
+
 export const getReviewSummaryByExhibition = async (req, res) => {
     try {
         const { exhibitionId } = req.params;
@@ -126,3 +133,14 @@ export const getReviewSummaryByExhibition = async (req, res) => {
         res.status(500).json({ error: "Failed to fetch review summary." });
     }
 };
+
+export const getReviewsByUser = async (req, res) => {
+    try {
+      const userId = req.user.id;
+      const reviews = await ReviewService.getReviewsByUser(userId);
+      res.json(reviews);
+    } catch (err) {
+      res.status(500).json({ error: 'Failed to fetch reviews' });
+    }
+  };
+  

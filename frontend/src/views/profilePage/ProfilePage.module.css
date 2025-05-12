@@ -1,27 +1,31 @@
 .custTitle {
-    color: var(--primary-dark);
-  }
+  color: var(--primary-dark);
+}
 
-.liked-images-section{
-    background-color: var(--color2) !important;
+.liked-images-section {
+  background-color: var(--color2) !important;
 }
 
 .backgroundCustom {
-    background-color: #f7f7f7;
-  }
-
-  .circleCustom{
-    background-color: var(--primary-accent);
-  }
-
-  .profile-img-border {
-    border-color: var(--primary-accent) !important;
+  background-color: #f7f7f7;
 }
 
-/* ProfilePage.module.css */
+.circleCustom {
+  background-color: var(--primary-accent);
+}
+
+.profile-img-border {
+  border-color: var(--primary-accent) !important;
+}
+
 .circleSize {
-    width: 60px;
-    height: 60px;
-    font-weight: bold;
-  }
-  
+  width: 60px;
+  height: 60px;
+  font-weight: bold;
+}
+
+.no-focus-style:focus {
+  box-shadow: none !important;
+  border-color: #dee2e6 !important;
+  cursor: default;
+}

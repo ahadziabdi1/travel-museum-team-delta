@@ -3,7 +3,7 @@ import { Container, Row, Col } from "react-bootstrap";
 import MuseumCard from "@/components/museumSection/museumCard/MuseumCard";
 import PaginationComponent from "@components/common/paginationComponent/PaginationComponent";
 import axios from 'axios';
-import Title from "@/components/common/Title";
+import Title from "@/components/common/title/Title";
 import { useSearchParams } from "react-router-dom";
 
 const MuseumsPage = () => {

@@ -7,6 +7,11 @@ export const verifyCode = ({ email, code }) => API.post("/users/verify-code", { 
 export const getCurrentUser      = () => API.get("/users/me");
 export const updateCurrentUser   = (data) => API.patch("/users/me", data);
 export const deleteCurrentUser   = () => API.delete("/users/me");
+export const uploadProfilePicture = (formData) => 
+  API.patch('/users/me', formData, {
+    headers: { 'Content-Type': 'multipart/form-data' }
+  });
+
 
 // — Admin or “self” endpoints —
 export const getUserById         = (id) => API.get(`/users/${id}`);
@@ -19,4 +24,9 @@ export const getUsers = (page = 1, limit = 10, filters = {}) => {
   return API.get("/users", { params: { page, limit, ...filters } });
 };
 
+<<<<<<< HEAD
 
+=======
+// — Password reset Amina—
+export const changePassword = (data) => API.patch("/users/change-password", data);
+>>>>>>> 235ffe42049a134f65b05dd9fe8ffbac24200f06
