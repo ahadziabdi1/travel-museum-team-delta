@@ -154,7 +154,7 @@ export default function PaintingSection() {
         onConfirm={confirmDelete}
         confirmText="Delete"
         cancelText="Cancel"
-        confirmVariant="danger"
+        confirmVariant="brown"
       >
         Are you sure you want to delete{" "}
         <strong>{toDelete?.painting_title}</strong>?
