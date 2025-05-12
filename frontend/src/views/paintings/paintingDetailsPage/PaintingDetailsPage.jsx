@@ -7,6 +7,7 @@ import { getCurrentUser } from "@/data/auth";
 const PaintingDetailsPage = () => {
   const { id: painting_id } = useParams();
   const [painting, setPainting] = useState(null);
+  const [artist, setArtist] = useState(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
 
@@ -18,7 +19,16 @@ const PaintingDetailsPage = () => {
       .get(`http://localhost:5050/api/paintings/${painting_id}`)
       .then((res) => {
         setPainting(res.data);
-        setLoading(false);
+        axios
+          .get(`http://localhost:5050/api/artists/${res.data.artist_id}`)
+          .then((artistRes) => {
+            setArtist(artistRes.data);
+            setLoading(false);
+          })
+          .catch((err) => {
+            setError(err.message);
+            setLoading(false);
+          });
       })
       .catch((err) => {
         setError(err.message);
@@ -28,13 +38,23 @@ const PaintingDetailsPage = () => {
 
   if (loading) return <div className="text-center mt-5">Loading...</div>;
   if (error) return <div className="text-center mt-5 text-danger">Error: {error}</div>;
-  if (!painting) return <div className="text-center mt-5">No painting found</div>;
+  if (!painting || !artist) return <div className="text-center mt-5">No painting or artist found</div>;
 
   return (
     <PaintingDetails
-      {...painting}
+      paintingId={painting.painting_id}
+      paintingPic_url={painting.paintingPic_url}
+      painting_title={painting.painting_title}
+      year={painting.year}
+      artist={{
+        artist_id: artist.artist_id,
+        picture: artist.artistPic_url,
+        artist_name: artist.artist_name
+      }}
+      painting_location={painting.painting_location}
+      painting_description={painting.painting_description}
+      style={painting.style}
       userId={userId}
-      paintingId={painting_id}
       userRole={user?.role}
     />
   );

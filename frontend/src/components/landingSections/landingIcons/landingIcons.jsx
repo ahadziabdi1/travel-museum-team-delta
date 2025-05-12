@@ -6,7 +6,7 @@ import Label from "../../common/label/Label";
 
 const iconData = [
   { icon: "palette", label: "Exhibitions", path: "/exhibitions" },
-  { icon: "brush", label: "Paintings", path: "/all-paintings" },
+  { icon: "brush", label: "Paintings", path: "/paintings" },
   { icon: "bank", label: "Museums", path: "/museums" },
   { icon: "person-video3", label: "Artists", path: "/artists" },
 ];

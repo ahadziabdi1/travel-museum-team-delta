@@ -68,16 +68,13 @@ function Header() {
                                 Museums
                             </Nav.Link>
 
-                            {/* Show Artists only for non-admin users */}
-                            {(!loggedIn || user.role !== "admin") && (
-                                <Nav.Link
-                                    as={Link}
-                                    to="/artists"
-                                    className={isActive(["/artists", "/artist/"]) ? "active" : ""}
-                                >
-                                    Artists
-                                </Nav.Link>
-                            )}
+                            <Nav.Link
+                                as={Link}
+                                to="/artists"
+                                className={isActive(["/artists", "/artist/"]) ? "active" : ""}
+                            >
+                                Artists
+                            </Nav.Link>
 
                             {/* Dashboard for Admin or Curator */}
                             {loggedIn && (user.role === "admin" || user.role === "curator") && (
