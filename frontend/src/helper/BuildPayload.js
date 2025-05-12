@@ -75,7 +75,7 @@ export function paintingPayload(form) {
   fd.append("artist_id", form.artist_id);
   fd.append("year", form.year);
   if (form.medium) fd.append("medium", form.medium);
-  if (form.style) fd.append("style", form.style);
+  fd.append("style", form.style || "");
   if (form.dimensions) {
     const dims = form.dimensions.trim();
     fd.append("dimensions", dims.endsWith("cm")

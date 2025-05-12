@@ -182,7 +182,7 @@ export function getFormConfig(flag, defaults = {}) {
         {
           name: "artist_id",
           label: "Artist",
-          type: "combo",
+          type: "select",
           optionsFetcher: async () => {
             const list = await fetchArtists({ limit: 1000 });
             return list.artists.map(a => ({ value: a.artist_id, label: a.artist_name }));
@@ -194,6 +194,13 @@ export function getFormConfig(flag, defaults = {}) {
           name: "year",
           label: "Year",
           type: "number",
+          grid: 6,
+        },
+        {
+          name: "painting_location",
+          label: "Location",
+          type: "text",
+          required: true,
           grid: 6,
         },
         {

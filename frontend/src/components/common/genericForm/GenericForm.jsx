@@ -60,7 +60,9 @@ export default function GenericForm({
     fields.forEach((f) => {
       if (f.optionsFetcher) {
         f.optionsFetcher().then((list) => {
-          const mapped = list.map((item) => {
+          // filter out any null/undefined items first
+          const safeList = Array.isArray(list) ? list.filter(item => item != null) : [];
+          const mapped = safeList.map(item => {
             if (typeof item === "string") {
               return { value: item, label: item };
             } else if (item.museum_id && item.museum_name) {
@@ -69,6 +71,7 @@ export default function GenericForm({
               return { value: item.value, label: item.label };
             }
           });
+
           // only update if truly different
           setDynOpts(prev => {
             if (deepEqual(prev[f.name], mapped)) return prev;
@@ -307,13 +310,14 @@ export default function GenericForm({
                       return (
                         <div className="gf-input-col" key={f.name}>
                           <Form.Group controlId={f.name}>
+                            {/* always show the label */}
+                            {readOnly && <Form.Label>{f.label}</Form.Label>}
                             {readOnly ? (
                               <Form.Control
                                 readOnly
                                 disabled
                                 value={
-                                  opts.find((o) => o.value === formData[f.name])?.label ||
-                                  ""
+                                  opts.find((o) => o.value === formData[f.name])?.label || ""
                                 }
                               />
                             ) : (

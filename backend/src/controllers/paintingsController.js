@@ -3,25 +3,11 @@ import { Op } from 'sequelize';
 import { Painting } from '../models/index.js';
 
 export const createPainting = async (req, res) => {
-  const {
-    artist_id,
-    painting_title,
-    painting_year,      
-    medium,
-    dimensions,
-    painting_description,
-    painting_location,
-    style,
-    museum_id,
-    paintingPic_url: bodyPicUrl
-  } = req.body;
-
   try {
-    const paintingPic_url = req.file ? `/uploads/${req.file.filename}` : (bodyPicUrl || null);
-    const newPainting = await paintingService.createPainting({
+    const {
       artist_id,
       painting_title,
-      painting_year,      
+      year,  
       medium,
       dimensions,
       painting_description,
@@ -29,19 +15,40 @@ export const createPainting = async (req, res) => {
       style,
       museum_id,
       paintingPic_url: bodyPicUrl
+    } = req.body;
+
+    const paintingPic_url = req.file
+      ? `/uploads/${req.file.filename}`
+      : (bodyPicUrl || null);
+
+    const user_id = req.user?.id || req.id;
+
+    const newPainting = await paintingService.createPainting({
+      artist_id,
+      painting_title,
+      year,
+      medium,
+      dimensions,
+      painting_description,
+      painting_location,
+      style,
+      museum_id,
+      paintingPic_url,
+      user_id
     });
 
     req.io?.emit('paintingCreated', newPainting);
 
     res.status(201).json({
-      message: 'Painting created successfully with id: ',
+      message: 'Painting created successfully with id:',
       painting_id: newPainting.painting_id
     });
   } catch (err) {
-    console.log("Create painting error:", err);
-    res.status(500).json({ error: 'Failed to create painting.' });
+    console.error("Create painting error:", err);
+    res.status(500).json({ error: err.message || 'Failed to create painting.' });
   }
-}
+};
+
 
 export const getAllPaintings = async (req, res) => {
   const page = parseInt(req.query.page) || 1;
@@ -85,7 +92,7 @@ export const updatePainting = async (req, res) => {
   const {
     artist_id,
     painting_title,
-    painting_year,      
+    year,      
     medium,
     dimensions,
     painting_description,
@@ -106,7 +113,7 @@ export const updatePainting = async (req, res) => {
     const updatedPainting = {
       artist_id,
       painting_title,
-      painting_year,      // now matches the renamed front-end field
+      year,     
       medium,
       dimensions,
       painting_description,

@@ -41,8 +41,8 @@ export default function ComboInputGroup({
       onChange({ target: { name, value: match.value } });
       setDisplay(match.label);
     } else {
-      // no match → clear out the id
-      onChange({ target: { name, value: "" } });
+      // no existing style matched so save whatever was typed
+      onChange({ target: { name, value: display } });
     }
   };
 

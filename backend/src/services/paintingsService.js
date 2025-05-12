@@ -37,7 +37,9 @@ const paintingsService = {
       }
     });
   },
-  async createPainting(data) {
+
+async createPainting(data) {
+  try {
     const exists = await Painting.findOne({
       where: {
         [Op.or]: [
@@ -46,6 +48,7 @@ const paintingsService = {
         ]
       }
     });
+
     if (exists) {
       if (exists.painting_title === data.painting_title) {
         throw new Error('A painting with that title already exists');
@@ -54,8 +57,15 @@ const paintingsService = {
         throw new Error('A painting with that image URL already exists');
       }
     }
+
     return await Painting.create(data);
-  },
+  } catch (err) {
+    console.error("Service error:", err);
+    throw err;
+  }
+},
+
+
   async updatePainting(id, data) {
     const painting = await Painting.findByPk(id);
     if (!painting) return null;
@@ -81,9 +91,12 @@ const paintingsService = {
     await painting.update(data);
     return painting;
   },
+
+
   async deletePainting(id) {
     return await Painting.destroy({ where: { painting_id: id } });
   },
+  
   async getPaintingsByUser(userId, page = 1, limit = 5) {
     const offset = (page - 1) * limit;
     const { rows, count } = await Painting.findAndCountAll({
