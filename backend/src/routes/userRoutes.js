@@ -6,9 +6,14 @@ import upload from '../middleware/multer.js';
 import authMid from '../middleware/authMiddleware.js';
 
 const router = express.Router();
-
-router.post('/', upload.single('profilePic'),userController.createUser);
-
+router.post(
+    '/',
+    upload.single('profilePic'),
+   (req, res, next) => {
+     console.log('>> HIT createUser PUBLIC ROUTE');
+     return userController.createUser(req, res, next);
+   }
+  );
 
 router.get('/verify/:token', userController.verifyEmail);
 router.post('/verify-code', userController.verifyCode);

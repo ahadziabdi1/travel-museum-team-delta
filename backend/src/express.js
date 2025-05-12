@@ -52,7 +52,6 @@ app.use('/api/paintings', paintingsRoutes);
 app.use('/api/exhibitions', exhibitionRoutes);
 app.use('/api/museums', museumRoutes);
 app.use('/api/reviews', reviewRoutes);
-app.use('/uploads', express.static('uploads'));
 app.use('/api/artists', artistRoutes);
 app.use('/api/favorites', favoritesRoutes);
 app.use('/api/statistics', statisticsRoutes);

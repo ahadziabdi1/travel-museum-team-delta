@@ -307,7 +307,6 @@ export default function GenericForm({
                       return (
                         <div className="gf-input-col" key={f.name}>
                           <Form.Group controlId={f.name}>
-                            <Form.Label>{f.label}</Form.Label>
                             {readOnly ? (
                               <Form.Control
                                 readOnly

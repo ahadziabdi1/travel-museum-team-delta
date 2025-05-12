@@ -12,8 +12,8 @@ const hasToken = (req, res, next) => {
     if (!token) {
       console.log('No token found');
       return res.status(401).json({ error: true, message: 'User not authenticated!' });
+      
     }
-
 
   jwt.verify(token, config.jwtSecret, (err, decoded) => {
     if (err) return next(new Unauthorized('Invalid token!'));
