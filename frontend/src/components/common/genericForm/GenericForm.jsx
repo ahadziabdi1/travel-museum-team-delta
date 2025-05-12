@@ -6,7 +6,7 @@ import ComboInputGroup from "../comboInputGroup/ComboInputGroup";
 import { useFormState } from "@/hooks/useFormState";
 import { getFormConfig } from "@helper/GetFormConfig";
 import { toast } from "react-toastify";
-import Title from "../Title";
+import Title from "../title/Title";
 import SectionTitle from "../sectionTitle/SectionTitle";
 
 export default function GenericForm({

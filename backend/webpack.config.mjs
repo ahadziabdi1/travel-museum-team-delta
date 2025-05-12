@@ -7,7 +7,7 @@ const CURRENT_WORKING_DIR = process.cwd();
 const config = {
   name: "server",
   mode: "development",
-  entry: [path.join(CURRENT_WORKING_DIR, 'src/index.js')],
+  entry: ['dotenv/config', path.join(CURRENT_WORKING_DIR, 'src/index.js')],
   target: "node",
   output: {
     path: path.join(CURRENT_WORKING_DIR, '/dist/'),

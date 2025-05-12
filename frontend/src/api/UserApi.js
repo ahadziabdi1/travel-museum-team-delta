@@ -24,9 +24,6 @@ export const getUsers = (page = 1, limit = 10, filters = {}) => {
   return API.get("/users", { params: { page, limit, ...filters } });
 };
 
-<<<<<<< HEAD
-
-=======
 // — Password reset Amina—
 export const changePassword = (data) => API.patch("/users/change-password", data);
->>>>>>> 235ffe42049a134f65b05dd9fe8ffbac24200f06
+

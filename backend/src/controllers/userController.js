@@ -42,12 +42,22 @@ export async function createUser(req, res, next) {
       </div>
     `;
 
-    await sendMail(obj.email, 'Verify your email - Art Museum App', greeting);
+    try {
+      await sendMail(obj.email, 'Verify your email - Art Museum App', greeting);
+      console.log('Verification email sent');
+    } catch (emailErr) {
+      // log it, but do NOT re-throw
+      console.error('Could not send verification email:', emailErr);
+    }
 
+    // now emit socket and send the 201 response regardless of email outcome
     req.io?.emit('userCreated', obj);
     return res
       .status(201)
-      .json({ message: 'User created successfully. Please verify your email.', data: obj });
+      .json({
+        message: 'User created successfully. Please verify your email.',
+        data: obj
+      });
   } catch (err) {
     next(err);
   }
