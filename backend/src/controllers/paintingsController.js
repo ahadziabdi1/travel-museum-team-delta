@@ -3,39 +3,52 @@ import { Op } from 'sequelize';
 import { Painting } from '../models/index.js';
 
 export const createPainting = async (req, res) => {
-  const {
-    artist_id,
-    painting_description,
-    painting_year,
-    painting_location,
-    style,
-    museum_id,
-    paintingPic_url: bodyPicUrl,
-  } = req.body;
-
   try {
-    const paintingPic_url = req.file ? `/uploads/${req.file.filename}` : (bodyPicUrl || null);
-    const newPainting = await paintingService.createPainting({
+    const {
       artist_id,
+      painting_title,
+      year,  
+      medium,
+      dimensions,
       painting_description,
-      painting_year,
       painting_location,
       style,
       museum_id,
-      paintingPic_url
+      paintingPic_url: bodyPicUrl
+    } = req.body;
+
+    const paintingPic_url = req.file
+      ? `/uploads/${req.file.filename}`
+      : (bodyPicUrl || null);
+
+    const user_id = req.user?.id || req.id;
+
+    const newPainting = await paintingService.createPainting({
+      artist_id,
+      painting_title,
+      year,
+      medium,
+      dimensions,
+      painting_description,
+      painting_location,
+      style,
+      museum_id,
+      paintingPic_url,
+      user_id
     });
 
     req.io?.emit('paintingCreated', newPainting);
 
     res.status(201).json({
-      message: 'Painting created successfully with id: ',
+      message: 'Painting created successfully with id:',
       painting_id: newPainting.painting_id
     });
   } catch (err) {
-    console.log("Create painting error:", err);
-    res.status(500).json({ error: 'Failed to create painting.' });
+    console.error("Create painting error:", err);
+    res.status(500).json({ error: err.message || 'Failed to create painting.' });
   }
-}
+};
+
 
 export const getAllPaintings = async (req, res) => {
   const page = parseInt(req.query.page) || 1;
@@ -78,8 +91,11 @@ export const updatePainting = async (req, res) => {
   const { id } = req.params;
   const {
     artist_id,
+    painting_title,
+    year,      
+    medium,
+    dimensions,
     painting_description,
-    painting_year,
     painting_location,
     style,
     museum_id,
@@ -96,8 +112,11 @@ export const updatePainting = async (req, res) => {
 
     const updatedPainting = {
       artist_id,
+      painting_title,
+      year,     
+      medium,
+      dimensions,
       painting_description,
-      painting_year,
       painting_location,
       style,
       museum_id,
@@ -209,15 +228,34 @@ export const getPaintingsByStyle = async (req, res) => {
   }
 };
 
+
 export const getDashboardPaintings = async (req, res) => {
+  // pull style alongside the others
+  const page     = parseInt(req.query.page,  10) || 1;
+  const limit    = parseInt(req.query.limit, 10) || 6;
+  const search   = req.query.search    || "";
+  const artistId = req.query.artistId;  
+  const style    = req.query.style;      
+
+  // build your user object
+  const user = req.user || {
+    id: req.id,
+    role: req.role,
+    museum_id: req.museum_id
+  };
+
   try {
-    const { page = 1, limit = 10, search, style, museum_id } = req.query;
-    const result = await paintingService.getPaintingsForDashboard(
-      page, limit, search, style, museum_id, req.user
+    const result = await paintingService.getDashboardPaintings(
+      page,
+      limit,
+      search,
+      artistId,
+      user,
+      style      
     );
-    return res.status(200).json(result);
+    return res.json(result);
   } catch (err) {
-    console.error('Error in getDashboardPaintings:', err);
+    console.error(err);
     return res.status(500).json({ error: err.message });
   }
 };

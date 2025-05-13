@@ -8,7 +8,9 @@ export default function DropdownFilter({
   options,
   onChange,
 }) {
-  const selected = options.find((o) => o.value === value);
+  const selected = options.find(
+    (o) => String(o.value) === String(value)
+  );
   return (
     <Dropdown
       onSelect={onChange}

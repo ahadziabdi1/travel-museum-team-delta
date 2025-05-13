@@ -29,3 +29,8 @@
   object-fit: cover;
   max-height: 100%; /* prevents overflow */
 }
+
+.scrollable-combo .dropdown-menu {
+  max-height: 200px !important;
+  overflow-y: auto !important;
+}

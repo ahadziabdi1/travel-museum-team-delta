@@ -6,16 +6,17 @@ import { selectSelectedTab } from "@features/ui/UISelectors";
 import { selectCurrentUser } from "@features/auth/AuthSelectors";
 
 import DashboardOverview from "./dashboardOverview/DashboardOverview";
-import LogisticsPage from "./logistics/logisticsSection/Logistics";
+//import LogisticsPage from "./logistics/logisticsSection/Logistics";
 import UserSection from "./users/UserSection";
-import MuseumSection from "./museums/MuseumSection"; 
-import ArtistSection from "./artists/ArtistSection"; 
+import MuseumSection from "./museums/MuseumSection";
+import ArtistSection from "./artists/ArtistSection";
+import PaintingSection from "./paintings/PaintingSection";
 
 export default function Workspace() {
   const dispatch = useDispatch();
   const selected = useSelector(selectSelectedTab);
   const currentUser = useSelector(selectCurrentUser);
- 
+
   useEffect(() => {
     dispatch(closeForm());
   }, [selected, dispatch]);
@@ -23,22 +24,15 @@ export default function Workspace() {
     <Container fluid className="py-4">
       <Row className="justify-content-center">
         <Col xs={12} lg={11} xl={10}>
-        {selected === "dashboard" && (
-           <DashboardOverview role={currentUser.role} />
-        )}
+          {selected === "dashboard" && (<DashboardOverview role={currentUser.role} />)}
 
-          {selected === "users" && (
-            <UserSection />
-          )}
+          {selected === "users" && (<UserSection />)}
 
-          {selected === "logistics" && (
-            <LogisticsPage />
-          )}
+          {selected === "museums" && <MuseumSection />}
 
-          {selected === "museums" && <MuseumSection />} 
-          {selected === "artists" && (
-           <ArtistSection />
-          )}
+          {selected === "paintings" && (<PaintingSection />)}
+
+          {selected === "artists" && (<ArtistSection />)}
         </Col>
       </Row>
     </Container>

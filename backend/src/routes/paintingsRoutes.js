@@ -8,25 +8,13 @@ import { Painting } from '../models/index.js';
 
 const router = express.Router();
 
-//public routes
 router.get('/', PaintingsController.getAllPaintings);
-router.get('/:id', PaintingsController.getPaintingById);
+router.post('/',authMiddleware.hasToken, ensureRole('admin', 'curator'), upload.single('paintingPic'), PaintingsController.createPainting);
+router.get('/dashboard',authMiddleware.hasToken, ensureRole('admin', 'curator'), PaintingsController.getDashboardPaintings);   // add pls
 router.get('/unique', PaintingsController.getDistinctStyles);
 router.get("/style/:style", PaintingsController.getPaintingsByStyle);
-//
-router.use(authMiddleware.hasToken);
+router.get('/:id', PaintingsController.getPaintingById);
+router.put('/:id',authMiddleware.hasToken, ensureAccess(Painting, 'id', { ownerField: 'user_id', museumField: 'museum_id' }), upload.single('paintingPic'), PaintingsController.updatePainting);
+router.delete('/:id',authMiddleware.hasToken,ensureAccess(Painting, 'id', { ownerField: 'user_id', museumField: 'museum_id' }), PaintingsController.deletePainting);
 
-router.get('/dashboard', ensureRole('admin', 'curator'), PaintingsController.getDashboardPaintings);   // add pls
-router.post('/', ensureRole('admin', 'curator'), upload.single('paintingPic'), PaintingsController.createPainting);
-router.put('/:id', ensureAccess(Painting, 'id', { ownerField: 'created_by', museumField: 'museum_id' }), upload.single('paintingPic'), PaintingsController.updatePainting);
-router.delete('/:id', ensureAccess(Painting, 'id', { ownerField: 'created_by', museumField: 'museum_id' }), PaintingsController.deletePainting);
-router.get('/by-user/:userId', authMiddleware.hasToken, (req, res, next) => {
-    const requestedUser = Number(req.params.userId);
-    const me = req.user.id;
-    const role = req.user.role;
-    if (role === 'admin' || requestedUser === me) {
-        return next();
-    }
-    return res.status(403).json({ error: 'Forbidden' });
-}, PaintingsController.getPaintingsByUser);
 export default router;

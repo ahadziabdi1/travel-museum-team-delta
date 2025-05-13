@@ -22,7 +22,7 @@ import FilterSection from "../filters/FilterSection";
 import GenericTable from "@/components/common/GenericTable/GenericTable";
 import Pagination from "@common/PaginationComponent/PaginationComponent";
 import UserForm from "./userForm/UserForm";
-import ConfirmModal from "@common/confirmModal/ConfrimModal";
+import ConfirmModal from "@/components/common/confirmModal/ConfirmModal";
 import { Card } from "react-bootstrap";
 
 export default function UserSection() {

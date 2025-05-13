@@ -20,7 +20,7 @@ import FilterSection from "../filters/FilterSection";
 import GenericTable from "@/components/common/GenericTable/GenericTable";
 import MuseumForm from "./museumForm/MuseumForm";
 import Pagination from "@common/PaginationComponent/PaginationComponent";
-import ConfirmModal from "@common/confirmModal/ConfrimModal";
+import ConfirmModal from "@/components/common/confirmModal/ConfirmModal";
 
 export default function MuseumSection() {
   const dispatch = useDispatch();

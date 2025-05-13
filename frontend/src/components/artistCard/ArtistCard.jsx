@@ -5,7 +5,7 @@ import { Link } from "react-router-dom";
 export default function ArtistCard({ artist }) {
   return (
     <Link
-      to={`/artists/${artist.artist_id}`}
+      to={`/artist/${artist.artist_id}`}
       className="text-decoration-none text-dark"
     >
       <Card className="artist-card border-0 mb-4 bg-transparent rounded overflow-hidden">

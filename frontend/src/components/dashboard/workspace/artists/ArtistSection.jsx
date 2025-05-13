@@ -20,7 +20,7 @@ import FilterSection from "../filters/FilterSection";
 import GenericTable from "@/components/common/GenericTable/GenericTable";
 import ArtistForm from "./artistForm/ArtistForm";
 import Pagination from "@common/PaginationComponent/PaginationComponent";
-import ConfirmModal from "@common/confirmModal/ConfrimModal";
+import ConfirmModal from "@/components/common/confirmModal/ConfirmModal";
 
 export default function ArtistSection() {
   const dispatch      = useDispatch();

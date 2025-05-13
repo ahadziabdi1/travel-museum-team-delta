@@ -1,4 +1,3 @@
-// src/components/dashboard/workspace/filters/FilterSection.jsx
 import React, { useState, useEffect } from "react";
 import { Row, Col, Button, Form } from "react-bootstrap";
 import SearchBar from "@common/searchBar/SearchBar";

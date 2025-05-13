@@ -1,5 +1,5 @@
-// src/helper/DashboardFilterConfig.js
-import { getAllNationalities } from "@/api/ArtistApi";
+import { getAllNationalities, fetchArtists } from "@/api/ArtistApi";
+import { getDistinctStyles } from "@/api/PaintingApi";
 
 const filterConfig = {
   users: [
@@ -32,38 +32,31 @@ const filterConfig = {
     {
       key: "artist",
       label: "Artist",
-      options: [
-        { label: "All", value: "" },
-        { label: "Vincent van Gogh", value: "Vincent van Gogh" },
-        { label: "Leonardo da Vinci", value: "Leonardo da Vinci" },
-        { label: "Modern Artist", value: "Modern Artist" },
-        { label: "Ivan Aivazovsky", value: "Ivan Aivazovsky" },
-        { label: "Contemporary Artist", value: "Contemporary Artist" },
-      ],
+      // fetch full artist list from your API
+      optionsFetcher: async () => {
+        const { artists } = await fetchArtists({ limit: 1000 });
+        return [
+          { label: "All", value: "" },
+          ...artists.map(a => ({
+            label: a.artist_name,
+            value: a.artist_id,
+          })),
+        ];
+      },
     },
     {
       key: "style",
       label: "Style",
-      options: [
-        { label: "All", value: "" },
-        { label: "Post-Impressionism", value: "Post-Impressionism" },
-        { label: "Renaissance", value: "Renaissance" },
-        { label: "Abstract", value: "Abstract" },
-        { label: "Realism", value: "Realism" },
-        { label: "Contemporary", value: "Contemporary" },
-      ],
-    },
-    {
-      key: "exhibition",
-      label: "Exhibition",
-      options: [
-        { label: "All", value: "" },
-        { label: "Modern Echoes", value: "Modern Echoes" },
-        { label: "Origins Unveiled", value: "Origins Unveiled" },
-        { label: "Silent Geometry", value: "Silent Geometry" },
-        { label: "Fragments of Time", value: "Fragments of Time" },
-        { label: "Chromatic Horizons", value: "Chromatic Horizons" },
-      ],
+      optionsFetcher: async () => {
+        const raw = await getDistinctStyles();
+        return [
+          { label: "All", value: "" },
+          ...raw.map(s => ({
+            label: s,
+            value: s,
+          })),
+        ];
+      },
     },
   ],
 
@@ -71,9 +64,9 @@ const filterConfig = {
     {
       key: "nationality",
       label: "Nationality",
-      options: [], 
+      options: [],
       optionsFetcher: async () => {
-        const raw = await getAllNationalities(); 
+        const raw = await getAllNationalities();
         return [
           { label: "All", value: "" },
           ...raw.map((n) => ({
