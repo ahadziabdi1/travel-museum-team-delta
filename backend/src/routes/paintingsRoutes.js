@@ -8,9 +8,9 @@ import { Painting } from '../models/index.js';
 
 const router = express.Router();
 
-router.get('/', PaintingsController.getAllPaintings);
+router.get('/', PaintingsController.getAllPaintings); 
 router.post('/',authMiddleware.hasToken, ensureRole('admin', 'curator'), upload.single('paintingPic'), PaintingsController.createPainting);
-router.get('/dashboard',authMiddleware.hasToken, ensureRole('admin', 'curator'), PaintingsController.getDashboardPaintings);   // add pls
+router.get('/dashboard',authMiddleware.hasToken, ensureRole('admin', 'curator'), PaintingsController.getDashboardPaintings);   
 router.get('/unique', PaintingsController.getDistinctStyles);
 router.get("/style/:style", PaintingsController.getPaintingsByStyle);
 router.get('/:id', PaintingsController.getPaintingById);

@@ -18,10 +18,21 @@ import {
 
 const router = express.Router();
 
-router.get('/dashboard', authMid.hasToken, getDashboardExhibitions);
-
-router.get('/', getAllExhibitions);
-
+router.get('/', getAllExhibitions); // public 
+router.post('/', authMiddleware.hasToken, ensureRole('admin', 'curator'), ExhibitionsController.createExhibition);
+router.get('/dashboard', authMiddleware.hasToken, ensureRole('admin', 'curator'), ExhibitionsController.getDashboardExhibitions); //dashboard
+router.get('/:id', getExhibitionById);
+router.put('/:id', authMiddleware.hasToken, ensureRole('admin', 'curator'), ensureAccess(Exhibition, 'id', { ownerField: 'user_id', museumField: 'museum_id' }), ExhibitionsController.updateExhibition);
+router.delete('/:id', authMiddleware.hasToken, ensureRole('admin', 'curator'), ensureAccess(Exhibition, 'id', { ownerField: 'user_id', museumField: 'museum_id' }), ExhibitionsController.deleteExhibition);
+router.post('/:id/publish', authMid.hasToken, ownershipGuard, publishExhibition);
+router.get('/:id/paintings',
+  [
+    param('id').isInt().withMessage('Exhibition ID must be an integer'),
+    query('page').optional().isInt({ min: 1 }),
+    query('limit').optional().isInt({ min: 1 }),
+  ],
+  getPaintingsByExhibition
+);
 router.get('/:id/paintings',
   [
     param('id').isInt().withMessage('Exhibition ID must be an integer'),
@@ -32,17 +43,6 @@ router.get('/:id/paintings',
 );
 
 router.get('/:id', getExhibitionById);
-router.post('/',authMid.hasToken, ensureRole('admin', 'curator'), createExhibition);
-
-const ownershipGuard = ensureAccess(
-  Exhibition,
-  'id',
-  { ownerField: 'user_id', museumField: 'museum_id' }
-);
-
-router.put('/:id', authMid.hasToken, ownershipGuard, updateExhibition);
-router.post('/:id/publish', authMid.hasToken, ownershipGuard, publishExhibition);
-router.delete('/:id', authMid.hasToken, ownershipGuard, deleteExhibition);
 
 router.post(
   '/exhibition-paintings',
