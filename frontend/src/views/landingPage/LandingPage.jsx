@@ -1,20 +1,58 @@
 import React, { useState, useEffect } from 'react';
+import { useNavigate } from 'react-router-dom';
 import axios from 'axios';
+import { Col, Row, Container, Image } from "react-bootstrap";
 import CustomCarousel from '../../components/common/carouselFade/CarouselFade';
-import LandingPageIcons from '../../components/landingSections/landingIcons/LandingIcons';
-import TextImage from '../../components/landingSections/textImage/TextImage';
-import StatsSection from '../../components/landingSections/statsSection/StatsSection';
 import LandingContactForm from '../../components/landingSections/landingContactForm/LandingContactForm';
 import CustomMapAll from '../../components/googleMaps/CustomMapAll';
 import ContactForm from '@/components/common/contactForm/ContactForm';
 import TitleText from "@common/sectionTitle/SectionTitle";
 import Description from "@common/description/Description";
-import { Container } from 'react-bootstrap';
 import Label from '@/components/common/label/Label';
+import IconImage from '@/components/common/IconImage/IconImage';
+import StatNumber from '@/components/common/StatNumber';
+import textImageData from '../../data/TextImage';
+
 
 const API_BASE = import.meta.env.VITE_API_BASE_URL || "http://localhost:5050";
 
+const iconData = [
+  { icon: "palette", label: "Exhibitions", path: "/exhibitions" },
+  { icon: "brush", label: "Paintings", path: "/paintings" },
+  { icon: "bank", label: "Museums", path: "/museums" },
+  { icon: "person-video3", label: "Artists", path: "/artists" },
+];
+
+const StatsSection = () => {
+  return (
+    <div className="stats-section-wrapper">
+      <Row className="sameEdit align-items-center text-center justify-content-center gap-2 mx-0 w-100 py-5">
+        <Col md={2} className="text-md-start text-center mb-4 mb-md-0 px-0">
+          <TitleText>
+            Museum in<br />numbers
+          </TitleText>
+        </Col>
+
+        {[
+          { number: '10+', label: 'years of experience' },
+          { number: '60+', label: 'visits' },
+          { number: '2345+', label: 'paintings' },
+          { number: '10+', label: 'locations' }
+        ].map((item, idx) => (
+          <Col key={idx} md={2} className="px-0">
+            <div className="stats-bar mx-auto mb-2" />
+            <StatNumber>{item.number}</StatNumber>
+            <Label>{item.label}</Label>
+          </Col>
+        ))}
+      </Row>
+    </div>
+  );
+};
+
+
 function LandingPage() {
+  const navigate = useNavigate();
   const [carouselData, setCarouselData] = useState({
     images: [],
     name: 'Current Exhibition',
@@ -38,16 +76,12 @@ function LandingPage() {
           cancelToken: source.token
         });
 
-
         if (!response.data.exhibitions || response.data.exhibitions.length === 0) {
           throw new Error('No exhibitions found');
         }
 
         const lastExhibition = response.data.exhibitions[0];
-        const exhibitionData = lastExhibition;
-
-        setCarouselData(exhibitionData);
-
+        setCarouselData(lastExhibition);
       } catch (err) {
         if (!axios.isCancel(err)) {
           console.error('Failed to fetch exhibition images:', err);
@@ -65,7 +99,6 @@ function LandingPage() {
     };
 
     fetchLastExhibitionImages();
-
     return () => {
       source.cancel('Component unmounted, request canceled');
     };
@@ -104,8 +137,62 @@ function LandingPage() {
         </Container>
       </div>
 
-      <LandingPageIcons />
-      <TextImage />
+      <div className="custom-background-color pt-4 pb-4">
+        <div className="my-4 py-3 landingIcons">
+          <Row className="custom-edit text-center justify-content-center gap-5">
+            {iconData.map((item, idx) => (
+              <Col
+                key={idx}
+                md={2}
+                className="mb-2 icon-hover-effect"
+                onClick={() => navigate(item.path)}
+              >
+                <div className="fs-1 mb-3 icon-hover-effect">
+                  <IconImage iconClass={item.icon} />
+                </div>
+                <Label>{item.label}</Label>
+              </Col>
+            ))}
+          </Row>
+        </div>
+      </div>
+
+      <div className="py-5 px-3 px-md-5">
+        {textImageData.map((item, index) => (
+          <Row
+            key={item.id}
+            className={`align-items-center mb-5 flex-column flex-md-row ${index % 2 !== 0 ? 'flex-md-row-reverse' : ''
+              }`}
+          >
+            <Col
+              md={6}
+              className="d-flex justify-content-center p-0 mb-4 mb-md-0"
+              data-aos="fade-up"
+            >
+              <Image
+                src={item.imageSrc}
+                alt="section visual"
+                className="img-fluid rounded-4 shadow-sm"
+              />
+            </Col>
+
+            <Col md={6} className="d-flex align-items-center justify-content-center px-4">
+              <Container className="bg-white rounded-4 shadow-lg p-4 p-md-5 border border-light-subtle" data-aos="fade-left">
+                <TitleText className="mb-3 text-center fs-3 text-dark">
+                  {item.heading}
+                </TitleText>
+                <Description className="text-muted fs-6 lh-lg text-justify-custom">
+                  {item.description}
+                </Description>
+              </Container>
+            </Col>
+          </Row>
+        ))}
+      </div>
+
+
+
+
       <StatsSection />
       <ContactForm />
       <CustomMapAll />

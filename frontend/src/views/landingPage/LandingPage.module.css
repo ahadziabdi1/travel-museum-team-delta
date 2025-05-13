@@ -1,0 +1,59 @@
+.custom-background-color {
+    background-color: var(--accent-dark); 
+    padding: 20px 0;
+  }
+  
+  .landingIcons .fs-1 {
+    color: var(--primary-light);
+  }
+  
+  .landingIcons .fs-6 {
+    color: var(--primary-light);
+  }
+
+  .icon-hover-effect {
+    transition: transform 0.2s ease, color 0.2s ease;
+  }
+  
+  .icon-hover-effect:hover {
+    transform: scale(1.2);
+    color: var(--color3); 
+  }
+  
+  .text-image-section-wrapper {
+    background-color: var(--primary-background);
+    display: flex;
+    flex-direction: column;
+  }
+  
+  .text-justify-custom {
+    text-align: justify;
+    color: var(--primary-dark);
+  }
+  
+  .full-image {
+    width: 100%;
+    display: block;
+  }
+
+
+/* stats section */
+
+
+  .stats-section-wrapper {
+    background-color: var(--accent-dark);
+  }
+  
+  .stats-bar {
+    width: 30px;
+    height: 4px;
+  }
+  
+  .py-5 {
+    padding-top: 6rem !important;
+    padding-bottom: 6rem !important;
+  }
+  
+  .sameEdit {
+    color: var(--primary-light) !important;
+  }
