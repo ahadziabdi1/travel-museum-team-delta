@@ -1,13 +1,16 @@
 import React, { useState, useEffect } from 'react';
 import axios from 'axios';
 import CustomCarousel from '../../components/common/carouselFade/CarouselFade';
-import AboutMuseum from '../../components/landingSections/aboutMuseum/AboutMuseum';
 import LandingPageIcons from '../../components/landingSections/landingIcons/LandingIcons';
 import TextImage from '../../components/landingSections/textImage/TextImage';
 import StatsSection from '../../components/landingSections/statsSection/StatsSection';
 import LandingContactForm from '../../components/landingSections/landingContactForm/LandingContactForm';
 import CustomMapAll from '../../components/googleMaps/CustomMapAll';
 import ContactForm from '@/components/common/contactForm/ContactForm';
+import TitleText from "@common/sectionTitle/SectionTitle";
+import Description from "@common/description/Description";
+import { Container } from 'react-bootstrap';
+import Label from '@/components/common/label/Label';
 
 const API_BASE = import.meta.env.VITE_API_BASE_URL || "http://localhost:5050";
 
@@ -87,7 +90,20 @@ function LandingPage() {
         fullWidth={true}
         showOverlay={true}
       />
-      <AboutMuseum />
+
+      <div className="container-fluid bg-light-subtle py-5 px-3 px-md-5">
+        <Container className="bg-white rounded-4 shadow-lg p-4 p-md-5 mx-auto">
+          <div className="text-center mb-4">
+            <TitleText className="fw-bold mb-2">About Museum</TitleText>
+            <Label className="text-muted mb-0 fs-6">Discover the story behind our heritage</Label>
+          </div>
+          <Description className="text-muted lh-lg fs-6">
+            Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nulla facilisi. Fusce sit amet metus at nulla ultricies vestibulum. Morbi nec lectus id justo pharetra laoreet. Vestibulum sed neque ac felis viverra fermentum. Mauris interdum, lacus vel dictum faucibus, arcu felis volutpat ligula, et placerat libero turpis id erat. Nam eu justo nec risus auctor imperdiet. Suspendisse potenti. Sed convallis, tortor vel condimentum lacinia, turpis nisi vulputate augue, a malesuada metus nulla a nunc.
+            Aenean congue nunc eu tellus convallis, eget consectetur nulla vehicula. Sed lobortis, libero eget faucibus malesuada, urna magna elementum metus, ac rhoncus lorem elit. Morbi nec lectus id justo pharetra laoreet. Vestibulum sed neque ac felis viverra.
+          </Description>
+        </Container>
+      </div>
+
       <LandingPageIcons />
       <TextImage />
       <StatsSection />
