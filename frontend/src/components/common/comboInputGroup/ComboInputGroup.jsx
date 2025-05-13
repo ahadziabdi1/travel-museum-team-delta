@@ -1,4 +1,3 @@
-// src/components/common/comboInputGroup/ComboInputGroup.jsx
 import React, { useState, useEffect } from "react";
 import { InputGroup, Form, DropdownButton, Dropdown } from "react-bootstrap";
 
@@ -10,7 +9,7 @@ export default function ComboInputGroup({
   options = [], // array of { value: id, label: name }
   disabled = false,
   required = false,
-  variant = "", // e.g. "brown"
+  variant = "", 
 }) {
   // Local state to hold the *displayed* artist name
   const [display, setDisplay] = useState("");

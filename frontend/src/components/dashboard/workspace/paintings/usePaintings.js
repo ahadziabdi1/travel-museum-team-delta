@@ -9,9 +9,6 @@ export function usePaintings() {
   const [error,     setError]     = useState("");
 
   const fetchPaintings = useCallback(
-    /**
-     * @param {{ page?: number, limit?: number, search?: string, [filterKey: string]: any }} options
-     */
     async (options = {}) => {
       const {
         page   = 1,
