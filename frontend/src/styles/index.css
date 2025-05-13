@@ -40,7 +40,7 @@
 @import '../components/dashboard/workspace/filters/FilterSection.module.css';
 @import '../views/profilePage/ProfilePage.module.css';
 @import '../components/horizontalScrollGallery/HorizontalScrollGallery.module.css';
-
+@import '../components/common//comboInputGroup/ComboInputGroup.module.css';
 
 :root {
   --primary-background: #E4C59E;
