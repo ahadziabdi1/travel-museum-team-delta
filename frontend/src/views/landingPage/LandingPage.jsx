@@ -1,9 +1,8 @@
 import React, { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import axios from 'axios';
-import { Col, Row, Container, Image } from "react-bootstrap";
+import { Card, Col, Row, Container, Image } from "react-bootstrap";
 import CustomCarousel from '../../components/common/carouselFade/CarouselFade';
-import LandingContactForm from '../../components/landingSections/landingContactForm/LandingContactForm';
 import CustomMapAll from '../../components/googleMaps/CustomMapAll';
 import ContactForm from '@/components/common/contactForm/ContactForm';
 import TitleText from "@common/sectionTitle/SectionTitle";
@@ -12,6 +11,7 @@ import Label from '@/components/common/label/Label';
 import IconImage from '@/components/common/IconImage/IconImage';
 import StatNumber from '@/components/common/StatNumber';
 import textImageData from '../../data/TextImage';
+import Title from '@/components/common/title/Title';
 
 
 const API_BASE = import.meta.env.VITE_API_BASE_URL || "http://localhost:5050";
@@ -125,11 +125,16 @@ function LandingPage() {
       />
 
       <div className="container-fluid bg-light-subtle py-5 px-3 px-md-5">
+
+        <Row className="text-center mb-5">
+          <Col>
+            <Title className="custTitle fs-1 p-1">About Travel Museum</Title>
+            <Card.Text className="fs-4 text-muted">
+              Interested in our museum history? Check out our story and the latest news about our exhibitions, artists, and more.
+            </Card.Text>
+          </Col>
+        </Row>
         <Container className="bg-white rounded-4 shadow-lg p-4 p-md-5 mx-auto">
-          <div className="text-center mb-4">
-            <TitleText className="fw-bold mb-2">About Museum</TitleText>
-            <Label className="text-muted mb-0 fs-6">Discover the story behind our heritage</Label>
-          </div>
           <Description className="text-muted lh-lg fs-6">
             Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nulla facilisi. Fusce sit amet metus at nulla ultricies vestibulum. Morbi nec lectus id justo pharetra laoreet. Vestibulum sed neque ac felis viverra fermentum. Mauris interdum, lacus vel dictum faucibus, arcu felis volutpat ligula, et placerat libero turpis id erat. Nam eu justo nec risus auctor imperdiet. Suspendisse potenti. Sed convallis, tortor vel condimentum lacinia, turpis nisi vulputate augue, a malesuada metus nulla a nunc.
             Aenean congue nunc eu tellus convallis, eget consectetur nulla vehicula. Sed lobortis, libero eget faucibus malesuada, urna magna elementum metus, ac rhoncus lorem elit. Morbi nec lectus id justo pharetra laoreet. Vestibulum sed neque ac felis viverra.
@@ -191,10 +196,21 @@ function LandingPage() {
       </div>
 
 
-
-
       <StatsSection />
-      <ContactForm />
+      <div className="text-white py-5 border backgroundCustom">
+        <Container>
+          <Row className="text-center mb-5">
+            <Col>
+              <Title className="custTitle fs-1 p-1">Have some question for us? Hit us up!</Title>
+              <Card.Text className="fs-4 text-muted">
+                Stay updated with the latest news, events, and product launches. Subscribe to our newsletter for weekly updates.
+              </Card.Text>
+            </Col>
+          </Row>
+
+          <ContactForm />
+        </Container>
+      </div>
       <CustomMapAll />
     </div>
   );
