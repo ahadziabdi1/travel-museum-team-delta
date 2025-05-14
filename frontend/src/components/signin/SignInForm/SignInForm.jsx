@@ -57,7 +57,7 @@ const SignInForm = () => {
 
   return (
     <>
-      <ToastContainer position="top-center" autoClose={1500} />
+      <ToastContainer position="top-right" autoClose={3000} />
       <Form onSubmit={handleLogin} className="w-100">
         <Form.Group controlId="formEmail" className="mb-3">
           <Form.Label>Email</Form.Label>

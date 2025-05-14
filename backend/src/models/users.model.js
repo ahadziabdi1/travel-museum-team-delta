@@ -27,7 +27,10 @@ const User = sequelize.define('User', {
     activity: DataTypes.DATE,
     failed_attempts: { type: DataTypes.INTEGER, defaultValue: 0 },
     verificationToken: { type: DataTypes.STRING, allowNull: true },
-    verificationTokenExpiry: { type: DataTypes.DATE, allowNull: true }
+    verificationTokenExpiry: { type: DataTypes.DATE, allowNull: true },
+    passwordResetCode: { type: DataTypes.STRING, allowNull: true, },
+    passwordResetCodeExpiry: { type: DataTypes.DATE, allowNull: true, }
+      
 },
     {
         tableName: 'users',

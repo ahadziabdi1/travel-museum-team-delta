@@ -1,11 +1,12 @@
-// src/components/common/GenericForm/GenericForm.jsx
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useState, useMemo } from "react";
+import deepEqual from "fast-deep-equal";
 import { Card, Form, Button } from "react-bootstrap";
 import ImageUploader from "@/components/ImageUploader/ImageUploader";
 import ComboInputGroup from "../comboInputGroup/ComboInputGroup";
 import { useFormState } from "@/hooks/useFormState";
 import { getFormConfig } from "@helper/GetFormConfig";
 import { toast } from "react-toastify";
+import SectionTitle from "../sectionTitle/SectionTitle";
 
 export default function GenericForm({
   flag,
@@ -19,18 +20,38 @@ export default function GenericForm({
   const capital = singular[0].toUpperCase() + singular.slice(1);
   const isNew = !defaultValues?.[`${singular}_id`];
 
-  // initialize defaults for new records
-  const initial = isNew
-    ? {
-      ...defaultValues,
-      role: flag === "users" ? (defaultValues?.role || "visitor") : defaultValues?.role,
-      is_verified: true,
-      is_blocked: false,
-      failed_attempts: 0,
-    }
-    : { ...defaultValues };
 
-  const fields = getFormConfig(flag, initial);
+  // 1) MEMOIZE your `initial` calculation
+  const initial = useMemo(() => {
+    // start with whatever the API gave us
+    const base = { ...defaultValues };
+
+    // only if adding a brand‐new user do we override those few fields:
+    if (flag === "users" && isNew) {
+      Object.assign(base, {
+        role: defaultValues.role ?? "visitor",
+        is_verified: true,
+        is_blocked: false,
+        failed_attempts: 0,
+      });
+    }
+
+    // still keep your paint-dimensions logic
+    if (flag === "paintings" && isNew) {
+      base.dimensions = "";
+    }
+
+    return base;
+  }, [
+    flag,
+    isNew,
+    defaultValues,
+
+  ]);
+
+
+  const fields = useMemo(() => getFormConfig(flag, initial), [flag, initial]);
+
 
   // pull in dynamic options (e.g. museum list)
   const [dynOpts, setDynOpts] = useState({});
@@ -38,7 +59,9 @@ export default function GenericForm({
     fields.forEach((f) => {
       if (f.optionsFetcher) {
         f.optionsFetcher().then((list) => {
-          const mapped = list.map((item) => {
+          // filter out any null/undefined items first
+          const safeList = Array.isArray(list) ? list.filter(item => item != null) : [];
+          const mapped = safeList.map(item => {
             if (typeof item === "string") {
               return { value: item, label: item };
             } else if (item.museum_id && item.museum_name) {
@@ -47,10 +70,12 @@ export default function GenericForm({
               return { value: item.value, label: item.label };
             }
           });
-          setDynOpts((prev) => ({
-            ...prev,
-            [f.name]: mapped,
-          }));
+
+          // only update if truly different
+          setDynOpts(prev => {
+            if (deepEqual(prev[f.name], mapped)) return prev;
+            return { ...prev, [f.name]: mapped };
+          });
         });
       }
     });
@@ -67,7 +92,8 @@ export default function GenericForm({
       fields.forEach((f) => {
         if (f.type === "combo" && f.optionsFetcher) {
           const existingLabels = (dynOpts[f.name] || []).map((opt) => opt.label.toLowerCase());
-          const currentValue = formData[f.name]?.toLowerCase();
+          const raw = formData[f.name];
+          const currentValue = (typeof raw === "string") ? raw.toLowerCase() : "";
 
           if (currentValue && !existingLabels.includes(currentValue)) {
             f.optionsFetcher().then((list) => {
@@ -119,6 +145,10 @@ export default function GenericForm({
   } else if (flag === "artists") {
     uploadField = "artistPicFile";
     uploadUrl = "artistPic_url";
+  } else if (flag === "paintings") {
+    // our file input name vs. the URL field in formData
+    uploadField = "paintingPicFile";
+    uploadUrl = "paintingPic_url";
   }
   const [previewUrl, setPreviewUrl] = useState("");
   const onImageChange = (file, url) => {
@@ -147,9 +177,9 @@ export default function GenericForm({
   return (
     <Card className="mb-4">
       <Card.Body>
-        <h5 className="mb-4 fw-bold">
+        <SectionTitle className="mb-4 fw-bold">
           {isNew ? `Add ${capital}` : readOnly ? `${capital} Details` : `Edit ${capital}`}
-        </h5>
+        </SectionTitle>
 
         <Form onSubmit={handleSubmit}>
           <div className="gf-row">
@@ -176,10 +206,9 @@ export default function GenericForm({
                     const isBool =
                       flag === "users" &&
                       (f.name === "is_verified" || f.name === "is_blocked");
-
                     const museumLocked =
-                      f.name === "museum_id" &&
                       flag === "users" &&
+                      f.name === "museum_id" &&
                       formData.role !== "curator";
 
                     // 1) boolean selects
@@ -209,7 +238,7 @@ export default function GenericForm({
                       );
                     }
 
-                    // 2) role dropdown (clears museum_id when not curator)
+                    // 2) role dropdown
                     if (f.name === "role") {
                       return (
                         <div className="gf-input-col" key={f.name}>
@@ -245,7 +274,7 @@ export default function GenericForm({
                           <Form.Group controlId={f.name}>
                             <Form.Label>{f.label}</Form.Label>
                             <Form.Select name={f.name} disabled>
-                              <option key="museum-locked" value="">
+                              <option value="">
                                 Museums can only be added to curators
                               </option>
                             </Form.Select>
@@ -254,68 +283,99 @@ export default function GenericForm({
                       );
                     }
 
-                    // 4) generic select (uses dynOpts for museums, f.options otherwise)
-                    if (f.type === "select") {
-                      const opts =
-                        f.name === "museum_id" ? dynOpts.museum_id || [] : f.options || [];
+                    // 4) custom (dimensions) field
+                    if (f.type === "custom" && typeof f.render === "function") {
                       return (
                         <div className="gf-input-col" key={f.name}>
                           <Form.Group controlId={f.name}>
                             <Form.Label>{f.label}</Form.Label>
-                            <Form.Select
-                              name={f.name}
-                              value={formData[f.name] ?? ""}
-                              onChange={handleChange}
-                              disabled={readOnly}
-                              required={!!f.required}
-                            >
-                              {opts.map((o) => (
-                                <option key={o.value ?? o} value={o.value ?? o}>
-                                  {o.label ?? o}
-                                </option>
-                              ))}
-                            </Form.Select>
+                            {readOnly ? (
+                              <Form.Control
+                                readOnly
+                                disabled
+                                value={formData[f.name] || ""}
+                              />
+                            ) : (
+                              f.render({ formData, handleChange, name: f.name })
+                            )}
                           </Form.Group>
                         </div>
                       );
                     }
-                    // 5) combo select (uses dynOpts for museums, f.options otherwise)
-                    if (f.type === "combo") {
-                      if (readOnly) {
-                        return (
-                          <div className="gf-input-col" key={f.name}>
-                            <Form.Group controlId={f.name}>
-                              <Form.Label>{f.label}</Form.Label>
-                              <Form.Control
-                                name={f.name}
-                                type="text"
-                                value={formData[f.name] ?? ""}
-                                readOnly
-                                disabled
-                              />
-                            </Form.Group>
-                          </div>
-                        );
-                      }
 
-                      // Otherwise, interactive combo:
+                    // 5) combo fields (artist, style, etc.)
+                    if (f.type === "combo") {
                       const opts = dynOpts[f.name] || [];
                       return (
-                        <ComboInputGroup
-                          key={f.name}
-                          label={f.label}
-                          name={f.name}
-                          value={formData[f.name] ?? ""}
-                          onChange={handleChange}
-                          options={opts}
-                          disabled={false}
-                          required={!!f.required}
-                          variant="brown"
-                        />
+                        <div className="gf-input-col" key={f.name}>
+                          <Form.Group controlId={f.name}>
+                            {/* always show the label */}
+                            {readOnly && <Form.Label>{f.label}</Form.Label>}
+                            {readOnly ? (
+                              <Form.Control
+                                readOnly
+                                disabled
+                                value={
+                                  opts.find((o) => o.value === formData[f.name])?.label || ""
+                                }
+                              />
+                            ) : (
+                              <ComboInputGroup
+                                name={f.name}
+                                label={f.label}
+                                value={formData[f.name] || ""}
+                                onChange={handleChange}
+                                options={opts}
+                                disabled={readOnly}
+                                required={!!f.required}
+                                variant="brown"
+                              />
+                            )}
+                          </Form.Group>
+                        </div>
                       );
                     }
 
-                    // 6) fallback to text/number inputs
+                    // 6) generic selects
+                    if (f.type === "select") {
+                      const opts = f.optionsFetcher
+                        ? dynOpts[f.name] || []
+                        : (f.options || []).map((o) =>
+                          typeof o === "object" ? o : { value: o, label: o }
+                        );
+                      return (
+                        <div className="gf-input-col" key={f.name}>
+                          <Form.Group controlId={f.name}>
+                            <Form.Label>{f.label}</Form.Label>
+                            {readOnly ? (
+                              <Form.Control
+                                readOnly
+                                disabled
+                                value={opts.find((o) => o.value === formData[f.name])
+                                  ?.label || ""}
+                              />
+                            ) : (
+                              <Form.Select
+                                name={f.name}
+                                value={formData[f.name] || ""}
+                                onChange={handleChange}
+                                disabled={readOnly}
+                                required={!!f.required}
+                              >
+                                <option value="">— select {f.label.toLowerCase()} —</option>
+                                {opts.map((o) => (
+                                  <option key={o.value} value={o.value}>
+                                    {o.label}
+                                  </option>
+                                ))}
+                              </Form.Select>
+                            )}
+                          </Form.Group>
+                        </div>
+                      );
+                    }
+
+                    // 7) fallback text/number inputs
                     return (
                       <div className="gf-input-col" key={f.name}>
                         <Form.Group controlId={f.name}>
@@ -323,7 +383,7 @@ export default function GenericForm({
                           <Form.Control
                             name={f.name}
                             type={f.type}
-                            value={formData[f.name] ?? ""}
+                            value={formData[f.name] || ""}
                             onChange={handleChange}
                             disabled={readOnly}
                             required={!!f.required}
@@ -332,11 +392,10 @@ export default function GenericForm({
                         </Form.Group>
                       </div>
                     );
-
-
                   })}
                 </div>
               ))}
+
 
               {/* textareas */}
               {textareas.map((f) => (

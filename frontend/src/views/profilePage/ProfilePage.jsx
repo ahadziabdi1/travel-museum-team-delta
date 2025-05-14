@@ -14,7 +14,7 @@ import { getRecentFavorites } from '@/api/FavoritesApi';
 import { getUserReviews } from '@/api/ReviewsApi';
 
 
-// C O N S T A N T S
+
 
 
 const ProfilePage = () => {

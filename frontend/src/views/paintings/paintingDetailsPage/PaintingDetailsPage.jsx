@@ -3,6 +3,7 @@ import axios from "axios";
 import { useParams } from "react-router-dom";
 import PaintingDetails from "@/components/paintings/paintingDetails/PaintingDetails";
 import { getCurrentUser } from "@/data/auth";
+import { normalizeUrl } from "@/utils/normalizeUrl";
 
 const PaintingDetailsPage = () => {
   const { id: painting_id } = useParams();
@@ -18,11 +19,15 @@ const PaintingDetailsPage = () => {
     axios
       .get(`http://localhost:5050/api/paintings/${painting_id}`)
       .then((res) => {
-        setPainting(res.data);
+        const p = res.data;
+        p.paintingPic_url = normalizeUrl(p.paintingPic_url);
+        setPainting(p);
         axios
           .get(`http://localhost:5050/api/artists/${res.data.artist_id}`)
           .then((artistRes) => {
-            setArtist(artistRes.data);
+            const a = artistRes.data;
+            a.artistPic_url = normalizeUrl(a.artistPic_url);
+            setArtist(a);
             setLoading(false);
           })
           .catch((err) => {
@@ -38,6 +43,7 @@ const PaintingDetailsPage = () => {
 
   if (loading) return <div className="text-center mt-5">Loading...</div>;
   if (error) return <div className="text-center mt-5 text-danger">Error: {error}</div>;
+  if (!painting || !artist) return <div className="text-center mt-5">No painting or artist found</div>;
   if (!painting || !artist) return <div className="text-center mt-5">No painting or artist found</div>;
 
   return (

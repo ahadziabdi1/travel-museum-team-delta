@@ -1,5 +1,6 @@
 import userService from '../services/userService.js';
 import { sendMail } from '../services/mail_service.js';
+import bcrypt from 'bcryptjs';
 
 /** Register a new visitor or curator  */
 export async function createUser(req, res, next) {
@@ -14,7 +15,7 @@ export async function createUser(req, res, next) {
 
     const verificationCode = Math.floor(100000 + Math.random() * 900000).toString();
     body.verificationToken = verificationCode;
-    body.verificationTokenExpiry = new Date(Date.now() + 15 * 60 * 1000); // 15 minutes
+    body.verificationTokenExpiry = new Date(Date.now() + 15 * 60 * 1000); // 1 minute
 
     const newUser = await userService.createUser(body);
     const obj = newUser.get({ plain: true });
@@ -42,12 +43,22 @@ export async function createUser(req, res, next) {
       </div>
     `;
 
-    await sendMail(obj.email, 'Verify your email - Art Museum App', greeting);
+    try {
+      await sendMail(obj.email, 'Verify your email - Art Museum App', greeting);
+      console.log('Verification email sent');
+    } catch (emailErr) {
+      // log it, but do NOT re-throw
+      console.error('Could not send verification email:', emailErr);
+    }
 
+    // now emit socket and send the 201 response regardless of email outcome
     req.io?.emit('userCreated', obj);
     return res
       .status(201)
-      .json({ message: 'User created successfully. Please verify your email.', data: obj });
+      .json({
+        message: 'User created successfully. Please verify your email.',
+        data: obj
+      });
   } catch (err) {
     next(err);
   }
@@ -176,12 +187,57 @@ export async function verifyCode(req, res, next) {
   try {
     const { email, code } = req.body;
     const user = await userService.getUserByEmail(email);
+    console.log('User:', user);
     if (!user || user.verificationToken !== code || new Date() > user.verificationTokenExpiry) {
-      return res.status(400).json({ message: 'Invalid or expired code' });
+      return res.status(400).json({ message: 'Invalid or expired codee..' });
     }
 
     await userService.markUserVerified(user.user_id);
     return res.status(200).json({ message: 'Email verified successfully' });
+  } catch (err) {
+    next(err);
+  }
+}
+export async function sendPasswordResetCode(req, res, next) {
+  try {
+    const { email } = req.body;
+    const user = await userService.getUserByEmail(email);
+    if (!user) return res.status(404).json({ message: 'User not found' });
+
+    const resetCode = Math.floor(100000 + Math.random() * 900000).toString();
+    const expiry = new Date(Date.now() + 15 * 60 * 1000); // 1 minute
+
+    await userService.updateUser(user.user_id, {
+      passwordResetCode: resetCode,
+      passwordResetCodeExpiry: expiry,
+    });
+
+    const emailContent = `
+  <div style="font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background-color: #f4f6f8; padding: 40px 20px; color: #333;">
+    <div style="max-width: 600px; margin: auto; background-color: #ffffff; border-radius: 8px; box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1); padding: 30px;">
+      <h2 style="color: #0056b3; margin-bottom: 20px;">🔐 Reset Your Password</h2>
+      <p style="font-size: 16px; line-height: 1.6;">
+        You requested to reset your password. Please use the verification code below to proceed. 
+        This code is valid for <strong>1 minute</strong>.
+      </p>
+      <div style="margin: 30px 0; text-align: center;">
+        <span style="display: inline-block; font-size: 32px; font-weight: bold; color: #007bff; letter-spacing: 2px; padding: 12px 24px; background-color: #e6f0ff; border-radius: 6px;">
+          ${resetCode}
+        </span>
+      </div>
+      <p style="font-size: 14px; color: #666;">
+        If you did not request a password reset, you can safely ignore this email.
+      </p>
+      <p style="font-size: 14px; color: #999; margin-top: 30px;">
+        – Your Travel Museum Team
+      </p>
+    </div>
+  </div>
+`;
+
+
+    await sendMail(email, 'Password Reset Code - Art Museum App', emailContent);
+    return res.status(200).json({ message: 'Reset code sent to your email.' });
   } catch (err) {
     next(err);
   }
@@ -203,6 +259,48 @@ export async function changePassword(req, res, next) {
     return res.status(200).json({ message: 'Password changed successfully' });
   } catch (err) {
     if (err.status) return res.status(err.status).json({ message: err.message });
+    next(err);
+  }
+}
+
+export async function verifyPasswordResetCode(req, res, next) {
+  try {
+    const { email, code } = req.body;
+    const user = await userService.getUserByEmail(email);
+
+    if (
+      !user ||
+      user.passwordResetCode !== code ||
+      new Date() > user.passwordResetCodeExpiry
+    ) {
+      return res.status(400).json({ message: 'Invalid or expired code.' });
+    }
+
+    return res.status(200).json({ message: 'Code verified. You can reset your password.' });
+  } catch (err) {
+    next(err);
+  }
+}
+export async function resetPasswordWithCode(req, res, next) {
+  try {
+    const { email, code, newPassword } = req.body;
+
+    const user = await userService.getUserByEmail(email);
+    if (!user) {
+      return res.status(404).json({ message: 'User not found' });
+    }
+    if (user.passwordResetCode !== code) {
+      return res.status(400).json({ message: 'Invalid code' });
+    }
+
+    const salt = await bcrypt.genSalt(10);
+    user.pass_salt = salt;
+    user.pass_hash = await bcrypt.hash(newPassword, salt);
+
+    await userService.updateUser(user.user_id, { pass_hash: user.pass_hash, pass_salt: user.pass_salt });
+
+    return res.status(200).json({ message: 'Password reset successfully' });
+  } catch (err) {
     next(err);
   }
 }

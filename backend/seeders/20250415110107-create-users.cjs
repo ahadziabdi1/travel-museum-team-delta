@@ -37,6 +37,8 @@ module.exports = {
         updatedAt: new Date(),
         verificationToken: null,
         verificationTokenExpiry: null,
+        passwordResetCode: null,
+        passwordResetCodeExpiry: null
 
       },
       {
@@ -53,6 +55,8 @@ module.exports = {
         updatedAt: new Date(),
         verificationToken: null,
         verificationTokenExpiry: null,
+        passwordResetCode: null,
+        passwordResetCodeExpiry: null
 
       },
       {
@@ -69,7 +73,8 @@ module.exports = {
         updatedAt: new Date(),
         verificationToken: null,
         verificationTokenExpiry: null,
-
+        passwordResetCode: null,
+        passwordResetCodeExpiry: null
       },
       {
         name: 'Curator Rijks',
@@ -85,7 +90,8 @@ module.exports = {
         updatedAt: new Date(),
         verificationToken: null,
         verificationTokenExpiry: null,
-
+        passwordResetCode: null,
+        passwordResetCodeExpiry: null
       },
       {
         name: 'Visitor 1',
@@ -101,7 +107,8 @@ module.exports = {
         updatedAt: new Date(),
         verificationToken: null,
         verificationTokenExpiry: null,
-
+        passwordResetCode: null,
+        passwordResetCodeExpiry: null
       },
       {
         name: 'Visitor 2',
@@ -117,10 +124,10 @@ module.exports = {
         updatedAt: new Date(),
         verificationToken: null,
         verificationTokenExpiry: null,
-
+        passwordResetCode: null,
+        passwordResetCodeExpiry: null
       },
       {
-        user_id: 7,
         name: 'Visitor 3',
         email: 'visitor3@example.com',
         role: 'visitor',
@@ -134,7 +141,8 @@ module.exports = {
         updatedAt: new Date(),
         verificationToken: null,
         verificationTokenExpiry: null,
-
+        passwordResetCode: null,
+        passwordResetCodeExpiry: null
       }
     ]);
   },

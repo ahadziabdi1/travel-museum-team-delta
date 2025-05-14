@@ -8,6 +8,8 @@ import PaginationComponent from "@/components/common/paginationComponent/Paginat
 import { getAllPaintings, getDistinctStyles } from "@/api/PaintingApi";
 import DropdownFilter from "@/components/common/dropDownFilter/DropDownFilter";
 import { useSearchParams } from 'react-router-dom';
+import { normalizeUrl } from "@/utils/normalizeUrl";
+
 
 const PaintingsPage = () => {
     const [paintings, setPaintings] = useState([]);
@@ -51,9 +53,14 @@ const PaintingsPage = () => {
             try {
                 setLoading(true);
                 const styleValue = activeStyle === "All" ? "" : activeStyle;
-                const data = await getAllPaintings(currentPage, paintingsPerPage, searchQuery, styleValue);
-                setPaintings(data.data);
-                setTotalPaintings(data.total);
+                const { data: raw, total } = await getAllPaintings(currentPage, paintingsPerPage, searchQuery, styleValue);
+                // normalize each paintingPic_url
+                const normalized = raw.map(p => ({
+                    ...p,
+                    paintingPic_url: normalizeUrl(p.paintingPic_url),
+                }));
+                setPaintings(normalized);
+                setTotalPaintings(total);
                 setLoading(false);
             } catch (err) {
                 setError(err.message);
