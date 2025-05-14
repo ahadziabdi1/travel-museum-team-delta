@@ -1,4 +1,3 @@
-// src/components/dashboard/workspace/exhibition/ExhibitionForm.jsx
 import React, { useState, useEffect } from "react";
 import { Form, Spinner, Alert } from "react-bootstrap";
 import { useSelector } from "react-redux";
@@ -11,15 +10,16 @@ import {
 } from "@/api/ExhibitionApi";
 import { exhibitionPayload } from "@/helper/BuildPayload";
 import { normalizeUrl } from "@/utils/normalizeUrl";
+import IconImage from "@/components/common/IconImage/IconImage";
 
 export default function ExhibitionForm({ onSave, onCancel, readOnly }) {
-  const selected     = useSelector(selectSelectedEntity) || {};
+  const selected = useSelector(selectSelectedEntity) || {};
   const exhibitionId = selected.exhibition_id ?? null;
 
-  const [attachedPaintings, setAttachedPaintings]   = useState([]);
+  const [attachedPaintings, setAttachedPaintings] = useState([]);
   const [availablePaintings, setAvailablePaintings] = useState([]);
-  const [loading, setLoading]                       = useState(true);
-  const [error, setError]                           = useState("");
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState("");
 
   useEffect(() => {
     let isMounted = true;
@@ -28,17 +28,14 @@ export default function ExhibitionForm({ onSave, onCancel, readOnly }) {
       setError("");
       try {
         if (exhibitionId) {
-          // load attached paintings
           const resEx = await getExhibitionById(exhibitionId);
           if (!isMounted) return;
           setAttachedPaintings(resEx.data.paintings);
 
-          // load only the not-attached ones
           const avail = await getAvailablePaintings(exhibitionId);
           if (!isMounted) return;
           setAvailablePaintings(avail);
         } else {
-          // new exhibition: nothing attached, everything available
           setAttachedPaintings([]);
           const avail = await getAvailablePaintings();
           if (!isMounted) return;
@@ -52,19 +49,20 @@ export default function ExhibitionForm({ onSave, onCancel, readOnly }) {
         if (isMounted) setLoading(false);
       }
     })();
-    return () => { isMounted = false; };
+    return () => {
+      isMounted = false;
+    };
   }, [exhibitionId]);
 
   if (loading) return <Spinner animation="border" className="m-4" />;
-  if (error)   return <Alert variant="danger" className="m-4">{error}</Alert>;
+  if (error) return <Alert variant="danger" className="m-4">{error}</Alert>;
 
   return (
     <GenericForm
       flag="exhibitions"
       defaultValues={{
         ...selected,
-        // start with any already-attached painting IDs
-        painting_ids: attachedPaintings.map(p => p.painting_id),
+        painting_ids: attachedPaintings.map((p) => p.painting_id),
       }}
       onSave={onSave}
       onCancel={onCancel}
@@ -73,79 +71,108 @@ export default function ExhibitionForm({ onSave, onCancel, readOnly }) {
     >
       {({ formData, handleChange }) => {
         const selIds = formData.painting_ids || [];
-        const all    = [...attachedPaintings, ...availablePaintings];
+        const all = [...attachedPaintings, ...availablePaintings];
 
-        // split into two lists
-        const attachedItems  = all.filter(p => selIds.includes(p.painting_id));
-        const availableItems = all.filter(p => !selIds.includes(p.painting_id));
+        const attachedItems = all.filter((p) =>
+          selIds.includes(p.painting_id)
+        );
+        const availableItems = all.filter(
+          (p) => !selIds.includes(p.painting_id)
+        );
 
         return (
           <>
-            {/* Attached */}
-            <div className="mb-4">
+            {/* Attached Paintings */}
+            <div className="mb-4 attachedPaintings">
               <Form.Label>Attached Paintings</Form.Label>
               <HorizontalScrollGallery
-                items={attachedItems.map(p => ({
-                  id:       p.painting_id,
+                items={attachedItems.map((p) => ({
+                  id: p.painting_id,
                   imageUrl: normalizeUrl(p.paintingPic_url),
-                  title:    p.painting_title,
+                  title: p.painting_title,
                 }))}
-                renderItem={item => {
-                  const nextIds = selIds.filter(id => id !== item.id);
+                renderItem={(item) => {
+                  const nextIds = selIds.filter((id) => id !== item.id);
                   return (
-                    <div
-                      onClick={() =>
-                        handleChange({
-                          target: { name: "painting_ids", value: nextIds }
-                        })
-                      }
-                      style={{ cursor: "pointer" }}
-                    >
-                      <div className="ratio ratio-4x3 overflow-hidden rounded-3">
+                    <div className="painting-item-wrapper">
+                      <div className="ratio ratio-4x3 overflow-hidden rounded-3 position-relative">
                         <img
                           src={item.imageUrl}
                           alt={item.title}
-                          className="w-100 h-100 object-fit-cover rounded"
+                          className={`w-100 h-100 object-fit-cover rounded ${!readOnly ? "pointer" : ""}`}
                         />
+                        {!readOnly && (
+                          <div
+                            className="painting-icon-overlay text-danger"
+                            onClick={() =>
+                              handleChange({
+                                target: {
+                                  name: "painting_ids",
+                                  value: nextIds,
+                                },
+                              })
+                            }
+                          >
+                            <IconImage iconClass="trash-fill" />
+                          </div>
+                        )}
                       </div>
                     </div>
                   );
                 }}
               />
+              {attachedItems.length === 0 && (
+                <div className="text-muted fst-italic">
+                  No paintings attached
+                </div>
+              )}
             </div>
 
-            {/* Available */}
-            <div className="mb-4">
-              <Form.Label>Available Paintings</Form.Label>
-              <HorizontalScrollGallery
-                items={availableItems.map(p => ({
-                  id:       p.painting_id,
-                  imageUrl: normalizeUrl(p.paintingPic_url),
-                  title:    p.painting_title,
-                }))}
-                renderItem={item => {
-                  const nextIds = [...selIds, item.id];
-                  return (
-                    <div
-                      onClick={() =>
-                        handleChange({
-                          target: { name: "painting_ids", value: nextIds }
-                        })
-                      }
-                      style={{ cursor: "pointer" }}
-                    >
-                      <div className="ratio ratio-4x3 overflow-hidden rounded-3">
-                        <img
-                          src={item.imageUrl}
-                          alt={item.title}
-                          className="w-100 h-100 object-fit-cover rounded"
-                        />
+            {/* Available Paintings */}
+            {!readOnly && (
+              <div className="mb-4 availablePaintings">
+                <Form.Label>Available Paintings</Form.Label>
+                <HorizontalScrollGallery
+                  items={availableItems.map((p) => ({
+                    id: p.painting_id,
+                    imageUrl: normalizeUrl(p.paintingPic_url),
+                    title: p.painting_title,
+                  }))}
+                  renderItem={(item) => {
+                    const nextIds = [...selIds, item.id];
+                    return (
+                      <div className="painting-item-wrapper">
+                        <div className="ratio ratio-4x3 overflow-hidden rounded-3 position-relative">
+                          <img
+                            src={item.imageUrl}
+                            alt={item.title}
+                            className="w-100 h-100 object-fit-cover rounded pointer"
+                          />
+                          <div
+                            className="painting-icon-overlay text-success"
+                            onClick={() =>
+                              handleChange({
+                                target: {
+                                  name: "painting_ids",
+                                  value: nextIds,
+                                },
+                              })
+                            }
+                          >
+                            <IconImage iconClass="plus-circle-fill" />
+                          </div>
+                        </div>
                       </div>
-                    </div>
-                  );
-                }}
-              />
-            </div>
+                    );
+                  }}
+                />
+                {availableItems.length === 0 && (
+                  <div className="text-muted fst-italic">
+                    No paintings available
+                  </div>
+                )}
+              </div>
+            )}
           </>
         );
       }}

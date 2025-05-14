@@ -1,7 +1,38 @@
-/* ensure each scroll‐tile stays the same size & doesn’t inherit that 600px min */
-.scrollItem {
-    flex: 0 0 auto;       /* don’t shrink or grow */
-    width: 200px;         /* pick whatever width you like */
-    margin-right: 1rem;   /* spacing between tiles */
+.attachedPaintings .painting-item,
+.availablePaintings .painting-item {
+  flex: 0 0 30%;
+  max-width: 30%;
+}
+
+.painting-item-wrapper {
+    position: relative;
+  }
+  
+  .painting-item-wrapper img {
+    transition: all 0.3s ease;
+  }
+  
+  .painting-item-wrapper:hover img {
+    filter: blur(2px) brightness(0.8);
+  }
+  
+  .painting-icon-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    display: flex;                         
+    justify-content: center;
+    align-items: center;
+    font-size: 2rem;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    z-index: 2;
+    cursor: pointer;
+  }
+  
+  .painting-item-wrapper:hover .painting-icon-overlay {
+    opacity: 1;
   }
   
