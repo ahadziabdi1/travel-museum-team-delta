@@ -1,5 +1,5 @@
 import React from "react";
-import { Row, Col, Spinner, Alert } from "react-bootstrap";
+import { Row, Col, Spinner } from "react-bootstrap";
 import useStatistics from "@/hooks/useStatistics";
 import DashboardCard from "./dashboardCard/DashboardCard";
 
