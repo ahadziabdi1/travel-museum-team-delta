@@ -5,5 +5,6 @@ import authMiddleware from '../middleware/authMiddleware.js';
 const router = express.Router();
 
 router.get('/counts', authMiddleware.hasToken, statisticsController.getStatistics);
+router.get("/user-monthly-chart", statisticsController.getUserMonthlyChart);
 
 export default router;

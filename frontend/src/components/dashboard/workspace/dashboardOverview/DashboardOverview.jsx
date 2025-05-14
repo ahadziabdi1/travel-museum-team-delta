@@ -2,6 +2,7 @@ import React from "react";
 import { Row, Col, Spinner } from "react-bootstrap";
 import useStatistics from "@/hooks/useStatistics";
 import DashboardCard from "./dashboardCard/DashboardCard";
+import UserGrowthChart from "./dashboardCard/UserGrowthChart";
 
 export default function DashboardOverview({ role }) {
   const { stats: fetched, loading, error } = useStatistics();
@@ -17,32 +18,32 @@ export default function DashboardOverview({ role }) {
       {r === "admin" && (
         <>
           <Col md={6} lg={3}>
-            <DashboardCard 
-              icon="people" 
-              label="Users" 
-              value={stats.users}  
-              tabKey="users"/>
+            <DashboardCard
+              icon="people"
+              label="Users"
+              value={stats.users}
+              tabKey="users" />
           </Col>
           <Col md={6} lg={3}>
-            <DashboardCard 
-              icon="easel" 
-              label="Exhibitions" 
-              value={stats.exhibitions} 
-              tabKey="exhibitions"/>
+            <DashboardCard
+              icon="easel"
+              label="Exhibitions"
+              value={stats.exhibitions}
+              tabKey="exhibitions" />
           </Col>
           <Col md={6} lg={3}>
-            <DashboardCard 
-              icon="bank"  
-              label="Museums"  
-              value={stats.museums}  
-              tabKey="museums"/>
+            <DashboardCard
+              icon="bank"
+              label="Museums"
+              value={stats.museums}
+              tabKey="museums" />
           </Col>
           <Col md={6} lg={3}>
-            <DashboardCard 
-              icon="brush" 
-              label="Paintings" 
-              value={stats.paintings} 
-              tabKey="paintings"/>
+            <DashboardCard
+              icon="brush"
+              label="Paintings"
+              value={stats.paintings}
+              tabKey="paintings" />
           </Col>
         </>
       )}
@@ -75,6 +76,12 @@ export default function DashboardOverview({ role }) {
           </Col>
         </>
       )}
+      {r === "admin" && (<Col xs={12}>
+        <div className="p-3 border rounded bg-white shadow-sm">
+          <h5 className="mb-3">User Growth Over Time</h5>
+          <UserGrowthChart />
+        </div>
+      </Col>)}
     </Row>
   );
 }
