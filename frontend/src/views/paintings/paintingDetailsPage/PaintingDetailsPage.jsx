@@ -44,6 +44,7 @@ const PaintingDetailsPage = () => {
   if (loading) return <div className="text-center mt-5">Loading...</div>;
   if (error) return <div className="text-center mt-5 text-danger">Error: {error}</div>;
   if (!painting || !artist) return <div className="text-center mt-5">No painting or artist found</div>;
+  if (!painting || !artist) return <div className="text-center mt-5">No painting or artist found</div>;
 
   return (
     <PaintingDetails
