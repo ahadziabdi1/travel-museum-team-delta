@@ -12,6 +12,7 @@ import IconImage from '@/components/common/IconImage/IconImage';
 import StatNumber from '@/components/common/StatNumber';
 import textImageData from '../../data/TextImage';
 import Title from '@/components/common/title/Title';
+import { getAllPaintings } from '@/api/PaintingApi';
 
 
 const API_BASE = import.meta.env.VITE_API_BASE_URL || "http://localhost:5050";
@@ -50,7 +51,6 @@ const StatsSection = () => {
   );
 };
 
-
 function LandingPage() {
   const navigate = useNavigate();
   const [carouselData, setCarouselData] = useState({
@@ -61,10 +61,12 @@ function LandingPage() {
   });
   const [, setIsLoading] = useState(true);
   const [error, setError] = useState(null);
+  const [landingPaintings, setLandingPaintings] = useState([]);
+
 
   useEffect(() => {
     const source = axios.CancelToken.source();
-
+  
     const fetchLastExhibitionImages = async () => {
       try {
         const response = await axios.get(`${API_BASE}/api/exhibitions`, {
@@ -75,11 +77,11 @@ function LandingPage() {
           },
           cancelToken: source.token
         });
-
+  
         if (!response.data.exhibitions || response.data.exhibitions.length === 0) {
           throw new Error('No exhibitions found');
         }
-
+  
         const lastExhibition = response.data.exhibitions[0];
         setCarouselData(lastExhibition);
       } catch (err) {
@@ -97,12 +99,24 @@ function LandingPage() {
         setIsLoading(false);
       }
     };
-
-    fetchLastExhibitionImages();
+  
+    const fetchLandingPaintings = async () => {
+      try {
+        const response = await getAllPaintings(1, 2);
+        setLandingPaintings(response.paintings || []);
+      } catch (error) {
+        console.error("Failed to fetch landing paintings:", error);
+      }
+    };
+  
+    fetchLastExhibitionImages();   
+    fetchLandingPaintings();
+  
     return () => {
       source.cancel('Component unmounted, request canceled');
     };
   }, []);
+  
 
   if (error) {
     return (
@@ -129,7 +143,7 @@ function LandingPage() {
         <Row className="text-center mb-5">
           <Col>
             <Title className="custTitle fs-1 p-1">About Travel Museum</Title>
-            <Card.Text className="fs-4 text-muted">
+            <Card.Text className="fs-5 text-muted">
               Interested in our museum history? Check out our story and the latest news about our exhibitions, artists, and more.
             </Card.Text>
           </Col>
@@ -163,7 +177,7 @@ function LandingPage() {
       </div>
 
       <div className="py-5 px-3 px-md-5">
-        {textImageData.map((item, index) => (
+        {landingPaintings.map((item, index) => (
           <Row
             key={item.id}
             className={`align-items-center mb-5 flex-column flex-md-row ${index % 2 !== 0 ? 'flex-md-row-reverse' : ''
@@ -175,20 +189,23 @@ function LandingPage() {
               data-aos="fade-up"
             >
               <Image
-                src={item.imageSrc}
-                alt="section visual"
+                src={`${API_BASE}/${item.imageUrl}`}
+                alt={item.title}
                 className="img-fluid rounded-4 shadow-sm"
               />
+
             </Col>
 
             <Col md={6} className="d-flex align-items-center justify-content-center px-4">
               <Container className="bg-white rounded-4 shadow-lg p-4 p-md-5 border border-light-subtle" data-aos="fade-left">
                 <TitleText className="mb-3 text-center fs-3 text-dark">
-                  {item.heading}
+                  {item.title}
                 </TitleText>
+
                 <Description className="text-muted fs-6 lh-lg text-justify-custom">
-                  {item.description}
+                  {item.description || "No description available."}
                 </Description>
+
               </Container>
             </Col>
           </Row>
