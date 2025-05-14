@@ -54,12 +54,12 @@ export const artistPayload = (form) => {
   } else {
     console.warn("Missing logged-in user ID");
   }
- 
+
   if (form.artistPicFile) {
     fd.append("artistPic", form.artistPicFile);
-    fd.append("artistPic_url", ""); 
+    fd.append("artistPic_url", "");
   } else {
-    fd.append("artistPic_url", form.artistPic_url || "null"); 
+    fd.append("artistPic_url", form.artistPic_url || "null");
   }
 
   for (let pair of fd.entries()) {
@@ -69,3 +69,31 @@ export const artistPayload = (form) => {
   return fd;
 };
 
+export function paintingPayload(form) {
+  const fd = new FormData();
+  fd.append("painting_title", form.painting_title);
+  fd.append("artist_id", form.artist_id);
+  fd.append("year", form.year);
+  if (form.medium) fd.append("medium", form.medium);
+  fd.append("style", form.style || "");
+  if (form.dimensions) {
+    const dims = form.dimensions.trim();
+    fd.append("dimensions", dims.endsWith("cm")
+      ? dims
+      : `${dims} cm`
+    );
+  }
+  if (form.painting_location) fd.append("painting_location", form.painting_location);
+  if (form.paintingPicFile) {
+    fd.append("paintingPic", form.paintingPicFile);
+    fd.append("paintingPic_url", "");
+  } else {
+    fd.append("paintingPic_url", form.paintingPic_url || "");
+  }
+  if (form.painting_description) fd.append("painting_description", form.painting_description);
+  fd.append("favorite", form.favorite === "true" ? "true" : "false");
+  const user = getCurrentUser();
+  if (user?.id) fd.append("user_id", user.id);
+
+  return fd;
+}
