@@ -239,6 +239,46 @@ export function getFormConfig(flag, defaults = {}) {
 
       ];
 
+    case "exhibitions":
+      return [
+        {
+          name: "exhibition_name",
+          label: "Name",
+          type: "text",
+          required: true,
+          grid: 6
+        },
+        {
+          name: "exhibition_description",
+          label: "Description",
+          type: "textarea",
+          required: true,
+          grid: 12
+        },
+        {
+          name: "museum_id",
+          label: "Museum",
+          type: "select",
+          optionsFetcher: getAllMuseums,
+          required: true,
+          grid: 6
+        },
+        {
+          name: "start_date",
+          label: "Start Date",
+          type: "date",
+          required: true,
+          grid: 6
+        },
+        {
+          name: "end_date",
+          label: "End Date",
+          type: "date",
+          required: true,
+          grid: 6
+        }
+      ];
+
 
     default:
       return [];

@@ -34,3 +34,8 @@
   max-height: 200px !important;
   overflow-y: auto !important;
 }
+
+.gf-col-full {
+  width: 100%;
+}
+

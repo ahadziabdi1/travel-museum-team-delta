@@ -109,20 +109,45 @@ export const createExhibition = async (req, res, next) => {
     }
   };
   
-//dashboard list
   export const getDashboardExhibitions = async (req, res, next) => {
     try {
       const { page, limit, filter, search } = req.query;
       const result = await exhibitionService.getExhibitions(
         { page, limit, filter, search },
-        req.user      // now curators get scoped
+        req.user   // the service to scopes for curators
       );
-      return res.json({
+      res.json({
         exhibitions:      result.exhibitions,
         totalExhibitions: result.totalExhibitions,
         totalPages:       result.totalPages,
         currentPage:      result.currentPage
       });
+    } catch (err) {
+      next(err);
+    }
+  };
+
+  export const getUnattachedPaintings = async (req, res, next) => {
+    try {
+      const pics = await exhibitionService.getUnattachedPaintings(req.params.id);
+      res.json(pics);
+    } catch (err) {
+      next(err);
+    }
+  };
+  
+  export const removePaintingsFromExhibition = async (req, res, next) => {
+    try {
+      const { painting_ids } = req.body;
+      await exhibitionService.removePaintingsFromExhibition(
+        parseInt(req.params.id,10),
+        painting_ids
+      );
+      req.io.emit('paintingsRemoved', {
+        exhibitionId: req.params.id,
+        paintingIds: painting_ids
+      });
+      res.json({ message: 'Removed' });
     } catch (err) {
       next(err);
     }

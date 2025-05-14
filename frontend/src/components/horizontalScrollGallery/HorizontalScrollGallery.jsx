@@ -1,6 +1,7 @@
 import React, { useRef, useEffect } from 'react';
 import { Image } from 'react-bootstrap';
 import PropTypes from 'prop-types';
+import { normalizeUrl } from '@/utils/normalizeUrl';
 
 const HorizontalScrollGallery = ({ items, renderItem, className = '' }) => {
     const scrollRef = useRef();
@@ -40,7 +41,7 @@ const HorizontalScrollGallery = ({ items, renderItem, className = '' }) => {
                         {renderItem ? renderItem(item) : (
                             <div className="ratio ratio-4x3 overflow-hidden rounded-3">
                                 <Image
-                                    src={item.imageUrl}
+                                    src={normalizeUrl(item.imageUrl)}
                                     alt={item.title}
                                     fluid
                                     className="w-100 h-100 object-fit-cover"

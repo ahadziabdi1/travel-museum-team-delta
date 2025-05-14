@@ -5,66 +5,32 @@ import db from '../models/index.js';
 import { Op } from 'sequelize';
 
 export const getExhibitions = async (
-    { page = 1, limit = 10, filter, search }, user) => {
+    { page = 1, limit = 10, filter, search }, user = {}) => {
 
-    const today  = new Date();
+    const today = new Date();
     const offset = (page - 1) * limit;
     const whereClause = { is_published: true };
-  
+
     if (user?.role === 'curator') {
-      whereClause.museum_id = user.museum_id;
+        whereClause.museum_id = user.museum_id;
     }
-  
+
     if (search) {
-      whereClause.exhibition_name = { [Op.iLike]: `%${search}%` };
+        whereClause.exhibition_name = { [Op.iLike]: `%${search}%` };
     }
-  
+
     if (filter === 'Past') {
-      whereClause.end_date = { [Op.lt]: today };
+        whereClause.end_date = { [Op.lt]: today };
     } else if (filter === 'Ongoing') {
-      whereClause.start_date = { [Op.lte]: today };
-      whereClause.end_date   = { [Op.gte]: today };
+        whereClause.start_date = { [Op.lte]: today };
+        whereClause.end_date = { [Op.gte]: today };
     } else if (filter === 'Upcoming') {
-      whereClause.start_date = { [Op.gt]: today };
+        whereClause.start_date = { [Op.gt]: today };
     }
-  
+
     const totalExhibitions = await Exhibition.count({ where: whereClause });
     const rows = await Exhibition.findAll({
-      where: whereClause,
-      include: {
-        model: Painting,
-        as: 'paintings',
-        attributes: ['paintingPic_url'],
-        through: { attributes: [] },
-      },
-      limit,
-      offset,
-      order: [['start_date', 'DESC']],
-    });
-  
-    const exhibitions = rows.map(ex => ({
-      exhibition_id:          ex.exhibition_id,
-      exhibition_name:        ex.exhibition_name,
-      start_date:             ex.start_date,
-      end_date:               ex.end_date,
-      exhibition_description: ex.exhibition_description,
-      images:                 ex.paintings.map(p => p.paintingPic_url),
-    }));
-  
-    return {
-      exhibitions,
-      totalExhibitions,
-      totalPages:  Math.ceil(totalExhibitions / limit),
-      currentPage: parseInt(page, 10),
-    };
-  };
-
-
-
-
-export const getExhibitionById = async (id) => {
-
-    const exhibition = await Exhibition.findByPk(id, {
+        where: whereClause,
         include: [
             {
                 model: Painting,
@@ -75,10 +41,57 @@ export const getExhibitionById = async (id) => {
             {
                 model: Museum,
                 as: 'museum',
-                attributes: ['museum_name', 'museum_location'],
+                attributes: ['museum_name']
             }
-        ]
+        ],
+        limit, offset,
+        order: [['start_date', 'DESC']],
     });
+
+    const exhibitions = rows.map(ex => ({
+        exhibition_id: ex.exhibition_id,
+        exhibition_name: ex.exhibition_name,
+        museum_id: ex.museum_id,
+        museum_name: ex.museum?.museum_name,
+        start_date: ex.start_date,
+        end_date: ex.end_date,
+        exhibition_description: ex.exhibition_description,
+        images: ex.paintings.map(p => p.paintingPic_url),
+    }));
+
+    return {
+        exhibitions,
+        totalExhibitions,
+        totalPages: Math.ceil(totalExhibitions / limit),
+        currentPage: parseInt(page, 10),
+    };
+};
+
+
+
+
+export const getExhibitionById = async (id) => {
+
+    const exhibition = await Exhibition.findByPk(id, {
+                include: [
+                        {
+                            model: Painting,
+                            as: 'paintings',
+                            attributes: [
+                              'painting_id',       // <— so front‐end can map(p=>p.painting_id)
+                              'paintingPic_url',
+                              'painting_title'     // <— nice to have for alt text
+                            ],
+                            through: { attributes: [] },
+                        },
+                        {
+                            model: Museum,
+                            as: 'museum',
+                            attributes: ['museum_name', 'museum_location'],
+                        }
+                    ]
+                 });
+            
 
     if (!exhibition) {
         throw new Error('Exhibition not found');
@@ -90,6 +103,7 @@ export const getExhibitionById = async (id) => {
         exhibition_description: exhibition.exhibition_description,
         start_date: exhibition.start_date,
         end_date: exhibition.end_date,
+        museum_id: exhibition.museum_id,
         museum_name: exhibition.museum.museum_name,
         museum_location: exhibition.museum.museum_location,
         paintings: exhibition.paintings,
@@ -246,3 +260,28 @@ export const getPaintingsByExhibition = async (exhibitionId, page = 1, limit = 6
         total,
     };
 };
+
+export const getUnattachedPaintings = async (exhibitionId) => {
+    // 1) get all painting_ids already in this exhibition
+    const rows = await db.ExhibitionPainting.findAll({
+      where: { exhibition_id: exhibitionId },
+      attributes: ['painting_id']
+    });
+    const attachedIds = rows.map(r => r.painting_id);
+  
+    // 2) fetch paintings NOT in that list
+    return Painting.findAll({
+      where: {
+        painting_id: {
+          [Op.notIn]: attachedIds.length ? attachedIds : [0]
+        }
+      },
+      attributes: ['painting_id','paintingPic_url','painting_title']
+    });
+  };
+  
+  export const removePaintingsFromExhibition = async (exhibition_id, painting_ids) => {
+    const ex = await Exhibition.findByPk(exhibition_id);
+    if (!ex) throw new Error('Exhibition not found');
+    await ex.removePaintings(painting_ids);
+  };

@@ -97,3 +97,19 @@ export function paintingPayload(form) {
 
   return fd;
 }
+
+export function exhibitionPayload(form) {
+  const fd = new FormData();
+  fd.append("exhibition_name", form.exhibition_name);
+  fd.append("exhibition_description", form.exhibition_description);
+  fd.append("start_date", form.start_date);
+  fd.append("end_date", form.end_date);
+  fd.append("museum_id", form.museum_id);
+
+  const user = getCurrentUser();
+  if (user?.id) {
+    fd.append("user_id", user.id);
+  }
+
+  return fd;
+}
