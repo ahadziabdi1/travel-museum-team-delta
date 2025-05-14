@@ -16,8 +16,8 @@
 @import '../components/exhibition/Exhibition.module.css';
 @import '../components/artistCard/ArtistsCard.module.css';
 @import '../views/artists/artistDetailsPage/ArtistDetailsPage.module.css';
-@import '../components/signin/Signin.module.css';
-@import '../components/signup/SignupForm.module.css';
+@import '../components/signin/SignInForm/Signin.module.css';
+@import '../components/signup/SignUpForm/SignupForm.module.css';
 @import '../components/museumSection/museumCard/MuseumCard.module.css';
 @import '../components/landingSections/aboutMuseum/AboutMuseum.module.css';
 @import '../components/landingSections/landingIcons/landingIcons.module.css';
@@ -40,7 +40,9 @@
 @import '../components/dashboard/workspace/filters/FilterSection.module.css';
 @import '../views/profilePage/ProfilePage.module.css';
 @import '../components/horizontalScrollGallery/HorizontalScrollGallery.module.css';
-@import '../components/common//comboInputGroup/ComboInputGroup.module.css';
+@import '../components/signin/forgotPassword/ForgotPasswordForm.module.css';
+@import '../components/common/comboInputGroup/ComboInputGroup.module.css';
+
 
 :root {
   --primary-background: #E4C59E;

@@ -126,11 +126,14 @@ const userService = {
         verificationTokenExpiry: { [Op.gt]: new Date() }
       }
     });
+
     if (!user) return null;
+
     user.is_verified = true;
     user.verificationToken = null;
     user.verificationTokenExpiry = null;
     await user.save();
+
     return user;
   },
 
@@ -144,28 +147,15 @@ const userService = {
   async getUserByEmail(email) {
     return User.findOne({ where: { email } });
   },
+  //import { hashPassword } from '../utils/passwordUtils.js'; // adjust path as needed
 
-  async changePassword(userId, currentPassword, newPassword) {
-    const user = await User.findByPk(userId);
-    if (!user) {
-      const err = new Error('User not found');
-      err.status = 404;
-      throw err;
-    }
-
-    const matches = await bcrypt.compare(currentPassword, user.pass_hash);
-    if (!matches) {
-      const err = new Error('Current password is incorrect');
-      err.status = 400;
-      throw err;
-    }
-
-    user.password = newPassword;
-    await user.save();
-
-    return true;
+  async updatePassword(userId, plainPassword) {
+    const { pass_hash, pass_salt } = await hashPassword(plainPassword);
+    return User.update(
+      { pass_hash, pass_salt },
+      { where: { user_id: userId } }
+    );
   }
-
 
 };
 
