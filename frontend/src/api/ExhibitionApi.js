@@ -8,14 +8,24 @@ export const getExhibitions = async ({ page = 1, limit = 10, filter, search } = 
   return API.get('/exhibitions', { params });
 };
 
-// Dashboard (admin & curator) listing
-export const getDashboardExhibitions = async ({ page = 1, limit = 10, filter, search } = {}) => {
+// Dashboard (admin & curator) listing, including and excluding drafts
+export const getDashboardExhibitions = async ({
+  page = 1,
+  limit = 10,
+  search,
+  is_published,
+  filter
+} = {}) => {
   const params = { page, limit };
-  if (filter) params.filter = filter;
-  if (search) params.search = search;
+
+  if (search)        params.search = search;
+  if (filter)        params.filter = filter;
+  if (is_published !== undefined) {
+    params.is_published = is_published;
+  }
+
   return API.get('/exhibitions/dashboard', { params });
 };
-
 // Fetch one exhibition
 export const getExhibitionById = async (id) =>
   API.get(`/exhibitions/${id}`);
@@ -44,10 +54,12 @@ export const getPaintingsByExhibition = async (exhibitionId, { page = 1, limit =
 };
 
 // fetch the ones not yet in the exhibition
-export const getAvailablePaintings = (exhibitionId) =>
-  API.get(`/exhibitions/${exhibitionId}/available-paintings`)
-     .then(res => res.data);
-
+export const getAvailablePaintings = (id) => {
+  if (id) {
+    return API.get(`/exhibitions/${id}/available-paintings`);
+  }
+  return API.get(`/exhibitions/available-paintings`);
+};
 // remove selected paintings
 export const removePaintingsFromExhibition = (exhibitionId, ids) =>
   API.delete(`/exhibitions/${exhibitionId}/paintings`, { data:{ painting_ids: ids } });
@@ -62,4 +74,10 @@ export const getUnattachedPaintings = (exhibitionId = '') => {
   return API
     .get('/paintings')
     .then(res => res.data);
+};
+
+export const getDraftExhibitions = async ({ page = 1, limit = 10, search } = {}) => {
+  const params = { page, limit, is_published: false };
+  if (search) params.search = search;
+  return API.get("/exhibitions/dashboard", { params });
 };

@@ -15,7 +15,9 @@ import {
   deleteExhibition,
   addPaintingsToExhibition,
   getUnattachedPaintings,
-  removePaintingsFromExhibition
+  removePaintingsFromExhibition,
+  getAllAvailablePaintings,
+  getDraftExhibitions
 } from '../controllers/exhibitionController.js';
 
 const router = express.Router();
@@ -23,6 +25,8 @@ const router = express.Router();
 router.get('/', getAllExhibitions); // public get exhibitons
 router.post('/', authMiddleware.hasToken, ensureRole('admin', 'curator'), createExhibition); // post na dashboard
 router.get('/dashboard', authMiddleware.hasToken, ensureRole('admin', 'curator'), getDashboardExhibitions); //dashboard
+router.get('/available-paintings', authMiddleware.hasToken, getAllAvailablePaintings); //global
+router.get( '/drafts', authMiddleware.hasToken, ensureRole('admin', 'curator'), getDraftExhibitions);
 router.post(
   '/exhibition-paintings',
   authMiddleware.hasToken,
@@ -55,8 +59,6 @@ router.get(
   // ← here’s your Express handler
   getUnattachedPaintings
 );
-
-
 router.delete('/:id/paintings', authMiddleware.hasToken, ensureRole('admin', 'curator'), ensureAccess(Exhibition, 'id', { ownerField: 'user_id', museumField: 'museum_id' }), removePaintingsFromExhibition);
 router.get('/:id', getExhibitionById); // public get exhibiton 
 router.put('/:id', authMiddleware.hasToken, ensureRole('admin', 'curator'), ensureAccess(Exhibition, 'id', { ownerField: 'user_id', museumField: 'museum_id' }), updateExhibition); // edit 

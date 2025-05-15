@@ -5,15 +5,15 @@ import { getDashboardExhibitions as fetchDashboardExhibitions }
 
 export function useExhibitions() {
   const [exhibitions, setExhibitions] = useState([]);
-  const [total,        setTotal]      = useState(0);
-  const [loading,      setLoading]    = useState(false);
-  const [error,        setError]      = useState("");
+  const [total, setTotal] = useState(0);
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState("");
 
   const fetchExhibitions = useCallback(
     async (options = {}) => {
       const {
-        page   = 1,
-        limit  = 10,
+        page = 1,
+        limit = 10,
         search = "",
         ...filters
       } = options;

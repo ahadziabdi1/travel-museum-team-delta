@@ -28,15 +28,19 @@ export const getExhibitionById = async (req, res) => {
     }
 };
 
-export const createExhibition = async (req, res, next) => {
-    try {
-      const newEx = await exhibitionService.createExhibition(req.body);
-      req.io.emit('exhibitionCreated', newEx);
-      res.status(201).json(newEx);
-    } catch (err) {
-      next(err);
-    }
-  };
+export const createExhibition = async (req, res) => {
+  try {
+    const user_id = req.user?.id; // ⬅️ from token via middleware
+    const payloadWithUser = { ...req.body, user_id };
+
+    const exhibition = await exhibitionService.createExhibition(payloadWithUser);
+
+    res.status(201).json({ message: "Created successfully", data: exhibition });
+  } catch (err) {
+    console.error("Create exhibition failed:", err);
+    res.status(500).json({ error: err.message || "Server error" });
+  }
+};
   
   export const updateExhibition = async (req, res, next) => {
     try {
@@ -111,9 +115,9 @@ export const createExhibition = async (req, res, next) => {
   
   export const getDashboardExhibitions = async (req, res, next) => {
     try {
-      const { page, limit, filter, search } = req.query;
+      const { page, limit, filter, search, is_published } = req.query;
       const result = await exhibitionService.getExhibitions(
-        { page, limit, filter, search },
+        { page, limit, filter, search, is_published },
         req.user   // the service to scopes for curators
       );
       res.json({
@@ -160,5 +164,25 @@ export const createExhibition = async (req, res, next) => {
       res.json({ message: 'Removed' });
     } catch (err) {
       next(err);
+    }
+  };
+
+  export const getAllAvailablePaintings = async (req, res, next) => {
+    try {
+      const user = req.user;
+      const paintings = await exhibitionService.getUnattachedPaintings(null, user); // no ID
+      res.json(paintings);
+    } catch (err) {
+      next(err);
+    }
+  };
+
+  export const getDraftExhibitions = async (req, res) => {
+    try {
+      const result = await ExhibitionService.getDraftExhibitions(req.query, req.user);
+      res.status(200).json({ data: result });
+    } catch (err) {
+      console.error("Failed to fetch draft exhibitions:", err.message);
+      res.status(500).json({ error: "Failed to fetch draft exhibitions" });
     }
   };

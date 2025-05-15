@@ -140,7 +140,7 @@ export default function GenericForm({
         </SectionTitle>
 
         <Form onSubmit={handleSubmit}>
-          
+
           <div className="gf-row">
             {!isExhibition && (
               <div className="gf-col-left">
@@ -291,8 +291,8 @@ export default function GenericForm({
                       const opts = f.optionsFetcher
                         ? dynOpts[f.name] || []
                         : (f.options || []).map((o) =>
-                            typeof o === "object" ? o : { value: o, label: o }
-                          );
+                          typeof o === "object" ? o : { value: o, label: o }
+                        );
                       return (
                         <div className="gf-input-col" key={f.name}>
                           <Form.Group controlId={f.name}>
@@ -360,20 +360,50 @@ export default function GenericForm({
               ))}
 
               <div>
-              {typeof children === "function"
-                ? children({ formData, handleChange })
-                : children}
+                {typeof children === "function"
+                  ? children({ formData, handleChange })
+                  : children}
               </div>
-             
+
 
               <div className="d-flex justify-content-end gap-2">
                 <Button variant="secondary" onClick={onCancel} disabled={isSubmitting}>
                   {readOnly ? "Close" : "Cancel"}
                 </Button>
-                {!readOnly && (
-                  <Button type="submit" className="btn-brown" disabled={isSubmitting}>
-                    {isNew ? `Add ${capital}` : `Save ${capital}`}
-                  </Button>
+
+                {!readOnly && flag === "exhibitions" ? (
+                  <>
+                    {isNew && (
+                      <Button
+                        className="btn-draft"
+                        onClick={(e) => {
+                          e.preventDefault();
+                          handleChange({ target: { name: "is_published", value: false } });
+                          handleSubmit();
+                        }}
+                        disabled={isSubmitting}
+                      >
+                        Save as Draft
+                      </Button>
+                    )}
+                    <Button
+                      className="btn-brown"
+                      onClick={(e) => {
+                        e.preventDefault();
+                        handleChange({ target: { name: "is_published", value: true } });
+                        handleSubmit();
+                      }}
+                      disabled={isSubmitting}
+                    >
+                      Save and Publish
+                    </Button>
+                  </>
+                ) : (
+                  !readOnly && (
+                    <Button type="submit" className="btn-brown" disabled={isSubmitting}>
+                      {isNew ? `Add ${capital}` : `Save ${capital}`}
+                    </Button>
+                  )
                 )}
               </div>
             </div>

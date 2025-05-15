@@ -98,18 +98,16 @@ export function paintingPayload(form) {
   return fd;
 }
 
-export function exhibitionPayload(form) {
-  const fd = new FormData();
-  fd.append("exhibition_name", form.exhibition_name);
-  fd.append("exhibition_description", form.exhibition_description);
-  fd.append("start_date", form.start_date);
-  fd.append("end_date", form.end_date);
-  fd.append("museum_id", form.museum_id);
+export const exhibitionPayload = (formData) => {
+  if (!formData) return {}; // Optional fallback
 
-  const user = getCurrentUser();
-  if (user?.id) {
-    fd.append("user_id", user.id);
-  }
-
-  return fd;
-}
+  return {
+    exhibition_name: formData.exhibition_name,
+    exhibition_description: formData.exhibition_description,
+    start_date: formData.start_date,
+    end_date: formData.end_date,
+    museum_id: formData.museum_id || null,
+    painting_ids: formData.painting_ids || [],
+    is_published: formData.is_published ?? false, 
+  };
+};

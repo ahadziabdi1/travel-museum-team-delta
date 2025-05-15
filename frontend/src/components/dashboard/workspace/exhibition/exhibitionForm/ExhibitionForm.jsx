@@ -26,18 +26,20 @@ export default function ExhibitionForm({ onSave, onCancel, readOnly }) {
     (async () => {
       setLoading(true);
       setError("");
+
       try {
         if (exhibitionId) {
           const resEx = await getExhibitionById(exhibitionId);
           if (!isMounted) return;
           setAttachedPaintings(resEx.data.paintings);
 
-          const avail = await getAvailablePaintings(exhibitionId);
+          const { data: avail } = await getAvailablePaintings(exhibitionId); // ✅
           if (!isMounted) return;
           setAvailablePaintings(avail);
         } else {
           setAttachedPaintings([]);
-          const avail = await getAvailablePaintings();
+
+          const { data: avail } = await getAvailablePaintings(); // ✅
           if (!isMounted) return;
           setAvailablePaintings(avail);
         }
@@ -54,6 +56,8 @@ export default function ExhibitionForm({ onSave, onCancel, readOnly }) {
     };
   }, [exhibitionId]);
 
+
+
   if (loading) return <Spinner animation="border" className="m-4" />;
   if (error) return <Alert variant="danger" className="m-4">{error}</Alert>;
 
@@ -63,6 +67,7 @@ export default function ExhibitionForm({ onSave, onCancel, readOnly }) {
       defaultValues={{
         ...selected,
         painting_ids: attachedPaintings.map((p) => p.painting_id),
+        is_published: selected.is_published ?? false
       }}
       onSave={onSave}
       onCancel={onCancel}
@@ -79,7 +84,7 @@ export default function ExhibitionForm({ onSave, onCancel, readOnly }) {
         const availableItems = all.filter(
           (p) => !selIds.includes(p.painting_id)
         );
-
+        
         return (
           <>
             {/* Attached Paintings */}
@@ -176,9 +181,11 @@ export default function ExhibitionForm({ onSave, onCancel, readOnly }) {
                 )}
               </div>
             )}
+
           </>
         );
       }}
+
     </GenericForm>
   );
 }

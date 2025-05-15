@@ -11,7 +11,8 @@ import UserSection from "./users/UserSection";
 import MuseumSection from "./museums/MuseumSection";
 import ArtistSection from "./artists/ArtistSection";
 import PaintingSection from "./paintings/PaintingSection";
-import ExhibitionSection from "./exhibition/ExhibitionSection"
+import ExhibitionSection from "./exhibition/ExhibitionSection";
+import DraftSection from "./drafts/DraftSection"
 
 export default function Workspace() {
   const dispatch = useDispatch();
@@ -30,6 +31,8 @@ export default function Workspace() {
           {selected === "users" && (<UserSection />)}
 
           {selected === "exhibitions" && (<ExhibitionSection />)}
+
+          {selected === "drafts" && (<DraftSection />)}
 
           {selected === "museums" && <MuseumSection />}
 
