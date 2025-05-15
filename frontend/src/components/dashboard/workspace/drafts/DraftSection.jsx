@@ -43,7 +43,7 @@ export default function DraftSection() {
     total,
     loading,
     error,
-    fetchExhibitions
+    fetchExhibitions,
   } = useDraftExhibitions();
 
   useEffect(() => {
@@ -51,45 +51,51 @@ export default function DraftSection() {
       page,
       limit: pageSize,
       search,
-      ...filters
+      ...filters,
     });
   }, [page, pageSize, search, filters, fetchExhibitions]);
 
   const handleSave = async (values) => {
-    if (selected?.exhibition_id) {
-      await updateExhibition(selected.exhibition_id, values);
+    const id = values.exhibition_id;
+
+    if (id) {
+      await updateExhibition(id, values);
     } else {
       await createExhibition(values);
     }
 
-    const newTotal = selected ? total : total + 1;
-    const lastPage = selected ? page : Math.ceil(newTotal / pageSize);
+    const newTotal = id ? total : total + 1;
+    const lastPage = id ? page : Math.ceil(newTotal / pageSize);
     setPage(lastPage);
 
     await fetchExhibitions({
       page: lastPage,
       limit: pageSize,
       search,
-      ...filters
+      ...filters,
     });
+
     dispatch(closeForm());
   };
 
   const { handleEdit, handleDelete } = useTableActions("exhibitions", {
-    onDelete: () => fetchExhibitions({
-      page,
-      limit: pageSize,
-      search,
-      ...filters
-    })
+    onDelete: () =>
+      fetchExhibitions({
+        page,
+        limit: pageSize,
+        search,
+        ...filters,
+      }),
   });
 
   const [showDel, setShowDel] = useState(false);
   const [toDelete, setToDelete] = useState(null);
+
   const onDeleteClick = (row) => {
     setToDelete(row);
     setShowDel(true);
   };
+
   const confirmDelete = async () => {
     await handleDelete(toDelete);
     setShowDel(false);
@@ -98,7 +104,7 @@ export default function DraftSection() {
       page,
       limit: pageSize,
       search,
-      ...filters
+      ...filters,
     });
   };
 

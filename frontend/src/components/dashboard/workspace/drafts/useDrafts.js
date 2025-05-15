@@ -19,9 +19,15 @@ export function useDraftExhibitions() {
       page,
       limit,
       search,
-      ...filters,
-      is_published: false // ✅ Enforced here
+      is_published: false, // Drafts only
     };
+
+    // Map dateStatus (Past/Ongoing/Upcoming)
+    if (filters.dateStatus && filters.dateStatus !== "all") {
+      params.filter = filters.dateStatus;
+    }
+
+    console.log("🔍 Fetching DRAFT exhibitions with params:", params);
 
     setLoading(true);
     setError("");

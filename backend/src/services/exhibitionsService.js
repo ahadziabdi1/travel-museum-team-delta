@@ -86,7 +86,7 @@ export const getExhibitionById = async (id) => {
                 model: Painting,
                 as: 'paintings',
                 attributes: [
-                    'painting_id',       // <— so front‐end can map(p=>p.painting_id)
+                    'painting_id',       // <— FE can map(p=>p.painting_id)
                     'paintingPic_url',
                     'painting_title'
                 ],
@@ -171,7 +171,7 @@ export const createExhibition = async (exhibitionData) => {
 };
 
 export const updateExhibition = async (id, exhibitionData) => {
-    const { exhibition_name, exhibition_description, start_date, end_date, painting_ids } = exhibitionData;
+    const { exhibition_name, exhibition_description, start_date, end_date, painting_ids,is_published } = exhibitionData;
 
     const existingExhibition = await Exhibition.findByPk(id);
     if (!existingExhibition) {
@@ -203,6 +203,8 @@ export const updateExhibition = async (id, exhibitionData) => {
         exhibition_description: exhibition_description || existingExhibition.exhibition_description,
         start_date: start_date || existingExhibition.start_date,
         end_date: end_date || existingExhibition.end_date,
+        is_published: is_published || existingExhibition.is_published
+        
     };
 
     const [updated] = await Exhibition.update(updatedExhibitionData, {

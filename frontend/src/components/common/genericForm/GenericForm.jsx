@@ -16,7 +16,8 @@ export default function GenericForm({
   onCancel,
   readOnly = false,
   buildPayload,
-  children
+  children,
+  hideDefaultButtons
 }) {
   const singular = flag.endsWith("s") ? flag.slice(0, -1) : flag;
   const capital = singular[0].toUpperCase() + singular.slice(1);
@@ -361,51 +362,67 @@ export default function GenericForm({
 
               <div>
                 {typeof children === "function"
-                  ? children({ formData, handleChange })
+                  ? children({
+                    formData,
+                    handleChange,
+                    handleSubmit,
+                    handleSubmitRaw: (payload) => wrappedSave(payload),
+                  })
                   : children}
               </div>
 
+              {!hideDefaultButtons && (
+                <div className="d-flex justify-content-end gap-2">
+                  <Button
+                    variant="secondary"
+                    onClick={onCancel}
+                    disabled={isSubmitting}
+                  >
+                    {readOnly ? "Close" : "Cancel"}
+                  </Button>
 
-              <div className="d-flex justify-content-end gap-2">
-                <Button variant="secondary" onClick={onCancel} disabled={isSubmitting}>
-                  {readOnly ? "Close" : "Cancel"}
-                </Button>
-
-                {!readOnly && flag === "exhibitions" ? (
-                  <>
-                    {isNew && (
+                  {!readOnly && flag === "exhibitions" ? (
+                    <>
+                      {isNew && (
+                        <Button
+                          className="btn-draft"
+                          onClick={(e) => {
+                            e.preventDefault();
+                            handleChange({ target: { name: "is_published", value: false } });
+                            handleSubmit();
+                          }}
+                          disabled={isSubmitting}
+                        >
+                          Save as Draft
+                        </Button>
+                      )}
                       <Button
-                        className="btn-draft"
+                        className="btn-brown"
                         onClick={(e) => {
                           e.preventDefault();
-                          handleChange({ target: { name: "is_published", value: false } });
+                          handleChange({ target: { name: "is_published", value: true } });
                           handleSubmit();
                         }}
                         disabled={isSubmitting}
                       >
-                        Save as Draft
+                        Save and Publish
                       </Button>
-                    )}
-                    <Button
-                      className="btn-brown"
-                      onClick={(e) => {
-                        e.preventDefault();
-                        handleChange({ target: { name: "is_published", value: true } });
-                        handleSubmit();
-                      }}
-                      disabled={isSubmitting}
-                    >
-                      Save and Publish
-                    </Button>
-                  </>
-                ) : (
-                  !readOnly && (
-                    <Button type="submit" className="btn-brown" disabled={isSubmitting}>
-                      {isNew ? `Add ${capital}` : `Save ${capital}`}
-                    </Button>
-                  )
-                )}
-              </div>
+                    </>
+                  ) : (
+                    !readOnly && (
+                      <Button
+                        type="submit"
+                        className="btn-brown"
+                        disabled={isSubmitting}
+                      >
+                        {isNew ? `Add ${capital}` : `Save ${capital}`}
+                      </Button>
+                    )
+                  )}
+                </div>
+              )}
+
+
             </div>
           </div>
         </Form>

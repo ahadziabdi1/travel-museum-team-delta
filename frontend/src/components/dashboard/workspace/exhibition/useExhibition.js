@@ -1,7 +1,6 @@
-// src/components/dashboard/exhibitions/useExhibitions.js
 import { useState, useCallback } from "react";
-import { getDashboardExhibitions as fetchDashboardExhibitions }
-  from "@/api/ExhibitionApi";
+import { toast } from "react-toastify";
+import { getDashboardExhibitions } from "@/api/ExhibitionApi";
 
 export function useExhibitions() {
   const [exhibitions, setExhibitions] = useState([]);
@@ -10,29 +9,31 @@ export function useExhibitions() {
   const [error, setError] = useState("");
 
   const fetchExhibitions = useCallback(
-    async (options = {}) => {
-      const {
-        page = 1,
-        limit = 10,
-        search = "",
-        ...filters
-      } = options;
-
+    async (page = 1, pageSize = 10, filters = {}, search = "") => {
       setLoading(true);
       setError("");
 
       try {
-        const params = { page, limit, search, ...filters };
-        const res = await fetchDashboardExhibitions(params);
-        const { exhibitions: list, totalExhibitions } = res.data;
+        const params = {
+          page,
+          limit: pageSize,
+          search,
+          is_published: true, // always true for dashboard section
+        };
 
-        setExhibitions(list);
-        setTotal(totalExhibitions);
-      } catch (err) {
-        console.error(err);
+        // Handle date status filter (mapped to backend's "filter" key)
+        if (filters.dateStatus && filters.dateStatus !== "all") {
+          params.filter = filters.dateStatus;
+        }
+        console.log("Fetching exhibitions with params:", params);
+        const res = await getDashboardExhibitions(params);
+        const { exhibitions: rows, totalExhibitions: count } = res.data;
+
+        setExhibitions(rows);
+        setTotal(count);
+      } catch {
+        toast.error("Failed to fetch exhibitions");
         setError("Failed to fetch exhibitions");
-        setExhibitions([]);
-        setTotal(0);
       } finally {
         setLoading(false);
       }

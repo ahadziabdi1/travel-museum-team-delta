@@ -47,8 +47,9 @@ export default function ExhibitionSection() {
   } = useExhibitions();
 
   useEffect(() => {
-    fetchExhibitions({ page, limit: pageSize, search, ...filters });
+    fetchExhibitions(page, pageSize, filters, search);
   }, [page, pageSize, search, filters, fetchExhibitions]);
+  
 
   const handleSave = async (values) => {
     if (selected?.exhibition_id) {
@@ -61,13 +62,12 @@ export default function ExhibitionSection() {
     const lastPage = selected ? page : Math.ceil(newTotal / pageSize);
     setPage(lastPage);
 
-    await fetchExhibitions({ page: lastPage, limit: pageSize, search, ...filters });
+    await fetchExhibitions(lastPage, pageSize, filters, search);
     dispatch(closeForm());
   };
 
   const { handleEdit, handleDelete } = useTableActions("exhibitions", {
-    onDelete: () =>
-      fetchExhibitions({ page, limit: pageSize, search, ...filters })
+    onDelete: () => fetchExhibitions(page, pageSize, filters, search)
   });
 
   const [showDel, setShowDel] = useState(false);
@@ -128,9 +128,7 @@ export default function ExhibitionSection() {
             columns={columns}
             data={data}
             onEdit={handleEdit}
-            onDelete={
-              currentUser.role === "curator" ? undefined : onDeleteClick
-            }
+            onDelete={onDeleteClick}
             rowKeyFn={(r) => r.exhibition_id}
             isLoading={loading}
             error={error}

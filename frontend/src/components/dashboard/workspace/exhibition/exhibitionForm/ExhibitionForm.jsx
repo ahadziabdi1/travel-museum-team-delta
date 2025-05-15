@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from "react";
-import { Form, Spinner, Alert } from "react-bootstrap";
+import { Form, Spinner, Alert, Button } from "react-bootstrap";
 import { useSelector } from "react-redux";
 import GenericForm from "@/components/common/GenericForm/GenericForm";
 import HorizontalScrollGallery from "@/components/horizontalScrollGallery/HorizontalScrollGallery";
@@ -33,13 +33,13 @@ export default function ExhibitionForm({ onSave, onCancel, readOnly }) {
           if (!isMounted) return;
           setAttachedPaintings(resEx.data.paintings);
 
-          const { data: avail } = await getAvailablePaintings(exhibitionId); // ✅
+          const { data: avail } = await getAvailablePaintings(exhibitionId);
           if (!isMounted) return;
           setAvailablePaintings(avail);
         } else {
           setAttachedPaintings([]);
 
-          const { data: avail } = await getAvailablePaintings(); // ✅
+          const { data: avail } = await getAvailablePaintings();
           if (!isMounted) return;
           setAvailablePaintings(avail);
         }
@@ -51,12 +51,11 @@ export default function ExhibitionForm({ onSave, onCancel, readOnly }) {
         if (isMounted) setLoading(false);
       }
     })();
+
     return () => {
       isMounted = false;
     };
   }, [exhibitionId]);
-
-
 
   if (loading) return <Spinner animation="border" className="m-4" />;
   if (error) return <Alert variant="danger" className="m-4">{error}</Alert>;
@@ -73,8 +72,9 @@ export default function ExhibitionForm({ onSave, onCancel, readOnly }) {
       onCancel={onCancel}
       readOnly={readOnly}
       buildPayload={exhibitionPayload}
+      hideDefaultButtons={true}
     >
-      {({ formData, handleChange }) => {
+      {({ formData, handleChange, handleSubmitRaw }) => {
         const selIds = formData.painting_ids || [];
         const all = [...attachedPaintings, ...availablePaintings];
 
@@ -84,7 +84,7 @@ export default function ExhibitionForm({ onSave, onCancel, readOnly }) {
         const availableItems = all.filter(
           (p) => !selIds.includes(p.painting_id)
         );
-        
+
         return (
           <>
             {/* Attached Paintings */}
@@ -121,16 +121,13 @@ export default function ExhibitionForm({ onSave, onCancel, readOnly }) {
                             <IconImage iconClass="trash-fill" />
                           </div>
                         )}
-
                       </div>
                     </div>
                   );
                 }}
               />
               {attachedItems.length === 0 && (
-                <div className="text-muted fst-italic">
-                  No paintings attached
-                </div>
+                <div className="text-muted fst-italic">No paintings attached</div>
               )}
             </div>
 
@@ -167,25 +164,58 @@ export default function ExhibitionForm({ onSave, onCancel, readOnly }) {
                           >
                             <IconImage iconClass="plus-circle-fill" />
                           </div>
-
                         </div>
                       </div>
-
                     );
                   }}
                 />
                 {availableItems.length === 0 && (
-                  <div className="text-muted fst-italic">
-                    No paintings available
-                  </div>
+                  <div className="text-muted fst-italic">No paintings available</div>
                 )}
               </div>
             )}
 
+            {/* Submission Buttons */}
+            <div className="d-flex justify-content-end gap-2">
+              <Button variant="secondary" onClick={onCancel}>
+                {readOnly ? "Close" : "Cancel"}
+              </Button>
+
+              {!readOnly && !formData.exhibition_id && (
+                <Button
+                  className="btn-draft"
+                  onClick={() =>
+                    handleSubmitRaw({
+                      ...formData,
+                      exhibition_id: selected?.exhibition_id,
+                      is_published: false
+                    })
+                  }
+                >
+                  Save as Draft
+                </Button>
+              )}
+
+              {!readOnly && (
+                <Button
+                  className="btn-brown"
+                  onClick={() =>
+                    handleSubmitRaw({
+                      ...formData,
+                      exhibition_id: selected?.exhibition_id,
+                      is_published: true,
+                    })
+                  }
+                >
+                  Save and Publish
+                </Button>
+              )}
+            </div>
+
+
           </>
         );
       }}
-
     </GenericForm>
   );
 }

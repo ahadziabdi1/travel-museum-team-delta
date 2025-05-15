@@ -108,6 +108,6 @@ export const exhibitionPayload = (formData) => {
     end_date: formData.end_date,
     museum_id: formData.museum_id || null,
     painting_ids: formData.painting_ids || [],
-    is_published: formData.is_published ?? false, 
+    is_published: !!formData.is_published,
   };
 };
