@@ -43,9 +43,21 @@ router.get('/:id/paintings',
   ],
   getPaintingsByExhibition
 );
+router.get(
+  '/:id/available-paintings',
+  authMiddleware.hasToken,
+  ensureRole('admin', 'curator'),
+  ensureAccess(Exhibition, 'id', { ownerField: 'user_id', museumField: 'museum_id' }),
 
-router.get('/:id/available-paintings', authMiddleware.hasToken, ensureRole('admin','curator'), ensureAccess(Exhibition,'id',{ ownerField:'user_id', museumField:'museum_id' }), getUnattachedPaintings);
-router.delete('/:id/paintings', authMiddleware.hasToken, ensureRole('admin','curator'), ensureAccess(Exhibition,'id',{ ownerField:'user_id', museumField:'museum_id' }), removePaintingsFromExhibition);
+  // param validator
+  param('id').isInt().withMessage('Exhibition ID must be an integer'),
+
+  // ← here’s your Express handler
+  getUnattachedPaintings
+);
+
+
+router.delete('/:id/paintings', authMiddleware.hasToken, ensureRole('admin', 'curator'), ensureAccess(Exhibition, 'id', { ownerField: 'user_id', museumField: 'museum_id' }), removePaintingsFromExhibition);
 router.get('/:id', getExhibitionById); // public get exhibiton 
 router.put('/:id', authMiddleware.hasToken, ensureRole('admin', 'curator'), ensureAccess(Exhibition, 'id', { ownerField: 'user_id', museumField: 'museum_id' }), updateExhibition); // edit 
 router.delete('/:id', authMiddleware.hasToken, ensureRole('admin', 'curator'), ensureAccess(Exhibition, 'id', { ownerField: 'user_id', museumField: 'museum_id' }), deleteExhibition);

@@ -1,8 +1,9 @@
+import db from '../models/index.js';
 import Exhibition from '../models/exhibitions.model.js';
 import Painting from '../models/paintings.model.js';
 import Museum from '../models/museums.model.js';
-import db from '../models/index.js';
-import { Op } from 'sequelize';
+import User from '../models/users.model.js';  
+import { Op, Sequelize } from 'sequelize';
 
 export const getExhibitions = async (
     { page = 1, limit = 10, filter, search }, user = {}) => {
@@ -80,7 +81,7 @@ export const getExhibitionById = async (id) => {
                             attributes: [
                               'painting_id',       // <— so front‐end can map(p=>p.painting_id)
                               'paintingPic_url',
-                              'painting_title'     // <— nice to have for alt text
+                              'painting_title'  
                             ],
                             through: { attributes: [] },
                         },
@@ -261,24 +262,55 @@ export const getPaintingsByExhibition = async (exhibitionId, page = 1, limit = 6
     };
 };
 
-export const getUnattachedPaintings = async (exhibitionId) => {
-    // 1) get all painting_ids already in this exhibition
-    const rows = await db.ExhibitionPainting.findAll({
-      where: { exhibition_id: exhibitionId },
-      attributes: ['painting_id']
-    });
-    const attachedIds = rows.map(r => r.painting_id);
+export async function getUnattachedPaintings(exhibitionId, user = {}) {
+    // 1) today’s ISO timestamp
+    const today = new Date().toISOString();
   
-    // 2) fetch paintings NOT in that list
-    return Painting.findAll({
-      where: {
-        painting_id: {
-          [Op.notIn]: attachedIds.length ? attachedIds : [0]
+    // 2) figure out the *actual* join table name
+    //    (Sequelize pluralization may differ; this uses your defined model)
+    const joinTable = db.ExhibitionPainting.getTableName();
+  
+    // 3) build a NOT EXISTS subquery
+    const notInActive = Sequelize.literal(`
+      NOT EXISTS (
+        SELECT 1
+        FROM "${joinTable}" ep
+        JOIN "exhibitions" e
+          ON ep.exhibition_id = e.exhibition_id
+        WHERE ep.painting_id = "Painting".painting_id
+          AND e.end_date >= '${today}'
+      )
+    `);
+  
+    // 4) base WHERE
+    const where = { [Op.and]: [ notInActive ] };
+  
+    // 5) if curator, restrict to their own or same-museum creations
+    if (user.role === 'curator') {
+      where[Op.or] = [
+        { user_id: user.id },
+        Sequelize.where(
+          Sequelize.col('createdBy.museum_id'),
+          user.museum_id
+        )
+      ];
+    }
+  
+    // 6) fetch, joining the creator only when needed
+    return db.Painting.findAll({
+      where,
+      include: [
+        {
+          association: 'createdBy',     // must match your Painting.belongsTo(..., as: 'createdBy')
+          attributes: [],
+          required: user.role === 'curator'
         }
-      },
-      attributes: ['painting_id','paintingPic_url','painting_title']
+      ],
+      attributes: ['painting_id','paintingPic_url','painting_title'],
+      order: [['painting_title','ASC']],
     });
-  };
+  }
+  
   
   export const removePaintingsFromExhibition = async (exhibition_id, painting_ids) => {
     const ex = await Exhibition.findByPk(exhibition_id);

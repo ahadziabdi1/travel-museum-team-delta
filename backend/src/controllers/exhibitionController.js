@@ -128,8 +128,18 @@ export const createExhibition = async (req, res, next) => {
   };
 
   export const getUnattachedPaintings = async (req, res, next) => {
+    const errors = validationResult(req);
+    if (!errors.isEmpty()) {
+      return res.status(400).json({ errors: errors.array() });
+    }
+  
     try {
-      const pics = await exhibitionService.getUnattachedPaintings(req.params.id);
+      const exhibitionId = parseInt(req.params.id, 10);
+      const user = req.user;
+  
+      //  Fix: call the service function via the service import
+      const pics = await exhibitionService.getUnattachedPaintings(exhibitionId, user);
+      
       res.json(pics);
     } catch (err) {
       next(err);
