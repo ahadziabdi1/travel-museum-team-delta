@@ -19,12 +19,14 @@ import SignupPage from "@/views/signupPage/SignUpPage/SignupPage";
 import ContactPage from "@/views/ContactPage/ContactPage";
 import FavoritesPage from "@/views/favoritesPage/FavoritesPage";
 import ConfirmCodePage from "@/views/signupPage/ConfirmCode/ConfirmCodePage";
+import ForgotPasswordPage from "@/views/signinPage/ForgotPassword/ForgotPasswordPage";
+import ResetPasswordPage from "@/views/signinPage/ForgotPassword/ResetPasswordPage";
+
 
 export default function AppRouter() {
   const location = useLocation();
-  const noHeaderRoutes = ['/signin', '/dashboard', '/register'];
-  const noFooterRoutes = ['/signin', '/dashboard', '/register'];
-
+  const noHeaderRoutes = ['/signin', '/dashboard', '/signup', '/confirm-code', '/forgot-password', '/reset-password'];
+  const noFooterRoutes = ['/signin', '/dashboard', '/signup', '/confirm-code', '/forgot-password', '/reset-password'];
   return (
     <div className="d-flex flex-column min-vh-100">
       {!noHeaderRoutes.includes(location.pathname) && <Header />}
@@ -49,7 +51,10 @@ export default function AppRouter() {
           <Route path="/contact" element={<ContactPage />} />
           <Route path="/favorites" element={<FavoritesPage />} />
           <Route path="/confirm-code" element={<ConfirmCodePage />} />
-        </Routes>
+          <Route path="forgot-password" element={<ForgotPasswordPage />} />
+          <Route path="reset-password" element={<ResetPasswordPage />} />
+          <Route path="/confirm-code" element={<ConfirmCodePage />} />
+      </Routes>
       </main>
 
       {!noFooterRoutes.includes(location.pathname) && <Footer />}

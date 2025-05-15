@@ -1,13 +1,19 @@
 import { useLocation } from 'react-router-dom';
-//import ConfirmCodePage from '@/views/signupPage/ConfirmCode/ConfirmCodePage';
+import Description from '@/components/common/description/Description';
 import ConfirmCodeForm from './ConfirmCode';
+
 
 const ConfirmCodeWrapper = () => {
   const location = useLocation();
   const email = location.state?.email;
 
   if (!email) {
-    return <p className="text-danger">Missing email for verification.</p>;
+    return (
+      <Description className="text-danger">
+        <strong>Missing email for verification</strong>
+        Please check your email and try again.
+      </Description>
+    );
   }
 
   return <ConfirmCodeForm email={email} />;
