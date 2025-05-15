@@ -1,59 +1,47 @@
 .custom-background-color {
-    background-color: var(--accent-dark); 
-    padding: 20px 0;
-  }
-  
-  .landingIcons .fs-1 {
-    color: var(--primary-light);
-  }
-  
-  .landingIcons .fs-6 {
-    color: var(--primary-light);
+  background-color: var(--accent-dark);
+}
+
+.icon-hover-effect {
+  transition: transform 0.2s ease, color 0.2s ease;
+}
+
+.icon-hover-effect:hover {
+  transform: scale(1.2);
+  color: var(--primary-light);
+}
+
+.py-5 {
+  padding-top: 6rem !important;
+  padding-bottom: 6rem !important;
+}
+
+.custom-edit {
+  color: var(--primary-light);
+}
+
+.custRow {
+  color: var(--primary-light);
+}
+
+.customBackground-color {
+  background-color: var(--accent-dark);
+}
+
+@media (min-width: 1920px) {
+  .container-fluid.px-md-5 {
+    padding-left: 1rem !important;
+    padding-right: 1rem !important;
+    max-width: 1920px;
+    margin-left: auto;
+    margin-right: auto;
   }
 
-  .icon-hover-effect {
-    transition: transform 0.2s ease, color 0.2s ease;
+  .text-image-section-wrapper .row.justify-content-center {
+    justify-content: flex-start !important;
   }
-  
-  .icon-hover-effect:hover {
-    transform: scale(1.2);
-    color: var(--color3); 
-  }
-  
-  .text-image-section-wrapper {
-    background-color: var(--primary-background);
-    display: flex;
-    flex-direction: column;
-  }
-  
-  .text-justify-custom {
-    text-align: justify;
-    color: var(--primary-dark);
-  }
-  
-  .full-image {
-    width: 100%;
-    display: block;
-  }
+}
 
-
-/* stats section */
-
-
-  .stats-section-wrapper {
-    background-color: var(--accent-dark);
-  }
-  
-  .stats-bar {
-    width: 30px;
-    height: 4px;
-  }
-  
-  .py-5 {
-    padding-top: 6rem !important;
-    padding-bottom: 6rem !important;
-  }
-  
-  .sameEdit {
-    color: var(--primary-light) !important;
-  }
+.backgroundCustom{
+  background-color: var(--color2) !important;
+}
