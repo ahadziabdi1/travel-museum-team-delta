@@ -116,6 +116,7 @@ export default function ExhibitionForm({ onSave, onCancel, readOnly }) {
                             <IconImage iconClass="trash-fill" />
                           </div>
                         )}
+
                       </div>
                     </div>
                   );
@@ -161,8 +162,10 @@ export default function ExhibitionForm({ onSave, onCancel, readOnly }) {
                           >
                             <IconImage iconClass="plus-circle-fill" />
                           </div>
+
                         </div>
                       </div>
+
                     );
                   }}
                 />
