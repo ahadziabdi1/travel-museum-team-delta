@@ -19,3 +19,10 @@ export const getReviewSummaryByExhibition = async (id) => {
   const res = await API.get(`/reviews/exhibition/${id}/summary`);
   return res.data;
 };
+
+export const getMostFavoritedPaintings = async (token) => {
+  const response = await API.get('/favorites/stats/most-favorited', {
+    headers: token ? { Authorization: `Bearer ${token}` } : {},
+  });
+  return response.data;
+};

@@ -94,3 +94,20 @@ export const removeFavorite = async (req, res) => {
     });
   }
 };
+
+export const getMostFavoritedPaintings = async (req, res) => {
+  try {
+    const result = await favoritesService.getMostFavoritedPaintingsService();
+    res.json({
+      success: true,
+      data: result
+    });
+  } catch (error) {
+    console.error('Error:', error);
+    res.status(500).json({
+      success: false,
+      error: 'Server error',
+      details: error.message
+    });
+  }
+};

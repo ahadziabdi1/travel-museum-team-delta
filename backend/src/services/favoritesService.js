@@ -1,5 +1,6 @@
 import Favorite from '../models/favorites.model.js';
 import Painting from '../models/paintings.model.js';
+import { Sequelize } from 'sequelize';
 
 export const validateFavoriteInput = (user_id, painting_id) => {
     const errors = [];
@@ -104,3 +105,24 @@ export const removeFavoriteService = async (userId, paintingId) => {
         removedPaintingId: paintingId
     };
 };
+
+export const getMostFavoritedPaintingsService = async () => {
+    const results = await Favorite.findAll({
+      attributes: [
+        'painting_id',
+        [Sequelize.fn('COUNT', Sequelize.col('Favorite.painting_id')), 'favoriteCount']
+      ],
+      include: [{
+        model: Painting,
+        attributes: ['painting_id', 'painting_title']
+      }],
+      group: ['Favorite.painting_id', 'Painting.painting_id'],
+      order: [[Sequelize.col('favoriteCount'), 'DESC']]
+    });
+  
+    return results.map(item => ({
+      painting_id: item.painting_id,
+      title: item.Painting?.painting_title || 'Unknown',
+      count: parseInt(item.get('favoriteCount'))
+    }));
+  };
