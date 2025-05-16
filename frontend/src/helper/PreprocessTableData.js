@@ -12,7 +12,6 @@ function filterByCurator(rawData, user, flag) {
 
   return rawData.filter(
     item =>
-      // if you still want the fallback, switch addedById → user_id too:
       item.user_id === user.id ||
       item.museum_id === user.museum_id
   );
@@ -22,7 +21,7 @@ export function getTableConfig(flag, rawData, role = "admin", user = {}) {
   let columns = [];
   let data = rawData;
 
-  const curatorFilterFlags = ["museums", "artists", "exhibitions", "paintings"];
+  const curatorFilterFlags = ["museums", "artists", "paintings"];
   if (role === "curator" && curatorFilterFlags.includes(flag)) {
     data = filterByCurator(rawData, user, flag);
   }

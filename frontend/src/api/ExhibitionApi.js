@@ -26,7 +26,7 @@ export const getDashboardExhibitions = async ({
 
   return API.get('/exhibitions/dashboard', { params });
 };
-// Fetch one exhibition
+
 export const getExhibitionById = async (id) =>
   API.get(`/exhibitions/${id}`);
 
@@ -60,12 +60,11 @@ export const getAvailablePaintings = (id) => {
   }
   return API.get(`/exhibitions/available-paintings`);
 };
-// remove selected paintings
+
 export const removePaintingsFromExhibition = (exhibitionId, ids) =>
   API.delete(`/exhibitions/${exhibitionId}/paintings`, { data:{ painting_ids: ids } });
 
 export const getUnattachedPaintings = (exhibitionId = '') => {
-  // if you pass an ID, hits our new backend route:
   if (exhibitionId) {
     return API
       .get(`/exhibitions/${exhibitionId}/available-paintings`)

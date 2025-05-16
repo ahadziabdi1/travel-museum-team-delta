@@ -31,13 +31,17 @@ export const getExhibitionById = async (req, res) => {
 export const createExhibition = async (req, res) => {
   try {
     const user_id = req.user?.id;
-    const payloadWithUser = { ...req.body, user_id };
+    const payloadWithUser = {
+      ...req.body,
+      user_id,
+      curator_museum_id: req.user?.museum_id,
+      role: req.user?.role
+    };
 
     const exhibition = await exhibitionService.createExhibition(payloadWithUser);
 
     res.status(201).json({ message: "Created successfully", data: exhibition });
   } catch (err) {
-    console.error("Create exhibition failed:", err);
     res.status(500).json({ error: err.message || "Server error" });
   }
 };
@@ -177,12 +181,3 @@ export const getAllAvailablePaintings = async (req, res, next) => {
   }
 };
 
-export const getDraftExhibitions = async (req, res) => {
-  try {
-    const result = await ExhibitionService.getDraftExhibitions(req.query, req.user);
-    res.status(200).json({ data: result });
-  } catch (err) {
-    console.error("Failed to fetch draft exhibitions:", err.message);
-    res.status(500).json({ error: "Failed to fetch draft exhibitions" });
-  }
-};

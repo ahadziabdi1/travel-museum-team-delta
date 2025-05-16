@@ -26,7 +26,6 @@ router.get('/', getAllExhibitions); // public get exhibitons
 router.post('/', authMiddleware.hasToken, ensureRole('admin', 'curator'), createExhibition); // post na dashboard
 router.get('/dashboard', authMiddleware.hasToken, ensureRole('admin', 'curator'), getDashboardExhibitions); //dashboard
 router.get('/available-paintings', authMiddleware.hasToken, getAllAvailablePaintings); //global
-router.get( '/drafts', authMiddleware.hasToken, ensureRole('admin', 'curator'), getDraftExhibitions);
 router.post(
   '/exhibition-paintings',
   authMiddleware.hasToken,
@@ -36,7 +35,7 @@ router.post(
   body('exhibition_id').isInt().withMessage('Exhibition ID must be an integer'),
   body('painting_ids').isArray({ min: 1 }).withMessage('Must supply at least one painting ID'),
   body('painting_ids.*').isInt().withMessage('Painting IDs must be integers'),
-  addPaintingsToExhibition // adding paintings
+  addPaintingsToExhibition 
 );
 router.post('/:id/publish', authMiddleware.hasToken, ensureRole('admin', 'curator'), ensureAccess(Exhibition, 'id', { ownerField: 'user_id', museumField: 'museum_id' }), publishExhibition);
 router.get('/:id/paintings',

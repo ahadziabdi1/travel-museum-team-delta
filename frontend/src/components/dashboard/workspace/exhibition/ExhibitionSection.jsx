@@ -26,16 +26,16 @@ import Pagination from "@common/PaginationComponent/PaginationComponent";
 import ConfirmModal from "@/components/common/ConfirmModal/ConfirmModal";
 
 export default function ExhibitionSection() {
-  const dispatch    = useDispatch();
+  const dispatch = useDispatch();
   const formVisible = useSelector(selectFormVisible);
-  const formType    = useSelector(selectFormType);
-  const selected    = useSelector(selectSelectedEntity);
-  const readOnly    = useSelector(selectFormReadOnly);
+  const formType = useSelector(selectFormType);
+  const selected = useSelector(selectSelectedEntity);
+  const readOnly = useSelector(selectFormReadOnly);
   const currentUser = useSelector(selectCurrentUser);
 
   const [filters, setFilters] = useState({});
-  const [search, setSearch]   = useState("");
-  const [page, setPage]       = useState(1);
+  const [search, setSearch] = useState("");
+  const [page, setPage] = useState(1);
   const pageSize = 10;
 
   const {
@@ -49,7 +49,7 @@ export default function ExhibitionSection() {
   useEffect(() => {
     fetchExhibitions(page, pageSize, filters, search);
   }, [page, pageSize, search, filters, fetchExhibitions]);
-  
+
 
   const handleSave = async (values) => {
     if (selected?.exhibition_id) {

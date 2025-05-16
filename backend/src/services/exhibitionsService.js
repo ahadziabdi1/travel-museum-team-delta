@@ -12,15 +12,21 @@ export const getExhibitions = async (
     const offset = (page - 1) * limit;
 
     const whereClause = {
-        is_published: true 
-      };
-      
-      if (typeof is_published !== "undefined") {
+        is_published: true
+    };
+
+    if (typeof is_published !== "undefined") {
         whereClause.is_published = is_published === "false" || is_published === false ? false : true;
-      }
+    }
 
     if (user?.role === 'curator') {
-        whereClause.museum_id = user.museum_id;
+        if (is_published === false || is_published === "false") {
+            // For drafts: only show own drafts
+            whereClause.user_id = user.id;
+        } else {
+            // For published: show anything from their museum
+            whereClause.museum_id = user.museum_id;
+        }
     }
 
     if (search) {
@@ -86,7 +92,7 @@ export const getExhibitionById = async (id) => {
                 model: Painting,
                 as: 'paintings',
                 attributes: [
-                    'painting_id',       // <— FE can map(p=>p.painting_id)
+                    'painting_id',       // <— FEcan map(p=>p.painting_id)
                     'paintingPic_url',
                     'painting_title'
                 ],
@@ -144,16 +150,22 @@ export const createExhibition = async (exhibitionData) => {
         throw new Error('End date cannot be before start date.');
     }
 
+    const resolvedMuseumId = (
+        exhibitionData.role === 'curator'
+          ? exhibitionData.curator_museum_id 
+          : (parseInt(exhibitionData.museum_id, 10) || exhibitionData.museum_id)
+      );
 
     const newExhibition = await Exhibition.create({
         exhibition_name,
         exhibition_description,
         start_date,
         end_date,
-        museum_id: parseInt(exhibitionData.museum_id, 10) || null,
-        user_id: exhibitionData.user_id,
+        museum_id: resolvedMuseumId,
+        user_id,
         is_published
     });
+
 
     if (Array.isArray(painting_ids) && painting_ids.length > 0) {
         await newExhibition.addPaintings(painting_ids);
@@ -171,7 +183,7 @@ export const createExhibition = async (exhibitionData) => {
 };
 
 export const updateExhibition = async (id, exhibitionData) => {
-    const { exhibition_name, exhibition_description, start_date, end_date, painting_ids,is_published } = exhibitionData;
+    const { exhibition_name, exhibition_description, start_date, end_date, painting_ids, is_published } = exhibitionData;
 
     const existingExhibition = await Exhibition.findByPk(id);
     if (!existingExhibition) {
@@ -204,7 +216,7 @@ export const updateExhibition = async (id, exhibitionData) => {
         start_date: start_date || existingExhibition.start_date,
         end_date: end_date || existingExhibition.end_date,
         is_published: is_published || existingExhibition.is_published
-        
+
     };
 
     const [updated] = await Exhibition.update(updatedExhibitionData, {
@@ -350,57 +362,4 @@ export const removePaintingsFromExhibition = async (exhibition_id, painting_ids)
     await ex.removePaintings(painting_ids);
 };
 
-export const getDraftExhibitions = async ({ page = 1, limit = 10, search }, user = {}) => {
-    const offset = (page - 1) * limit;
-    const whereClause = { is_published: false };
 
-    if (user?.role === 'curator') {
-        whereClause[Op.or] = [
-            { user_id: user.id },
-            { museum_id: user.museum_id }
-        ];
-    }
-
-    if (search) {
-        whereClause.exhibition_name = { [Op.iLike]: `%${search}%` };
-    }
-
-    const total = await Exhibition.count({ where: whereClause });
-    const rows = await Exhibition.findAll({
-        where: whereClause,
-        limit,
-        offset,
-        order: [['start_date', 'DESC']],
-        include: [
-            {
-                model: Painting,
-                as: 'paintings',
-                attributes: ['paintingPic_url'],
-                through: { attributes: [] },
-            },
-            {
-                model: Museum,
-                as: 'museum',
-                attributes: ['museum_name'],
-            }
-        ]
-    });
-
-    const drafts = rows.map(ex => ({
-        exhibition_id: ex.exhibition_id,
-        exhibition_name: ex.exhibition_name,
-        museum_id: ex.museum_id,
-        museum_name: ex.museum?.museum_name,
-        start_date: ex.start_date,
-        end_date: ex.end_date,
-        exhibition_description: ex.exhibition_description,
-        images: ex.paintings.map(p => p.paintingPic_url),
-    }));
-
-    return {
-        drafts,
-        total,
-        totalPages: Math.ceil(total / limit),
-        currentPage: parseInt(page, 10),
-    };
-};
