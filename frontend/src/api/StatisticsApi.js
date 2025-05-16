@@ -26,3 +26,8 @@ export const getMostFavoritedPaintings = async (token) => {
   });
   return response.data;
 };
+
+export const getCuratorStats = async () => {
+  const res = await API.get('/statistics/curators/stats');
+  return res.data;
+};

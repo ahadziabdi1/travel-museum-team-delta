@@ -1,5 +1,4 @@
 import * as statisticsService from "../services/statisticsService.js";
-import { getUserMonthlyStats } from "../services/statisticsService.js";
 import User from "../models/users.model.js";
 import { Sequelize, Op } from "sequelize";
 import { startOfMonth, subMonths } from "date-fns";
@@ -39,7 +38,7 @@ export const getUserMonthlyChart = async (req, res) => {
 
     const whereClause = {
       createdAt: { [Op.gte]: sixMonthsAgo },
-      role: { [Op.in]: ["visitor", "curator"] }, // ✅ Only include desired roles
+      role: { [Op.in]: ["visitor", "curator"] }, 
     };
 
     if (excludeUserId) {
@@ -99,9 +98,11 @@ export const getUserMonthlyChart = async (req, res) => {
   }
 };
 
-
-
-
-
-
-
+export async function getCuratorsStats(req, res) {
+  try {
+    const data = await statisticsService.getCuratorsStats();
+    res.json({ success: true, data });
+  } catch (error) {
+    res.status(500).json({ success: false, message: error.message });
+  }
+}

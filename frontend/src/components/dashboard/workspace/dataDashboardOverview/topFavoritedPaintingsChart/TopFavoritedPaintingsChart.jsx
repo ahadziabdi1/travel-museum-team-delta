@@ -14,12 +14,15 @@ const TopFavoritedPaintingsChart = () => {
                 const dataFromAPI = await getMostFavoritedPaintings();
                 const paintings = dataFromAPI.data || dataFromAPI;
 
-                const formatted = paintings.map((item, index) => ({
-                    title: item.title,
-                    count: item.count,
-                    img: item.image || '',
-                    fill: COLORS[index % COLORS.length],
-                }));
+                const formatted = paintings
+                    .map((item, index) => ({
+                        title: item.title,
+                        count: item.count,
+                        img: item.image || '',
+                        fill: COLORS[index % COLORS.length],
+                    }))
+                    .sort((a, b) => b.count - a.count)
+                    .slice(0, 5);
 
                 setData(formatted);
             } catch (err) {
@@ -28,7 +31,6 @@ const TopFavoritedPaintingsChart = () => {
                 setLoading(false);
             }
         };
-
         fetchData();
     }, []);
 

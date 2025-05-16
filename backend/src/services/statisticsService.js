@@ -1,4 +1,4 @@
-import { User, Exhibition, Painting, Museum, Review } from "../models/index.js";
+import { User, Exhibition, Painting, Museum, Review, Artist } from "../models/index.js";
 import { Sequelize, Op } from "sequelize";
 
 const countUsersByRole = async (excludeUserId) => {
@@ -97,64 +97,22 @@ export const getStatisticsData = async (user) => {
   };
 };
 
-export const getUserMonthlyChart = async (req, res) => {
-  try {
-    const today = new Date();
-    const excludeUserId = req.user?.user_id || req.user?.id;
+export async function getCuratorsStats() {
+  const curators = await User.findAll({ where: { role: 'curator' } });
 
-    // Step 1: Build last 6 months array with default count 0
-    const last6Months = [];
-    for (let i = 5; i >= 0; i--) {
-      const date = subMonths(today, i);
-      const key = `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}`;
-      last6Months.push({ month: key, count: 0 });
-    }
+  const statsPromises = curators.map(async (curator) => {
+    const paintingsCount = await Painting.count({ where: { user_id: curator.user_id } });
+    const exhibitionsCount = await Exhibition.count({ where: { user_id: curator.user_id, is_published: true } });
+    const artistsCount = await Artist.count({ where: { user_id: curator.user_id } });
 
-    // Step 2: Query for grouped monthly counts - now including both "visitor" and "custos" roles
-    const userCounts = await User.findAll({
-      attributes: [
-        [Sequelize.fn("DATE_TRUNC", "month", Sequelize.col("createdAt")), "month"],
-        [Sequelize.fn("COUNT", Sequelize.col("user_id")), "count"],
-      ],
-      where: {
-        user_id: { [Op.ne]: excludeUserId },
-        role: { [Op.in]: ["visitor", "curator"] }, // Include both roles
-        createdAt: {
-          [Op.gte]: subMonths(today, 5),
-        },
-      },
-      group: [Sequelize.fn("DATE_TRUNC", "month", Sequelize.col("createdAt"))],
-      raw: true,
-    });
+    return {
+      user_id: curator.user_id,
+      name: curator.name,
+      paintings_count: paintingsCount,
+      exhibitions_count: exhibitionsCount,
+      artists_count: artistsCount
+    };
+  });
 
-    console.log("Database results:", userCounts); // Debug logging
-
-    // Step 3: Merge counts into last6Months
-    userCounts.forEach(entry => {
-      const monthDate = new Date(entry.month);
-      const key = `${monthDate.getFullYear()}-${String(monthDate.getMonth() + 1).padStart(2, '0')}`;
-      const match = last6Months.find(m => m.month === key);
-      if (match) {
-        match.count = parseInt(entry.count);
-      }
-    });
-
-    // Step 4: Format for frontend
-    const result = last6Months.map(entry => {
-      const [year, month] = entry.month.split('-');
-      const date = new Date(year, month - 1);
-      return {
-        month: date.toLocaleString("default", {
-          month: "short",
-          year: "2-digit",
-        }),
-        count: entry.count,
-      };
-    });
-
-    res.status(200).json(result);
-  } catch (error) {
-    console.error("Chart data error:", error.message);
-    res.status(500).json({ error: "Failed to load chart data" });
-  }
-};
+  return Promise.all(statsPromises);
+}
