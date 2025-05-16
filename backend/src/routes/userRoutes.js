@@ -5,6 +5,7 @@ import * as userController from '../controllers/userController.js';
 import upload from '../middleware/multer.js';
 import authMid from '../middleware/authMiddleware.js';
 
+
 const router = express.Router();
 router.post(
     '/',
@@ -28,7 +29,7 @@ router.post('/reset-password', userController.resetPasswordWithCode);
 router.use(authMid.hasToken);
 
 // Self-service endpoints
-router.get('/me', userController.getCurrentUser);
+router.get('/me',  userController.getCurrentUser);
 router.patch('/me', upload.single('profilePic'), userController.updateCurrentUser);
 router.delete('/me', userController.deleteCurrentUser);
 

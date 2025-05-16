@@ -102,6 +102,7 @@ export async function getCurrentUser(req, res, next) {
   return getUserById(req, res, next);
 }
 
+
 /** Update any user (admin or self) */
 export async function updateUser(req, res, next) {
   try {

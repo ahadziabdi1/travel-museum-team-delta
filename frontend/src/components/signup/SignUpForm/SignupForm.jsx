@@ -3,9 +3,9 @@ import { Form, Button } from 'react-bootstrap';
 import { Eye, EyeSlash } from 'react-bootstrap-icons';
 import { validatePassword } from '@/data/ValidatePassword.js';
 import { validateEmail } from '@/data/ValidateEmail.js';
-import { Link, useNavigate } from 'react-router-dom'; 
-import { createUser } from '../../../api/UserApi.js'; 
-import { toast } from 'react-toastify';
+import { Link, useNavigate } from 'react-router-dom';
+import { createUser } from '../../../api/UserApi.js';
+import { toast, ToastContainer } from 'react-toastify';
 
 const SignUpForm = () => {
   const [email, setEmail] = useState('');
@@ -16,11 +16,11 @@ const SignUpForm = () => {
   const [name, setName] = useState('');
   const [confirmPassword, setConfirmPassword] = useState('');
   const [confirmPasswordError, setConfirmPasswordError] = useState('');
+  const [serverErrors, setServerErrors] = useState({});
   const navigate = useNavigate();
 
   const handleSubmit = async (e) => {
     e.preventDefault();
-
     const emailError = validateEmail(email);
     setEmailError(emailError);
 
@@ -32,14 +32,23 @@ const SignUpForm = () => {
 
     if (!emailError && !passwordError && !confirmError) {
       try {
-
         const userData = { name, email, password };
         const response = await createUser(userData);
         clearForm();
         navigate('/confirm-code', { state: { email } });
       } catch (err) {
-        console.log('Registration error:', err);
-        toast.error('Registration failed. Please try again.');
+        // Assuming err.response.data.fields is an array of field names causing the conflict
+        const fieldsWithError = err?.response?.data?.fields || [];
+
+        // Create an object like { email: true, name: true }
+        const errorsObj = {};
+        fieldsWithError.forEach(field => {
+          errorsObj[field] = true;
+        });
+
+        setServerErrors(errorsObj);
+
+        toast.error('Registration failed. Please correct the highlighted fields.');
       }
     }
   };
@@ -66,9 +75,14 @@ const SignUpForm = () => {
         <Form.Control
           type="text"
           placeholder="Enter your name"
-          className="form-control-custom"
+          className={`form-control-custom ${serverErrors.name ? 'is-invalid' : ''}`}
           value={name}
-          onChange={(e) => setName(e.target.value)}
+          onChange={(e) => {
+            setName(e.target.value);
+            if (serverErrors.name) {
+              setServerErrors(prev => ({ ...prev, name: false }));
+            }
+          }}
         />
       </Form.Group>
 
@@ -77,9 +91,14 @@ const SignUpForm = () => {
         <Form.Control
           type="email"
           placeholder="Enter your email"
-          className="form-control-custom"
+          className={`form-control-custom ${serverErrors.email ? 'is-invalid' : ''}`}
           value={email}
-          onChange={(e) => setEmail(e.target.value)}
+          onChange={(e) => {
+            setEmail(e.target.value);
+            if (serverErrors.email) {
+              setServerErrors(prev => ({ ...prev, email: false }));
+            }
+          }}
         />
         {emailError && <p className="text-danger">{emailError}</p>}
       </Form.Group>
@@ -126,6 +145,7 @@ const SignUpForm = () => {
           Sign in
         </Link>
       </div>
+      <ToastContainer position="top-right" autoClose={3000} theme="colored" />
     </Form>
   );
 };

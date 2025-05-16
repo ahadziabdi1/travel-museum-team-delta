@@ -13,10 +13,6 @@ import { getCurrentUser, updateCurrentUser, changePassword, uploadProfilePicture
 import { getRecentFavorites } from '@/api/FavoritesApi';
 import { getUserReviews } from '@/api/ReviewsApi';
 
-
-
-
-
 const ProfilePage = () => {
   const navigate = useNavigate();
   const fileInputRef = useRef();
