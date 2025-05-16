@@ -19,9 +19,12 @@ export function useDraftExhibitions() {
       page,
       limit,
       search,
-      ...filters,
-      is_published: false 
+      is_published: false,
     };
+
+    if (filters.dateStatus && filters.dateStatus !== "all") {
+      params.filter = filters.dateStatus;
+    }
 
     setLoading(true);
     setError("");
