@@ -46,14 +46,15 @@ export default function PaintingSection() {
   } = usePaintings();
 
   useEffect(() => {
-    fetchPaintings({ 
-      page, 
-      limit: pageSize, 
-      search, 
-      ...filters       // spreads in { artistId, style } 
+    fetchPaintings({
+      page,
+      limit: pageSize,
+      search,
+      style: filters.style,
+      artistId: filters.artist
     });
   }, [page, pageSize, search, filters, fetchPaintings]);
-  
+
 
   const handleSave = async (values) => {
     // PaintingForm already built the FormData for you

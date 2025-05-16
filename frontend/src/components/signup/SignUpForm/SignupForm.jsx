@@ -3,8 +3,8 @@ import { Form, Button } from 'react-bootstrap';
 import { Eye, EyeSlash } from 'react-bootstrap-icons';
 import { validatePassword } from '@/data/ValidatePassword.js';
 import { validateEmail } from '@/data/ValidateEmail.js';
-import { Link, useNavigate } from 'react-router-dom';
-import { createUser } from '../../api/UserApi.js';
+import { Link, useNavigate } from 'react-router-dom'; 
+import { createUser } from '../../../api/UserApi.js'; 
 import { toast } from 'react-toastify';
 
 const SignUpForm = () => {

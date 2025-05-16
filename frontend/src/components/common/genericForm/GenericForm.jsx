@@ -41,6 +41,7 @@ export default function GenericForm({
       base.dimensions = "";
     }
 
+
     if (flag === "exhibitions") {
       if (base.start_date) {
         base.start_date = format(parseISO(base.start_date), "yyyy-MM-dd");
@@ -66,12 +67,14 @@ export default function GenericForm({
           const mapped = safe.map((item) => {
             if (typeof item === "string") return { value: item, label: item };
             if (item.museum_id && item.museum_name)
+
               return { value: item.museum_id, label: item.museum_name };
             return { value: item.value, label: item.label };
           });
           setDynOpts((prev) =>
             deepEqual(prev[f.name], mapped) ? prev : { ...prev, [f.name]: mapped }
           );
+
         });
       }
     });
@@ -83,6 +86,27 @@ export default function GenericForm({
       await onSave(payload);
       toast.success(isNew ? `${capital} created!` : `${capital} updated!`);
       onCancel();
+      // After saving, refresh options if new combo input was entered obrisi mozda
+      fields.forEach((f) => {
+        if (f.type === "combo" && f.optionsFetcher) {
+          const existingLabels = (dynOpts[f.name] || []).map((opt) => opt.label.toLowerCase());
+          const raw = formData[f.name];
+          const currentValue = (typeof raw === "string") ? raw.toLowerCase() : "";
+
+          if (currentValue && !existingLabels.includes(currentValue)) {
+            f.optionsFetcher().then((list) => {
+              setDynOpts((prev) => ({
+                ...prev,
+                [f.name]: list.map((item) => ({
+                  value: item,
+                  label: item,
+                })),
+              }));
+            });
+          }
+        }
+      });
+
     } catch (err) {
       const msg =
         err.response?.data?.error ||
@@ -196,7 +220,6 @@ export default function GenericForm({
                       );
                     }
 
-                    // role dropdown
                     if (f.name === "role") {
                       return (
                         <div className="gf-input-col" key={f.name}>
@@ -241,7 +264,7 @@ export default function GenericForm({
                       );
                     }
 
-                    // custom dim
+
                     if (f.type === "custom" && typeof f.render === "function") {
                       return (
                         <div className="gf-input-col" key={f.name}>
@@ -249,6 +272,7 @@ export default function GenericForm({
                             <Form.Label>{f.label}</Form.Label>
                             {readOnly ? (
                               <Form.Control readOnly disabled value={formData[f.name] || ""} />
+
                             ) : (
                               f.render({ formData, handleChange, name: f.name })
                             )}
@@ -257,7 +281,6 @@ export default function GenericForm({
                       );
                     }
 
-                    // combo
                     if (f.type === "combo") {
                       const opts = dynOpts[f.name] || [];
                       return (
@@ -287,7 +310,6 @@ export default function GenericForm({
                       );
                     }
 
-                    // generic select
                     if (f.type === "select") {
                       const opts = f.optionsFetcher
                         ? dynOpts[f.name] || []
@@ -303,6 +325,7 @@ export default function GenericForm({
                                 readOnly
                                 disabled
                                 value={opts.find((o) => o.value === formData[f.name])?.label || ""}
+
                               />
                             ) : (
                               <Form.Select
@@ -325,7 +348,6 @@ export default function GenericForm({
                       );
                     }
 
-                    // fallback
                     return (
                       <div className="gf-input-col" key={f.name}>
                         <Form.Group controlId={f.name}>

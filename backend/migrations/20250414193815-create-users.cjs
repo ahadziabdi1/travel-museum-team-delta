@@ -57,6 +57,14 @@ module.exports = {
         type: Sequelize.DATE, 
         allowNull: true 
       },
+      passwordResetCode: { 
+        type: Sequelize.STRING, 
+        allowNull: true 
+      },
+      passwordResetCodeExpiry: {
+        type: Sequelize.DATE, 
+        allowNull: true 
+      }
     });
   },
 

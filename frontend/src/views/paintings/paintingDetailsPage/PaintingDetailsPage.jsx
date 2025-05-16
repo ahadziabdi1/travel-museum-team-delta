@@ -45,6 +45,7 @@ const PaintingDetailsPage = () => {
   if (error) return <div className="text-center mt-5 text-danger">Error: {error}</div>;
   if (!painting || !artist) return <div className="text-center mt-5">No painting or artist found</div>;
 
+
   return (
     <PaintingDetails
       paintingId={painting.painting_id}

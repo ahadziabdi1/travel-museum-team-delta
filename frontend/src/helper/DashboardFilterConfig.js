@@ -59,7 +59,6 @@ const filterConfig = {
     {
       key: "style",
       label: "Style",
-      // fetch distinct styles from your API
       optionsFetcher: async () => {
         const raw = await getDistinctStyles();
         return [

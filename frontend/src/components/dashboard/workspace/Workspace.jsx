@@ -14,6 +14,7 @@ import PaintingSection from "./paintings/PaintingSection";
 import ExhibitionSection from "./exhibition/ExhibitionSection";
 import DraftSection from "./drafts/DraftSection"
 
+
 export default function Workspace() {
   const dispatch = useDispatch();
   const selected = useSelector(selectSelectedTab);

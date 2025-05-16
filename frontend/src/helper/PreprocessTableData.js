@@ -56,6 +56,7 @@ export function getTableConfig(flag, rawData, role = "admin", user = {}) {
       break;
 
     case "artists":
+
       columns = [
         { label: "Name", key: "artist_name", essential: true },
         { label: "Nationality", key: "nationality" },
