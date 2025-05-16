@@ -35,10 +35,10 @@
   padding: 0.5rem 1rem !important;
   background-color: transparent !important;
 }
+
 :global(.dropdown-item-custom:hover),
 :global(.dropdown-item-custom:focus),
 :global(.dropdown-item-custom.active) {
   background-color: rgba(128, 61, 59, 0.1) !important;
   color: var(--primary-accent) !important;
 }
-

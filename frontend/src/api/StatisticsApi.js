@@ -10,3 +10,12 @@ export const getUserMonthlyChart = async () => {
   return res.data;
 };
 
+export const getAllExhibitions = async () => {
+  const res = await API.get("/exhibitions");
+  return res.data;
+};
+
+export const getReviewSummaryByExhibition = async (id) => {
+  const res = await API.get(`/reviews/exhibition/${id}/summary`);
+  return res.data;
+};

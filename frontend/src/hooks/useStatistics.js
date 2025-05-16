@@ -1,6 +1,6 @@
 import { useState, useEffect, useContext, useCallback } from "react";
 import { SocketContext } from "@/context/SocketContext";
-import { getStatistics } from "@/api/StatisticsApi";
+import { getStatistics } from "@api/StatisticsApi";
 
 export default function useStatistics() {
   const socket = useContext(SocketContext);

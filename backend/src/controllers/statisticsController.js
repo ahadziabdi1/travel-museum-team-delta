@@ -1,8 +1,8 @@
 import * as statisticsService from "../services/statisticsService.js";
 import { getUserMonthlyStats } from "../services/statisticsService.js";
-import { startOfMonth, endOfMonth, subMonths } from "date-fns";
 import User from "../models/users.model.js";
-import { Op } from "sequelize";
+import { Sequelize, Op } from "sequelize";
+import { startOfMonth, subMonths } from "date-fns";
 
 
 export const getStatistics = async (req, res) => {
@@ -18,30 +18,79 @@ export const getStatistics = async (req, res) => {
   }
 };
 
-
 export const getUserMonthlyChart = async (req, res) => {
   try {
     const today = new Date();
-    const result = [];
+    const excludeUserId = req.user?.user_id || req.user?.id;
 
-    // Last 6 months
+    const last6Months = [];
     for (let i = 5; i >= 0; i--) {
-      const start = startOfMonth(subMonths(today, i));
-      const end = endOfMonth(subMonths(today, i));
-
-      const count = await User.count({
-        where: {
-          createdAt: {
-            [Op.between]: [start, end],
-          },
-        },
-      });
-
-      result.push({
-        month: start.toLocaleString("default", { month: "short", year: "2-digit" }), // e.g. "May '24"
-        count,
+      const date = subMonths(today, i);
+      const key = `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}`;
+      last6Months.push({
+        month: key,
+        visitor: 0,
+        curator: 0,
+        total: 0,
       });
     }
+
+    const sixMonthsAgo = subMonths(today, 5);
+
+    const whereClause = {
+      createdAt: { [Op.gte]: sixMonthsAgo },
+      role: { [Op.in]: ["visitor", "curator"] }, // ✅ Only include desired roles
+    };
+
+    if (excludeUserId) {
+      whereClause.user_id = { [Op.ne]: excludeUserId };
+    }
+
+    const userCounts = await User.findAll({
+      attributes: [
+        [Sequelize.fn("DATE_TRUNC", "month", Sequelize.col("createdAt")), "month"],
+        "role",
+        [Sequelize.fn("COUNT", Sequelize.col("user_id")), "count"],
+      ],
+      where: whereClause,
+      group: [
+        Sequelize.fn("DATE_TRUNC", "month", Sequelize.col("createdAt")),
+        "role",
+      ],
+      raw: true,
+    });
+
+    userCounts.forEach(entry => {
+      if (!entry.month || !entry.role) return;
+
+      const monthDate = new Date(entry.month);
+      const key = `${monthDate.getFullYear()}-${String(monthDate.getMonth() + 1).padStart(2, '0')}`;
+      const match = last6Months.find(m => m.month === key);
+      const count = parseInt(entry.count) || 0;
+
+      if (match) {
+        if (entry.role === 'visitor') {
+          match.visitor = count;
+        } else if (entry.role === 'curator') {
+          match.curator = count;
+        }
+        match.total += count;
+      }
+    });
+
+    const result = last6Months.map(entry => {
+      const [year, month] = entry.month.split('-');
+      const date = new Date(year, month - 1);
+      return {
+        month: date.toLocaleString("default", {
+          month: "short",
+          year: "2-digit",
+        }),
+        visitor: entry.visitor,
+        curator: entry.curator,
+        total: entry.total,
+      };
+    });
 
     res.status(200).json(result);
   } catch (error) {
@@ -49,5 +98,10 @@ export const getUserMonthlyChart = async (req, res) => {
     res.status(500).json({ error: "Failed to load chart data" });
   }
 };
+
+
+
+
+
 
 
