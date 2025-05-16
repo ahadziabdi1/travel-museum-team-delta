@@ -1,5 +1,6 @@
 import * as exhibitionService from '../services/exhibitionsService.js';
 import { validationResult } from 'express-validator';
+import Exhibition from '../models/exhibitions.model.js';
 import { getPaintingsByExhibition as getPaintingsByExhibitionService } from '../services/exhibitionsService.js';
 
 
@@ -145,8 +146,17 @@ export const getUnattachedPaintings = async (req, res, next) => {
     const exhibitionId = parseInt(req.params.id, 10);
     const user = req.user;
 
-    //  Fix: call the service function via the service import
-    const pics = await exhibitionService.getUnattachedPaintings(exhibitionId, user);
+    const exhibition = await Exhibition.findByPk(exhibitionId);
+    if (!exhibition) {
+      return res.status(404).json({ error: 'Exhibition not found' });
+    }
+
+    const pics = await exhibitionService.getUnattachedPaintingsWithConflicts(
+      exhibitionId,
+      exhibition.start_date,
+      exhibition.end_date,
+      user
+    );
 
     res.json(pics);
   } catch (err) {
@@ -174,7 +184,9 @@ export const removePaintingsFromExhibition = async (req, res, next) => {
 export const getAllAvailablePaintings = async (req, res, next) => {
   try {
     const user = req.user;
-    const paintings = await exhibitionService.getUnattachedPaintings(null, user); // no ID
+    const paintings = await exhibitionService.getUnattachedPaintingsWithConflicts(
+      null, null, null, user
+    );
     res.json(paintings);
   } catch (err) {
     next(err);

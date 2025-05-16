@@ -1,38 +1,39 @@
-.attachedPaintings .painting-item,
-.availablePaintings .painting-item {
-  flex: 0 0 30%;
-  max-width: 30%;
+/* make the wrapper the hover target */
+.ratioWrapper {
+  position: relative;
 }
 
-.painting-item-wrapper {
-    position: relative;
-  }
-  
-  .painting-item-wrapper img {
-    transition: all 0.3s ease;
-  }
-  
-  .painting-item-wrapper:hover img {
-    filter: blur(2px) brightness(0.8);
-  }
-  
-  .painting-icon-overlay {
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    display: flex;                         
-    justify-content: center;
-    align-items: center;
-    font-size: 2rem;
-    opacity: 0;
-    transition: opacity 0.3s ease;
-    z-index: 2;
-    cursor: pointer;
-  }
-  
-  .painting-item-wrapper:hover .painting-icon-overlay {
-    opacity: 1;
-  }
-  
+/* blur & darken on hover */
+.ratioWrapper:hover img {
+  filter: blur(2px) brightness(0.8);
+}
+
+/* the add/remove icon — start hidden */
+.overlay {
+  position: absolute;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 2rem;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  z-index: 2;
+  /* allow all pointer events to pass through to the wrapper */
+  pointer-events: none;
+}
+/* but let clicks land on the icon itself */
+.overlay > * {
+  pointer-events: auto;
+}
+
+/* fade icon in on hover of the wrapper */
+.ratioWrapper:hover .overlay {
+  opacity: 1;
+}
+
+/* grey-out unavailable, but keep pointer events for tooltip */
+.unavailable {
+  filter: grayscale(100%) opacity(0.5);
+}

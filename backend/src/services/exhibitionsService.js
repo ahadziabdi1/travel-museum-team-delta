@@ -149,17 +149,17 @@ export const createExhibition = async (exhibitionData) => {
     if (new Date(end_date) < new Date(start_date)) {
         throw new Error('End date cannot be before start date.');
     }
-    
+
     if (is_published && (!painting_ids || painting_ids.length === 0)) {
         throw new Error("Cannot publish exhibition without at least one painting.");
-      }
-      
+    }
+
 
     const resolvedMuseumId = (
         exhibitionData.role === 'curator'
-          ? exhibitionData.curator_museum_id 
-          : (parseInt(exhibitionData.museum_id, 10) || exhibitionData.museum_id)
-      );
+            ? exhibitionData.curator_museum_id
+            : (parseInt(exhibitionData.museum_id, 10) || exhibitionData.museum_id)
+    );
 
     const newExhibition = await Exhibition.create({
         exhibition_name,
@@ -217,8 +217,8 @@ export const updateExhibition = async (id, exhibitionData) => {
 
     if (is_published && (!painting_ids || painting_ids.length === 0)) {
         throw new Error("Cannot publish exhibition without at least one painting.");
-      }
-      
+    }
+
 
     const updatedExhibitionData = {
         exhibition_name: exhibition_name || existingExhibition.exhibition_name,
@@ -319,51 +319,88 @@ export const getPaintingsByExhibition = async (exhibitionId, page = 1, limit = 6
     };
 };
 
-export async function getUnattachedPaintings(exhibitionId, user = {}) {
-    // today’s ISO timestamp
-    const today = new Date().toISOString();
-
-    // (Sequelize pluralization may differ; this uses your defined model)
-    const joinTable = db.ExhibitionPainting.getTableName();
-
-    // build a NOT EXISTS subquery
-    const notInActive = Sequelize.literal(`
-      NOT EXISTS (
-        SELECT 1
-        FROM "${joinTable}" ep
-        JOIN "exhibitions" e
-          ON ep.exhibition_id = e.exhibition_id
-        WHERE ep.painting_id = "Painting".painting_id
-          AND e.end_date >= '${today}'
-      )
-    `);
-
-    const where = { [Op.and]: [notInActive] };
-
-    // if curator, restrict to their own or same-museum creations
-    if (user.role === 'curator') {
-        where[Op.or] = [
-            { user_id: user.id },
-            Sequelize.where(
-                Sequelize.col('createdBy.museum_id'),
-                user.museum_id
+export async function getUnattachedPaintingsWithConflicts(exhibitionId, rangeStart, rangeEnd, user = {}) {
+    const { Painting, Exhibition, ExhibitionPainting, User } = db;
+    const joinTable = ExhibitionPainting.getTableName();
+    let conflictSubquery = null;
+    if (rangeStart && rangeEnd) {
+        const start = new Date(rangeStart).toISOString();
+        const end = new Date(rangeEnd).toISOString();
+        conflictSubquery = Sequelize.literal(`
+          EXISTS (
+            SELECT 1
+            FROM "${joinTable}" ep
+            JOIN "exhibitions" e ON ep.exhibition_id = e.exhibition_id
+            WHERE ep.painting_id = "Painting".painting_id
+            AND (
+               e.start_date <= '${end}'
+               AND e.end_date >= '${start}'
             )
-        ];
+          )
+        `);
     }
 
-    return db.Painting.findAll({
-        where,
-        include: [
-            {
-                association: 'createdBy',
-                attributes: [],
-                required: user.role === 'curator'
-            }
-        ],
-        attributes: ['painting_id', 'paintingPic_url', 'painting_title'],
-        order: [['painting_title', 'ASC']],
-    });
+    const whereAvailable = conflictSubquery ? { [Op.not]: conflictSubquery } : {};
+    const whereUnavailable = conflictSubquery || { [Op.and]: Sequelize.literal("FALSE") };
+
+    const baseInclude = [
+        {
+            model: User,
+            as: 'createdBy',
+            attributes: [],
+            required: user.role === 'curator',
+        },
+    ];
+
+    const [available, unavailable] = await Promise.all([
+        Painting.findAll({
+            where: user.role === 'curator' ? {
+                [Op.and]: [
+                    whereAvailable,
+                    {
+                        [Op.or]: [
+                            { user_id: user.id },
+                            Sequelize.literal(`"createdBy"."museum_id" = ${user.museum_id}`)
+                        ],
+                    },
+                ],
+            } : whereAvailable,
+            include: baseInclude,
+            attributes: ['painting_id', 'paintingPic_url', 'painting_title'],
+        }),
+        Painting.findAll({
+            where: whereUnavailable,
+            include: [
+                {
+                    model: User,
+                    as: 'createdBy',
+                    attributes: [],
+                    required: user.role === 'curator',
+                },
+                {
+                    model: Exhibition,
+                    as: 'exhibitions',
+                    attributes: ['start_date', 'end_date','exhibition_name'],
+                }
+            ],
+            attributes: ['painting_id', 'paintingPic_url', 'painting_title'],
+        }),
+    ]);
+
+    return {
+        available,
+        unavailable: unavailable.map(p => ({
+            ...p.get({ plain: true }),
+            unavailable_ranges: p.exhibitions.map(e => ({
+                start: e.start_date,
+                end: e.end_date,
+                name: e.exhibition_name 
+            })),
+        })),
+    };
 }
+
+
 
 
 export const removePaintingsFromExhibition = async (exhibition_id, painting_ids) => {
