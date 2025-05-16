@@ -52,19 +52,24 @@ export default function ExhibitionSection() {
 
 
   const handleSave = async (values) => {
-    if (selected?.exhibition_id) {
-      await updateExhibition(selected.exhibition_id, values);
+    const id = values?.exhibition_id;
+  
+    if (id) {
+      await updateExhibition(id, values);
     } else {
       await createExhibition(values);
     }
-
-    const newTotal = selected ? total : total + 1;
-    const lastPage = selected ? page : Math.ceil(newTotal / pageSize);
-    setPage(lastPage);
-
-    await fetchExhibitions(lastPage, pageSize, filters, search);
+  
+    if (!id) {
+      setPage(1);
+      await fetchExhibitions(1, pageSize, filters, search);
+    } else {
+      await fetchExhibitions(page, pageSize, filters, search);
+    }
+  
     dispatch(closeForm());
   };
+  
 
   const { handleEdit, handleDelete } = useTableActions("exhibitions", {
     onDelete: () => fetchExhibitions(page, pageSize, filters, search)

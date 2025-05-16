@@ -84,7 +84,12 @@ export default function GenericForm({
   const wrappedSave = async (payload) => {
     try {
       await onSave(payload);
-      toast.success(isNew ? `${capital} created!` : `${capital} updated!`);
+      if (flag === "exhibitions") {
+        const isDraft = payload.is_published === false;
+        toast.success(isDraft ? "Exhibition saved as draft!" : "Exhibition published!");
+      } else {
+        toast.success(isNew ? `${capital} created!` : `${capital} updated!`);
+      }
       onCancel();
       // After saving, refresh options if new combo input was entered obrisi mozda
       fields.forEach((f) => {

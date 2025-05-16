@@ -149,6 +149,11 @@ export const createExhibition = async (exhibitionData) => {
     if (new Date(end_date) < new Date(start_date)) {
         throw new Error('End date cannot be before start date.');
     }
+    
+    if (is_published && (!painting_ids || painting_ids.length === 0)) {
+        throw new Error("Cannot publish exhibition without at least one painting.");
+      }
+      
 
     const resolvedMuseumId = (
         exhibitionData.role === 'curator'
@@ -209,6 +214,11 @@ export const updateExhibition = async (id, exhibitionData) => {
     if (start_date && end_date && new Date(end_date) < new Date(start_date)) {
         throw new Error('End date cannot be before start date.');
     }
+
+    if (is_published && (!painting_ids || painting_ids.length === 0)) {
+        throw new Error("Cannot publish exhibition without at least one painting.");
+      }
+      
 
     const updatedExhibitionData = {
         exhibition_name: exhibition_name || existingExhibition.exhibition_name,
