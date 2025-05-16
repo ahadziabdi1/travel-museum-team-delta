@@ -1,5 +1,6 @@
 import React, { useState, useRef } from 'react';
 import { Container, Row, Col, Card, Form, Button } from 'react-bootstrap';
+import axios from 'axios';
 
 const ContactForm = () => {
     const [formData, setFormData] = useState({ name: '', email: '', message: '' });
@@ -14,7 +15,7 @@ const ContactForm = () => {
         setFormData((prev) => ({ ...prev, [name]: value }));
     };
 
-    const handleSubmit = (e) => {
+    const handleSubmit = async (e) => {
         e.preventDefault();
         const { name, email, message } = formData;
 
@@ -35,9 +36,24 @@ const ContactForm = () => {
             return;
         }
 
-        alert('Form submitted successfully!');
-        setFormData({ name: '', email: '', message: '' });
-        setValidated(false);
+        try {
+            const payload = {
+                sender_id: null, 
+                title: `Contact Form Message from ${name}`,
+                message: `Email: ${email}\n\nMessage:\n${message}`,
+            };
+
+            await axios.post('http://localhost:5050/api/notifications', payload, {
+                withCredentials: true,
+            });
+
+            alert('Form submitted successfully!');
+            setFormData({ name: '', email: '', message: '' });
+            setValidated(false);
+        } catch (error) {
+            console.error('Error submitting form:', error);
+            alert('Failed to send message. Please try again later.');
+        }
     };
 
     return (
