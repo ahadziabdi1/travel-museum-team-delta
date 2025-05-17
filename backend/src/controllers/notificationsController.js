@@ -14,17 +14,20 @@ export const getNotificationsForUser = async (req, res) => {
 
 export const createNotification = async (req, res) => {
   try {
-    const { sender_id, title, message } = req.body;
+    const { sender_id, name, email, title, message } = req.body;
 
-    const receiver_id = ADMIN_ID;  
+    const receiver_id = ADMIN_ID;
+    console.log('receiver_id', receiver_id);
 
-    if (!title || !message) {
+    if (!name || !email || !message) {
       throw new Error('Missing required fields');
     }
 
     const notification = await notificationService.createNotification({
       sender_id,
       receiver_id,
+      name,
+      email,
       title,
       message,
     });

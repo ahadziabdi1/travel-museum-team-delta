@@ -12,14 +12,16 @@ const notificationService = {
         });
     },
 
-    createNotification: async ({ sender_id, receiver_id, title, message }) => {
-        if (!title || !message) {
+    createNotification: async ({ sender_id, receiver_id, name, email, title, message }) => {
+        if (!name || !email || !message) {
             throw new Error('Missing required fields');
-          }
-          
+        }
+
         return await Notification.create({
             sender_id,
             receiver_id,
+            name,
+            email,
             title,
             message,
             read: false,

@@ -39,15 +39,18 @@ const ContactForm = () => {
         try {
             const payload = {
                 sender_id: null, 
+                name: name,
+                email: email,
                 title: `Contact Form Message from ${name}`,
-                message: `Email: ${email}\n\nMessage:\n${message}`,
-            };
+                message: message,
+              };
+              
 
             await axios.post('http://localhost:5050/api/notifications', payload, {
                 withCredentials: true,
             });
 
-            alert('Form submitted successfully!');
+            alert('Your message has been sent successfully!');
             setFormData({ name: '', email: '', message: '' });
             setValidated(false);
         } catch (error) {
