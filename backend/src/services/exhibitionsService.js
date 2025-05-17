@@ -2,7 +2,6 @@ import db from '../models/index.js';
 import Exhibition from '../models/exhibitions.model.js';
 import Painting from '../models/paintings.model.js';
 import Museum from '../models/museums.model.js';
-import User from '../models/users.model.js';
 import { Op, Sequelize } from 'sequelize';
 
 export const getExhibitions = async (
@@ -319,88 +318,118 @@ export const getPaintingsByExhibition = async (exhibitionId, page = 1, limit = 6
     };
 };
 
-export async function getUnattachedPaintingsWithConflicts(exhibitionId, rangeStart, rangeEnd, user = {}) {
+export async function getUnattachedPaintingsWithConflicts(
+    exhibitionId,           // current exhibition (or null when creating new)
+    rangeStart,             // override start date (YYYY-MM-DD or ISO)
+    rangeEnd,               // override end date
+    user = {},              // for curator scoping
+    attachedPaintingIds = [], 
+    page = 1, 
+    limit = 24
+  ) {
     const { Painting, Exhibition, ExhibitionPainting, User } = db;
     const joinTable = ExhibitionPainting.getTableName();
+    const offset = (page - 1) * limit;
+  
+    // build the EXISTS(...) subquery for conflicts if we have dates
     let conflictSubquery = null;
     if (rangeStart && rangeEnd) {
-        const start = new Date(rangeStart).toISOString();
-        const end = new Date(rangeEnd).toISOString();
-        conflictSubquery = Sequelize.literal(`
-          EXISTS (
-            SELECT 1
-            FROM "${joinTable}" ep
-            JOIN "exhibitions" e ON ep.exhibition_id = e.exhibition_id
-            WHERE ep.painting_id = "Painting".painting_id
-            AND (
-               e.start_date <= '${end}'
-               AND e.end_date >= '${start}'
-            )
-          )
-        `);
+      const start = new Date(rangeStart).toISOString();
+      const end   = new Date(rangeEnd).toISOString();
+      const excludeSelf = exhibitionId
+        ? `AND ep.exhibition_id != ${exhibitionId}`
+        : '';
+  
+      conflictSubquery = Sequelize.literal(`
+        EXISTS (
+          SELECT 1
+          FROM "${joinTable}" ep
+          JOIN "exhibitions" e 
+            ON ep.exhibition_id = e.exhibition_id
+          WHERE ep.painting_id = "Painting".painting_id
+            ${excludeSelf}
+            AND e.start_date <= '${end}'
+            AND e.end_date   >= '${start}'
+        )
+      `);
     }
-
-    const whereAvailable = conflictSubquery ? { [Op.not]: conflictSubquery } : {};
-    const whereUnavailable = conflictSubquery || { [Op.and]: Sequelize.literal("FALSE") };
-
-    const baseInclude = [
+  
+    //
+    // 1) AVAILABLE: everything *not* attached (date NOT applied here)
+    //
+    const baseAvailableWhere = attachedPaintingIds.length
+      ? { painting_id: { [Op.notIn]: attachedPaintingIds } }
+      : {};
+  
+    // apply curator scoping if needed
+    const availableWhere = user.role === 'curator'
+      ? {
+          [Op.and]: [
+            baseAvailableWhere,
+            {
+              [Op.or]: [
+                { user_id: user.id },
+                Sequelize.literal(`"createdBy"."museum_id" = ${user.museum_id}`)
+              ]
+            }
+          ]
+        }
+      : baseAvailableWhere;
+  
+    const available = await Painting.findAll({
+      where: availableWhere,
+      include: [
         {
+          model: User,
+          as: 'createdBy',
+          attributes: [],
+          required: user.role === 'curator'
+        }
+      ],
+      attributes: ['painting_id', 'paintingPic_url', 'painting_title'],
+      limit,
+      offset,
+    });
+  
+    //
+    // 2) UNAVAILABLE: only those that conflict in your date window
+    //
+    let unavailableRows = [];
+    if (conflictSubquery) {
+      unavailableRows = await Painting.findAll({
+        where: conflictSubquery,
+        include: [
+          {
             model: User,
             as: 'createdBy',
             attributes: [],
-            required: user.role === 'curator',
-        },
-    ];
-
-    const [available, unavailable] = await Promise.all([
-        Painting.findAll({
-            where: user.role === 'curator' ? {
-                [Op.and]: [
-                    whereAvailable,
-                    {
-                        [Op.or]: [
-                            { user_id: user.id },
-                            Sequelize.literal(`"createdBy"."museum_id" = ${user.museum_id}`)
-                        ],
-                    },
-                ],
-            } : whereAvailable,
-            include: baseInclude,
-            attributes: ['painting_id', 'paintingPic_url', 'painting_title'],
-        }),
-        Painting.findAll({
-            where: whereUnavailable,
-            include: [
-                {
-                    model: User,
-                    as: 'createdBy',
-                    attributes: [],
-                    required: user.role === 'curator',
-                },
-                {
-                    model: Exhibition,
-                    as: 'exhibitions',
-                    attributes: ['start_date', 'end_date','exhibition_name'],
-                }
-            ],
-            attributes: ['painting_id', 'paintingPic_url', 'painting_title'],
-        }),
-    ]);
-
-    return {
-        available,
-        unavailable: unavailable.map(p => ({
-            ...p.get({ plain: true }),
-            unavailable_ranges: p.exhibitions.map(e => ({
-                start: e.start_date,
-                end: e.end_date,
-                name: e.exhibition_name 
-            })),
-        })),
-    };
-}
-
-
+            required: user.role === 'curator'
+          },
+          {
+            model: Exhibition,
+            as: 'exhibitions',
+            attributes: ['start_date', 'end_date', 'exhibition_name']
+          }
+        ],
+        attributes: ['painting_id', 'paintingPic_url', 'painting_title'],
+      });
+    }
+  
+    // shape the unavailable rows with their ranges
+    const unavailable = unavailableRows.map(p => {
+      const plain = p.get({ plain: true });
+      return {
+        ...plain,
+        unavailable_ranges: (plain.exhibitions || []).map(e => ({
+          start: e.start_date,
+          end:   e.end_date,
+          name:  e.exhibition_name
+        }))
+      };
+    });
+  
+    return { available, unavailable };
+  }
 
 
 export const removePaintingsFromExhibition = async (exhibition_id, painting_ids) => {

@@ -53,13 +53,25 @@ export const getPaintingsByExhibition = async (exhibitionId, { page = 1, limit =
   return API.get(`/exhibitions/${exhibitionId}/paintings`, { params });
 };
 
-// fetch the ones not yet in the exhibition
-export const getAvailablePaintings = (id) => {
-  if (id) {
-    return API.get(`/exhibitions/${id}/available-paintings`);
-  }
-  return API.get(`/exhibitions/available-paintings`);
+export const getAvailablePaintings = (
+  exhibitionId = null,
+  start_date,
+  end_date,
+  page = 1,
+  limit = 24
+) => {
+  const params = { page, limit };
+  if (start_date) params.start_date = start_date;
+  if (end_date)   params.end_date   = end_date;
+
+  const url = exhibitionId
+    ? `/exhibitions/${exhibitionId}/available-paintings`
+    : `/exhibitions/available-paintings`;
+
+  return API.get(url, { params });
 };
+
+
 
 export const removePaintingsFromExhibition = (exhibitionId, ids) =>
   API.delete(`/exhibitions/${exhibitionId}/paintings`, { data:{ painting_ids: ids } });

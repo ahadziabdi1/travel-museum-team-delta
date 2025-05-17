@@ -1,6 +1,7 @@
 import * as exhibitionService from '../services/exhibitionsService.js';
 import { validationResult } from 'express-validator';
 import Exhibition from '../models/exhibitions.model.js';
+import db from '../models/index.js'; 
 import { getPaintingsByExhibition as getPaintingsByExhibitionService } from '../services/exhibitionsService.js';
 
 
@@ -136,33 +137,34 @@ export const getDashboardExhibitions = async (req, res, next) => {
   }
 };
 
+// controllers/exhibitionController.js
 export const getUnattachedPaintings = async (req, res, next) => {
-  const errors = validationResult(req);
-  if (!errors.isEmpty()) {
-    return res.status(400).json({ errors: errors.array() });
-  }
-
   try {
-    const exhibitionId = parseInt(req.params.id, 10);
-    const user = req.user;
+    const exhibitionId   = req.params.id ? parseInt(req.params.id,10) : null;
+    const user           = req.user;
+    const { start_date, end_date, page = 1, limit = 24 } = req.query;
 
-    const exhibition = await Exhibition.findByPk(exhibitionId);
-    if (!exhibition) {
-      return res.status(404).json({ error: 'Exhibition not found' });
+    // load attached IDs if editing
+    const attachedIds = [];
+    if (exhibitionId) {
+      const ex = await Exhibition.findByPk(exhibitionId, {
+        include: [{ model: db.Painting, as:'paintings', attributes:['painting_id'] }]
+      });
+      if (!ex) return res.status(404).json({ error:'Not found' });
+      ex.paintings.forEach(p => attachedIds.push(p.painting_id));
     }
 
-    const pics = await exhibitionService.getUnattachedPaintingsWithConflicts(
-      exhibitionId,
-      exhibition.start_date,
-      exhibition.end_date,
-      user
+    const result = await exhibitionService.getUnattachedPaintingsWithConflicts(
+      exhibitionId, start_date, end_date, user, attachedIds,
+      parseInt(page,10), parseInt(limit,10)
     );
-
-    res.json(pics);
-  } catch (err) {
+    res.json(result);
+  } catch(err){
     next(err);
   }
 };
+
+
 
 export const removePaintingsFromExhibition = async (req, res, next) => {
   try {
