@@ -9,7 +9,7 @@ import TitleText from '@common/sectionTitle/SectionTitle';
 import Description from '@common/description/Description';
 import Label from '@/components/common/label/Label';
 import IconImage from '@/components/common/IconImage/IconImage';
-import StatNumber from '@/components/common/StatNumber';
+import StatNumber from '@/components/common/statNumber/StatNumber';
 import textImageData from '../../data/TextImage';
 import Title from '@/components/common/title/Title';
 import { getAllPaintings } from '@/api/PaintingApi';
@@ -49,7 +49,7 @@ const StatsSection = () => {
           {stats.map((item, idx) => (
             <Col key={idx} xs={6} md={3}>
               <div className="p-3 rounded-4 shadow-sm bg-white h-100 d-flex flex-column align-items-center justify-content-center hover-shadow">
-                {/* Icon can be enabled if needed: <div className="mb-3 text-primary">{item.icon}</div> */}
+                <div className="mb-3 custIcon">{item.icon}</div>
                 <StatNumber className="fs-2 fw-bold">{item.number}</StatNumber>
                 <Label className="text-muted">{item.label}</Label>
               </div>

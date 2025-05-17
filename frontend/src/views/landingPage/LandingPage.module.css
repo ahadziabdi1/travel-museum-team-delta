@@ -45,3 +45,7 @@
 .backgroundCustom{
   background-color: var(--color2) !important;
 }
+
+.custIcon{
+  color: var(--primary-accent) !important;
+}
