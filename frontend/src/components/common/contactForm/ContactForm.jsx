@@ -21,11 +21,9 @@ const ContactForm = () => {
 
         if (!name || !email || !message) {
             setValidated(true);
-
             if (!name) nameRef.current?.focus();
             else if (!email) emailRef.current?.focus();
             else if (!message) messageRef.current?.focus();
-
             return;
         }
 
@@ -37,17 +35,20 @@ const ContactForm = () => {
         }
 
         try {
+            const token = localStorage.getItem('token');
+
             const payload = {
-                sender_id: null, 
-                name: name,
-                email: email,
+                name,
+                email,
                 title: `Contact Form Message from ${name}`,
-                message: message,
-              };
-              
+                message,
+            };
 
             await axios.post('http://localhost:5050/api/notifications', payload, {
-                withCredentials: true,
+                headers: {
+                    Authorization: `Bearer ${token}`,
+                },
+                withCredentials: true, 
             });
 
             alert('Your message has been sent successfully!');

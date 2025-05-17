@@ -2,6 +2,16 @@ import notificationService from '../services/notificationsService.js';
 
 const ADMIN_ID = 1;
 
+export const getNotifications = async (req, res) => {
+  try {
+    const notifications = await notificationService.getNotifications(req.user.id);
+    res.json(notifications);
+  } catch (err) {
+    console.error(err);
+    res.status(500).json({ message: err.message || 'Failed to fetch notifications' });
+  }
+};
+
 export const getNotificationsForUser = async (req, res) => {
   try {
     const notifications = await notificationService.getNotificationsForUser(req.params.userId);
@@ -14,10 +24,13 @@ export const getNotificationsForUser = async (req, res) => {
 
 export const createNotification = async (req, res) => {
   try {
-    const { sender_id, name, email, title, message } = req.body;
+    const { name, email, title, message } = req.body;
+    console.log('req.user:', req.user); 
 
     const receiver_id = ADMIN_ID;
-    console.log('receiver_id', receiver_id);
+    const sender_id = req.user?.id || null;
+    console.log('Using sender_id:', sender_id); 
+    const notificationTitle = title || `Contact Form Message from ${name}`;
 
     if (!name || !email || !message) {
       throw new Error('Missing required fields');

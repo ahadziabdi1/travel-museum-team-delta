@@ -1,6 +1,18 @@
 import { Notification } from '../models/index.js';
 
 const notificationService = {
+
+    getNotifications: async (userId) => {
+        return await Notification.findAll({
+            where: { receiver_id: userId },
+            order: [['createdAt', 'DESC']],
+            include: [
+                { association: 'sender', attributes: ['id', 'name', 'email'] },
+                { association: 'receiver', attributes: ['id', 'name', 'email'] }
+            ]
+        });
+    },
+
     getNotificationsForUser: async (userId) => {
         return await Notification.findAll({
             where: { receiver_id: userId },
