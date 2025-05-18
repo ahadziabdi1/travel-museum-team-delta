@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import React from "react";
 import {
   LineChart,
   Line,
@@ -9,25 +9,8 @@ import {
   ResponsiveContainer,
   Legend,
 } from "recharts";
-import { getUserMonthlyChart } from "@api/StatisticsApi";
 
-const UserGrowthChart = ({ selectedMetric }) => {
-
-  const [chartData, setChartData] = useState([]);
-
-  useEffect(() => {
-    const fetchChartData = async () => {
-      try {
-        const data = await getUserMonthlyChart();
-        setChartData(data);
-      } catch (err) {
-        console.error("Chart fetch failed", err);
-      }
-    };
-
-    fetchChartData();
-  }, []);
-
+const UserGrowthChart = ({ selectedMetric, chartData = [] }) => {
   const metricColors = {
     total: "#0F0F0F",
     curator: "#0F0F0F",
