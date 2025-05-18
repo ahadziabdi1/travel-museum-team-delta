@@ -10,7 +10,6 @@ export default function UnavailableTileWithTooltip({ item }) {
 
   const fmt = (d) => new Date(d).toISOString().slice(0, 10).replace(/-/g, "/");
 
-  // Ensure tooltip attaches correctly after painting changes
   useEffect(() => {
     setTarget(tileRef.current);
   }, [item.painting_id]);
