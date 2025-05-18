@@ -1,13 +1,7 @@
 import React, { useState, useEffect } from "react";
 import {
-  Row,
-  Col,
-  Form,
-  Spinner,
-  Alert,
-  Button,
-  OverlayTrigger,
-  Tooltip
+  Row, Col, Form, Spinner, Alert,
+  Button, OverlayTrigger, Tooltip
 } from "react-bootstrap";
 import { useSelector } from "react-redux";
 import GenericForm from "@/components/common/GenericForm/GenericForm";
@@ -17,7 +11,7 @@ import { exhibitionPayload } from "@/helper/BuildPayload";
 import { normalizeUrl } from "@/utils/normalizeUrl";
 import IconImage from "@/components/common/IconImage/IconImage";
 import PaintingSelector from "./paintingSelector/PaintingSelector";
-import styles from "./ExhibitionForm.module.css";
+
 
 export default function ExhibitionForm({ onSave, onCancel, readOnly }) {
   const selected = useSelector(selectSelectedEntity) || {};
@@ -31,14 +25,11 @@ export default function ExhibitionForm({ onSave, onCancel, readOnly }) {
     let isMounted = true;
     (async () => {
       setLoading(true);
-      setError("");
       try {
         if (exhibitionId) {
-          const { data: ex } = await getExhibitionById(exhibitionId);
+          const { data } = await getExhibitionById(exhibitionId);
           if (!isMounted) return;
-          setAttachedPaintings(ex.paintings || []);
-        } else {
-          setAttachedPaintings([]);
+          setAttachedPaintings(data.paintings || []);
         }
       } catch {
         if (isMounted) setError("Failed to load exhibition.");
@@ -68,7 +59,6 @@ export default function ExhibitionForm({ onSave, onCancel, readOnly }) {
     >
       {({ formData, handleChange, handleSubmitRaw }) => {
         const selIds = formData.painting_ids || [];
-
         const { attachedItems, availableItems } = PaintingSelector({
           exhibitionId,
           painting_ids: selIds,
@@ -76,12 +66,10 @@ export default function ExhibitionForm({ onSave, onCancel, readOnly }) {
           start_date: formData.start_date,
           end_date: formData.end_date
         });
-
         const fmt = d => new Date(d).toISOString().slice(0, 10).replace(/-/g, "/");
 
         return (
           <>
-            {/* Attached Paintings */}
             <div className="mb-4">
               <Form.Label>Attached Paintings</Form.Label>
               <Row className="flex-nowrap overflow-auto gx-2">
@@ -89,23 +77,21 @@ export default function ExhibitionForm({ onSave, onCancel, readOnly }) {
                   const next = selIds.filter(id => id !== item.painting_id);
                   return (
                     <Col key={item.painting_id} xs={6} md={4} lg={3} className="flex-shrink-0">
-                      <div className={styles.tileWrapper}>
+                      <div className="tile-wrapper">
                         <div
-                          className={`ratio ratio-4x3 ${styles.ratioWrapper} ${item.isUnavailable ? styles.unavailable : ""}`}
+                          className={`ratio ratio-4x3 ratio-wrapper ${item.isUnavailable ? "unavailable" : ""}`}
                           onClick={() =>
                             !readOnly &&
-                            handleChange({
-                              target: { name: "painting_ids", value: next }
-                            })
+                            handleChange({ target: { name: "painting_ids", value: next } })
                           }
                         >
                           <img
                             src={normalizeUrl(item.paintingPic_url)}
                             alt={item.painting_title}
-                            className={`w-100 h-100 object-fit-cover rounded ${styles.image}`}
+                            className="w-100 h-100 object-fit-cover rounded image"
                           />
                           {!readOnly && (
-                            <div className={`${styles.overlay} text-danger`}>
+                            <div className="overlay text-danger">
                               <IconImage iconClass="trash-fill" />
                             </div>
                           )}
@@ -120,7 +106,6 @@ export default function ExhibitionForm({ onSave, onCancel, readOnly }) {
               )}
             </div>
 
-            {/* Available Paintings */}
             {!readOnly && (
               <div className="mb-4">
                 <Form.Label>Available Paintings</Form.Label>
@@ -130,24 +115,22 @@ export default function ExhibitionForm({ onSave, onCancel, readOnly }) {
                     const next = [...selIds, item.painting_id];
 
                     const tile = (
-                      <div className={styles.tileWrapper}>
+                      <div className="tile-wrapper">
                         <div
-                          className={`ratio ratio-4x3 ${styles.ratioWrapper} ${isDisabled ? styles.unavailable : ""}`}
+                          className={`ratio ratio-4x3 ratio-wrapper ${isDisabled ? "unavailable" : ""}`}
                           onClick={() =>
                             !isDisabled &&
-                            handleChange({
-                              target: { name: "painting_ids", value: next }
-                            })
+                            handleChange({ target: { name: "painting_ids", value: next } })
                           }
                         >
                           <img
                             src={normalizeUrl(item.paintingPic_url)}
                             alt={item.painting_title}
-                            className={`w-100 h-100 object-fit-cover rounded ${styles.image}`}
+                            className="w-100 h-100 object-fit-cover rounded image"
                           />
-                          <div className={styles.overlay}>
+                          <div className="overlay">
                             {isDisabled ? (
-                              <i className={`bi bi-slash-circle-fill ${styles.blockIcon}`} />
+                              <i className="bi bi-slash-circle-fill block-icon" />
                             ) : (
                               <IconImage iconClass="plus-circle-fill text-success" />
                             )}
@@ -160,8 +143,8 @@ export default function ExhibitionForm({ onSave, onCancel, readOnly }) {
                       <Col key={item.painting_id} xs={6} md={4} lg={3} className="flex-shrink-0">
                         {isDisabled ? (
                           <OverlayTrigger
+                          key={`tooltip-${item.painting_id}-${item.isUnavailable}`}
                             placement="top"
-                            trigger={["hover", "focus"]}
                             overlay={
                               <Tooltip id={`tooltip-${item.painting_id}`}>
                                 {item.unavailable_ranges?.map((r, i) => (
@@ -177,37 +160,29 @@ export default function ExhibitionForm({ onSave, onCancel, readOnly }) {
                           >
                             {tile}
                           </OverlayTrigger>
-                        ) : (
-                          tile
-                        )}
+                        ) : tile}
                       </Col>
                     );
                   })}
                 </Row>
-                {availableItems.length === 0 && (
-                  <div className="text-muted fst-italic">No paintings available</div>
-                )}
               </div>
             )}
 
-            {/* Form Buttons */}
             <div className="d-flex justify-content-end gap-2">
               <Button variant="secondary" onClick={onCancel}>
                 {readOnly ? "Close" : "Cancel"}
               </Button>
               {!readOnly && !formData.exhibition_id && (
-                <Button
-                  className="btn-draft"
-                  onClick={() => handleSubmitRaw({ ...formData, is_published: false })}
-                >
+                <Button className="btn-draft" onClick={() =>
+                  handleSubmitRaw({ ...formData, is_published: false })
+                }>
                   Save as Draft
                 </Button>
               )}
               {!readOnly && (
-                <Button
-                  className="btn-brown"
-                  onClick={() => handleSubmitRaw({ ...formData, is_published: true })}
-                >
+                <Button className="btn-brown" onClick={() =>
+                  handleSubmitRaw({ ...formData, is_published: true })
+                }>
                   Save and Publish
                 </Button>
               )}

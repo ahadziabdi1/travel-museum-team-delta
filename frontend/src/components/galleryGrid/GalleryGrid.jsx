@@ -2,6 +2,8 @@ import React, { useState, useEffect, useCallback } from "react";
 import { useNavigate } from "react-router-dom";
 import { Container, Row, Col, Image, Card, Spinner } from "react-bootstrap";
 import axios from "axios";
+import { normalizeUrl } from "@/utils/normalizeUrl";
+
 
 const GalleryGrid = ({ exhibition }) => {
   const navigate = useNavigate();
@@ -82,7 +84,7 @@ const GalleryGrid = ({ exhibition }) => {
             >
               <Image
                 loading="lazy"
-                src={painting.paintingPic_url}
+                src={normalizeUrl(painting.paintingPic_url)}
                 alt={`Painting ${painting.painting_id}`}
                 fluid
                 rounded
