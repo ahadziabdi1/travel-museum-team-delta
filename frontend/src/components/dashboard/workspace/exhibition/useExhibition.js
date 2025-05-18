@@ -18,10 +18,9 @@ export function useExhibitions() {
           page,
           limit: pageSize,
           search,
-          is_published: true, // always true for dashboard section
+          is_published: true, 
         };
 
-        // Handle date status filter (mapped to backend's "filter" key)
         if (filters.dateStatus && filters.dateStatus !== "all") {
           params.filter = filters.dateStatus;
         }

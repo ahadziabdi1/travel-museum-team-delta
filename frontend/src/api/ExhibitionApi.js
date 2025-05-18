@@ -1,6 +1,5 @@
 import API from './AxiosInstance';
 
-// 🌐 Public: Get all published exhibitions
 export const getExhibitions = async ({ page = 1, limit = 10, filter, search } = {}) => {
   const params = { page, limit };
   if (filter) params.filter = filter;
@@ -8,7 +7,6 @@ export const getExhibitions = async ({ page = 1, limit = 10, filter, search } = 
   return API.get('/exhibitions', { params });
 };
 
-// 🔒 Dashboard: Get exhibitions (admin/curator), optionally filtered by draft/published
 export const getDashboardExhibitions = async ({
   page = 1,
   limit = 10,
@@ -25,7 +23,6 @@ export const getDashboardExhibitions = async ({
   return API.get('/exhibitions/dashboard', { params });
 };
 
-// 📄 Single exhibition by ID (public)
 export const getExhibitionById = async (id) =>
   API.get(`/exhibitions/${id}`);
 
@@ -42,7 +39,6 @@ export const deleteExhibition = async (id) =>
 export const publishExhibition = async (id) =>
   API.post(`/exhibitions/${id}/publish`);
 
-// 🖼 Manage paintings attached to an exhibition
 export const addPaintingsToExhibition = async (exhibitionId, paintingIds) =>
   API.post(`/exhibitions/${exhibitionId}/paintings`, {
     painting_ids: paintingIds
@@ -53,7 +49,6 @@ export const removePaintingsFromExhibition = (exhibitionId, ids) =>
     data: { painting_ids: ids }
   });
 
-// 📦 Get paintings already attached to a given exhibition (paginated)
 export const getPaintingsByExhibition = async (
   exhibitionId,
   { page = 1, limit = 6 } = {}
@@ -62,7 +57,6 @@ export const getPaintingsByExhibition = async (
   return API.get(`/exhibitions/${exhibitionId}/paintings`, { params });
 };
 
-// 🟢🔴 Get available & unavailable paintings for given date range (edit OR add mode)
 export const getAvailablePaintings = (
   exhibitionId = null,
   start_date,
@@ -81,7 +75,6 @@ export const getAvailablePaintings = (
   return API.get(url, { params });
 };
 
-// 📝 Get all draft exhibitions (if separate usage is needed)
 export const getDraftExhibitions = async ({ page = 1, limit = 10, search } = {}) => {
   const params = { page, limit, is_published: false };
   if (search) params.search = search;

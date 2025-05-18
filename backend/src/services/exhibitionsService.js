@@ -319,11 +319,11 @@ export const getPaintingsByExhibition = async (exhibitionId, page = 1, limit = 6
 };
 
 export async function getPaintingsWithAvailability(
-    exhibitionId,            // current exhibition ID (or null in Add mode)
-    rangeStart,              // start date (optional)
-    rangeEnd,                // end date (optional)
-    user = {},               // user info (for curator scoping)
-    attachedPaintingIds = [],// list of attached painting IDs (exclude from available)
+    exhibitionId,           
+    rangeStart,             
+    rangeEnd,             
+    user = {},            
+    attachedPaintingIds = [],
     page = 1,
     limit = 24
   ) {
