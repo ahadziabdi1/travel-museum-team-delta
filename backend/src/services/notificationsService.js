@@ -7,8 +7,8 @@ const notificationService = {
             where: { receiver_id: userId },
             order: [['createdAt', 'DESC']],
             include: [
-                { association: 'sender', attributes: ['id', 'name', 'email'] },
-                { association: 'receiver', attributes: ['id', 'name', 'email'] }
+                { association: 'sender', attributes: ['user_id', 'name', 'email'] },
+                { association: 'receiver', attributes: ['user_id', 'name', 'email'] }
             ]
         });
     },
@@ -18,8 +18,8 @@ const notificationService = {
             where: { receiver_id: userId },
             order: [['createdAt', 'DESC']],
             include: [
-                { association: 'sender', attributes: ['id', 'name', 'email'] },
-                { association: 'receiver', attributes: ['id', 'name', 'email'] }
+                { association: 'sender', attributes: ['user_id', 'name', 'email'] },
+                { association: 'receiver', attributes: ['user_id', 'name', 'email'] }
             ]
         });
     },

@@ -3,8 +3,10 @@ import notificationService from '../services/notificationsService.js';
 const ADMIN_ID = 1;
 
 export const getNotifications = async (req, res) => {
+  const userId = req.user?.id;
+
   try {
-    const notifications = await notificationService.getNotifications(req.user.id);
+    const notifications = await notificationService.getNotifications(userId);
     res.json(notifications);
   } catch (err) {
     console.error(err);
