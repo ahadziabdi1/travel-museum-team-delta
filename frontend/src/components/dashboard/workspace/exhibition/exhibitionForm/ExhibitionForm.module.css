@@ -50,10 +50,9 @@
 .unavailable {
   filter: grayscale(80%);
   opacity: 0.5;
-  /* keep hover events */
+  /* keep pointer-events so tooltip works */
 }
 
 .unavailable .overlay {
-  pointer-events: none; /* prevent clicks, but still allow hover */
+  pointer-events: none; /* disable icon clicks but allow hover trigger */
 }
-

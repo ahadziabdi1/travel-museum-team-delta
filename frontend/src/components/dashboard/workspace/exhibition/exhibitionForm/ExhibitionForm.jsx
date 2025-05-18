@@ -1,7 +1,6 @@
 import React, { useState, useEffect } from "react";
 import {
-  Row, Col, Form, Spinner, Alert,
-  Button, OverlayTrigger, Tooltip
+  Row, Col, Form, Spinner, Alert, Button
 } from "react-bootstrap";
 import { useSelector } from "react-redux";
 import GenericForm from "@/components/common/GenericForm/GenericForm";
@@ -11,7 +10,8 @@ import { exhibitionPayload } from "@/helper/BuildPayload";
 import { normalizeUrl } from "@/utils/normalizeUrl";
 import IconImage from "@/components/common/IconImage/IconImage";
 import PaintingSelector from "./paintingSelector/PaintingSelector";
-
+import { toast } from "react-toastify";
+import UnavailableTileWithTooltip from "@/components/common/UnavailableTileWithTooltip/UnavailableTileWithTooltip";
 
 export default function ExhibitionForm({ onSave, onCancel, readOnly }) {
   const selected = useSelector(selectSelectedEntity) || {};
@@ -30,6 +30,8 @@ export default function ExhibitionForm({ onSave, onCancel, readOnly }) {
           const { data } = await getExhibitionById(exhibitionId);
           if (!isMounted) return;
           setAttachedPaintings(data.paintings || []);
+        } else {
+          setAttachedPaintings([]);
         }
       } catch {
         if (isMounted) setError("Failed to load exhibition.");
@@ -59,27 +61,56 @@ export default function ExhibitionForm({ onSave, onCancel, readOnly }) {
     >
       {({ formData, handleChange, handleSubmitRaw }) => {
         const selIds = formData.painting_ids || [];
-        const { attachedItems, availableItems } = PaintingSelector({
+
+        const {
+          attachedItems,
+          availableItems,
+          unavailableItems
+        } = PaintingSelector({
           exhibitionId,
           painting_ids: selIds,
           attachedPaintings,
           start_date: formData.start_date,
           end_date: formData.end_date
         });
-        const fmt = d => new Date(d).toISOString().slice(0, 10).replace(/-/g, "/");
+
+        const hasUnavailableAttached = attachedItems.some(p => p.isUnavailable);
+
+        const handleSubmit = (isPublishing) => {
+          if (isPublishing && hasUnavailableAttached) {
+            toast.error("Cannot publish exhibition with unavailable paintings.");
+            return;
+          }
+          handleSubmitRaw({ ...formData, is_published: isPublishing });
+        };
 
         return (
           <>
+            {/* Attached Paintings */}
             <div className="mb-4">
               <Form.Label>Attached Paintings</Form.Label>
               <Row className="flex-nowrap overflow-auto gx-2">
                 {attachedItems.map(item => {
                   const next = selIds.filter(id => id !== item.painting_id);
+
+                  if (item.isUnavailable) {
+                    return (
+                      <UnavailableTileWithTooltip
+                        key={`att-${item.painting_id}-${item.unavailable_ranges?.length || 0}`}
+                        item={item}
+                        onClick={() =>
+                          !readOnly &&
+                          handleChange({ target: { name: "painting_ids", value: next } })
+                        }
+                        isAttached
+                      />
+                    );
+                  }
                   return (
                     <Col key={item.painting_id} xs={6} md={4} lg={3} className="flex-shrink-0">
                       <div className="tile-wrapper">
                         <div
-                          className={`ratio ratio-4x3 ratio-wrapper ${item.isUnavailable ? "unavailable" : ""}`}
+                          className="ratio ratio-4x3 ratio-wrapper"
                           onClick={() =>
                             !readOnly &&
                             handleChange({ target: { name: "painting_ids", value: next } })
@@ -100,89 +131,65 @@ export default function ExhibitionForm({ onSave, onCancel, readOnly }) {
                     </Col>
                   );
                 })}
+
               </Row>
               {attachedItems.length === 0 && (
                 <div className="text-muted fst-italic">No paintings attached</div>
               )}
             </div>
 
+            {/* Available Paintings */}
             {!readOnly && (
               <div className="mb-4">
                 <Form.Label>Available Paintings</Form.Label>
                 <Row className="flex-nowrap overflow-auto gx-2">
                   {availableItems.map(item => {
-                    const isDisabled = item.isUnavailable;
                     const next = [...selIds, item.painting_id];
-
-                    const tile = (
-                      <div className="tile-wrapper">
-                        <div
-                          className={`ratio ratio-4x3 ratio-wrapper ${isDisabled ? "unavailable" : ""}`}
-                          onClick={() =>
-                            !isDisabled &&
-                            handleChange({ target: { name: "painting_ids", value: next } })
-                          }
-                        >
-                          <img
-                            src={normalizeUrl(item.paintingPic_url)}
-                            alt={item.painting_title}
-                            className="w-100 h-100 object-fit-cover rounded image"
-                          />
-                          <div className="overlay">
-                            {isDisabled ? (
-                              <i className="bi bi-slash-circle-fill block-icon" />
-                            ) : (
-                              <IconImage iconClass="plus-circle-fill text-success" />
-                            )}
-                          </div>
-                        </div>
-                      </div>
-                    );
-
                     return (
                       <Col key={item.painting_id} xs={6} md={4} lg={3} className="flex-shrink-0">
-                        {isDisabled ? (
-                          <OverlayTrigger
-                          key={`tooltip-${item.painting_id}-${item.isUnavailable}`}
-                            placement="top"
-                            overlay={
-                              <Tooltip id={`tooltip-${item.painting_id}`}>
-                                {item.unavailable_ranges?.map((r, i) => (
-                                  <div key={i}>
-                                    <strong>Unavailable:</strong> {fmt(r.start)} – {fmt(r.end)}
-                                    {r.name && (
-                                      <div className="fst-italic text-light">({r.name})</div>
-                                    )}
-                                  </div>
-                                ))}
-                              </Tooltip>
+                        <div className="tile-wrapper">
+                          <div
+                            className="ratio ratio-4x3 ratio-wrapper"
+                            onClick={() =>
+                              handleChange({ target: { name: "painting_ids", value: next } })
                             }
                           >
-                            {tile}
-                          </OverlayTrigger>
-                        ) : tile}
+                            <img
+                              src={normalizeUrl(item.paintingPic_url)}
+                              alt={item.painting_title}
+                              className="w-100 h-100 object-fit-cover rounded image"
+                            />
+                            <div className="overlay">
+                              <IconImage iconClass="plus-circle-fill text-success" />
+                            </div>
+                          </div>
+                        </div>
                       </Col>
                     );
                   })}
+
+                  {unavailableItems.map(item => (
+                    <UnavailableTileWithTooltip
+                      key={`un-${item.painting_id}-${item.unavailable_ranges?.length || 0}`}
+                      item={item}
+                    />
+                  ))}
                 </Row>
               </div>
             )}
 
+            {/* Buttons */}
             <div className="d-flex justify-content-end gap-2">
               <Button variant="secondary" onClick={onCancel}>
                 {readOnly ? "Close" : "Cancel"}
               </Button>
               {!readOnly && !formData.exhibition_id && (
-                <Button className="btn-draft" onClick={() =>
-                  handleSubmitRaw({ ...formData, is_published: false })
-                }>
+                <Button className="btn-draft" onClick={() => handleSubmit(false)}>
                   Save as Draft
                 </Button>
               )}
               {!readOnly && (
-                <Button className="btn-brown" onClick={() =>
-                  handleSubmitRaw({ ...formData, is_published: true })
-                }>
+                <Button className="btn-brown" onClick={() => handleSubmit(true)}>
                   Save and Publish
                 </Button>
               )}

@@ -14,14 +14,12 @@ export default function PaintingSelector({
     end_date
   );
 
-  const { attachedItems, availableItems } = useMemo(() => {
-    // Create maps for quick lookup
+  return useMemo(() => {
     const allPaintings = [...available, ...unavailable, ...attachedPaintings];
     const allMap = new Map(allPaintings.map(p => [p.painting_id, p]));
     const unavailableMap = new Map(unavailable.map(p => [p.painting_id, p]));
 
-    // ATTACHED: based on selected painting_ids
-    const attached = painting_ids
+    const attachedItems = painting_ids
       .map(id => allMap.get(id))
       .filter(Boolean)
       .map(p => ({
@@ -29,30 +27,25 @@ export default function PaintingSelector({
         isUnavailable: unavailableMap.has(p.painting_id),
         unavailable_ranges: unavailableMap.get(p.painting_id)?.unavailable_ranges || []
       }))
-      .sort((a, b) => Number(a.isUnavailable) - Number(b.isUnavailable));
+      .sort((a, b) => {
+        if (a.isUnavailable !== b.isUnavailable) {
+          return Number(a.isUnavailable) - Number(b.isUnavailable);
+        }
+        return a.painting_id - b.painting_id; // or 0 to preserve current order
+      });
+      
 
-
-    // AVAILABLE: everything else
-    const availableList = allPaintings
+    const remaining = allPaintings
       .filter(p => !painting_ids.includes(p.painting_id))
       .map(p => ({
         ...p,
         isUnavailable: unavailableMap.has(p.painting_id),
         unavailable_ranges: unavailableMap.get(p.painting_id)?.unavailable_ranges || []
-      }))
-      .sort((a, b) => {
-        // group available first, unavailable last
-        if (a.isUnavailable !== b.isUnavailable) {
-          return Number(a.isUnavailable) - Number(b.isUnavailable);
-        }
-        return 1; // maintain insertion order otherwise
-      });
+      }));
 
-    return {
-      attachedItems: attached,
-      availableItems: availableList
-    };
+    const availableItems = remaining.filter(p => !p.isUnavailable);
+    const unavailableItems = remaining.filter(p => p.isUnavailable);
+
+    return { attachedItems, availableItems, unavailableItems };
   }, [available, unavailable, attachedPaintings, painting_ids]);
-
-  return { attachedItems, availableItems };
 }
