@@ -21,7 +21,7 @@ import FavoritesPage from "@/views/favoritesPage/FavoritesPage";
 import ConfirmCodePage from "@/views/signupPage/ConfirmCode/ConfirmCodePage";
 import ForgotPasswordPage from "@/views/signinPage/ForgotPassword/ForgotPasswordPage";
 import ResetPasswordPage from "@/views/signinPage/ForgotPassword/ResetPasswordPage";
-
+import OAuthSuccess from "@/components/OAuth/OAuthSuccess";
 
 export default function AppRouter() {
   const location = useLocation();
@@ -54,6 +54,8 @@ export default function AppRouter() {
           <Route path="forgot-password" element={<ForgotPasswordPage />} />
           <Route path="reset-password" element={<ResetPasswordPage />} />
           <Route path="/confirm-code" element={<ConfirmCodePage />} />
+          <Route path="/oauth-success" element={<OAuthSuccess />} />
+
       </Routes>
       </main>
 

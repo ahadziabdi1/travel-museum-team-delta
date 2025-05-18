@@ -38,7 +38,8 @@ module.exports = {
         verificationToken: null,
         verificationTokenExpiry: null,
         passwordResetCode: null,
-        passwordResetCodeExpiry: null
+        passwordResetCodeExpiry: null,
+        googleId: null
 
       },
       {
@@ -56,8 +57,8 @@ module.exports = {
         verificationToken: null,
         verificationTokenExpiry: null,
         passwordResetCode: null,
-        passwordResetCodeExpiry: null
-
+        passwordResetCodeExpiry: null,
+        googleId: null
       },
       {
         name: 'Curator MET',
@@ -74,7 +75,8 @@ module.exports = {
         verificationToken: null,
         verificationTokenExpiry: null,
         passwordResetCode: null,
-        passwordResetCodeExpiry: null
+        passwordResetCodeExpiry: null,
+        googleId: null
       },
       {
         name: 'Curator Rijks',
@@ -91,7 +93,8 @@ module.exports = {
         verificationToken: null,
         verificationTokenExpiry: null,
         passwordResetCode: null,
-        passwordResetCodeExpiry: null
+        passwordResetCodeExpiry: null,
+        googleId: null
       },
       {
         name: 'Visitor 1',
@@ -108,7 +111,8 @@ module.exports = {
         verificationToken: null,
         verificationTokenExpiry: null,
         passwordResetCode: null,
-        passwordResetCodeExpiry: null
+        passwordResetCodeExpiry: null,
+        googleId: null
       },
       {
         name: 'Visitor 2',
@@ -125,7 +129,8 @@ module.exports = {
         verificationToken: null,
         verificationTokenExpiry: null,
         passwordResetCode: null,
-        passwordResetCodeExpiry: null
+        passwordResetCodeExpiry: null,
+        googleId: null
       },
       {
         name: 'Visitor 3',
@@ -142,7 +147,8 @@ module.exports = {
         verificationToken: null,
         verificationTokenExpiry: null,
         passwordResetCode: null,
-        passwordResetCodeExpiry: null
+        passwordResetCodeExpiry: null,
+        googleId : null
       }
     ]);
   },

@@ -19,7 +19,7 @@ const userService = {
   async createUser(data) {
     const exists = await User.findOne({
       where: {
-        [Op.or]: [{ email: data.email }, { name: data.name }]
+        [Op.or]: [{ email: data.email }]
       }
     });
     if (exists) {
@@ -155,7 +155,7 @@ const userService = {
       { pass_hash, pass_salt },
       { where: { user_id: userId } }
     );
-  }
+  },
 
 };
 

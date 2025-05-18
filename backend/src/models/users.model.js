@@ -29,7 +29,8 @@ const User = sequelize.define('User', {
     verificationToken: { type: DataTypes.STRING, allowNull: true },
     verificationTokenExpiry: { type: DataTypes.DATE, allowNull: true },
     passwordResetCode: { type: DataTypes.STRING, allowNull: true, },
-    passwordResetCodeExpiry: { type: DataTypes.DATE, allowNull: true, }
+    passwordResetCodeExpiry: { type: DataTypes.DATE, allowNull: true, },
+    googleId: { type: DataTypes.STRING, allowNull: true },
       
 },
     {

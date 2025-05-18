@@ -64,6 +64,10 @@ module.exports = {
       passwordResetCodeExpiry: {
         type: Sequelize.DATE, 
         allowNull: true 
+      },
+      googleId: { 
+        type: Sequelize.STRING, 
+        allowNull: true 
       }
     });
   },
