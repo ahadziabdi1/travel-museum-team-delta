@@ -318,24 +318,24 @@ export const getPaintingsByExhibition = async (exhibitionId, page = 1, limit = 6
     };
 };
 
-export async function getUnattachedPaintingsWithConflicts(
-    exhibitionId,           // current exhibition (or null when creating new)
-    rangeStart,             // override start date (YYYY-MM-DD or ISO)
-    rangeEnd,               // override end date
-    user = {},              // for curator scoping
-    attachedPaintingIds = [], 
-    page = 1, 
+export async function getPaintingsWithAvailability(
+    exhibitionId,            // current exhibition ID (or null in Add mode)
+    rangeStart,              // start date (optional)
+    rangeEnd,                // end date (optional)
+    user = {},               // user info (for curator scoping)
+    attachedPaintingIds = [],// list of attached painting IDs (exclude from available)
+    page = 1,
     limit = 24
   ) {
     const { Painting, Exhibition, ExhibitionPainting, User } = db;
     const joinTable = ExhibitionPainting.getTableName();
     const offset = (page - 1) * limit;
   
-    // build the EXISTS(...) subquery for conflicts if we have dates
+    // Build subquery for date conflict if date is provided
     let conflictSubquery = null;
     if (rangeStart && rangeEnd) {
       const start = new Date(rangeStart).toISOString();
-      const end   = new Date(rangeEnd).toISOString();
+      const end = new Date(rangeEnd).toISOString();
       const excludeSelf = exhibitionId
         ? `AND ep.exhibition_id != ${exhibitionId}`
         : '';
@@ -354,14 +354,11 @@ export async function getUnattachedPaintingsWithConflicts(
       `);
     }
   
-    //
-    // 1) AVAILABLE: everything *not* attached (date NOT applied here)
-    //
+    // AVAILABLE paintings
     const baseAvailableWhere = attachedPaintingIds.length
       ? { painting_id: { [Op.notIn]: attachedPaintingIds } }
       : {};
   
-    // apply curator scoping if needed
     const availableWhere = user.role === 'curator'
       ? {
           [Op.and]: [
@@ -391,10 +388,9 @@ export async function getUnattachedPaintingsWithConflicts(
       offset,
     });
   
-    //
-    // 2) UNAVAILABLE: only those that conflict in your date window
-    //
+    // UNAVAILABLE paintings
     let unavailableRows = [];
+  
     if (conflictSubquery) {
       unavailableRows = await Painting.findAll({
         where: conflictSubquery,
@@ -415,21 +411,22 @@ export async function getUnattachedPaintingsWithConflicts(
       });
     }
   
-    // shape the unavailable rows with their ranges
+    // Transform unavailable with ranges
     const unavailable = unavailableRows.map(p => {
       const plain = p.get({ plain: true });
       return {
         ...plain,
         unavailable_ranges: (plain.exhibitions || []).map(e => ({
           start: e.start_date,
-          end:   e.end_date,
-          name:  e.exhibition_name
+          end: e.end_date,
+          name: e.exhibition_name
         }))
       };
     });
   
     return { available, unavailable };
   }
+  
 
 
 export const removePaintingsFromExhibition = async (exhibition_id, painting_ids) => {

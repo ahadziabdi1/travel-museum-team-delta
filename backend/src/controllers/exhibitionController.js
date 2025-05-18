@@ -138,7 +138,7 @@ export const getDashboardExhibitions = async (req, res, next) => {
 };
 
 // controllers/exhibitionController.js
-export const getUnattachedPaintings = async (req, res, next) => {
+export const getAvailablePaintings = async (req, res, next) => {
   try {
     const exhibitionId   = req.params.id ? parseInt(req.params.id,10) : null;
     const user           = req.user;
@@ -154,7 +154,7 @@ export const getUnattachedPaintings = async (req, res, next) => {
       ex.paintings.forEach(p => attachedIds.push(p.painting_id));
     }
 
-    const result = await exhibitionService.getUnattachedPaintingsWithConflicts(
+    const result = await exhibitionService.getPaintingsWithAvailability(
       exhibitionId, start_date, end_date, user, attachedIds,
       parseInt(page,10), parseInt(limit,10)
     );
@@ -186,7 +186,7 @@ export const removePaintingsFromExhibition = async (req, res, next) => {
 export const getAllAvailablePaintings = async (req, res, next) => {
   try {
     const user = req.user;
-    const paintings = await exhibitionService.getUnattachedPaintingsWithConflicts(
+    const paintings = await exhibitionService.getPaintingsWithAvailability(
       null, null, null, user
     );
     res.json(paintings);

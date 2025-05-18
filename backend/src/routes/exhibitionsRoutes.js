@@ -14,10 +14,9 @@ import {
   publishExhibition,
   deleteExhibition,
   addPaintingsToExhibition,
-  getUnattachedPaintings,
+  getAvailablePaintings,
   removePaintingsFromExhibition,
   getAllAvailablePaintings,
-  getDraftExhibitions
 } from '../controllers/exhibitionController.js';
 
 const router = express.Router();
@@ -37,6 +36,7 @@ router.post(
   body('painting_ids.*').isInt().withMessage('Painting IDs must be integers'),
   addPaintingsToExhibition 
 );
+router.get('/temp/available-paintings', authMiddleware.hasToken, ensureRole('admin', 'curator'), getAvailablePaintings);
 router.post('/:id/publish', authMiddleware.hasToken, ensureRole('admin', 'curator'), ensureAccess(Exhibition, 'id', { ownerField: 'user_id', museumField: 'museum_id' }), publishExhibition);
 router.get('/:id/paintings',
   [
@@ -56,7 +56,7 @@ router.get(
   param('id').isInt().withMessage('Exhibition ID must be an integer'),
 
   // ← here’s your Express handler
-  getUnattachedPaintings
+  getAvailablePaintings
 );
 router.delete('/:id/paintings', authMiddleware.hasToken, ensureRole('admin', 'curator'), ensureAccess(Exhibition, 'id', { ownerField: 'user_id', museumField: 'museum_id' }), removePaintingsFromExhibition);
 router.get('/:id', getExhibitionById); // public get exhibiton 
