@@ -1,14 +1,24 @@
-/* make the wrapper the hover target */
+.tileWrapper:hover .image {
+  filter: blur(5px) brightness(0.6) contrast(0.9);
+}
+
+.tileWrapper:hover .overlay {
+  opacity: 1;
+}
+
+.image {
+  transition: filter 0.2s ease;
+}
+
 .ratioWrapper {
   position: relative;
+  width: 100%;
+  overflow: hidden;
+  border-radius: 0.5rem;
+  cursor: pointer;
+  padding-bottom: 75%; /* for ratio 4:3 */
 }
 
-/* blur & darken on hover */
-.ratioWrapper:hover img {
-  filter: blur(2px) brightness(0.8);
-}
-
-/* the add/remove icon — start hidden */
 .overlay {
   position: absolute;
   top: 0; left: 0;
@@ -20,57 +30,18 @@
   opacity: 0;
   transition: opacity 0.3s ease;
   z-index: 2;
-  /* allow all pointer events to pass through to the wrapper */
   pointer-events: none;
 }
-/* but let clicks land on the icon itself */
+
 .overlay > * {
   pointer-events: auto;
 }
 
-/* fade icon in on hover of the wrapper */
-.ratioWrapper:hover .overlay {
-  opacity: 1;
-}
-
-/* grey-out unavailable, but keep pointer events for tooltip */
-.unavailable {
-  filter: grayscale(100%) opacity(0.5);
-}
-
-/* ExhibitionForm.module.css */
 .unavailable {
   filter: grayscale(80%);
   opacity: 0.5;
-  pointer-events: none;
 }
 
-/* container that keeps 4:3 aspect ratio */
-.ratioWrapper { 
-  position: relative; 
-  width: 100%; 
-  padding-bottom: 75%; /* 4:3 */
-}
-
-/* dark overlay for “click” icons */
-.overlay {
-  position: absolute;
-  top: 8px; right: 8px;
-  /* … center your IconImage … */
-}
-
-/* when disabled, semi-opaque overlay */
-.unavailableOverlay {
-  position: absolute;
-  inset: 0;
-  background: rgba(0,0,0,0.5);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-/* greys out the whole tile */
-.unavailable img {
-  filter: grayscale(80%);
-  opacity: 0.6;
+.blockIcon {
+  color: #6c757d; /* gray */
 }

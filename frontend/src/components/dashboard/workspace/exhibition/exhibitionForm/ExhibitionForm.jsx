@@ -12,41 +12,27 @@ import {
 import { useSelector } from "react-redux";
 import GenericForm from "@/components/common/GenericForm/GenericForm";
 import { selectSelectedEntity } from "@features/ui/UISelectors";
-import { getExhibitionById, getAvailablePaintings } from "@/api/ExhibitionApi";
+import { getExhibitionById } from "@/api/ExhibitionApi";
 import { exhibitionPayload } from "@/helper/BuildPayload";
 import { normalizeUrl } from "@/utils/normalizeUrl";
 import IconImage from "@/components/common/IconImage/IconImage";
+import PaintingSelector from "./paintingSelector/PaintingSelector";
 import styles from "./ExhibitionForm.module.css";
 
 export default function ExhibitionForm({ onSave, onCancel, readOnly }) {
-  const selected     = useSelector(selectSelectedEntity) || {};
+  const selected = useSelector(selectSelectedEntity) || {};
   const exhibitionId = selected.exhibition_id ?? null;
 
-  const [attachedPaintings, setAttachedPaintings]   = useState([]);
-  const [availablePaintings, setAvailablePaintings] = useState([]);
-  const [loading, setLoading]                       = useState(true);
-  const [error, setError]                           = useState("");
+  const [attachedPaintings, setAttachedPaintings] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState("");
 
-  // 1) Fetch both attached & available/unavailable on mount (and when editing)
   useEffect(() => {
     let isMounted = true;
     (async () => {
       setLoading(true);
       setError("");
       try {
-        const { data: avail } = await getAvailablePaintings(exhibitionId);
-        if (!isMounted) return;
-
-        // merge available + unavailable into one de-duped list
-        const combined = [
-          ...(avail.available  || []).map(p => ({ ...p, isUnavailable: false })),
-          ...(avail.unavailable|| []).map(p => ({ ...p, isUnavailable: true }))
-        ];
-        const unique = Array.from(
-          new Map(combined.map(p => [p.painting_id, p])).values()
-        );
-        setAvailablePaintings(unique);
-
         if (exhibitionId) {
           const { data: ex } = await getExhibitionById(exhibitionId);
           if (!isMounted) return;
@@ -55,8 +41,7 @@ export default function ExhibitionForm({ onSave, onCancel, readOnly }) {
           setAttachedPaintings([]);
         }
       } catch {
-        if (!isMounted) return;
-        setError("Failed to load paintings");
+        if (isMounted) setError("Failed to load exhibition.");
       } finally {
         if (isMounted) setLoading(false);
       }
@@ -65,7 +50,7 @@ export default function ExhibitionForm({ onSave, onCancel, readOnly }) {
   }, [exhibitionId]);
 
   if (loading) return <Spinner animation="border" className="m-4" />;
-  if (error)   return <Alert variant="danger" className="m-4">{error}</Alert>;
+  if (error) return <Alert variant="danger" className="m-4">{error}</Alert>;
 
   return (
     <GenericForm
@@ -83,13 +68,16 @@ export default function ExhibitionForm({ onSave, onCancel, readOnly }) {
     >
       {({ formData, handleChange, handleSubmitRaw }) => {
         const selIds = formData.painting_ids || [];
-        // combine attached + available lists for rendering
-        const all = [...attachedPaintings, ...availablePaintings];
-        const attachedItems  = all.filter(p => selIds.includes(p.painting_id));
-        const availableItems = all.filter(p => !selIds.includes(p.painting_id));
 
-        const fmt = d =>
-          new Date(d).toISOString().slice(0, 10).replace(/-/g, "/");
+        const { attachedItems, availableItems } = PaintingSelector({
+          exhibitionId,
+          painting_ids: selIds,
+          attachedPaintings,
+          start_date: formData.start_date,
+          end_date: formData.end_date
+        });
+
+        const fmt = d => new Date(d).toISOString().slice(0, 10).replace(/-/g, "/");
 
         return (
           <>
@@ -100,37 +88,28 @@ export default function ExhibitionForm({ onSave, onCancel, readOnly }) {
                 {attachedItems.map(item => {
                   const next = selIds.filter(id => id !== item.painting_id);
                   return (
-                    <Col
-                      key={item.painting_id}
-                      xs={6} md={4} lg={3}
-                      className="flex-shrink-0"
-                    >
-                      <div
-                        className={`${styles.ratioWrapper} ratio ratio-4x3 position-relative rounded overflow-hidden ${item.isUnavailable ? styles.unavailable : ""}`}
-                        onClick={() =>
-                          !readOnly &&
-                          handleChange({
-                            target: { name: "painting_ids", value: next }
-                          })
-                        }
-                      >
-                        <img
-                          src={normalizeUrl(item.paintingPic_url)}
-                          alt={item.painting_title}
-                          className={`w-100 h-100 object-fit-cover rounded ${!readOnly ? "pointer" : ""}`}
-                        />
-                        {!readOnly && (
-                          <div
-                            className={`${styles.overlay} text-danger`}
-                            onClick={() =>
-                              handleChange({
-                                target: { name: "painting_ids", value: next }
-                              })
-                            }
-                          >
-                            <IconImage iconClass="trash-fill" />
-                          </div>
-                        )}
+                    <Col key={item.painting_id} xs={6} md={4} lg={3} className="flex-shrink-0">
+                      <div className={styles.tileWrapper}>
+                        <div
+                          className={`ratio ratio-4x3 ${styles.ratioWrapper} ${item.isUnavailable ? styles.unavailable : ""}`}
+                          onClick={() =>
+                            !readOnly &&
+                            handleChange({
+                              target: { name: "painting_ids", value: next }
+                            })
+                          }
+                        >
+                          <img
+                            src={normalizeUrl(item.paintingPic_url)}
+                            alt={item.painting_title}
+                            className={`w-100 h-100 object-fit-cover rounded ${styles.image}`}
+                          />
+                          {!readOnly && (
+                            <div className={`${styles.overlay} text-danger`}>
+                              <IconImage iconClass="trash-fill" />
+                            </div>
+                          )}
+                        </div>
                       </div>
                     </Col>
                   );
@@ -148,48 +127,48 @@ export default function ExhibitionForm({ onSave, onCancel, readOnly }) {
                 <Row className="flex-nowrap overflow-auto gx-2">
                   {availableItems.map(item => {
                     const isDisabled = item.isUnavailable;
-                    const next       = [...selIds, item.painting_id];
+                    const next = [...selIds, item.painting_id];
+
                     const tile = (
-                      <div
-                        className={`${styles.ratioWrapper} ratio ratio-4x3 position-relative rounded overflow-hidden ${isDisabled ? styles.unavailable : ""}`}
-                        onClick={() =>
-                          !isDisabled &&
-                          handleChange({
-                            target: { name: "painting_ids", value: next }
-                          })
-                        }
-                      >
-                        <img
-                          src={normalizeUrl(item.paintingPic_url)}
-                          alt={item.painting_title}
-                          className="w-100 h-100 object-fit-cover rounded"
-                        />
-                        <div className={styles.overlay}>
-                          {!isDisabled && <IconImage iconClass="plus-circle-fill" />}
+                      <div className={styles.tileWrapper}>
+                        <div
+                          className={`ratio ratio-4x3 ${styles.ratioWrapper} ${isDisabled ? styles.unavailable : ""}`}
+                          onClick={() =>
+                            !isDisabled &&
+                            handleChange({
+                              target: { name: "painting_ids", value: next }
+                            })
+                          }
+                        >
+                          <img
+                            src={normalizeUrl(item.paintingPic_url)}
+                            alt={item.painting_title}
+                            className={`w-100 h-100 object-fit-cover rounded ${styles.image}`}
+                          />
+                          <div className={styles.overlay}>
+                            {isDisabled ? (
+                              <i className={`bi bi-slash-circle-fill ${styles.blockIcon}`} />
+                            ) : (
+                              <IconImage iconClass="plus-circle-fill text-success" />
+                            )}
+                          </div>
                         </div>
                       </div>
                     );
 
                     return (
-                      <Col
-                        key={item.painting_id}
-                        xs={6} md={4} lg={3}
-                        className="flex-shrink-0"
-                      >
+                      <Col key={item.painting_id} xs={6} md={4} lg={3} className="flex-shrink-0">
                         {isDisabled ? (
                           <OverlayTrigger
                             placement="top"
-                            trigger={["hover","focus"]}
+                            trigger={["hover", "focus"]}
                             overlay={
                               <Tooltip id={`tooltip-${item.painting_id}`}>
-                                {item.unavailable_ranges?.map((r,i) => (
+                                {item.unavailable_ranges?.map((r, i) => (
                                   <div key={i}>
-                                    <strong>Unavailable:</strong>{" "}
-                                    {fmt(r.start)} – {fmt(r.end)}
+                                    <strong>Unavailable:</strong> {fmt(r.start)} – {fmt(r.end)}
                                     {r.name && (
-                                      <div className="fst-italic text-light">
-                                        ({r.name})
-                                      </div>
+                                      <div className="fst-italic text-light">({r.name})</div>
                                     )}
                                   </div>
                                 ))}
@@ -211,7 +190,7 @@ export default function ExhibitionForm({ onSave, onCancel, readOnly }) {
               </div>
             )}
 
-            {/* Buttons */}
+            {/* Form Buttons */}
             <div className="d-flex justify-content-end gap-2">
               <Button variant="secondary" onClick={onCancel}>
                 {readOnly ? "Close" : "Cancel"}
@@ -239,4 +218,3 @@ export default function ExhibitionForm({ onSave, onCancel, readOnly }) {
     </GenericForm>
   );
 }
-

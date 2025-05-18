@@ -1,6 +1,6 @@
 import API from './AxiosInstance';
 
-// Public listing
+// 🌐 Public: Get all published exhibitions
 export const getExhibitions = async ({ page = 1, limit = 10, filter, search } = {}) => {
   const params = { page, limit };
   if (filter) params.filter = filter;
@@ -8,7 +8,7 @@ export const getExhibitions = async ({ page = 1, limit = 10, filter, search } = 
   return API.get('/exhibitions', { params });
 };
 
-// Dashboard (admin & curator) listing, including and excluding drafts
+// 🔒 Dashboard: Get exhibitions (admin/curator), optionally filtered by draft/published
 export const getDashboardExhibitions = async ({
   page = 1,
   limit = 10,
@@ -17,20 +17,19 @@ export const getDashboardExhibitions = async ({
   filter
 } = {}) => {
   const params = { page, limit };
-
   if (search)        params.search = search;
   if (filter)        params.filter = filter;
   if (is_published !== undefined) {
     params.is_published = is_published;
   }
-
   return API.get('/exhibitions/dashboard', { params });
 };
 
+// 📄 Single exhibition by ID (public)
 export const getExhibitionById = async (id) =>
   API.get(`/exhibitions/${id}`);
 
-//Create / Update / Delete / Publish
+// ✏️ Create / update / delete / publish
 export const createExhibition = async (data) =>
   API.post('/exhibitions', data);
 
@@ -43,16 +42,27 @@ export const deleteExhibition = async (id) =>
 export const publishExhibition = async (id) =>
   API.post(`/exhibitions/${id}/publish`);
 
-//Manage paintings on an exhibition
-
+// 🖼 Manage paintings attached to an exhibition
 export const addPaintingsToExhibition = async (exhibitionId, paintingIds) =>
-  API.post(`/exhibitions/${exhibitionId}/paintings`, { painting_ids: paintingIds });
+  API.post(`/exhibitions/${exhibitionId}/paintings`, {
+    painting_ids: paintingIds
+  });
 
-export const getPaintingsByExhibition = async (exhibitionId, { page = 1, limit = 6 } = {}) => {
+export const removePaintingsFromExhibition = (exhibitionId, ids) =>
+  API.delete(`/exhibitions/${exhibitionId}/paintings`, {
+    data: { painting_ids: ids }
+  });
+
+// 📦 Get paintings already attached to a given exhibition (paginated)
+export const getPaintingsByExhibition = async (
+  exhibitionId,
+  { page = 1, limit = 6 } = {}
+) => {
   const params = { page, limit };
   return API.get(`/exhibitions/${exhibitionId}/paintings`, { params });
 };
 
+// 🟢🔴 Get available & unavailable paintings for given date range (edit OR add mode)
 export const getAvailablePaintings = (
   exhibitionId = null,
   start_date,
@@ -65,28 +75,13 @@ export const getAvailablePaintings = (
   if (end_date)   params.end_date   = end_date;
 
   const url = exhibitionId
-    ? `/exhibitions/${exhibitionId}/available-paintings`
-    : `/exhibitions/available-paintings`;
+    ? `/exhibitions/${exhibitionId}/available-paintings`  // edit mode
+    : `/exhibitions/temp/available-paintings`;            // add mode
 
   return API.get(url, { params });
 };
 
-
-
-export const removePaintingsFromExhibition = (exhibitionId, ids) =>
-  API.delete(`/exhibitions/${exhibitionId}/paintings`, { data:{ painting_ids: ids } });
-
-export const getUnattachedPaintings = (exhibitionId = '') => {
-  if (exhibitionId) {
-    return API
-      .get(`/exhibitions/${exhibitionId}/available-paintings`)
-      .then(res => res.data);
-  }
-  return API
-    .get('/paintings')
-    .then(res => res.data);
-};
-
+// 📝 Get all draft exhibitions (if separate usage is needed)
 export const getDraftExhibitions = async ({ page = 1, limit = 10, search } = {}) => {
   const params = { page, limit, is_published: false };
   if (search) params.search = search;
