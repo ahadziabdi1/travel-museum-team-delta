@@ -1,6 +1,7 @@
-import React, { useState, useRef } from 'react';
+import React, { useState, useRef, useEffect } from 'react';
 import { Container, Row, Col, Card, Form, Button } from 'react-bootstrap';
 import { createNotification } from '@/api/NotificationsApi';
+import { getCurrentUser } from '@/api/UserApi';
 import { toast } from 'react-toastify';
 
 
@@ -9,10 +10,35 @@ const API_BASE = import.meta.env.VITE_API_BASE_URL || "http://localhost:5050";
 const ContactForm = () => {
     const [formData, setFormData] = useState({ name: '', email: '', message: '' });
     const [validated, setValidated] = useState(false);
+    const [isEmailLocked, setIsEmailLocked] = useState(false);
 
     const nameRef = useRef(null);
     const emailRef = useRef(null);
     const messageRef = useRef(null);
+
+    useEffect(() => {
+        const fetchUser = async () => {
+            try {
+                const res = await getCurrentUser();
+                const user = res.data.data; 
+
+                if (user?.email) {
+                    setFormData((prev) => ({
+                        ...prev,
+                        email: user.email,
+                        name: user.name || prev.name,
+                    }));
+                    setIsEmailLocked(true);
+                }
+            } catch (err) {
+                console.warn('⚠️ Failed to fetch user:', err);
+            }
+        };
+
+        fetchUser();
+    }, []);
+
+
 
     const handleChange = (e) => {
         const { name, value } = e.target;
@@ -88,10 +114,14 @@ const ContactForm = () => {
                                                 placeholder="Email"
                                                 value={formData.email}
                                                 onChange={handleChange}
-                                                className="form-control-md fs-5 border-1 border-dark py-3"
+                                                className="form-control-md fs-5 border-1 border-dark py-3 bg-light text-muted"
                                                 required
+                                                readOnly={isEmailLocked}
+                                                aria-label="Auto-filled email field"
                                             />
                                         </Form.Group>
+
+
                                     </Col>
                                 </Row>
 
