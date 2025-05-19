@@ -40,6 +40,7 @@
 @import '../components/dashboard/workspace/dataDashboardOverview/adminChartsSection/AdminChartsSection.module.css';
 @import '../components/dashboard//workspace/exhibition/exhibitionForm/ExhibitionForm.module.css';
 @import '../views/landingPage/LandingPage.module.css';
+@import '../components/dashboard/workspace/dataDashboardOverview/curatorActivityHeatmap/CuratorActivityHeatmap.module.css';
 
 
 :root {
