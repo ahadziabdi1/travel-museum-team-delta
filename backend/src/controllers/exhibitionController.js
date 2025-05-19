@@ -1,9 +1,7 @@
 import * as exhibitionService from '../services/exhibitionsService.js';
 import { validationResult } from 'express-validator';
 import Exhibition from '../models/exhibitions.model.js';
-import db from '../models/index.js'; 
-import { getPaintingsByExhibition as getPaintingsByExhibitionService } from '../services/exhibitionsService.js';
-
+import db from '../models/index.js';
 
 export const getAllExhibitions = async (req, res) => {
   try {
@@ -140,26 +138,26 @@ export const getDashboardExhibitions = async (req, res, next) => {
 // controllers/exhibitionController.js
 export const getAvailablePaintings = async (req, res, next) => {
   try {
-    const exhibitionId   = req.params.id ? parseInt(req.params.id,10) : null;
-    const user           = req.user;
+    const exhibitionId = req.params.id ? parseInt(req.params.id, 10) : null;
+    const user = req.user;
     const { start_date, end_date, page = 1, limit = 24 } = req.query;
 
     // load attached IDs if editing
     const attachedIds = [];
     if (exhibitionId) {
       const ex = await Exhibition.findByPk(exhibitionId, {
-        include: [{ model: db.Painting, as:'paintings', attributes:['painting_id'] }]
+        include: [{ model: db.Painting, as: 'paintings', attributes: ['painting_id'] }]
       });
-      if (!ex) return res.status(404).json({ error:'Not found' });
+      if (!ex) return res.status(404).json({ error: 'Not found' });
       ex.paintings.forEach(p => attachedIds.push(p.painting_id));
     }
 
     const result = await exhibitionService.getPaintingsWithAvailability(
       exhibitionId, start_date, end_date, user, attachedIds,
-      parseInt(page,10), parseInt(limit,10)
+      parseInt(page, 10), parseInt(limit, 10)
     );
     res.json(result);
-  } catch(err){
+  } catch (err) {
     next(err);
   }
 };
@@ -195,3 +193,15 @@ export const getAllAvailablePaintings = async (req, res, next) => {
   }
 };
 
+export const getCuratorExhibitionStats = async (req, res) => {
+  try {
+    const curatorId = parseInt(req.params.curatorId, 10);
+    if (!curatorId) return res.status(400).json({ error: 'Invalid curator ID' });
+
+    const stats = await exhibitionService.getCuratorExhibitionStats(curatorId);
+
+    res.json(stats);
+  } catch (err) {
+    res.status(500).json({ error: err.message });
+  }
+};

@@ -17,6 +17,7 @@ import {
   getAvailablePaintings,
   removePaintingsFromExhibition,
   getAllAvailablePaintings,
+  getCuratorExhibitionStats,
 } from '../controllers/exhibitionController.js';
 
 const router = express.Router();
@@ -34,7 +35,7 @@ router.post(
   body('exhibition_id').isInt().withMessage('Exhibition ID must be an integer'),
   body('painting_ids').isArray({ min: 1 }).withMessage('Must supply at least one painting ID'),
   body('painting_ids.*').isInt().withMessage('Painting IDs must be integers'),
-  addPaintingsToExhibition 
+  addPaintingsToExhibition
 );
 router.get('/temp/available-paintings', authMiddleware.hasToken, ensureRole('admin', 'curator'), getAvailablePaintings);
 router.post('/:id/publish', authMiddleware.hasToken, ensureRole('admin', 'curator'), ensureAccess(Exhibition, 'id', { ownerField: 'user_id', museumField: 'museum_id' }), publishExhibition);
@@ -62,5 +63,6 @@ router.delete('/:id/paintings', authMiddleware.hasToken, ensureRole('admin', 'cu
 router.get('/:id', getExhibitionById); // public get exhibiton 
 router.put('/:id', authMiddleware.hasToken, ensureRole('admin', 'curator'), ensureAccess(Exhibition, 'id', { ownerField: 'user_id', museumField: 'museum_id' }), updateExhibition); // edit 
 router.delete('/:id', authMiddleware.hasToken, ensureRole('admin', 'curator'), ensureAccess(Exhibition, 'id', { ownerField: 'user_id', museumField: 'museum_id' }), deleteExhibition);
+router.get('/curator/:curatorId/stats', getCuratorExhibitionStats);
 
 export default router;

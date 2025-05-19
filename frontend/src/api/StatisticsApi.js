@@ -31,3 +31,8 @@ export const getCuratorStats = async () => {
   const res = await API.get('/statistics/curators/stats');
   return res.data;
 };
+
+export const getCuratorExhibitionStats = async (curatorId) => {
+  const res = await API.get(`/exhibitions/curator/${curatorId}/stats`);
+  return res.data;
+};

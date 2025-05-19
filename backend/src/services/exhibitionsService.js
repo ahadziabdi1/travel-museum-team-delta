@@ -430,4 +430,44 @@ export const removePaintingsFromExhibition = async (exhibition_id, painting_ids)
     await ex.removePaintings(painting_ids);
 };
 
+export const getCuratorExhibitionStats = async (curatorId) => {
+    if (!curatorId) throw new Error('Curator ID is required');
+
+    const today = new Date();
+
+    const total = await Exhibition.count({ where: { user_id: curatorId } });
+    const published = await Exhibition.count({ where: { user_id: curatorId, is_published: true } });
+    const unpublished = await Exhibition.count({ where: { user_id: curatorId, is_published: false } });
+
+    const past = await Exhibition.count({
+        where: {
+            user_id: curatorId,
+            end_date: { [Op.lt]: today }
+        }
+    });
+
+    const ongoing = await Exhibition.count({
+        where: {
+            user_id: curatorId,
+            start_date: { [Op.lte]: today },
+            end_date: { [Op.gte]: today }
+        }
+    });
+
+    const upcoming = await Exhibition.count({
+        where: {
+            user_id: curatorId,
+            start_date: { [Op.gt]: today }
+        }
+    });
+
+    return {
+        total,
+        published,
+        unpublished,
+        past,
+        ongoing,
+        upcoming
+    };
+};
 
