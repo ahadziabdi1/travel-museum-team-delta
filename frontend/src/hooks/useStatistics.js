@@ -4,9 +4,9 @@ import { getStatistics } from "@api/StatisticsApi";
 
 export default function useStatistics() {
   const socket = useContext(SocketContext);
-  const [stats, setStats]       = useState(null);
-  const [loading, setLoading]   = useState(true);
-  const [error, setError]       = useState(null);
+  const [stats, setStats] = useState(null);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState(null);
 
   const fetchStats = useCallback(async () => {
     setLoading(true);

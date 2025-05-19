@@ -80,9 +80,6 @@ export const getExhibitions = async (
     };
 };
 
-
-
-
 export const getExhibitionById = async (id) => {
 
     const exhibition = await Exhibition.findByPk(id, {
@@ -91,7 +88,7 @@ export const getExhibitionById = async (id) => {
                 model: Painting,
                 as: 'paintings',
                 attributes: [
-                    'painting_id',       // <— FEcan map(p=>p.painting_id)
+                    'painting_id',
                     'paintingPic_url',
                     'painting_title'
                 ],
@@ -319,28 +316,28 @@ export const getPaintingsByExhibition = async (exhibitionId, page = 1, limit = 6
 };
 
 export async function getPaintingsWithAvailability(
-    exhibitionId,           
-    rangeStart,             
-    rangeEnd,             
-    user = {},            
+    exhibitionId,
+    rangeStart,
+    rangeEnd,
+    user = {},
     attachedPaintingIds = [],
     page = 1,
     limit = 24
-  ) {
+) {
     const { Painting, Exhibition, ExhibitionPainting, User } = db;
     const joinTable = ExhibitionPainting.getTableName();
     const offset = (page - 1) * limit;
-  
+
     // Build subquery for date conflict if date is provided
     let conflictSubquery = null;
     if (rangeStart && rangeEnd) {
-      const start = new Date(rangeStart).toISOString();
-      const end = new Date(rangeEnd).toISOString();
-      const excludeSelf = exhibitionId
-        ? `AND ep.exhibition_id != ${exhibitionId}`
-        : '';
-  
-      conflictSubquery = Sequelize.literal(`
+        const start = new Date(rangeStart).toISOString();
+        const end = new Date(rangeEnd).toISOString();
+        const excludeSelf = exhibitionId
+            ? `AND ep.exhibition_id != ${exhibitionId}`
+            : '';
+
+        conflictSubquery = Sequelize.literal(`
         EXISTS (
           SELECT 1
           FROM "${joinTable}" ep
@@ -353,81 +350,79 @@ export async function getPaintingsWithAvailability(
         )
       `);
     }
-  
+
     // AVAILABLE paintings
     const baseAvailableWhere = attachedPaintingIds.length
-      ? { painting_id: { [Op.notIn]: attachedPaintingIds } }
-      : {};
-  
+        ? { painting_id: { [Op.notIn]: attachedPaintingIds } }
+        : {};
+
     const availableWhere = user.role === 'curator'
-      ? {
-          [Op.and]: [
-            baseAvailableWhere,
-            {
-              [Op.or]: [
-                { user_id: user.id },
-                Sequelize.literal(`"createdBy"."museum_id" = ${user.museum_id}`)
-              ]
-            }
-          ]
+        ? {
+            [Op.and]: [
+                baseAvailableWhere,
+                {
+                    [Op.or]: [
+                        { user_id: user.id },
+                        Sequelize.literal(`"createdBy"."museum_id" = ${user.museum_id}`)
+                    ]
+                }
+            ]
         }
-      : baseAvailableWhere;
-  
+        : baseAvailableWhere;
+
     const available = await Painting.findAll({
-      where: availableWhere,
-      include: [
-        {
-          model: User,
-          as: 'createdBy',
-          attributes: [],
-          required: user.role === 'curator'
-        }
-      ],
-      attributes: ['painting_id', 'paintingPic_url', 'painting_title'],
-      limit,
-      offset,
-    });
-  
-    // UNAVAILABLE paintings
-    let unavailableRows = [];
-  
-    if (conflictSubquery) {
-      unavailableRows = await Painting.findAll({
-        where: conflictSubquery,
+        where: availableWhere,
         include: [
-          {
-            model: User,
-            as: 'createdBy',
-            attributes: [],
-            required: user.role === 'curator'
-          },
-          {
-            model: Exhibition,
-            as: 'exhibitions',
-            attributes: ['start_date', 'end_date', 'exhibition_name']
-          }
+            {
+                model: User,
+                as: 'createdBy',
+                attributes: [],
+                required: user.role === 'curator'
+            }
         ],
         attributes: ['painting_id', 'paintingPic_url', 'painting_title'],
-      });
+        limit,
+        offset,
+    });
+
+    // UNAVAILABLE paintings
+    let unavailableRows = [];
+
+    if (conflictSubquery) {
+        unavailableRows = await Painting.findAll({
+            where: conflictSubquery,
+            include: [
+                {
+                    model: User,
+                    as: 'createdBy',
+                    attributes: [],
+                    required: user.role === 'curator'
+                },
+                {
+                    model: Exhibition,
+                    as: 'exhibitions',
+                    attributes: ['start_date', 'end_date', 'exhibition_name']
+                }
+            ],
+            attributes: ['painting_id', 'paintingPic_url', 'painting_title'],
+        });
     }
-  
+
     // Transform unavailable with ranges
     const unavailable = unavailableRows.map(p => {
-      const plain = p.get({ plain: true });
-      return {
-        ...plain,
-        unavailable_ranges: (plain.exhibitions || []).map(e => ({
-          start: e.start_date,
-          end: e.end_date,
-          name: e.exhibition_name
-        }))
-      };
+        const plain = p.get({ plain: true });
+        return {
+            ...plain,
+            unavailable_ranges: (plain.exhibitions || []).map(e => ({
+                start: e.start_date,
+                end: e.end_date,
+                name: e.exhibition_name
+            }))
+        };
     });
-  
-    return { available, unavailable };
-  }
-  
 
+    return { available, unavailable };
+}
 
 export const removePaintingsFromExhibition = async (exhibition_id, painting_ids) => {
     const ex = await Exhibition.findByPk(exhibition_id);
