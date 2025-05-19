@@ -43,5 +43,14 @@ const uiSlice = createSlice({
   },
 });
 
-export const { setSelectedTab, toggleSidebar, openModal, closeModal, openForm, closeForm } = uiSlice.actions;
+export const {
+  setSelectedTab,
+  toggleSidebar,
+  openModal,
+  closeModal,
+  openForm,
+  closeForm,
+  setSelectedEntity, 
+} = uiSlice.actions;
+
 export default uiSlice.reducer;

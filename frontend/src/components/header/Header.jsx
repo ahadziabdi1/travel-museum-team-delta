@@ -1,31 +1,29 @@
-import { Container, Dropdown, Image, Nav, Navbar, Modal, Button } from 'react-bootstrap';
+import { Button, Container, Dropdown, Image, Modal, Nav, Navbar } from 'react-bootstrap';
 import { Link, useNavigate, useLocation } from 'react-router-dom';
 import { useState } from 'react';
 import logo from '../../assets/images/logo.png';
 import { getCurrentUser, isLoggedIn } from '../../data/auth';
-import axios from 'axios';
+import { FaUserCircle } from 'react-icons/fa';
+import API from '../../api/AxiosInstance';
 
 function Header() {
     const [showLogoutModal, setShowLogoutModal] = useState(false);
+    const [expanded, setExpanded] = useState(false);
     const navigate = useNavigate();
     const location = useLocation();
-
     const user = getCurrentUser();
     const loggedIn = isLoggedIn();
 
     const isActive = (path) => {
-        if (Array.isArray(path)) {
-            return path.some(p => location.pathname.startsWith(p));
-        }
+        if (Array.isArray(path)) return path.some(p => location.pathname.startsWith(p));
         return location.pathname === path || location.pathname.startsWith(path);
     };
 
     const handleLogout = async () => {
         try {
-            await axios.post("http://localhost:5050/api/auth/logout", {}, { withCredentials: true });
+            await API.post("/auth/logout", {}, { withCredentials: true });
             localStorage.removeItem("token");
             localStorage.removeItem("user");
-
             setShowLogoutModal(false);
             navigate("/");
             window.location.reload();
@@ -34,20 +32,32 @@ function Header() {
         }
     };
 
+    const closeNav = () => setExpanded(false);
+
     return (
         <>
-            <Navbar collapseOnSelect expand="lg" className="bg-body-tertiary" sticky="top">
-                <Container fluid className="px-5">
-                    <Navbar.Brand as={Link} to="/" className="d-flex align-items-center">
+            <Navbar
+                expanded={expanded}
+                onToggle={() => setExpanded(!expanded)}
+                collapseOnSelect
+                expand="lg"
+                className="bg-body-tertiary fs-5"
+                sticky="top"
+            >
+                <Container fluid className="px-3 px-md-5">
+                    <Navbar.Brand as={Link} to="/" className="align-items-center">
                         <Image src={logo} className="img-fluid header-logo" />
                     </Navbar.Brand>
+
                     <Navbar.Toggle aria-controls="responsive-navbar-nav" />
-                    <Navbar.Collapse id="responsive-navbar-nav">
-                        <Nav className="d-flex gap-4 align-items-center">
+                    <Navbar.Collapse id="responsive-navbar-nav" className="justify-content-end">
+                        <Nav className="d-flex gap-2 align-items-center">
+
                             <Nav.Link
                                 as={Link}
                                 to="/exhibitions"
-                                className={isActive("/exhibitions") ? "active" : ""}
+                                onClick={closeNav}
+                                className={isActive('/exhibitions') ? 'active' : 'text-dark'}
                             >
                                 Exhibitions
                             </Nav.Link>
@@ -55,7 +65,8 @@ function Header() {
                             <Nav.Link
                                 as={Link}
                                 to="/paintings"
-                                className={isActive("/paintings") ? "active" : ""}
+                                onClick={closeNav}
+                                className={isActive('/paintings') ? 'active' : 'text-dark'}
                             >
                                 Paintings
                             </Nav.Link>
@@ -63,7 +74,8 @@ function Header() {
                             <Nav.Link
                                 as={Link}
                                 to="/museums"
-                                className={isActive(["/museums", "/museum/"]) ? "active" : ""}
+                                onClick={closeNav}
+                                className={isActive(['/museums', '/museum/']) ? 'active' : 'text-dark'}
                             >
                                 Museums
                             </Nav.Link>
@@ -71,17 +83,18 @@ function Header() {
                             <Nav.Link
                                 as={Link}
                                 to="/artists"
-                                className={isActive(["/artists", "/artist/"]) ? "active" : ""}
+                                onClick={closeNav}
+                                className={isActive(['/artists', '/artist/']) ? 'active' : 'text-dark'}
                             >
                                 Artists
                             </Nav.Link>
 
-                            {/* Dashboard for Admin or Curator */}
-                            {loggedIn && (user.role === "admin" || user.role === "curator") && (
+                            {loggedIn && (user.role === 'admin' || user.role === 'curator') && (
                                 <Nav.Link
                                     as={Link}
                                     to="/dashboard"
-                                    className={isActive("/dashboard") ? "active" : ""}
+                                    onClick={closeNav}
+                                    className={isActive('/dashboard') ? 'active' : 'text-dark'}
                                 >
                                     Dashboard
                                 </Nav.Link>
@@ -90,48 +103,101 @@ function Header() {
                             <Nav.Link
                                 as={Link}
                                 to="/contact"
-                                className={isActive("/contact") ? "active" : ""}
+                                onClick={closeNav}
+                                className={isActive('/contact') ? 'active' : 'text-dark'}
                             >
                                 Contact
                             </Nav.Link>
 
-                            {/* Sign In / Profile */}
                             {!loggedIn ? (
-                                <Nav.Link
-                                    as={Link}
-                                    to="/signin"
-                                    className={isActive("/signin") ? "active" : ""}
-                                >
-                                    Sign In
-                                </Nav.Link>
+                                <>
+                                    <Nav.Link
+                                        as={Link}
+                                        to="/signin"
+                                        onClick={closeNav}
+                                        className={isActive('/signin') ? 'active' : 'text-dark d-none d-lg-block'}
+                                    >
+                                        Sign In
+                                    </Nav.Link>
+
+                                    <Nav.Link
+                                        as={Link}
+                                        to="/signin"
+                                        onClick={closeNav}
+                                        className={`${isActive('/signin') ? 'active' : 'text-dark'} d-lg-none w-100 border-top border-2 mt-2 pt-3 text-center fw-bold`}
+                                    >
+                                        Sign In
+                                    </Nav.Link>
+                                </>
                             ) : (
-                                <Dropdown>
-                                    <Dropdown.Toggle variant="link" id="dropdown-profile" className="nav-link dark-text rounded-0 pb-1">
-                                        Profile
-                                    </Dropdown.Toggle>
-                                    <Dropdown.Menu>
-                                        <Dropdown.Item as={Link} to="/profile">My Profile</Dropdown.Item>
-                                        {/* Only show Favorites for non-admin and non-curator users */}
-                                        {(user.role !== "admin" && user.role !== "curator") && (
-                                            <Dropdown.Item as={Link} to="/favorites">Favorites</Dropdown.Item>
+                                <>
+                                    <div className="d-none d-lg-block">
+                                        <Dropdown align="end">
+                                            <Dropdown.Toggle className="text-dark" variant="link" id="dropdown-profile">
+                                                <FaUserCircle size={30} />
+                                            </Dropdown.Toggle>
+                                            <Dropdown.Menu className="text-dark">
+                                                <Dropdown.Item
+                                                    as={Link}
+                                                    to="/profile"
+                                                    className="fs-6"
+                                                    onClick={closeNav}
+                                                >
+                                                    My Profile
+                                                </Dropdown.Item>
+                                                {user.role !== 'admin' && user.role !== 'curator' && (
+                                                    <Dropdown.Item
+                                                        as={Link}
+                                                        to="/favorites"
+                                                        className="fs-6"
+                                                        onClick={closeNav}
+                                                    >
+                                                        Favorites
+                                                    </Dropdown.Item>
+                                                )}
+                                                <Dropdown.Item
+                                                    className="fw-bold fs-6"
+                                                    onClick={() => { closeNav(); setShowLogoutModal(true); }}
+                                                >
+                                                    Sign Out
+                                                </Dropdown.Item>
+                                            </Dropdown.Menu>
+                                        </Dropdown>
+                                    </div>
+
+                                    <div className="d-lg-none w-100 border-top border-2 mt-2 pt-3 text-center">
+                                        <Nav.Link as={Link} to="/profile" className="text-dark" onClick={closeNav}>
+                                            My Profile
+                                        </Nav.Link>
+                                        {user.role !== 'admin' && user.role !== 'curator' && (
+                                            <Nav.Link as={Link} to="/favorites" className="text-dark" onClick={closeNav}>
+                                                Favorites
+                                            </Nav.Link>
                                         )}
-                                        <Dropdown.Item onClick={() => setShowLogoutModal(true)}>Sign Out</Dropdown.Item>
-                                    </Dropdown.Menu>
-                                </Dropdown>
+                                        <Nav.Link
+                                            className="text-dark fw-bold"
+                                            onClick={() => { closeNav(); setShowLogoutModal(true); }}
+                                        >
+                                            Sign Out
+                                        </Nav.Link>
+                                    </div>
+                                </>
                             )}
                         </Nav>
                     </Navbar.Collapse>
                 </Container>
             </Navbar>
 
-            {/* Logout Confirmation Modal */}
             <Modal
                 show={showLogoutModal}
                 onHide={() => setShowLogoutModal(false)}
                 centered
-                className='shadow-lg p-3'
+                className="shadow-lg p-3"
             >
-                <Modal.Header closeButton className="museum-header align-items-center justify-content-center dark-text border-0">
+                <Modal.Header
+                    closeButton
+                    className="museum-header align-items-center justify-content-center dark-text border-0"
+                >
                     <Modal.Title className="museum-title dark-text">Confirm Logout</Modal.Title>
                 </Modal.Header>
                 <Modal.Body className="dark-text">

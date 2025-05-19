@@ -83,7 +83,7 @@ export default function FilterSection({
       <Col xs="auto" md="auto" className="ms-auto">
         <SearchBar
           className="filter-search w-auto mx-0"
-          key={searchKey}
+          value={searchKey}   
           onSearch={onSearch}
           onChange={onChange}
           placeholder="Search"

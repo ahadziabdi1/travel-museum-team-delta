@@ -3,6 +3,7 @@ import * as userController from '../controllers/userController.js';
 import upload from '../middleware/multer.js';
 import authMid from '../middleware/authMiddleware.js';
 
+
 const router = express.Router();
 router.post(
     '/',
@@ -16,10 +17,17 @@ router.post(
 router.get('/verify/:token', userController.verifyEmail);
 router.post('/verify-code', userController.verifyCode);
 
+router.post('/send-reset-code', userController.sendPasswordResetCode);  
+router.post('/verify-reset-code', userController.verifyPasswordResetCode);  
+
+router.post('/reset-password', userController.resetPasswordWithCode);
+
+
+// Protected: all routes below require a valid JWT 
 router.use(authMid.hasToken);
 
 // Self-service endpoints
-router.get('/me', userController.getCurrentUser);
+router.get('/me',  userController.getCurrentUser);
 router.patch('/me', upload.single('profilePic'), userController.updateCurrentUser);
 router.delete('/me', userController.deleteCurrentUser);
 

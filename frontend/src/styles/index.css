@@ -16,13 +16,9 @@
 @import '../components/exhibition/Exhibition.module.css';
 @import '../components/artistCard/ArtistsCard.module.css';
 @import '../views/artists/artistDetailsPage/ArtistDetailsPage.module.css';
-@import '../components/signin/Signin.module.css';
-@import '../components/signup/SignupForm.module.css';
+@import '../components/signin/SignInForm/Signin.module.css';
+@import '../components/signup/SignUpForm/SignupForm.module.css';
 @import '../components/museumSection/museumCard/MuseumCard.module.css';
-@import '../components/landingSections/aboutMuseum/AboutMuseum.module.css';
-@import '../components/landingSections/landingIcons/landingIcons.module.css';
-@import '../components/landingSections/statsSection/StatsSection.module.css';
-@import '../components/landingSections/textImage/TextImage.module.css';
 @import '../components/footer/Footer.module.css';
 @import '../components/dashboard/workspace/logistics/logisticsForm/LogisticsForm.module.css';
 @import '../components/paintings/paintingDetails/PaintingDetails.module.css';
@@ -42,6 +38,9 @@
 @import '../components/horizontalScrollGallery/HorizontalScrollGallery.module.css';
 @import '../components/common//comboInputGroup/ComboInputGroup.module.css';
 @import '../components/dashboard/workspace/dataDashboardOverview/adminChartsSection/AdminChartsSection.module.css';
+@import '../components/dashboard//workspace/exhibition/exhibitionForm/ExhibitionForm.module.css';
+@import '../views/landingPage/LandingPage.module.css';
+
 
 :root {
   --primary-background: #E4C59E;
@@ -159,3 +158,19 @@ body {
   border-color: var(--primary-accent) !important;
   box-shadow: none !important;
 }
+
+.btn-draft {
+  background-color: var(--second-background) !important;
+  color: var(--primary-light) !important;
+  border: 1px solid var(--second-background) !important;
+  box-shadow: none !important;
+}
+
+.btn-draft:hover,
+.btn-draft:focus,
+.btn-draft:active {
+  background-color: var(--primary-accent) !important;
+  border-color: var(--primary-accent) !important;
+  color: var(--primary-light) !important;
+}
+

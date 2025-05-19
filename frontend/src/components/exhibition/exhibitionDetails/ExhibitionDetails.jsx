@@ -5,6 +5,8 @@ import RateExhibition from "@components/rate/rateExhibition/RateExhibition";
 import { useRatings } from "@/hooks/useRatings";
 import { FaStar } from "react-icons/fa";
 import { getCurrentUser, isLoggedIn } from "@/data/auth";
+import { normalizeUrl } from "@/utils/normalizeUrl";
+
 
 const ExhibitionBlock = ({ exhibition }) => {
   const [showRating, setShowRating] = useState(false);
@@ -12,6 +14,8 @@ const ExhibitionBlock = ({ exhibition }) => {
   const [, setReviewCount] = useState(0);
   const [averageRating, setAverageRating] = useState(0);
   const [totalReviews, setTotalReviews] = useState(0);
+
+  const safeImages = exhibition.images.map(normalizeUrl);
 
   const toggleRating = () => setShowRating((prev) => !prev);
 
@@ -44,7 +48,7 @@ const ExhibitionBlock = ({ exhibition }) => {
       <Card.Body className="p-3 w-100 exhibitionBlock rounded-3 shadow-lg">
         <Row className="flex-column flex-md-row">
           <Col xs={12} xl={6} className="pe-lg-3 mb-3 mb-md-0">
-            <CustomCarousel className="rounded-3" images={exhibition.images} />
+          <CustomCarousel className="rounded-3" images={safeImages} />
           </Col>
           <Col xs={12} xl={6} className="ps-md-3">
             <Card.Header className="dark-text border-0 p-0 mb-3 mt-3">

@@ -38,7 +38,7 @@ const SignInForm = () => {
 
         localStorage.setItem("token", userData.token);
         localStorage.setItem("user", JSON.stringify(userData));
-        
+
         setTimeout(() => {
           navigate("/");
           window.location.reload();
@@ -54,10 +54,12 @@ const SignInForm = () => {
       }, 2000);
     }
   };
-
+  const handleGoogleLogin = () => {
+    window.open("http://localhost:5050/api/auth/google", "_self");
+  };
   return (
     <>
-      <ToastContainer position="top-center" autoClose={1500} />
+      <ToastContainer position="top-right" autoClose={3000} />
       <Form onSubmit={handleLogin} className="w-100">
         <Form.Group controlId="formEmail" className="mb-3">
           <Form.Label>Email</Form.Label>
@@ -101,7 +103,20 @@ const SignInForm = () => {
         <Button type="submit" className="w-100 sign_in">
           Sign in
         </Button>
+        <div className="text-center my-2 text-muted">or</div>
 
+        <Button
+          variant="light"
+          className="w-100 border d-flex align-items-center justify-content-center"
+          onClick={handleGoogleLogin}
+        >
+          <img
+            src="https://developers.google.com/identity/images/g-logo.png"
+            alt="Google Logo"
+            style={{ width: "20px", marginRight: "10px" }}
+          />
+          Sign in with Google
+        </Button>
         <div className="text-center mt-3 dont_have_account">
           Don't have an account?{" "}
           <Link to="/signup" className="text-decoration-none signUpLink">

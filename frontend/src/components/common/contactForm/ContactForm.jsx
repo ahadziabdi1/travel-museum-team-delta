@@ -44,8 +44,8 @@ const ContactForm = () => {
         <div className="text-white py-3 pt-4">
             <Container>
                 <Row className="justify-content-center">
-                    <Col xs={12} md={8} lg={12}>
-                        <Card className="text-center p-4 shadow-lg rounded-4 min-vh-75 d-flex flex-column justify-content-center">
+                    <Col xs={12} md={8} lg={10}>
+                        <Card className="text-center p-2 shadow-lg rounded-4 min-vh-75 d-flex flex-column justify-content-center">
                             <Form onSubmit={handleSubmit} className="p-5">
                                 <Row className="gx-3 gy-3 mb-4">
                                     <Col xs={12} md={6} lg={6}>
@@ -57,7 +57,7 @@ const ContactForm = () => {
                                                 placeholder="Name"
                                                 value={formData.name}
                                                 onChange={handleChange}
-                                                className="form-control-md fs-4 border-1 border-dark py-3"
+                                                className="form-control-md fs-5 border-1 border-dark py-3"
                                             />
                                         </Form.Group>
                                     </Col>
@@ -70,7 +70,7 @@ const ContactForm = () => {
                                                 placeholder="Email"
                                                 value={formData.email}
                                                 onChange={handleChange}
-                                                className="form-control-md fs-4 border-1 border-dark py-3"
+                                                className="form-control-md fs-5 border-1 border-dark py-3"
                                                 required
                                             />
                                         </Form.Group>
@@ -86,7 +86,7 @@ const ContactForm = () => {
                                         placeholder="Type your message..."
                                         value={formData.message}
                                         onChange={handleChange}
-                                        className="form-control-md fs-4 border-1 border-dark"
+                                        className="form-control-md fs-5 border-1 border-dark"
                                     />
                                 </Form.Group>
 
@@ -94,7 +94,7 @@ const ContactForm = () => {
                                     <Button
                                         variant="dark"
                                         type="submit"
-                                        className="py-3 px-5 mt-4 btn-lg"
+                                        className="py-3 px-5 mt-1 btn-md fs-5"
                                     >
                                         Submit
                                     </Button>

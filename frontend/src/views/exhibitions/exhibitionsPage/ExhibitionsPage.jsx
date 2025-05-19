@@ -15,6 +15,8 @@ import axios from "axios";
 import { io } from "socket.io-client";
 import { debounce } from "lodash";
 import { useSearchParams } from "react-router-dom";
+import { normalizeUrl } from "@/utils/normalizeUrl";
+
 
 const ExhibitionsPage = () => {
   const [exhibitions, setExhibitions] = useState([]);
@@ -194,7 +196,11 @@ const ExhibitionsPage = () => {
                 <ExhibitionBlock
                   key={exhibition.exhibition_id}
                   id={exhibition.exhibition_id}
-                  images={Array.isArray(exhibition.images) ? exhibition.images : []}
+                  images={
+                    Array.isArray(exhibition.images)
+                      ? exhibition.images.map(normalizeUrl)
+                      : []
+                  }                  
                   name={exhibition.exhibition_name}
                   date={`${exhibition.start_date.slice(0, 10).replace(/-/g, '/')} - ${exhibition.end_date.slice(0, 10).replace(/-/g, '/')}`}
                   description={exhibition.exhibition_description}

@@ -30,7 +30,9 @@ Painting.associate = (models) => {
 
   Painting.belongsToMany(models.Exhibition, {
     through: 'ExhibitionPainting',
-    foreignKey: 'painting_id'
+    foreignKey: 'painting_id',
+    otherKey: 'exhibition_id',
+    as: 'exhibitions'
   });
 
   Painting.belongsToMany(models.User, {

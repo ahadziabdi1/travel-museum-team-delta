@@ -20,10 +20,22 @@ const filterConfig = {
       key: "dateStatus",
       label: "Date Status",
       options: [
+        { value: "All", label: "All" },
+        { value: "Past", label: "Past" },
+        { value: "Ongoing", label: "Ongoing" },
+        { value: "Upcoming", label: "Upcoming" },
+      ],
+    },
+  ],
+  drafts: [  
+    {
+      key: "dateStatus",
+      label: "Date Status",
+      options: [
         { value: "all", label: "All" },
-        { value: "past", label: "Past" },
-        { value: "ongoing", label: "Ongoing" },
-        { value: "upcoming", label: "Upcoming" },
+        { value: "Past", label: "Past" },
+        { value: "Ongoing", label: "Ongoing" },
+        { value: "Upcoming", label: "Upcoming" },
       ],
     },
   ],
