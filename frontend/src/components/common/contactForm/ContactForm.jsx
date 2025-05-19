@@ -1,6 +1,10 @@
 import React, { useState, useRef } from 'react';
 import { Container, Row, Col, Card, Form, Button } from 'react-bootstrap';
-import axios from 'axios';
+import { createNotification } from '@/api/NotificationsApi';
+import { toast } from 'react-toastify';
+
+
+const API_BASE = import.meta.env.VITE_API_BASE_URL || "http://localhost:5050";
 
 const ContactForm = () => {
     const [formData, setFormData] = useState({ name: '', email: '', message: '' });
@@ -35,8 +39,6 @@ const ContactForm = () => {
         }
 
         try {
-            const token = localStorage.getItem('token');
-
             const payload = {
                 name,
                 email,
@@ -44,20 +46,16 @@ const ContactForm = () => {
                 message,
             };
 
-            await axios.post('http://localhost:5050/api/notifications', payload, {
-                headers: {
-                    Authorization: `Bearer ${token}`,
-                },
-                withCredentials: true, 
-            });
+            await createNotification(payload);
 
-            alert('Your message has been sent successfully!');
+            toast.success('Your message has been sent successfully!');
             setFormData({ name: '', email: '', message: '' });
             setValidated(false);
         } catch (error) {
             console.error('Error submitting form:', error);
-            alert('Failed to send message. Please try again later.');
+            toast.error('Failed to send message. Please try again later.');
         }
+
     };
 
     return (
