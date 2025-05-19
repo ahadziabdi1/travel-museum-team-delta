@@ -97,3 +97,17 @@ export function paintingPayload(form) {
 
   return fd;
 }
+
+export const exhibitionPayload = (formData) => {
+  if (!formData) return {}; // Optional fallback
+
+  return {
+    exhibition_name: formData.exhibition_name,
+    exhibition_description: formData.exhibition_description,
+    start_date: formData.start_date,
+    end_date: formData.end_date,
+    museum_id: formData.museum_id || null,
+    painting_ids: formData.painting_ids || [],
+    is_published: !!formData.is_published,
+  };
+};

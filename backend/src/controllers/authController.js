@@ -21,7 +21,6 @@ const login = async (req, res) => {
         algorithm: 'HS512'
       }
     );
-    console.log('Token:', token);
     res.cookie('token', token, {
       httpOnly: true,
       maxAge: config.jwtExpiration * 1000,

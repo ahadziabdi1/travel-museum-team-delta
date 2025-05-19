@@ -4,6 +4,8 @@ import { Container, Row, Alert, Spinner } from "react-bootstrap";
 import axios from "axios";
 import ExhibitionBlock from "@components/exhibition/exhibitionDetails/ExhibitionDetails";
 import GalleryGrid from "@components/galleryGrid/GalleryGrid";
+import { normalizeUrl } from "@/utils/normalizeUrl";
+
 
 const ExhibitionDetailsPage = () => {
   const { id } = useParams();
@@ -22,7 +24,7 @@ const ExhibitionDetailsPage = () => {
           description: data.exhibition_description,
           start_date: data.start_date,
           end_date: data.end_date,
-          images: data.paintings?.map(p => p.paintingPic_url) || [],
+          images: data.paintings?.map(p => normalizeUrl(p.paintingPic_url)) || [],
           paintings: data.paintings || [],
           museum: data.museum_name ?? "Unknown", 
           city: data.museum_location ?? "Unknown", 

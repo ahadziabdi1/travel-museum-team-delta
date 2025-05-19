@@ -129,7 +129,7 @@ export default function PaintingSection() {
             columns={columns}
             data={data}
             onEdit={handleEdit}
-            onDelete={currentUser.role === "curator" ? undefined : onDeleteClick}
+            onDelete={onDeleteClick}
             rowKeyFn={r => r.painting_id}
             isLoading={loading}
             error={error}

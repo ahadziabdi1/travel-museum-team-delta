@@ -1,3 +1,6 @@
+// at top of file
+import { format, parseISO } from 'date-fns';
+
 function filterByCurator(rawData, user, flag) {
   if (flag === "museums") {
     return rawData.filter(item => item.museum_id === user.museum_id);
@@ -9,7 +12,6 @@ function filterByCurator(rawData, user, flag) {
 
   return rawData.filter(
     item =>
-      // if you still want the fallback, switch addedById → user_id too:
       item.user_id === user.id ||
       item.museum_id === user.museum_id
   );
@@ -19,7 +21,7 @@ export function getTableConfig(flag, rawData, role = "admin", user = {}) {
   let columns = [];
   let data = rawData;
 
-  const curatorFilterFlags = ["museums", "artists", "exhibitions", "paintings"];
+  const curatorFilterFlags = ["museums", "artists", "paintings"];
   if (role === "curator" && curatorFilterFlags.includes(flag)) {
     data = filterByCurator(rawData, user, flag);
   }
@@ -33,7 +35,14 @@ export function getTableConfig(flag, rawData, role = "admin", user = {}) {
         { label: "Verified", key: "is_verified" },
         { label: "Blocked", key: "is_blocked" },
         { label: "Failed Attempts", key: "failed_attempts" },
-        { label: "Last Updated", key: "updatedAt" }
+        {
+          label: 'Last Updated',
+          key: 'updatedAt',
+          renderCell: row =>
+            row.updatedAt
+              ? format(parseISO(row.updatedAt), "yyyy/MM/dd")
+              : "—"
+        },
       ];
       break;
 
@@ -47,6 +56,7 @@ export function getTableConfig(flag, rawData, role = "admin", user = {}) {
       break;
 
     case "artists":
+
       columns = [
         { label: "Name", key: "artist_name", essential: true },
         { label: "Nationality", key: "nationality" },
@@ -55,14 +65,26 @@ export function getTableConfig(flag, rawData, role = "admin", user = {}) {
       ];
       break;
 
-    case "exhibitions":
+    case 'exhibitions':
       columns = [
-        { label: "Name", key: "name", essential: true },
-        { label: "Description", key: "description" },
-        { label: "Artist", key: "artist" },
-        { label: "Start Date", key: "start_date" },
-        { label: "End Date", key: "end_date" },
-        { label: "Added By", key: "addedBy" }
+        { label: "Name",   key: "exhibition_name" },
+        { label: "Museum", key: "museum_name" },
+        {
+          label: "Start Date",
+          key:   "start_date",
+          renderCell: row =>
+            row.start_date
+              ? format(parseISO(row.start_date), "yyyy/MM/dd")
+              : "—"
+        },
+        {
+          label: "End Date",
+          key:   "end_date",
+          renderCell: row =>
+            row.end_date
+              ? format(parseISO(row.end_date), "yyyy/MM/dd")
+              : "—"
+        }
       ];
       break;
 

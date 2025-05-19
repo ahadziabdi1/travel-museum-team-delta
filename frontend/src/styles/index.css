@@ -37,7 +37,9 @@
 @import '../views/profilePage/ProfilePage.module.css';
 @import '../components/horizontalScrollGallery/HorizontalScrollGallery.module.css';
 @import '../components/common//comboInputGroup/ComboInputGroup.module.css';
+@import '../components/dashboard//workspace/exhibition/exhibitionForm/ExhibitionForm.module.css';
 @import '../views/landingPage/LandingPage.module.css';
+
 
 :root {
   --primary-background: #E4C59E;
@@ -155,3 +157,19 @@ body {
   border-color: var(--primary-accent) !important;
   box-shadow: none !important;
 }
+
+.btn-draft {
+  background-color: var(--second-background) !important;
+  color: var(--primary-light) !important;
+  border: 1px solid var(--second-background) !important;
+  box-shadow: none !important;
+}
+
+.btn-draft:hover,
+.btn-draft:focus,
+.btn-draft:active {
+  background-color: var(--primary-accent) !important;
+  border-color: var(--primary-accent) !important;
+  color: var(--primary-light) !important;
+}
+
