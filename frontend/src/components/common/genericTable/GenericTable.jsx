@@ -7,11 +7,14 @@ import {
 } from "react-bootstrap";
 import IconImage from "@/components/common/IconImage/IconImage";
 import PropTypes from "prop-types";
+import { normalizeUrl } from "@/utils/normalizeUrl";
+
 
 export default function GenericTable({
   columns = [],
   data = [],
   onEdit,
+  flag,
   onBlock,
   onDelete,
   renderExtraActions,
@@ -112,22 +115,37 @@ export default function GenericTable({
                   // middle cells
                   return (
                     <td key={key} className={`${hideClass} td-center`}>
-                      {renderCell ? renderCell(row) : String(row[key] ?? "")}
+                      {(() => {
+                        if (key === "damagedPic_url" && row[key]) {
+                          return (
+                            <img
+                              src={normalizeUrl(row[key])}
+                              alt="Damage"
+                              className="table-img"
+                            />
+
+                          );
+                        }
+                        return renderCell ? renderCell(row) : String(row[key] ?? "—");
+                      })()}
                     </td>
                   );
                 })}
 
                 {/* Actions cell */}
                 <td className="td-last">
-                  <Button
-                    variant="outline-secondary"
-                    size="sm"
-                    className="me-2 rounded-2"
-                    onClick={() => onEdit(row)}
-                    disabled={actionsDisabled}
-                  >
-                    <IconImage iconClass="pencil-square" label="Edit" />
-                  </Button>
+                  {flag !== "logistics" && (
+                    <Button
+                      variant="outline-secondary"
+                      size="sm"
+                      className="me-2 rounded-2"
+                      onClick={() => onEdit(row)}
+                      disabled={actionsDisabled}
+                    >
+                      <IconImage iconClass="pencil-square" label="Edit" />
+                    </Button>
+                  )}
+
                   {onBlock && (
                     <Button
                       variant={row.is_blocked ? "outline-success" : "outline-danger"}

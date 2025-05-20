@@ -2,43 +2,26 @@
 
 module.exports = {
   async up(queryInterface, Sequelize) {
-    await queryInterface.bulkInsert('favorites', [
-      // Visitor 1 - voli prva tri
+    await queryInterface.bulkInsert('painting_status', [
       {
-        user_id: 5,
         painting_id: 1,
+        status: 'good',
+        location: 'Main Gallery',
+        is_damaged: false,
+        in_exhibition: true,
+        description: 'Initial status',
+        damagedPic_url: '', 
         createdAt: new Date(),
         updatedAt: new Date()
       },
       {
-        user_id: 5,
-        painting_id: 2,
-        createdAt: new Date(),
-        updatedAt: new Date()
-      },
-      {
-        user_id: 5,
-        painting_id: 3,
-        createdAt: new Date(),
-        updatedAt: new Date()
-      },
-
-      // Visitor 2 - voli zadnja tri
-      {
-        user_id: 6,
-        painting_id: 4,
-        createdAt: new Date(),
-        updatedAt: new Date()
-      },
-      {
-        user_id: 6,
-        painting_id: 5,
-        createdAt: new Date(),
-        updatedAt: new Date()
-      },
-      {
-        user_id: 6,
-        painting_id: 6,
+        painting_id: 1,
+        status: 'damaged',
+        location: 'Storage Room',
+        is_damaged: true,
+        in_exhibition: false,
+        description: 'Corner scratched',
+        damagedPic_url: '',
         createdAt: new Date(),
         updatedAt: new Date()
       }
@@ -46,7 +29,6 @@ module.exports = {
   },
 
   async down(queryInterface, Sequelize) {
-    await queryInterface.bulkDelete('favorites', null, {});
+    await queryInterface.bulkDelete('painting_status', null, {});
   }
 };
-

@@ -7,8 +7,17 @@ export function getFormConfig(flag, defaults = {}) {
   switch (flag) {
     case "users":
       return [
-        { name: "name", label: "Name", type: "text", required: true, grid: 6 },
-        { name: "email", label: "Email", type: "email", required: true, grid: 6 },
+        { name: "name", 
+          label: "Name", 
+          type: "text", 
+          required: true, 
+          grid: 6 
+        },
+        { name: "email", 
+          label: "Email", 
+          type: "email", 
+          required: true, 
+          grid: 6 },
         {
           name: "password",
           label: "Password",
@@ -278,6 +287,62 @@ export function getFormConfig(flag, defaults = {}) {
           grid: 6
         }
       ];
+      case "logistics":
+        return [
+          {
+            name: "status",
+            label: "Status",
+            type: "select",
+            options: ["good", "damaged", "missing", "other"],
+            required: true,
+            grid: 6
+          },
+          {
+            name: "location",
+            label: "Location",
+            type: "text",
+            required: true,
+            grid: 6
+          },
+          {
+            name: "is_damaged",
+            label: "Is Damaged?",
+            type: "select",
+            required: true,
+            grid: 6,
+            optionsFetcher: () => Promise.resolve([
+              { value: true, label: "Yes" },
+              { value: false, label: "No" }
+            ])
+          },
+          {
+            name: "in_exhibition",
+            label: "In Exhibition?",
+            type: "select",
+            required: true,
+            grid: 6,
+            optionsFetcher: () => Promise.resolve([
+              { value: true, label: "Yes" },
+              { value: false, label: "No" }
+            ])
+          },
+          {
+            name: "description",
+            label: "Description",
+            type: "textarea",
+            required: true,
+            grid: 12
+          },
+          {
+            name: "damagedPic_url",
+            label: "Upload Image",
+            type: "file",
+            required: true,
+            grid: 12
+          }
+        ];
+      
+  
 
 
     default:

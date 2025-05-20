@@ -20,7 +20,6 @@
 @import '../components/signup/SignUpForm/SignupForm.module.css';
 @import '../components/museumSection/museumCard/MuseumCard.module.css';
 @import '../components/footer/Footer.module.css';
-@import '../components/dashboard/workspace/logistics/logisticsForm/LogisticsForm.module.css';
 @import '../components/paintings/paintingDetails/PaintingDetails.module.css';
 @import '../components/imageUploader/ImageUploader.model.css';
 @import '../components/common//dropDownFilter/DropDownFilter.module.css';

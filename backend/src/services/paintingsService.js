@@ -1,5 +1,5 @@
 import { Op } from 'sequelize';
-import { Painting, Artist, User } from "../models/index.js"; 
+import { Painting, Artist, User, Exhibition } from "../models/index.js"; 
 import { Sequelize } from 'sequelize';
 
 const paintingsService = {
@@ -150,19 +150,26 @@ async createPainting(data) {
       model:     Artist,
       as:        "artist",
       attributes: ["artist_name"]
-    }];
+      },
+      {
+        model: Exhibition,
+        as: "exhibitions",
+        attributes: ["exhibition_id", "exhibition_name"],
+        through: { attributes: [] } 
+      }
+    ];
 
     if (user.role === "curator") {
       include.push({
         model:     User,
-        as:        "createdBy",  // must match Painting.belongsTo(models.User, { as: 'createdBy' })
+        as:        "createdBy",  
         where: {
           [Op.or]: [
             { user_id:        user.id        },
             { museum_id: user.museum_id }
           ]
         },
-        attributes: []  // we only need it for filtering
+        attributes: []  
       });
     }
 

@@ -72,6 +72,7 @@ export default function PaintingSection() {
     await fetchPaintings(lastPage, pageSize, filters, search);
     dispatch(closeForm());
   };
+  
 
   const { handleEdit, handleDelete } = useTableActions("paintings", {
     onDelete: () => fetchPaintings(page, pageSize, filters, search),

@@ -67,11 +67,11 @@ export function getTableConfig(flag, rawData, role = "admin", user = {}) {
 
     case 'exhibitions':
       columns = [
-        { label: "Name",   key: "exhibition_name" },
+        { label: "Name", key: "exhibition_name" },
         { label: "Museum", key: "museum_name" },
         {
           label: "Start Date",
-          key:   "start_date",
+          key: "start_date",
           renderCell: row =>
             row.start_date
               ? format(parseISO(row.start_date), "yyyy/MM/dd")
@@ -79,7 +79,7 @@ export function getTableConfig(flag, rawData, role = "admin", user = {}) {
         },
         {
           label: "End Date",
-          key:   "end_date",
+          key: "end_date",
           renderCell: row =>
             row.end_date
               ? format(parseISO(row.end_date), "yyyy/MM/dd")
@@ -103,6 +103,17 @@ export function getTableConfig(flag, rawData, role = "admin", user = {}) {
             value ? `${value.trim()} cm` : '—'
         },
         { label: "Location", key: "painting_location" },
+      ];
+      break;
+
+    case "logistics":
+      columns = [
+        { label: "Status", key: "status" },
+        { label: "Location", key: "location" },
+        { label: "Damaged", key: "is_damaged", format: (v) => (v ? "Yes" : "No") },
+        { label: "In Exhibition", key: "in_exhibition", format: (v) => (v ? "Yes" : "No") },
+        { label: "Description", key: "description" },
+        { label: "Image", key: "damagedPic_url" }
       ];
       break;
 

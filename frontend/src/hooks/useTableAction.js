@@ -8,6 +8,7 @@ import { deleteMuseum } from "@/api/MuseumApi";
 import { deletePainting } from "@/api/PaintingApi";
 import { deleteArtist } from "@/api/ArtistApi";
 import { deleteExhibition } from "@/api/ExhibitionApi";
+import { deleteStatus } from "@/api/PaintingStatusApi";
 
 export function useTableActions(flag, callbacks = {}) {
   const dispatch = useDispatch();
@@ -56,6 +57,9 @@ export function useTableActions(flag, callbacks = {}) {
           break;
         case "artists":
           await deleteArtist(row.artist_id);
+          break;
+        case "logistics":
+          await deleteStatus(row.painting_status_id);
           break;
         default:
           throw new Error("Unknown flag");

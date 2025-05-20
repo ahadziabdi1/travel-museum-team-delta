@@ -6,7 +6,7 @@ import { selectSelectedTab } from "@features/ui/UISelectors";
 import { selectCurrentUser } from "@features/auth/AuthSelectors";
 
 import DashboardOverview from "./dashboardOverview/DashboardOverview";
-//import LogisticsPage from "./logistics/logisticsSection/Logistics";
+import LogisticSection from "./logistics/LogisticSection";
 import UserSection from "./users/UserSection";
 import MuseumSection from "./museums/MuseumSection";
 import ArtistSection from "./artists/ArtistSection";
@@ -40,6 +40,8 @@ export default function Workspace() {
           {selected === "paintings" && (<PaintingSection />)}
 
           {selected === "artists" && (<ArtistSection />)}
+
+          {selected === "logistics" && (<LogisticSection />)}
         </Col>
       </Row>
     </Container>

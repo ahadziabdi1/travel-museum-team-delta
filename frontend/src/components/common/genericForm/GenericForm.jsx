@@ -21,7 +21,12 @@ export default function GenericForm({
 }) {
   const singular = flag.endsWith("s") ? flag.slice(0, -1) : flag;
   const capital = singular[0].toUpperCase() + singular.slice(1);
-  const isNew = !defaultValues?.[`${singular}_id`];
+  const recordId =
+  defaultValues?.[`${singular}_id`] ??
+  defaultValues?.painting_status_id ?? 
+  defaultValues?.id;
+const isNew = !recordId;
+
   const isExhibition = flag === "exhibitions";
 
   // 1) MEMOIZE initial formData
@@ -83,6 +88,10 @@ export default function GenericForm({
   // save handler
   const wrappedSave = async (payload) => {
     try {
+      if (flag === "logistics") {
+        payload.is_damaged = payload.is_damaged === "true" || payload.is_damaged === true;
+        payload.in_exhibition = payload.in_exhibition === "true" || payload.in_exhibition === true;
+      }
       await onSave(payload);
       if (flag === "exhibitions") {
         const isDraft = payload.is_published === false;
@@ -146,13 +155,25 @@ export default function GenericForm({
     uploadField = "paintingPicFile";
     uploadUrl = "paintingPic_url";
   }
+  else if (flag === "logistics") {
+    uploadField = "damagedPic";
+    uploadUrl = "damagedPic_url";
+  }
+  
 
   const [previewUrl, setPreviewUrl] = useState("");
   const onImageChange = (file, url) => {
     setPreviewUrl(url);
     handleFileChange(uploadField, file, url);
-    handleChange({ target: { name: uploadUrl, value: file ? "" : url || "" } });
+    handleChange({
+      target: {
+        name: uploadUrl,
+        value: url || ""          
+      }
+    });
   };
+  
+  
 
   // split into rows of two
   const nonFile = fields.filter((f) => f.type !== "file" && f.type !== "textarea");

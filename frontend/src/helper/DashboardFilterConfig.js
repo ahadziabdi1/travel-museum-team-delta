@@ -7,7 +7,6 @@ const filterConfig = {
       key: "role",
       label: "All",
       options: [
-        { label: "All", value: "" },
         { label: "Visitor", value: "visitor" },
         { label: "Curator", value: "curator" },
         { label: "Admin", value: "admin" },
@@ -20,7 +19,6 @@ const filterConfig = {
       key: "dateStatus",
       label: "Date Status",
       options: [
-        { value: "All", label: "All" },
         { value: "Past", label: "Past" },
         { value: "Ongoing", label: "Ongoing" },
         { value: "Upcoming", label: "Upcoming" },
@@ -32,7 +30,6 @@ const filterConfig = {
       key: "dateStatus",
       label: "Date Status",
       options: [
-        { value: "all", label: "All" },
         { value: "Past", label: "Past" },
         { value: "Ongoing", label: "Ongoing" },
         { value: "Upcoming", label: "Upcoming" },
@@ -87,6 +84,20 @@ const filterConfig = {
           })),
         ];
       },
+    },
+  ],
+
+  logistics: [
+    {
+        key: "status",
+        label: "All",
+        options: [
+          { label: "Good", value: "good" },
+          { label: "Damaged", value: "damaged" },
+          { label: "Missing", value: "missing" },
+          { label: "Other", value: "other" },
+        ],
+      
     },
   ],
 };
