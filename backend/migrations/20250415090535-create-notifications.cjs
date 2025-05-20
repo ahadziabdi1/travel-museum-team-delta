@@ -10,15 +10,23 @@ module.exports = {
       },
       sender_id: {
         type: Sequelize.INTEGER,
-        allowNull: false
+        allowNull: true
       },
       receiver_id: {
         type: Sequelize.INTEGER,
         allowNull: false
       },
+      name: {                 
+        type: Sequelize.STRING,
+        allowNull: false
+      },
+      email: {                 
+        type: Sequelize.STRING,
+        allowNull: false
+      },
       title: {
         type: Sequelize.TEXT,
-        allowNull: false
+        allowNull: true
       },
       message: {
         type: Sequelize.TEXT,
