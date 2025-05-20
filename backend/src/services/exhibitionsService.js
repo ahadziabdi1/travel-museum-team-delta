@@ -3,65 +3,66 @@ import Exhibition from '../models/exhibitions.model.js';
 import Painting from '../models/paintings.model.js';
 import Museum from '../models/museums.model.js';
 import { Op, Sequelize } from 'sequelize';
+import logger from '../services/loggerService.js';
 
 export const getExhibitions = async (
-    { page = 1, limit = 10, filter, search, is_published }, user = {}) => {
-
-    const today = new Date();
-    const offset = (page - 1) * limit;
-
-    const whereClause = {
-        is_published: true
-    };
-
-    if (typeof is_published !== "undefined") {
-        whereClause.is_published = is_published === "false" || is_published === false ? false : true;
-    }
-
-    if (user?.role === 'curator') {
-        if (is_published === false || is_published === "false") {
-            // For drafts: only show own drafts
-            whereClause.user_id = user.id;
+    { page = 1, limit = 10, filter, search, is_published }, user = {}
+  ) => {
+    try {
+      logger.info(`Fetching exhibitions: page=${page}, filter=${filter}, search=${search}, published=${is_published}`);
+  
+      const today = new Date();
+      const offset = (page - 1) * limit;
+  
+      const whereClause = { is_published: true };
+  
+      if (typeof is_published !== 'undefined') {
+        whereClause.is_published = is_published === 'false' || is_published === false ? false : true;
+      }
+  
+      if (user?.role === 'curator') {
+        if (whereClause.is_published === false) {
+          whereClause.user_id = user.id;
         } else {
-            // For published: show anything from their museum
-            whereClause.museum_id = user.museum_id;
+          whereClause.museum_id = user.museum_id;
         }
-    }
-
-    if (search) {
+      }
+  
+      if (search) {
         whereClause.exhibition_name = { [Op.iLike]: `%${search}%` };
-    }
-
-    if (filter === 'Past') {
+      }
+  
+      if (filter === 'Past') {
         whereClause.end_date = { [Op.lt]: today };
-    } else if (filter === 'Ongoing') {
+      } else if (filter === 'Ongoing') {
         whereClause.start_date = { [Op.lte]: today };
         whereClause.end_date = { [Op.gte]: today };
-    } else if (filter === 'Upcoming') {
+      } else if (filter === 'Upcoming') {
         whereClause.start_date = { [Op.gt]: today };
-    }
-
-    const totalExhibitions = await Exhibition.count({ where: whereClause });
-    const rows = await Exhibition.findAll({
+      }
+  
+      const totalExhibitions = await Exhibition.count({ where: whereClause });
+      const rows = await Exhibition.findAll({
         where: whereClause,
         include: [
-            {
-                model: Painting,
-                as: 'paintings',
-                attributes: ['paintingPic_url'],
-                through: { attributes: [] },
-            },
-            {
-                model: Museum,
-                as: 'museum',
-                attributes: ['museum_name']
-            }
+          {
+            model: Painting,
+            as: 'paintings',
+            attributes: ['paintingPic_url'],
+            through: { attributes: [] },
+          },
+          {
+            model: Museum,
+            as: 'museum',
+            attributes: ['museum_name']
+          }
         ],
-        limit, offset,
+        limit,
+        offset,
         order: [['start_date', 'DESC']],
-    });
-
-    const exhibitions = rows.map(ex => ({
+      });
+  
+      const exhibitions = rows.map(ex => ({
         exhibition_id: ex.exhibition_id,
         exhibition_name: ex.exhibition_name,
         museum_id: ex.museum_id,
@@ -70,47 +71,51 @@ export const getExhibitions = async (
         end_date: ex.end_date,
         exhibition_description: ex.exhibition_description,
         images: ex.paintings.map(p => p.paintingPic_url),
-    }));
-
-    return {
+      }));
+  
+      logger.info(`Exhibitions fetched successfully: count=${exhibitions.length}`);
+  
+      return {
         exhibitions,
         totalExhibitions,
         totalPages: Math.ceil(totalExhibitions / limit),
         currentPage: parseInt(page, 10),
-    };
-};
-
-
-
-
-export const getExhibitionById = async (id) => {
-
-    const exhibition = await Exhibition.findByPk(id, {
-        include: [
-            {
-                model: Painting,
-                as: 'paintings',
-                attributes: [
-                    'painting_id',       // <— FEcan map(p=>p.painting_id)
-                    'paintingPic_url',
-                    'painting_title'
-                ],
-                through: { attributes: [] },
-            },
-            {
-                model: Museum,
-                as: 'museum',
-                attributes: ['museum_name', 'museum_location'],
-            }
-        ]
-    });
-
-
-    if (!exhibition) {
-        throw new Error('Exhibition not found');
+      };
+  
+    } catch (error) {
+      logger.error(`Error fetching exhibitions: ${error.message}`, { stack: error.stack });
+      throw error;
     }
-
-    return {
+  };
+  
+  export const getExhibitionById = async (id) => {
+    try {
+      logger.info(`Fetching exhibition by ID: ${id}`);
+  
+      const exhibition = await Exhibition.findByPk(id, {
+        include: [
+          {
+            model: Painting,
+            as: 'paintings',
+            attributes: ['painting_id', 'paintingPic_url', 'painting_title'],
+            through: { attributes: [] },
+          },
+          {
+            model: Museum,
+            as: 'museum',
+            attributes: ['museum_name', 'museum_location'],
+          }
+        ]
+      });
+  
+      if (!exhibition) {
+        logger.warn(`Exhibition not found: ID=${id}`);
+        throw new Error('Exhibition not found');
+      }
+  
+      logger.info(`Exhibition fetched successfully: ID=${id}`);
+  
+      return {
         exhibition_id: exhibition.exhibition_id,
         exhibition_name: exhibition.exhibition_name,
         exhibition_description: exhibition.exhibition_description,
@@ -120,8 +125,14 @@ export const getExhibitionById = async (id) => {
         museum_name: exhibition.museum.museum_name,
         museum_location: exhibition.museum.museum_location,
         paintings: exhibition.paintings,
-    };
-};
+      };
+  
+    } catch (error) {
+      logger.error(`Error fetching exhibition by ID ${id}: ${error.message}`, { stack: error.stack });
+      throw error;
+    }
+  };
+  
 
 export const createExhibition = async (exhibitionData) => {
     const {
@@ -319,28 +330,28 @@ export const getPaintingsByExhibition = async (exhibitionId, page = 1, limit = 6
 };
 
 export async function getPaintingsWithAvailability(
-    exhibitionId,           
-    rangeStart,             
-    rangeEnd,             
-    user = {},            
+    exhibitionId,
+    rangeStart,
+    rangeEnd,
+    user = {},
     attachedPaintingIds = [],
     page = 1,
     limit = 24
-  ) {
+) {
     const { Painting, Exhibition, ExhibitionPainting, User } = db;
     const joinTable = ExhibitionPainting.getTableName();
     const offset = (page - 1) * limit;
-  
+
     // Build subquery for date conflict if date is provided
     let conflictSubquery = null;
     if (rangeStart && rangeEnd) {
-      const start = new Date(rangeStart).toISOString();
-      const end = new Date(rangeEnd).toISOString();
-      const excludeSelf = exhibitionId
-        ? `AND ep.exhibition_id != ${exhibitionId}`
-        : '';
-  
-      conflictSubquery = Sequelize.literal(`
+        const start = new Date(rangeStart).toISOString();
+        const end = new Date(rangeEnd).toISOString();
+        const excludeSelf = exhibitionId
+            ? `AND ep.exhibition_id != ${exhibitionId}`
+            : '';
+
+        conflictSubquery = Sequelize.literal(`
         EXISTS (
           SELECT 1
           FROM "${joinTable}" ep
@@ -353,80 +364,80 @@ export async function getPaintingsWithAvailability(
         )
       `);
     }
-  
+
     // AVAILABLE paintings
     const baseAvailableWhere = attachedPaintingIds.length
-      ? { painting_id: { [Op.notIn]: attachedPaintingIds } }
-      : {};
-  
+        ? { painting_id: { [Op.notIn]: attachedPaintingIds } }
+        : {};
+
     const availableWhere = user.role === 'curator'
-      ? {
-          [Op.and]: [
-            baseAvailableWhere,
-            {
-              [Op.or]: [
-                { user_id: user.id },
-                Sequelize.literal(`"createdBy"."museum_id" = ${user.museum_id}`)
-              ]
-            }
-          ]
+        ? {
+            [Op.and]: [
+                baseAvailableWhere,
+                {
+                    [Op.or]: [
+                        { user_id: user.id },
+                        Sequelize.literal(`"createdBy"."museum_id" = ${user.museum_id}`)
+                    ]
+                }
+            ]
         }
-      : baseAvailableWhere;
-  
+        : baseAvailableWhere;
+
     const available = await Painting.findAll({
-      where: availableWhere,
-      include: [
-        {
-          model: User,
-          as: 'createdBy',
-          attributes: [],
-          required: user.role === 'curator'
-        }
-      ],
-      attributes: ['painting_id', 'paintingPic_url', 'painting_title'],
-      limit,
-      offset,
-    });
-  
-    // UNAVAILABLE paintings
-    let unavailableRows = [];
-  
-    if (conflictSubquery) {
-      unavailableRows = await Painting.findAll({
-        where: conflictSubquery,
+        where: availableWhere,
         include: [
-          {
-            model: User,
-            as: 'createdBy',
-            attributes: [],
-            required: user.role === 'curator'
-          },
-          {
-            model: Exhibition,
-            as: 'exhibitions',
-            attributes: ['start_date', 'end_date', 'exhibition_name']
-          }
+            {
+                model: User,
+                as: 'createdBy',
+                attributes: [],
+                required: user.role === 'curator'
+            }
         ],
         attributes: ['painting_id', 'paintingPic_url', 'painting_title'],
-      });
+        limit,
+        offset,
+    });
+
+    // UNAVAILABLE paintings
+    let unavailableRows = [];
+
+    if (conflictSubquery) {
+        unavailableRows = await Painting.findAll({
+            where: conflictSubquery,
+            include: [
+                {
+                    model: User,
+                    as: 'createdBy',
+                    attributes: [],
+                    required: user.role === 'curator'
+                },
+                {
+                    model: Exhibition,
+                    as: 'exhibitions',
+                    attributes: ['start_date', 'end_date', 'exhibition_name']
+                }
+            ],
+            attributes: ['painting_id', 'paintingPic_url', 'painting_title'],
+        });
     }
-  
+
     // Transform unavailable with ranges
     const unavailable = unavailableRows.map(p => {
-      const plain = p.get({ plain: true });
-      return {
-        ...plain,
-        unavailable_ranges: (plain.exhibitions || []).map(e => ({
-          start: e.start_date,
-          end: e.end_date,
-          name: e.exhibition_name
-        }))
-      };
+        const plain = p.get({ plain: true });
+        return {
+            ...plain,
+            unavailable_ranges: (plain.exhibitions || []).map(e => ({
+                start: e.start_date,
+                end: e.end_date,
+                name: e.exhibition_name
+            }))
+        };
     });
-  
+
     return { available, unavailable };
-  }
-  
+}
+
 
 
 export const removePaintingsFromExhibition = async (exhibition_id, painting_ids) => {
