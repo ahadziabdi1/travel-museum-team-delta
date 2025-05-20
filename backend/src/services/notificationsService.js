@@ -1,17 +1,52 @@
-import { Notification } from '../models/index.js';
+import { Notification, User } from '../models/index.js';
 
 const notificationService = {
 
-    getNotifications: async (userId) => {
-        return await Notification.findAll({
-            where: { receiver_id: userId },
-            order: [['createdAt', 'DESC']],
-            include: [
-                { association: 'sender', attributes: ['user_id', 'name', 'email'] },
-                { association: 'receiver', attributes: ['user_id', 'name', 'email'] }
-            ]
+     getNotificationsPaginated: async ({ page = 1, limit = 10, search = "" }) => {
+        const offset = (page - 1) * limit;
+      
+        const where = search
+          ? {
+              [Op.or]: [
+                { title: { [Op.iLike]: `%${search}%` } },
+                { message: { [Op.iLike]: `%${search}%` } },
+              ]
+            }
+          : {};
+      
+        const { rows, count } = await Notification.findAndCountAll({
+          where,
+          include: [
+            {
+              model: User,
+              as: "sender",
+              attributes: ["user_id", "name", "email"],
+            },
+          ],
+          limit,
+          offset,
+          order: [["createdAt", "DESC"]],
         });
-    },
+      
+        return {
+          notifications: rows.map((n) => ({
+            notification_id: n.id,
+            title: n.title,
+            message: n.message,
+            read: n.read,
+            replied: n.replied,
+            reply: n.reply,
+            createdAt: n.createdAt,
+            email: n.sender?.email,
+            name: n.sender?.name,
+          })),
+          pagination: {
+            currentPage: page,
+            totalPages: Math.ceil(count / limit),
+            totalItems: count,
+          }
+        };
+      },
 
     getNotificationsForUser: async (userId) => {
         return await Notification.findAll({

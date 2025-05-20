@@ -1,4 +1,3 @@
-// at top of file
 import { format, parseISO } from 'date-fns';
 
 function filterByCurator(rawData, user, flag) {
@@ -115,6 +114,15 @@ export function getTableConfig(flag, rawData, role = "admin", user = {}) {
         { label: "Description", key: "description" },
         { label: "Image", key: "damagedPic_url" }
       ];
+      break;
+
+      case "notifications":
+         columns = [
+          { label: 'From', key: 'name' },
+          { label: 'Email', key: 'email' },
+          { label: 'Title', key: 'title' },
+          { label: 'Message', key: 'message' },
+        ];
       break;
 
 

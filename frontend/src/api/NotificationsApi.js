@@ -1,7 +1,7 @@
 import API from "./AxiosInstance";
 
-export const getNotifications = async () => {
-  const res = await API.get('/notifications');
+export const getNotifications = async (params) => {
+  const res = await API.get('/notifications', { params }); 
   return res.data;
 };
 

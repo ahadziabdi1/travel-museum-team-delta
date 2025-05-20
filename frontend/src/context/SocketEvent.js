@@ -1,7 +1,7 @@
 import { useEffect, useContext } from "react";
 import { SocketContext } from "@/context/SocketContext";
 
-const useSocketEvents = (onAnyChange) => {
+const useSocketEvents = (onAnyChange, onNotificationEvent) => {
   const socket = useContext(SocketContext);
 
   useEffect(() => {
@@ -16,6 +16,13 @@ const useSocketEvents = (onAnyChange) => {
     socket.on("museumCreated", onAnyChange);
     socket.on("statistics_updated", onAnyChange);
 
+    if (onNotificationEvent) {
+      socket.on("notificationRead", onNotificationEvent);
+      socket.on("notificationReplied", onNotificationEvent);
+      socket.on("notificationCreated", onNotificationEvent);
+    }
+    
+
     return () => {
       socket.off("userCreated", onAnyChange);
       socket.off("userUpdated", onAnyChange);
@@ -27,8 +34,14 @@ const useSocketEvents = (onAnyChange) => {
       socket.off("reviewCreated", onAnyChange);
       socket.off("museumCreated", onAnyChange);
       socket.off("statistics_updated", onAnyChange);
+
+      if (onNotificationEvent) {
+        socket.off("notificationRead", onNotificationEvent);
+        socket.off("notificationReplied", onNotificationEvent);
+        socket.off("notificationCreated", onNotificationEvent); 
+      }
     };
-  }, [socket, onAnyChange]);
+  }, [socket, onAnyChange, onNotificationEvent]);
 };
 
 export default useSocketEvents;
