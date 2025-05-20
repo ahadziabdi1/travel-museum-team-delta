@@ -1,5 +1,5 @@
 import userService from '../services/userService.js';
-import { sendMail } from '../services/mail_service.js';
+import { sendMail } from '../services/mailService.js';
 import bcrypt from 'bcryptjs';
 
 /** Register a new visitor or curator  */
