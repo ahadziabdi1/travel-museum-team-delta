@@ -32,28 +32,69 @@ export const getExhibitionById = async (req, res) => {
     }
 
     const exhibition = await exhibitionService.getExhibitionById(req.params.id);
-    res.json(exhibition);
+
+    if (!exhibition) {
+      return res.status(404).json({ message: 'Exhibition not found' });
+    }
+
+    return res.json(exhibition);
   } catch (error) {
-    const statusCode = error.message.includes('not found') ? 404 : 500;
-    res.status(statusCode).json({ message: error.message });
+    if (error.message.includes('Invalid ID format')) {
+      return res.status(400).json({ message: error.message });
+    }
+    if (error.message.includes('not found')) {
+      return res.status(404).json({ message: error.message });
+    }
+    return res.status(500).json({ message: error.message });
   }
 };
 
 export const createExhibition = async (req, res) => {
   try {
-    const user_id = req.user?.id;
-    const payloadWithUser = {
+    const payload = {
       ...req.body,
-      user_id,
+      user_id: req.user?.id,
       curator_museum_id: req.user?.museum_id,
       role: req.user?.role
     };
 
-    const exhibition = await exhibitionService.createExhibition(payloadWithUser);
+    const exhibition = await exhibitionService.createExhibition(payload);
 
-    res.status(201).json({ message: "Created successfully", data: exhibition });
-  } catch (err) {
-    res.status(500).json({ error: err.message || "Server error" });
+    return res.status(201).json({
+      message: "Created successfully",
+      data: exhibition
+    });
+
+  } catch (error) {
+    if (error.message === 'Missing required fields') {
+      return res.status(400).json({ error: error.message });
+    }
+    if (error.message === 'Invalid dates') {
+      return res.status(400).json({ error: error.message });
+    }
+    if (error.message === 'Database error') {
+      return res.status(500).json({ error: error.message });
+    }
+    if (error.message === 'Exhibition already exists') {
+      return res.status(409).json({ error: error.message });
+    }
+    if (error.message === 'Invalid painting_ids format') {
+      return res.status(400).json({ error: error.message });
+    }
+    if (error.message === 'Exhibition name cannot be empty') {
+      return res.status(400).json({ error: error.message });
+    }
+    if (error.message === 'Cannot publish exhibition without at least one painting.') {
+      return res.status(400).json({ error: error.message });
+    }
+    if (error.message === 'Start date cannot be after end date') {
+      return res.status(400).json({ error: error.message });
+    }
+    if (error.message === 'Unauthorized') {
+      return res.status(403).json({ error: error.message });
+    }
+
+    return res.status(500).json({ error: error.message || 'Server error' });
   }
 };
 
