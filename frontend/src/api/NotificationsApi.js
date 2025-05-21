@@ -5,11 +5,6 @@ export const getNotifications = async () => {
   return res.data;
 };
 
-export const getNotificationsForUser = async (userId) => {
-  const res = await API.get(`/notifications/${userId}`);
-  return res.data;
-};
-
 export const createNotification = async (data) => {
   const res = await API.post('/notifications', data);
   return res.data;
