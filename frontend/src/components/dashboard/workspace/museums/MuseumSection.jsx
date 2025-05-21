@@ -44,18 +44,19 @@ export default function MuseumSection() {
 
   const handleSave = async (payload) => {
     const isEdit = !!selected?.museum_id;
+  
     if (isEdit) {
       await updateMuseum(selected.museum_id, payload);
       await fetchMuseums(page, pageSize, filters, search);
     } else {
       await createMuseum(payload);
-      const newTotal = total + 1;
-      const lastPage = Math.ceil(newTotal / pageSize);
-      setPage(lastPage);
-      await fetchMuseums(lastPage, pageSize, filters, search);
+      setPage(1);
+      await fetchMuseums(1, pageSize, filters, search);
     }
+  
     dispatch(closeForm());
   };
+  
 
   const {
     handleEdit,

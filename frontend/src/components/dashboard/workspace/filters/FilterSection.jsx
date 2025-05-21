@@ -16,6 +16,7 @@ export default function FilterSection({
   searchKey,
   addDisabled,
   hideSearch = false,
+  showAdd = true,
 }) {
   const filters = filterConfig[section] || [];
   const hasFilters = filters.length > 0;
@@ -83,17 +84,19 @@ export default function FilterSection({
           </div>
         )}
 
-        <div className={`mb-2 ${isLogistics ? "ms-auto" : ""}`}>
-          <Button
-            variant="outline-brown"
-            className="filter-btn"
-            onClick={onAddClick}
-            disabled={addDisabled}
-            title="Add"
-          >
-            <IconImage iconClass="plus-lg" className="fs-5" />
-          </Button>
-        </div>
+        {showAdd && (
+          <div className={`mb-2 ${isLogistics ? "ms-auto" : ""}`}>
+            <Button
+              variant="outline-brown"
+              className="filter-btn"
+              onClick={onAddClick}
+              disabled={addDisabled}
+              title="Add"
+            >
+              <IconImage iconClass="plus-lg" className="fs-5" />
+            </Button>
+          </div>
+        )}
       </Col>
     </Row>
   );

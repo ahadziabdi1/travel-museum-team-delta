@@ -35,13 +35,14 @@ const userService = {
   async getUsersPaginated(page = 1, limit = 10, filters = {}) {
     const offset = (page - 1) * limit;
     const where = {};
-
+  
     if (filters.search) {
       where[Op.or] = [
         { name: { [Op.iLike]: `%${filters.search}%` } },
         { email: { [Op.iLike]: `%${filters.search}%` } }
       ];
     }
+  
     if (filters.role && filters.role !== 'all') where.role = filters.role;
     if (filters.is_verified && filters.is_verified !== 'all')
       where.is_verified = filters.is_verified === 'true';
@@ -49,7 +50,20 @@ const userService = {
       where.is_blocked = filters.is_blocked === 'true';
     if (filters.museum_id && filters.museum_id !== 'all')
       where.museum_id = parseInt(filters.museum_id, 10);
-
+  
+    if (filters.activity && filters.activity !== '') {
+      const now = new Date();
+      let threshold = null;
+  
+      if (filters.activity === "older") {
+        where.updatedAt = { [Op.lt]: new Date(now.getTime() - 180 * 24 * 60 * 60 * 1000) };
+      } else if (filters.activity.endsWith("d")) {
+        const days = parseInt(filters.activity.replace("d", ""), 10);
+        threshold = new Date(now.getTime() - days * 24 * 60 * 60 * 1000);
+        where.updatedAt = { [Op.gte]: threshold };
+      }
+    }
+  
     const { count, rows } = await User.findAndCountAll({
       where,
       attributes: [
@@ -59,11 +73,13 @@ const userService = {
         'activity', 'failed_attempts', 'updatedAt'
       ],
       order: [['createdAt', 'DESC']],
-      limit, offset
+      limit,
+      offset
     });
-
+  
     return { total: count, users: rows };
   },
+  
 
   /** Update an existing user */
   async updateUser(id, data) {

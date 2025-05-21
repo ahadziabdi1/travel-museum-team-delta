@@ -32,7 +32,7 @@ export function getFormConfig(flag, defaults = {}) {
           name: "role",
           label: "Role",
           type: "select",
-          options: ["visitor", "curator", "admin"],
+          options: ["visitor", "curator"],
           required: true,
           grid: 6,
         },
