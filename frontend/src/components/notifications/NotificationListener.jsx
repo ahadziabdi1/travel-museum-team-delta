@@ -25,11 +25,9 @@ export default function NotificationListener() {
     if (!notif.read) await handleMarkAsRead(notif);
   };
 
-  // ✅ ONLY handle notifications
   useSocketEvents(
     null,
     (notif) => {
-      console.log("🧨 RECEIVED SOCKET NOTIFICATION:", notif); // ← 🔍 PUT THIS HERE
   
       if (!notif?.title || !notif?.message) return;
       if (interactedIds.current.has(notif.notification_id)) return;
@@ -43,9 +41,6 @@ export default function NotificationListener() {
     },
     null
   );
-  
-  
-  
 
   const handleReply = (notif) => {
     const mailto = `mailto:${notif.email}?subject=Re: ${notif.title}&body=${encodeURIComponent(

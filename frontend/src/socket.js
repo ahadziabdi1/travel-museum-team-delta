@@ -2,9 +2,9 @@ import { io } from "socket.io-client";
 
 const socket = io("http://localhost:5050", {
   auth: {
-    token: localStorage.getItem("token"), // must exist
+    token: localStorage.getItem("token"), 
   },
-  transports: ["websocket"], // optional, but helps
+  transports: ["websocket"], 
   withCredentials: true,
 });
 
