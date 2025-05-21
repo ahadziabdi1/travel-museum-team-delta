@@ -12,7 +12,10 @@ const login = async (req, res) => {
   
     const isPasswordValid = await bcrypt.compare(password, user.pass_hash);
     if (!isPasswordValid) throw new NotFoundError('Invalid credentials');
-  
+
+    user.changed('updatedAt', true);
+    await user.save();
+
     const tokenExpirySeconds = rememberMe ? 5 * 24 * 60 * 60 : 24 * 60 * 60;
 
     const token = jwt.sign(
