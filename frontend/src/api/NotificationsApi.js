@@ -26,3 +26,8 @@ export const replyToNotification = async (notificationId, replyText) => {
   });
   return res.data;
 };
+
+export const deleteNotification = async (notificationId) => {
+  const res = await API.delete(`/notifications/${notificationId}`);
+  return res.data;
+};

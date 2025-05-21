@@ -2,7 +2,8 @@ import { useState, useCallback } from "react";
 import {
   getNotifications,
   markAsRead,
-  replyToNotification
+  replyToNotification,
+  deleteNotification as apiDeleteNotification,
 } from "@/api/NotificationsApi";
 
 export function useNotifications() {
@@ -46,6 +47,18 @@ export function useNotifications() {
     }
   };
 
+  const handleDeleteNotification = async (
+    notificationId,
+    page = 1,
+    pageSize = 10,
+    filters = {},
+    search = ""
+  ) => {
+    if (!notificationId) return;
+    await apiDeleteNotification(notificationId);
+    await fetchNotifications(page, pageSize, filters, search);
+  };
+
   return {
     notifications,
     total,
@@ -54,5 +67,6 @@ export function useNotifications() {
     fetchNotifications,
     handleSaveNotification,
     handleMarkAsRead,
+    handleDeleteNotification, 
   };
 }
