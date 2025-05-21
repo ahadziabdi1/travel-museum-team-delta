@@ -1,5 +1,6 @@
 import { Op } from 'sequelize';
 import { Museum } from '../models/index.js';
+import logger from '../services/loggerService.js';
 
 const museumService = {
   async getAllMuseums(page = 1, limit = 5, search = "") {
@@ -10,21 +11,35 @@ const museumService = {
         [Op.iLike]: `%${search}%`
       };
     }
+
+    logger.silly(`Getting museums with: page=${page}, limit=${limit}, search="${search}"`);
+
     const { rows, count } = await Museum.findAndCountAll({
       where: whereClause,
       offset,
       limit,
       order: [['museum_id', 'ASC']]
     });
+
+    logger.info(`Fetched ${rows.length} museums out of total ${count}`);
+
     return {
       data: rows,
       total: count
     };
   },
+
   async getMuseumById(id) {
-    return await Museum.findByPk(id);
+    logger.debug(`Fetching museum by ID: ${id}`);
+    const museum = await Museum.findByPk(id);
+    if (!museum) {
+      logger.warn(`Museum with ID=${id} not found`);
+    }
+    return museum;
   },
+
   async createMuseum(data) {
+    logger.debug(`Attempting to create museum: ${JSON.stringify(data)}`);
     const exists = await Museum.findOne({
       where: {
         [Op.or]: [
@@ -35,6 +50,7 @@ const museumService = {
       }
     });
     if (exists) {
+      logger.warn(`Conflict creating museum: potential duplicate for name, website, or contact`);
       if (exists.museum_name === data.museum_name) {
         throw new Error('A museum with that name already exists');
       }
@@ -45,11 +61,21 @@ const museumService = {
         throw new Error('A museum with that contact number already exists');
       }
     }
+
+    const newMuseum = await Museum.create(data);
+    logger.info(`Museum created successfully with ID: ${newMuseum.museum_id}`);
     return await Museum.create(data);
   },
+
   async updateMuseum(id, data) {
+    logger.debug(`Updating museum ID=${id} with data: ${JSON.stringify(data)}`);
+
     const museum = await Museum.findByPk(id);
-    if (!museum) return null;
+    if (!museum) {
+      logger.warn(`Museum with ID=${id} not found`);
+      return null;
+    }
+
     if (data.museum_name || data.website || data.contact) {
       const conflict = await Museum.findOne({
         where: {
@@ -62,6 +88,8 @@ const museumService = {
         }
       });
       if (conflict) {
+        logger.warn(`Update conflict detected for museum ID=${id}`);
+
         if (conflict.museum_name === data.museum_name) {
           throw new Error('A museum with that name already exists');
         }
@@ -74,10 +102,21 @@ const museumService = {
       }
     }
     await museum.update(data);
+    logger.info(`Museum ID=${id} updated successfully`);
     return museum;
   },
+
   async deleteMuseum(id) {
-    return await Museum.destroy({ where: { museum_id: id } });
+    logger.debug(`Deleting museum with ID=${id}`);
+    const deleted = await Museum.destroy({ where: { museum_id: id } });
+
+    if (deleted) {
+      logger.info(`Museum ID=${id} deleted successfully`);
+    } else {
+      logger.warn(`Museum ID=${id} not found for deletion`);
+    }
+
+    return deleted;
   }
 };
 
