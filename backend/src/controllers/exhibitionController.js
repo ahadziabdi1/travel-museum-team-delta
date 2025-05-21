@@ -5,14 +5,20 @@ import db from '../models/index.js';
 
 export const getAllExhibitions = async (req, res) => {
   try {
-    const { page, limit, filter, search } = req.query;
+    const {
+      page = 1,
+      limit = 10,
+      filter = '',
+      search = '',
+    } = req.query;
+
     const result = await exhibitionService.getExhibitions({ page, limit, filter, search });
 
     res.json({
       exhibitions: result.exhibitions,
       totalExhibitions: result.totalExhibitions,
       totalPages: result.totalPages,
-      currentPage: page || 1,
+      currentPage: Number(page) || 1,
     });
   } catch (error) {
     res.status(500).json({ error: error.message });
@@ -21,10 +27,15 @@ export const getAllExhibitions = async (req, res) => {
 
 export const getExhibitionById = async (req, res) => {
   try {
+    if (!req.params.id) {
+      return res.status(400).json({ message: 'Exhibition ID is required' });
+    }
+
     const exhibition = await exhibitionService.getExhibitionById(req.params.id);
     res.json(exhibition);
   } catch (error) {
-    res.status(404).json({ message: error.message });
+    const statusCode = error.message.includes('not found') ? 404 : 500;
+    res.status(statusCode).json({ message: error.message });
   }
 };
 
