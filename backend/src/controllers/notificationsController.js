@@ -17,16 +17,6 @@ export const getNotifications = async (req, res) => {
   }
 };
 
-export const getNotificationsForUser = async (req, res) => {
-  try {
-    const notifications = await notificationService.getNotificationsForUser(req.params.userId);
-    res.json(notifications);
-  } catch (err) {
-    console.error(err);
-    res.status(500).json({ message: err.message || 'Failed to fetch notifications' });
-  }
-};
-
 export const createNotification = async (req, res) => {
   try {
     const { name, email, title, message } = req.body;
