@@ -101,7 +101,6 @@ describe('getAllExhibitions Controller', () => {
   it('should handle invalid parameter types gracefully', async () => {
     req.query = { page: 'invalid', limit: 'not-a-number' };
 
-    // Service should handle validation, but we test the controller passes them through
     td.when(exhibitionService.getExhibitions({
       page: 'invalid',
       limit: 'not-a-number',
