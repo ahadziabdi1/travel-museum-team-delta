@@ -12,6 +12,17 @@ const filterConfig = {
         { label: "Admin", value: "admin" },
       ],
     },
+    {
+      key: "activity",
+      label: "Activity",
+      options: [
+        { label: "All", value: "" },
+        { label: "Today", value: "1d" },
+        { label: "Last 7 Days", value: "7d" },
+        { label: "Last 30 Days", value: "30d" },
+        { label: "Last 6 Months", value: "180d" },
+      ]
+    }
   ],
 
   exhibitions: [

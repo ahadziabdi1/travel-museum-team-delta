@@ -11,7 +11,6 @@ module.exports = {
         title: 'Welcome to the Platform',
         message: 'Hello Curator! Your account has been created and activated.',
         read: true,
-        reply: null,
         replied: false,
         createdAt: new Date(),
         updatedAt: new Date()
@@ -24,7 +23,6 @@ module.exports = {
         title: 'New Exhibition at the Louvre',
         message: 'Join us this week at the Louvre for a Monet retrospective!',
         read: false,
-        reply: null,
         replied: false,
         createdAt: new Date(),
         updatedAt: new Date()
@@ -37,7 +35,6 @@ module.exports = {
         title: 'Invitation to Private Tour',
         message: 'You have been selected for a special MET tour this weekend.',
         read: false,
-        reply: 'Wow, thank you!',
         replied: true,
         createdAt: new Date(),
         updatedAt: new Date()
@@ -50,7 +47,6 @@ module.exports = {
         title: 'Inquiry about Monet Exhibit',
         message: 'Will there be original pieces from private collections?',
         read: true,
-        reply: 'Yes, some will be on display!',
         replied: true,
         createdAt: new Date(),
         updatedAt: new Date()
@@ -63,7 +59,6 @@ module.exports = {
         title: 'Account Help Needed',
         message: 'I can’t reset my password. Can you help?',
         read: false,
-        reply: null,
         replied: false,
         createdAt: new Date(),
         updatedAt: new Date()

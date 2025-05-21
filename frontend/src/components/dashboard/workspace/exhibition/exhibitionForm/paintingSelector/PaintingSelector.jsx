@@ -15,10 +15,17 @@ export default function PaintingSelector({
   );
 
   return useMemo(() => {
-    const allPaintings = [...available, ...unavailable, ...attachedPaintings];
-    const allMap = new Map(allPaintings.map(p => [p.painting_id, p]));
-    const unavailableMap = new Map(unavailable.map(p => [p.painting_id, p]));
+    const allMap = new Map();
 
+    attachedPaintings.forEach(p => allMap.set(p.painting_id, p));
+    unavailable.forEach(p => {
+      if (!allMap.has(p.painting_id)) allMap.set(p.painting_id, p);
+    });
+    available.forEach(p => {
+      if (!allMap.has(p.painting_id)) allMap.set(p.painting_id, p);
+    });
+
+    const unavailableMap = new Map(unavailable.map(p => [p.painting_id, p]));
     const attachedItems = painting_ids
       .map(id => allMap.get(id))
       .filter(Boolean)
@@ -27,15 +34,9 @@ export default function PaintingSelector({
         isUnavailable: unavailableMap.has(p.painting_id),
         unavailable_ranges: unavailableMap.get(p.painting_id)?.unavailable_ranges || []
       }))
-      .sort((a, b) => {
-        if (a.isUnavailable !== b.isUnavailable) {
-          return Number(a.isUnavailable) - Number(b.isUnavailable);
-        }
-        return a.painting_id - b.painting_id; // or 0 to preserve current order
-      });
-      
+      .sort((a, b) => Number(a.isUnavailable) - Number(b.isUnavailable));
 
-    const remaining = allPaintings
+    const remaining = Array.from(allMap.values())
       .filter(p => !painting_ids.includes(p.painting_id))
       .map(p => ({
         ...p,

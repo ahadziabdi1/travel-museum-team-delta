@@ -36,10 +36,6 @@ module.exports = {
         type: Sequelize.BOOLEAN,
         defaultValue: false
       },
-      reply: {
-        type: Sequelize.TEXT,
-        allowNull: true
-      },
       replied: {
         type: Sequelize.BOOLEAN,
         defaultValue: false

@@ -15,7 +15,6 @@ const Notification = sequelize.define('Notification', {
   title: { type: DataTypes.TEXT, allowNull: true },
   message: { type: DataTypes.TEXT, allowNull: false },
   read: { type: DataTypes.BOOLEAN, defaultValue: false },
-  reply: { type: DataTypes.TEXT, allowNull: true },
   replied: { type: DataTypes.BOOLEAN, defaultValue: false },
 }, {
   tableName: 'notifications',

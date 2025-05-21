@@ -1,6 +1,4 @@
 import notificationService from '../services/notificationsService.js';
-import { mapNotification } from "../utils/mapNotification.js";
-
 const ADMIN_ID = 1;
 
 export const getNotifications = async (req, res) => {
@@ -18,7 +16,6 @@ export const getNotifications = async (req, res) => {
     res.status(500).json({ message: "Failed to fetch notifications" });
   }
 };
-
 
 export const getNotificationsForUser = async (req, res) => {
   try {
@@ -48,13 +45,13 @@ export const createNotification = async (req, res) => {
     });
 
     req.io.emit("notificationCreated", notification); 
+
     res.status(201).json(notification);
   } catch (err) {
     console.error(err);
     res.status(500).json({ message: "Failed to create notification" });
   }
 };
-
 
 export const markAsRead = async (req, res) => {
   try {
@@ -71,7 +68,6 @@ export const markAsRead = async (req, res) => {
   }
 };
 
-
 export const replyToNotification = async (req, res) => {
   try {
     const notificationId = req.params.notificationId;
@@ -85,6 +81,22 @@ export const replyToNotification = async (req, res) => {
   } catch (err) {
     console.error(err);
     res.status(500).json({ message: 'Failed to reply to notification' });
+  }
+};
+
+
+export const deleteNotification = async (req, res) => {
+  try {
+    const notificationId = req.params.notificationId;
+    await notificationService.deleteNotification(notificationId);
+    res.json({ message: 'Notification deleted successfully' });
+  } catch (err) {
+    console.error(err);
+    if (err.message === 'Notification not found') {
+      res.status(404).json({ message: err.message });
+    } else {
+      res.status(500).json({ message: err.message || 'Failed to delete notification' });
+    }
   }
 };
 

@@ -98,6 +98,15 @@ const notificationService = {
         notification.reply = replyText;
         notification.replied = true;
         return await notification.save();
+
+    },
+
+    deleteNotification: async (notificationId) => {
+        const notification = await Notification.findByPk(notificationId);
+        if (!notification) {
+            throw new Error('Notification not found');
+        }
+        await notification.destroy();
     }
 };
 
