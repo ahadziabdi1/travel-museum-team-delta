@@ -30,7 +30,7 @@ export default function NotificationList({
               <Card.Subtitle className="mb-2 text-muted">
                 From: {notif.name} ({notif.email})
               </Card.Subtitle>
-              <Card.Text className="text-truncate" style={{ maxWidth: "100%" }}>
+              <Card.Text className="line-clamp-2 text-break">
                 {notif.message}
               </Card.Text>
               <div className="d-flex justify-content-end gap-2">

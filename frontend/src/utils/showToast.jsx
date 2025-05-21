@@ -1,12 +1,10 @@
-import { toast } from 'react-toastify';
-import IconImage from '@/components/common/IconImage/IconImage';
-import React from 'react';
+import { toast } from "react-toastify";
+import IconImage from "@/components/common/IconImage/IconImage";
 
-export const showToast = (title, message) => {
-  console.log('🔥 showToast called:', title, message); // <- ADD THIS!
+export const showToast = (title, message, onClick, toastId = undefined) => {
 
   toast.info(
-    <div className="d-flex align-items-start gap-2">
+    <div className="cursor-pointer d-flex align-items-start gap-2" data-toast-id={toastId}>
       <IconImage iconClass="bi bi-bell-fill" size={24} />
       <div>
         <strong>{title}</strong>
@@ -14,11 +12,17 @@ export const showToast = (title, message) => {
       </div>
     </div>,
     {
-      position: 'top-right',
-      autoClose: 3000,
-      closeOnClick: true,
+      toastId, 
+      position: "top-right",
+      autoClose: 4000,
+      closeOnClick: false,
       pauseOnHover: true,
-      icon: false, 
+      icon: false,
+      onClick: () => {
+        console.log("🖱️ Toast clicked:", toastId);
+        if (onClick) onClick();
+        if (toastId) toast.dismiss(toastId);
+      },
     }
   );
 };

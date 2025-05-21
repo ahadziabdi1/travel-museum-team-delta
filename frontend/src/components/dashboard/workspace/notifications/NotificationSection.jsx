@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useState, useCallback } from "react";
 import { useNotifications } from "./useNotifications";
 import NotificationList from "./notificationList/NotificationList";
 import NotificationDetailsModal from "./notificationList/notificationModal/NotificationDetailsModal";
@@ -26,6 +26,19 @@ export default function NotificationSection() {
     fetchNotifications(page, pageSize, filters, search);
   }, [page, pageSize, filters, search, fetchNotifications]);
 
+  useEffect(() => {
+    const handleOpenFromGlobal = async (e) => {
+      const notif = e.detail;
+      setSelectedNotif(notif);
+      setDetailsModalVisible(true);
+      if (!notif.read) await handleMarkAsRead(notif);
+    };
+  
+    window.addEventListener("openNotificationModal", handleOpenFromGlobal);
+    return () => window.removeEventListener("openNotificationModal", handleOpenFromGlobal);
+  }, [handleMarkAsRead]);
+  
+
   const [showDel, setShowDel] = useState(false);
   const [toDelete, setToDelete] = useState(null);
   const onDeleteClick = (notif) => {
@@ -38,27 +51,31 @@ export default function NotificationSection() {
     setToDelete(null);
   };
 
+  const onMarkAsReadClick = async (notif) => {
+    window.dispatchEvent(new CustomEvent("notificationManuallyViewed", { detail: notif.notification_id }));
+    await handleMarkAsRead(notif);
+  };
   
-
 
   const [detailsModalVisible, setDetailsModalVisible] = useState(false);
   const [selectedNotif, setSelectedNotif] = useState(null);
-  const onOpenDetails = async (notif) => {
+
+  const onOpenDetails = useCallback(async (notif) => {
+    window.dispatchEvent(new CustomEvent("notificationManuallyViewed", { detail: notif.notification_id }));
+  
     setSelectedNotif(notif);
     setDetailsModalVisible(true);
-    if (!notif.read) {
-      await handleMarkAsRead(notif);
-    }
-  };
+    if (!notif.read) await handleMarkAsRead(notif);
+  }, [handleMarkAsRead]);
+  
 
   const handleReplyAndClose = (notif) => {
     const mailto = `mailto:${notif.email}?subject=Re: ${notif.title}&body=${encodeURIComponent(
       notif.reply || ""
     )}`;
     window.open(mailto, "_blank");
-    setDetailsModalVisible(false); 
+    setDetailsModalVisible(false);
   };
-  
 
   return (
     <>
@@ -71,7 +88,7 @@ export default function NotificationSection() {
         notifications={notifications}
         onReply={handleReplyAndClose}
         onDelete={onDeleteClick}
-        onMarkAsRead={handleMarkAsRead}
+        onMarkAsRead={onMarkAsReadClick}
         onOpenDetails={onOpenDetails}
       />
 

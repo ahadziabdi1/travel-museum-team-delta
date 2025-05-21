@@ -1,47 +1,64 @@
 import { useEffect, useContext } from "react";
 import { SocketContext } from "@/context/SocketContext";
 
-const useSocketEvents = (onAnyChange, onNotificationEvent) => {
+/**
+ * @param {Function|null} onAnyChange - Called for general entity updates (e.g., userCreated, exhibitionCreated)
+ * @param {Function|null} onNotificationEvent - Called for notification events (e.g., notificationCreated)
+ * @param {Function|null} onStatisticsEvent - Called when statistics are updated
+ */
+const useSocketEvents = (onAnyChange, onNotificationEvent, onStatisticsEvent) => {
   const socket = useContext(SocketContext);
 
   useEffect(() => {
-    socket.on("userCreated", onAnyChange);
-    socket.on("userUpdated", onAnyChange);
-    socket.on("userDeleted", onAnyChange);
-    socket.on("userToggledBlocked", onAnyChange);
+    if (!socket || typeof socket.on !== "function") return;
 
-    socket.on("paintingCreated", onAnyChange);
-    socket.on("exhibitionCreated", onAnyChange);
-    socket.on("reviewCreated", onAnyChange);
-    socket.on("museumCreated", onAnyChange);
-    socket.on("statistics_updated", onAnyChange);
+    // General entity events
+    const generalEvents = [
+      "userCreated",
+      "userUpdated",
+      "userDeleted",
+      "userToggledBlocked",
+      "paintingCreated",
+      "exhibitionCreated",
+      "reviewCreated",
+      "museumCreated",
+    ];
 
+    generalEvents.forEach((event) => {
+      socket.on(event, onAnyChange);
+    });
+
+    // Statistics
+    if (onStatisticsEvent) {
+      socket.on("statistics_updated", onStatisticsEvent);
+    }
+
+    // Notifications
     if (onNotificationEvent) {
+      socket.on("notificationCreated", onNotificationEvent);
       socket.on("notificationRead", onNotificationEvent);
       socket.on("notificationReplied", onNotificationEvent);
-      socket.on("notificationCreated", onNotificationEvent);
     }
-    
 
     return () => {
-      socket.off("userCreated", onAnyChange);
-      socket.off("userUpdated", onAnyChange);
-      socket.off("userDeleted", onAnyChange);
-      socket.off("userToggledBlocked", onAnyChange);
+      generalEvents.forEach((event) => {
+        socket.off(event, onAnyChange);
+      });
 
-      socket.off("paintingCreated", onAnyChange);
-      socket.off("exhibitionCreated", onAnyChange);
-      socket.off("reviewCreated", onAnyChange);
-      socket.off("museumCreated", onAnyChange);
-      socket.off("statistics_updated", onAnyChange);
+      if (onStatisticsEvent) {
+        socket.off("statistics_updated", onStatisticsEvent);
+      }
 
       if (onNotificationEvent) {
+        socket.off("notificationCreated", onNotificationEvent);
         socket.off("notificationRead", onNotificationEvent);
         socket.off("notificationReplied", onNotificationEvent);
-        socket.off("notificationCreated", onNotificationEvent); 
       }
+
+      socket.off("connect");
+      socket.offAny();
     };
-  }, [socket, onAnyChange, onNotificationEvent]);
+  }, [socket, onAnyChange, onNotificationEvent, onStatisticsEvent]);
 };
 
 export default useSocketEvents;

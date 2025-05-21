@@ -24,7 +24,11 @@ export default function NotificationDetailsModal({ show, onHide, notification, o
         </Row>
         <Row>
           <Col sm={4}><strong>Message:</strong></Col>
-          <Col sm={8}><div style={{ whiteSpace: "pre-wrap" }}>{notification.message}</div></Col>
+          <Col sm={8}>
+            <div className="message-box text-break overflow-auto">
+              {notification.message}
+            </div>
+          </Col>
         </Row>
       </Modal.Body>
       <Modal.Footer>

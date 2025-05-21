@@ -44,7 +44,12 @@ export const createNotification = async (req, res) => {
       message,
     });
 
-    req.io.emit("notificationCreated", notification); 
+    const enrichedNotification = {
+      ...notification.toJSON(),
+      notification_id: notification.id,
+    };
+    
+    req.io.to("admin-room").emit("notificationCreated", enrichedNotification);
 
     res.status(201).json(notification);
   } catch (err) {
@@ -59,7 +64,9 @@ export const markAsRead = async (req, res) => {
 
     await notificationService.markNotificationAsRead(notificationId);
 
-    req.io.emit('notificationRead', { notificationId });
+    req.io.emit('notificationRead', {
+      notification_id: notificationId,
+    });
 
     res.json({ message: 'Notification marked as read' });
   } catch (err) {
