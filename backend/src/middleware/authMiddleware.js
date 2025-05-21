@@ -54,8 +54,38 @@ const ensureSelfOrAdmin = (req, res, next) => {
   throw new Unauthorized('Forbidden: can only access your own resource');
 };
 
+const optionalAuth = (req, res, next) => {
+  const authHeader = req.headers['authorization'];
+  const token = authHeader?.startsWith('Bearer ')
+    ? authHeader.split(' ')[1]
+    : req.cookies?.token;
+
+  if (!token) {
+    return next();
+  }
+
+  jwt.verify(token, config.jwtSecret, (err, decoded) => {
+    if (err) {
+      return next();
+    }
+
+    req.user = {
+      id: decoded.id,
+      email: decoded.email,
+      name: decoded.name,
+      role: decoded.role,
+      museum_id: decoded.museum_id
+    };
+
+    next();
+  });
+};
+
+
+
 export default {
   hasToken: errorHandler(hasToken),
   ensureAdmin: errorHandler(ensureAdmin),
   ensureSelfOrAdmin: errorHandler(ensureSelfOrAdmin),
+  optionalAuth: errorHandler(optionalAuth),
 };
