@@ -1,5 +1,4 @@
 import notificationService from '../services/notificationsService.js';
-
 const ADMIN_ID = 1;
 
 export const getNotifications = async (req, res) => {
@@ -22,7 +21,7 @@ export const createNotification = async (req, res) => {
   try {
     const { name, email, title, message } = req.body;
 
-    const receiver_id = ADMIN_ID;
+    const receiver_id = ADMIN_ID; 
     const sender_id = req.user?.id || null;
     const notificationTitle = title || `Contact Form Message from ${name}`;
 
@@ -35,7 +34,13 @@ export const createNotification = async (req, res) => {
       message,
     });
 
-    req.io.emit("notificationCreated", notification);
+    const enrichedNotification = {
+      ...notification.toJSON(),
+      notification_id: notification.id,
+    };
+    
+    req.io.to("admin-room").emit("notificationCreated", enrichedNotification);
+
     res.status(201).json(notification);
   } catch (err) {
     console.error(err);
@@ -49,7 +54,9 @@ export const markAsRead = async (req, res) => {
 
     await notificationService.markNotificationAsRead(notificationId);
 
-    req.io.emit('notificationRead', { notificationId });
+    req.io.emit('notificationRead', {
+      notification_id: notificationId,
+    });
 
     res.json({ message: 'Notification marked as read' });
   } catch (err) {
@@ -74,6 +81,7 @@ export const replyToNotification = async (req, res) => {
   }
 };
 
+
 export const deleteNotification = async (req, res) => {
   try {
     const notificationId = req.params.notificationId;
@@ -88,3 +96,4 @@ export const deleteNotification = async (req, res) => {
     }
   }
 };
+
