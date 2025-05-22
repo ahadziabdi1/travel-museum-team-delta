@@ -115,12 +115,25 @@ export default function GenericForm({
         }
       });
     } catch (err) {
-      const msg =
-        err.response?.data?.error ||
-        err.response?.data?.message ||
-        err.message ||
-        "Save failed";
-      toast.error(msg);
+      if (err.response?.status === 400 || err.response?.status === 422) {
+        const errors = err.response?.data?.errors;
+      
+        if (errors && typeof errors === "object") {
+          Object.values(errors).forEach((message) => {
+            toast.error(message); // ✅ Only the error message
+          });
+        } else {
+          const msg = err.response?.data?.message || "Validation failed";
+          toast.error(msg);
+        }
+      } else {
+        const msg =
+          err.response?.data?.error ||
+          err.response?.data?.message ||
+          err.message ||
+          "Save failed";
+        toast.error(msg);
+      }
     }
   };
   

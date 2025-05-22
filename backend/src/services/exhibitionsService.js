@@ -5,6 +5,7 @@ import Museum from '../models/museums.model.js';
 import { Op, Sequelize } from 'sequelize';
 import logger from '../services/loggerService.js';
 
+
 export const getExhibitions = async (
     { page = 1, limit = 10, filter, search, is_published }, user = {}
 ) => {
