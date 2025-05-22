@@ -15,7 +15,7 @@ export default function NotificationList({
         return (
           <Card
             key={notif.notification_id || fallbackKey}
-            className="mb-3 shadow-sm"
+            className="cursor-pointer mb-3 shadow-sm"
             onDoubleClick={() => onOpenDetails(notif)}
           >
             <Card.Body>

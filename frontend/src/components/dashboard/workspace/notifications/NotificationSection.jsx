@@ -109,7 +109,7 @@ export default function NotificationSection() {
         onConfirm={confirmDelete}
         confirmText="Delete"
         cancelText="Cancel"
-        confirmVariant="danger"
+        confirmVariant="brown"
       >
         Are you sure you want to delete the message from{" "}
         <strong>{toDelete?.name}</strong>?
