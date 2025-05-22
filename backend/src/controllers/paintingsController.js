@@ -1,13 +1,11 @@
 import paintingService from '../services/paintingsService.js';
-import { Op } from 'sequelize';
-import { Painting } from '../models/index.js';
 
 export const createPainting = async (req, res) => {
   try {
     const {
       artist_id,
       painting_title,
-      year,  
+      year,
       medium,
       dimensions,
       painting_description,
@@ -40,50 +38,22 @@ export const createPainting = async (req, res) => {
     req.io?.emit('paintingCreated', newPainting);
 
     res.status(201).json({
-      message: 'Painting created successfully with id:',
+      message: 'Painting created successfully',
       painting_id: newPainting.painting_id
     });
   } catch (err) {
-    console.error("Create painting error:", err);
-    res.status(500).json({ error: err.message || 'Failed to create painting.' });
-  }
-};
-
-
-export const getAllPaintings = async (req, res) => {
-  const page = parseInt(req.query.page) || 1;
-  const limit = parseInt(req.query.limit) || 6;
-  const search = req.query.search || "";
-  try {
-    const result = await paintingService.getAllPaintings(page, limit, search);
-    res.status(200).json(result);
-  } catch (error) {
-    res.status(500).json({ message: 'Error retrieving paintings', error: error.message });
-  }
-};
-
-export const getPaintingById = async (req, res) => {
-  const { id } = req.params;
-
-  try {
-    if (isNaN(id)) {
-      return res.status(400).json({ message: "Invalid painting ID" });
+    if (err.status === 422 && err.details) {
+      return res.status(422).json({
+        success: false,
+        message: "Validation failed",
+        errors: err.details
+      });
     }
 
-    if (id === "all") {
-      const paintings = await paintingService.getAllPaintings();
-      return res.json(paintings);
-    }
-
-    const painting = await paintingService.getPaintingById(parseInt(id));
-    if (!painting) {
-      return res.status(404).json({ message: "Painting not found" });
-    }
-
-    res.json(painting);
-  } catch (error) {
-    console.error(error);
-    res.status(500).json({ message: "Server error" });
+    res.status(err.status || 400).json({
+      success: false,
+      message: err.message || 'Failed to create painting.'
+    });
   }
 };
 
@@ -92,7 +62,7 @@ export const updatePainting = async (req, res) => {
   const {
     artist_id,
     painting_title,
-    year,      
+    year,
     medium,
     dimensions,
     painting_description,
@@ -113,7 +83,7 @@ export const updatePainting = async (req, res) => {
     const updatedPainting = {
       artist_id,
       painting_title,
-      year,     
+      year,
       medium,
       dimensions,
       painting_description,
@@ -124,17 +94,22 @@ export const updatePainting = async (req, res) => {
     };
 
     const updated = await paintingService.updatePainting(id, updatedPainting);
-    if (updated) {
-      req.io?.emit('paintingUpdated', updatedPainting);
-      return res.status(200).json(updated);
+
+    req.io?.emit('paintingUpdated', updated);
+    return res.status(200).json(updated);
+  } catch (err) {
+    if (err.status === 422 && err.details) {
+      return res.status(422).json({
+        success: false,
+        message: "Validation failed",
+        errors: err.details
+      });
     }
 
-    return res.status(404).json({ error: 'Painting not found' });
-  } catch (err) {
-    if (err.message.includes('already exists')) {
-      return res.status(400).json({ error: err.message });
-    }
-    res.status(500).json({ error: 'Internal server error' });
+    res.status(err.status || 500).json({
+      success: false,
+      message: err.message || 'Internal server error'
+    });
   }
 };
 
@@ -149,11 +124,40 @@ export const deletePainting = async (req, res) => {
       deletedPainting
     });
   } catch (err) {
-    if (err.message === 'Painting not found') {
-      return res.status(404).json({ error: err.message });
+    res.status(err.status || 500).json({
+      success: false,
+      message: err.message || 'Failed to delete painting.'
+    });
+  }
+};
+
+export const getAllPaintings = async (req, res) => {
+  const page = parseInt(req.query.page) || 1;
+  const limit = parseInt(req.query.limit) || 6;
+  const search = req.query.search || "";
+  try {
+    const result = await paintingService.getAllPaintings(page, limit, search);
+    res.status(200).json(result);
+  } catch (err) {
+    res.status(err.status || 500).json({ error: err.message });
+  }
+};
+
+export const getPaintingById = async (req, res) => {
+  const { id } = req.params;
+  try {
+    if (id === "all") {
+      const paintings = await paintingService.getAllPaintings();
+      return res.status(200).json(paintings);
     }
-    console.error(err);
-    res.status(500).json({ error: 'Failed to delete painting.' });
+
+    const painting = await paintingService.getPaintingById(parseInt(id));
+    return res.status(200).json(painting);
+  } catch (err) {
+    res.status(err.status || 500).json({
+      success: false,
+      message: err.message || "Failed to fetch painting"
+    });
   }
 };
 
@@ -170,8 +174,10 @@ export const getPaintingsByUser = async (req, res) => {
     const paintings = await paintingService.getPaintingsByUser(userId);
     res.status(200).json(paintings);
   } catch (err) {
-    console.error("Error in getPaintingsByUser:", err);
-    res.status(500).json({ error: 'Server error while fetching paintings.' });
+    res.status(err.status || 500).json({
+      success: false,
+      message: err.message || 'Server error while fetching paintings.'
+    });
   }
 };
 
@@ -179,65 +185,38 @@ export const getDistinctStyles = async (req, res) => {
   try {
     const styles = await paintingService.getUniqueStyles();
     res.status(200).json(styles);
-  } catch (error) {
-    console.error('Error fetching distinct styles:', error);
-    res.status(500).json({ message: 'Error fetching styles' });
+  } catch (err) {
+    res.status(err.status || 500).json({
+      success: false,
+      message: err.message || 'Failed to fetch painting styles.'
+    });
   }
 };
 
 export const getPaintingsByStyle = async (req, res) => {
   try {
-    const style = req.params.style.toLowerCase(); // from URL param
+    const style = req.params.style?.toLowerCase() || "";
     const page = parseInt(req.query.page) || 1;
     const limit = parseInt(req.query.limit) || 6;
     const search = req.query.search || "";
 
-    const offset = (page - 1) * limit;
-
-    // Build where clause dynamically
-    const whereClause = {};
-
-    // Filter by style if not "all"
-    if (style !== "all") {
-      whereClause.style = {
-        [Op.iLike]: style,
-      };
-    }
-
-    // Add search by title (or another field) if provided
-    if (search) {
-      whereClause.title = {
-        [Op.iLike]: `%${search}%`,
-      };
-    }
-
-    const { rows, count } = await Painting.findAndCountAll({
-      where: whereClause,
-      offset,
-      limit,
-      order: [["createdAt", "DESC"]],
+    const result = await paintingService.getPaintingsByStyle(page, limit, search, style);
+    res.status(200).json(result);
+  } catch (err) {
+    res.status(err.status || 500).json({
+      success: false,
+      message: err.message || "Error fetching paintings by style"
     });
-
-    res.status(200).json({
-      data: rows,
-      total: count,
-    });
-  } catch (error) {
-    console.error("Error fetching paintings by style:", error);
-    res.status(500).json({ error: "Server error" });
   }
 };
 
-
 export const getDashboardPaintings = async (req, res) => {
-  // pull style alongside the others
-  const page     = parseInt(req.query.page,  10) || 1;
-  const limit    = parseInt(req.query.limit, 10) || 6;
-  const search   = req.query.search    || "";
-  const artistId = req.query.artistId;  
-  const style    = req.query.style;      
+  const page = parseInt(req.query.page, 10) || 1;
+  const limit = parseInt(req.query.limit, 10) || 6;
+  const search = req.query.search || "";
+  const artistId = req.query.artistId;
+  const style = req.query.style;
 
-  // build your user object
   const user = req.user || {
     id: req.id,
     role: req.role,
@@ -251,11 +230,13 @@ export const getDashboardPaintings = async (req, res) => {
       search,
       artistId,
       user,
-      style      
+      style
     );
-    return res.json(result);
+    res.status(200).json(result);
   } catch (err) {
-    console.error(err);
-    return res.status(500).json({ error: err.message });
+    res.status(err.status || 500).json({
+      success: false,
+      message: err.message || "Failed to fetch dashboard paintings"
+    });
   }
 };
