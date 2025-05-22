@@ -1,5 +1,6 @@
 import nodemailer from 'nodemailer';
 import config from '../config/config.js';
+import logger from './loggerService.js';
 
 const transporter = nodemailer.createTransport({
   service: 'gmail',
@@ -21,10 +22,10 @@ export const sendMail = async (to, subject, text) => {
 
   try {
     await transporter.sendMail(mailOptions);
-    console.log('Email sent successfully');
+    logger.info(`Email sent to ${to} with subject: ${subject}`);
   } catch (err) {
-    console.error('Error sending email:', err);
-    console.log('SMTP credentials:', config.smtpUser, config.smtpPass);
+    logger.error(`Error sending email to ${to}: ${err.message}`);
+    logger.info(`SMTP credentials: ${config.smtpUser}, ${config.smtpPass}`);
     throw new Error('Email send failed');
   }
 };
