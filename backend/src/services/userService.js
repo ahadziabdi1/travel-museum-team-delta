@@ -1,6 +1,6 @@
 import { Op } from 'sequelize';
-import bcrypt from 'bcryptjs';
 import { User } from '../models/index.js';
+import logger from './loggerService.js';
 
 const userService = {
   /** Fetch one user by PK */
@@ -17,22 +17,26 @@ const userService = {
 
   /** Create a new user (visitor or curator) */
   async createUser(data) {
+    logger.info(`Attempting to create user with email: ${data.email}`);
     const exists = await User.findOne({
-      where: {
-        [Op.or]: [{ email: data.email }]
-      }
+      where: { [Op.or]: [{ email: data.email }] }
     });
     if (exists) {
+      logger.warn(`User creation failed: email already exists (${data.email})`);
       throw new Error('A user with that email or name already exists');
     }
     if (data.museum_id && data.role !== 'curator') {
+      logger.warn(`Invalid museum_id for non-curator user: ${data.email}`);
       throw new Error('museum_id can only be set for users with role curator');
     }
-    return User.create(data);
+    const newUser = await User.create(data);
+    logger.info(`User created successfully with ID: ${newUser.user_id}`);
+    return newUser;
   },
 
   /** Paginated & filtered list of users */
   async getUsersPaginated(page = 1, limit = 10, filters = {}) {
+    logger.info(`Fetching paginated users - Page: ${page}, Limit: ${limit}`);
     const offset = (page - 1) * limit;
     const where = {};
   
@@ -76,15 +80,19 @@ const userService = {
       limit,
       offset
     });
-  
+    logger.info(`Fetched ${rows.length} users`);
     return { total: count, users: rows };
   },
   
 
   /** Update an existing user */
   async updateUser(id, data) {
+    logger.info(`Updating user ID: ${id}`);
     const user = await User.findByPk(id);
-    if (!user) return null;
+    if (!user) {
+      logger.warn(`User not found for update: ID ${id}`);
+      return null;
+    }
 
     if (data.email || data.name) {
       const conflict = await User.findOne({
@@ -97,37 +105,50 @@ const userService = {
         }
       });
       if (conflict) {
+        logger.warn(`Conflict in update: email or name already exists`);
         throw new Error('A user with that email or name already exists');
       }
     }
 
     const roleToCheck = data.role ?? user.role;
     if (data.museum_id && roleToCheck !== 'curator') {
+      logger.warn(`Invalid museum_id set for user ID: ${id}`);
       throw new Error('museum_id can only be set for users with role curator');
     }
 
     await user.update(data);
+    logger.info(`User ID ${id} updated successfully`);
     return user;
   },
 
   /** Delete a user by ID */
   async deleteUser(id) {
+    logger.warn(`Deleting user ID: ${id}`);
     return User.destroy({ where: { user_id: id } });
   },
 
   /** Toggle block/unblock a user */
   async toggleBlock(id) {
+    logger.info(`Toggling block status for user ID: ${id}`);
     const user = await User.findByPk(id);
-    if (!user) return null;
+    if (!user) {
+      logger.warn(`User not found for block toggle: ID ${id}`);
+      return null;
+    }
     user.is_blocked = !user.is_blocked;
     await user.save();
+    logger.info(`User ID ${id} block status set to: ${user.is_blocked}`);
     return user;
   },
 
   /** Set verification token and expiry for a user */
   async setVerificationToken(userId, token, expiry) {
+    logger.info(`Setting verification token for user ID: ${userId}`);
     const user = await User.findByPk(userId);
-    if (!user) return null;
+    if (!user) {
+      logger.warn(`User not found for setting token: ID ${userId}`);
+      return null;
+    }
     user.verificationToken = token;
     user.verificationTokenExpiry = expiry;
     await user.save();
@@ -136,6 +157,7 @@ const userService = {
 
   /** Verify user by token */
   async verifyUserByToken(token) {
+    logger.info(`Verifying user with token`);
     const user = await User.findOne({
       where: {
         verificationToken: token,
@@ -143,17 +165,21 @@ const userService = {
       }
     });
 
-    if (!user) return null;
+    if (!user) {
+      logger.warn(`Verification failed: invalid or expired token`);
+      return null;
+    }
 
     user.is_verified = true;
     user.verificationToken = null;
     user.verificationTokenExpiry = null;
     await user.save();
-
+    logger.info(`User ID ${user.user_id} verified successfully`);
     return user;
   },
 
   async markUserVerified(userId) {
+    logger.info(`Manually marking user ID ${userId} as verified`);
     return User.update(
       { is_verified: true, verificationToken: null, verificationTokenExpiry: null },
       { where: { user_id: userId } }
@@ -161,11 +187,12 @@ const userService = {
   },
 
   async getUserByEmail(email) {
+    logger.info(`Fetching user by email: ${email}`);
     return User.findOne({ where: { email } });
   },
-  //import { hashPassword } from '../utils/passwordUtils.js'; // adjust path as needed
 
   async updatePassword(userId, plainPassword) {
+    logger.info(`Updating password for user ID: ${userId}`);
     const { pass_hash, pass_salt } = await hashPassword(plainPassword);
     return User.update(
       { pass_hash, pass_salt },

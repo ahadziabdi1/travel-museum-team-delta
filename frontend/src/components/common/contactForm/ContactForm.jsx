@@ -73,9 +73,13 @@ const ContactForm = () => {
             };
 
             await createNotification(payload);
-
             toast.success('Your message has been sent successfully!');
-            setFormData({ name: '', email: '', message: '' });
+
+            setFormData({ 
+                name: isEmailLocked ? name : '',
+                email: isEmailLocked ? email : '', 
+                message: '' 
+            });
             setValidated(false);
         } catch (error) {
             console.error('Error submitting form:', error);
