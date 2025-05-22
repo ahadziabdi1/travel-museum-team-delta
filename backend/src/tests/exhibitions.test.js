@@ -1,6 +1,8 @@
 import { expect } from 'chai';
 import sinon from 'sinon';
 import esmock from 'esmock';
+import Exhibition from '../models/exhibitions.model.js';
+import db from '../models/index.js';
 
 describe('Exhibition Controller', () => {
   let exhibitionServiceMock;
@@ -16,7 +18,9 @@ describe('Exhibition Controller', () => {
       publishExhibition: sinon.stub(),
       deleteExhibition: sinon.stub(),
       addPaintingsToExhibition: sinon.stub(),
-      getPaintingsByExhibition: sinon.stub()
+      getPaintingsByExhibition: sinon.stub(),
+      getPaintingsWithAvailability: sinon.stub(),
+      removePaintingsFromExhibition: sinon.stub()
     };
 
     exhibitionController = await esmock('../controllers/exhibitionController.js', {
@@ -1067,7 +1071,7 @@ describe('Exhibition Controller', () => {
 
     let validationResultStub;
     before(async () => {
-      // Add this to your existing before hook
+
       validationResultStub = {
         isEmpty: sinon.stub(),
         array: sinon.stub()
@@ -1138,7 +1142,6 @@ describe('Exhibition Controller', () => {
       req.params.id = 'invalid';
       const mockErrors = [{ msg: 'Invalid value', param: 'id', location: 'params' }];
 
-      // Setup validation to fail
       validationResultStub.isEmpty.returns(false);
       validationResultStub.array.returns(mockErrors);
 
@@ -1189,4 +1192,508 @@ describe('Exhibition Controller', () => {
       )).to.be.true;
     });
   });
+
+  describe('getDashboardExhibitions Controller', () => {
+    const mockExhibitions = [
+      { id: 1, title: 'Exhibition 1', is_published: true },
+      { id: 2, title: 'Exhibition 2', is_published: false }
+    ];
+
+    const mockResult = {
+      exhibitions: mockExhibitions,
+      totalExhibitions: 2,
+      totalPages: 1,
+      currentPage: 1
+    };
+
+    beforeEach(() => {
+      req = {
+        query: {},
+        user: { id: 1, role: 'admin' }
+      };
+      res = {
+        json: sinon.spy(),
+        status: sinon.stub().returnsThis()
+      };
+      next = sinon.spy();
+    });
+
+    it('should return exhibitions with default pagination', async () => {
+      exhibitionServiceMock.getExhibitions.resolves(mockResult);
+
+      await exhibitionController.getDashboardExhibitions(req, res, next);
+
+      expect(exhibitionServiceMock.getExhibitions.calledWith(
+        {
+          page: undefined,
+          limit: undefined,
+          filter: undefined,
+          search: undefined,
+          is_published: undefined
+        },
+        req.user
+      )).to.be.true;
+
+      expect(res.json.calledWith({
+        exhibitions: mockExhibitions,
+        totalExhibitions: 2,
+        totalPages: 1,
+        currentPage: 1
+      })).to.be.true;
+    });
+
+    it('should pass all query parameters to service', async () => {
+      req.query = {
+        page: '2',
+        limit: '10',
+        filter: 'upcoming',
+        search: 'modern',
+        is_published: 'true'
+      };
+
+      exhibitionServiceMock.getExhibitions.resolves(mockResult);
+
+      await exhibitionController.getDashboardExhibitions(req, res, next);
+
+      expect(exhibitionServiceMock.getExhibitions.calledWith(
+        {
+          page: '2',
+          limit: '10',
+          filter: 'upcoming',
+          search: 'modern',
+          is_published: 'true'
+        },
+        req.user
+      )).to.be.true;
+    });
+
+    it('should handle service errors', async () => {
+      const error = new Error('Database error');
+      exhibitionServiceMock.getExhibitions.rejects(error);
+
+      await exhibitionController.getDashboardExhibitions(req, res, next);
+
+      expect(next.calledWith(error)).to.be.true;
+      expect(res.json.notCalled).to.be.true;
+    });
+
+    it('should work with only some parameters provided', async () => {
+      req.query = { page: '3', is_published: 'false' };
+      exhibitionServiceMock.getExhibitions.resolves(mockResult);
+
+      await exhibitionController.getDashboardExhibitions(req, res, next);
+
+      expect(exhibitionServiceMock.getExhibitions.calledWith(
+        {
+          page: '3',
+          limit: undefined,
+          filter: undefined,
+          search: undefined,
+          is_published: 'false'
+        },
+        req.user
+      )).to.be.true;
+    });
+
+    it('should handle empty results', async () => {
+      const emptyResult = {
+        exhibitions: [],
+        totalExhibitions: 0,
+        totalPages: 0,
+        currentPage: 1
+      };
+      exhibitionServiceMock.getExhibitions.resolves(emptyResult);
+
+      await exhibitionController.getDashboardExhibitions(req, res, next);
+
+      expect(res.json.calledWith(emptyResult)).to.be.true;
+    });
+
+    it('should pass user information to service', async () => {
+      req.user = { id: 2, role: 'curator' };
+      exhibitionServiceMock.getExhibitions.resolves(mockResult);
+
+      await exhibitionController.getDashboardExhibitions(req, res, next);
+
+      expect(exhibitionServiceMock.getExhibitions.calledWith(
+        sinon.match.any,
+        { id: 2, role: 'curator' }
+      )).to.be.true;
+    });
+
+    it('should handle invalid parameter types', async () => {
+      req.query = { page: 'invalid', limit: 'not-a-number' };
+      exhibitionServiceMock.getExhibitions.resolves(mockResult);
+
+      await exhibitionController.getDashboardExhibitions(req, res, next);
+
+      expect(exhibitionServiceMock.getExhibitions.calledWith(
+        {
+          page: 'invalid',
+          limit: 'not-a-number',
+          filter: undefined,
+          search: undefined,
+          is_published: undefined
+        },
+        req.user
+      )).to.be.true;
+    });
+  });
+
+  describe('getAvailablePaintings Controller', () => {
+    const mockAvailable = [
+      { painting_id: 1, paintingPic_url: 'url1', painting_title: 'Painting 1' }
+    ];
+    const mockUnavailable = [
+      {
+        painting_id: 2,
+        paintingPic_url: 'url2',
+        painting_title: 'Painting 2',
+        unavailable_ranges: [
+          { start: '2023-01-01', end: '2023-02-01', name: 'Conflict Exhibition' }
+        ]
+      }
+    ];
+
+    let findByPkStub;
+
+    beforeEach(() => {
+      req = {
+        params: {},
+        query: {},
+        user: { id: 1, role: 'curator', museum_id: 1 }
+      };
+      res = {
+        json: sinon.spy(),
+        status: sinon.stub().returnsThis()
+      };
+      next = sinon.spy();
+
+      findByPkStub = sinon.stub(Exhibition, 'findByPk');
+
+    });
+
+    afterEach(() => {
+      findByPkStub.restore();
+    });
+
+    it('should fetch available paintings without exhibition ID', async () => {
+      exhibitionServiceMock.getPaintingsWithAvailability.resolves({
+        available: mockAvailable,
+        unavailable: []
+      });
+
+      await exhibitionController.getAvailablePaintings(req, res, next);
+
+      expect(exhibitionServiceMock.getPaintingsWithAvailability.calledWith(
+        null, // exhibitionId
+        undefined, // start_date
+        undefined, // end_date
+        req.user,
+        [], // attachedIds
+        1,  // default page
+        24  // default limit
+      )).to.be.true;
+
+      expect(res.json.calledWith({
+        available: mockAvailable,
+        unavailable: []
+      })).to.be.true;
+    });
+
+    it('should handle exhibition with attached paintings', async () => {
+      req.params.id = '1';
+      const mockExhibition = {
+        paintings: [
+          { painting_id: 10 },
+          { painting_id: 20 }
+        ]
+      };
+
+      findByPkStub.resolves(mockExhibition);
+      exhibitionServiceMock.getPaintingsWithAvailability.resolves({
+        available: mockAvailable,
+        unavailable: mockUnavailable
+      });
+
+      await exhibitionController.getAvailablePaintings(req, res, next);
+
+      expect(findByPkStub.calledWith(1, sinon.match({
+        include: [{
+          model: db.Painting,
+          as: 'paintings',
+          attributes: ['painting_id']
+        }]
+      }))).to.be.true;
+
+      expect(exhibitionServiceMock.getPaintingsWithAvailability.calledWith(
+        1, // exhibitionId
+        undefined,
+        undefined,
+        req.user,
+        [10, 20], // attachedIds from mock exhibition
+        1,
+        24
+      )).to.be.true;
+    });
+
+    it('should return 404 if exhibition not found', async () => {
+      req.params.id = '999';
+      findByPkStub.resolves(null);
+
+      await exhibitionController.getAvailablePaintings(req, res, next);
+
+      expect(findByPkStub.calledWith(999, sinon.match({
+        include: [{
+          model: db.Painting,
+          as: 'paintings',
+          attributes: ['painting_id']
+        }]
+      }))).to.be.true;
+
+      expect(res.status.calledWith(404)).to.be.true;
+      expect(res.json.calledWith({ error: 'Not found' })).to.be.true;
+    });
+
+    it('should handle date range parameters', async () => {
+      req.query = {
+        start_date: '2023-01-01',
+        end_date: '2023-02-01',
+        page: '2',
+        limit: '12'
+      };
+
+      exhibitionServiceMock.getPaintingsWithAvailability.resolves({
+        available: mockAvailable,
+        unavailable: mockUnavailable
+      });
+
+      await exhibitionController.getAvailablePaintings(req, res, next);
+
+      expect(exhibitionServiceMock.getPaintingsWithAvailability.calledWith(
+        null,
+        '2023-01-01',
+        '2023-02-01',
+        req.user,
+        [],
+        2, // page from query
+        12 // limit from query
+      )).to.be.true;
+    });
+
+    it('should handle service errors', async () => {
+      const error = new Error('Database error');
+      exhibitionServiceMock.getPaintingsWithAvailability.rejects(error);
+
+      await exhibitionController.getAvailablePaintings(req, res, next);
+
+      expect(next.calledWith(error)).to.be.true;
+    });
+
+    it('should handle invalid exhibition ID format', async () => {
+      req.params.id = 'invalid';
+
+      exhibitionServiceMock.getPaintingsWithAvailability.resolves({
+        available: mockAvailable,
+        unavailable: []
+      });
+
+      await exhibitionController.getAvailablePaintings(req, res, next);
+
+      expect(exhibitionServiceMock.getPaintingsWithAvailability.calledWith(
+        NaN,
+        undefined,
+        undefined,
+        req.user,
+        [],
+        1,
+        24
+      )).to.be.true;
+    });
+
+    it('should handle empty attached paintings list', async () => {
+      req.params.id = '1';
+
+      findByPkStub.resolves({
+        paintings: []
+      });
+
+      exhibitionServiceMock.getPaintingsWithAvailability.resolves({
+        available: mockAvailable,
+        unavailable: []
+      });
+
+      await exhibitionController.getAvailablePaintings(req, res, next);
+
+      expect(findByPkStub.calledWith(1, sinon.match({
+        include: [{
+          model: db.Painting,
+          as: 'paintings',
+          attributes: ['painting_id']
+        }]
+      }))).to.be.true;
+
+      expect(exhibitionServiceMock.getPaintingsWithAvailability.calledWith(
+        1,
+        undefined,
+        undefined,
+        req.user,
+        [],
+        1,
+        24
+      )).to.be.true;
+    });
+
+    it('should handle different user roles', async () => {
+      req.user = { id: 2, role: 'admin' };
+      exhibitionServiceMock.getPaintingsWithAvailability.resolves({
+        available: mockAvailable,
+        unavailable: []
+      });
+
+      await exhibitionController.getAvailablePaintings(req, res, next);
+
+      expect(exhibitionServiceMock.getPaintingsWithAvailability.calledWith(
+        null,
+        undefined,
+        undefined,
+        { id: 2, role: 'admin' },
+        [],
+        1,
+        24
+      )).to.be.true;
+    });
+  });
+
+  describe('removePaintingsFromExhibition Controller', () => {
+    let removePaintingsStub;
+
+    beforeEach(() => {
+      req = {
+        params: { id: '1' },
+        body: { painting_ids: [101, 102] },
+        io: { emit: sinon.spy() }
+      };
+      res = {
+        json: sinon.spy(),
+        status: sinon.stub().returnsThis()
+      };
+      next = sinon.spy();
+
+      removePaintingsStub = exhibitionServiceMock.removePaintingsFromExhibition;
+    });
+
+    afterEach(() => {
+      sinon.restore();
+    });
+
+    it('should remove paintings and emit socket event', async () => {
+      removePaintingsStub.resolves();
+
+      await exhibitionController.removePaintingsFromExhibition(req, res, next);
+
+      expect(removePaintingsStub.calledWith(1, [101, 102])).to.be.true;
+
+      expect(req.io.emit.calledWith('paintingsRemoved', {
+        exhibitionId: '1',
+        paintingIds: [101, 102]
+      })).to.be.true;
+
+      expect(res.json.calledWith({ message: 'Removed' })).to.be.true;
+      expect(next.notCalled).to.be.true;
+    });
+
+    it('should handle exhibition not found error', async () => {
+      const error = new Error('Exhibition not found');
+      removePaintingsStub.rejects(error);
+
+      await exhibitionController.removePaintingsFromExhibition(req, res, next);
+
+      expect(next.calledWith(error)).to.be.true;
+      expect(res.json.notCalled).to.be.true;
+      expect(req.io.emit.notCalled).to.be.true;
+    });
+
+    it('should handle invalid exhibition ID format', async () => {
+      req.params.id = 'invalid';
+
+      await exhibitionController.removePaintingsFromExhibition(req, res, next);
+
+      expect(removePaintingsStub.calledWith(NaN, [101, 102])).to.be.true;
+    });
+
+    it('should handle empty painting_ids array', async () => {
+      req.body.painting_ids = [];
+      removePaintingsStub.resolves();
+
+      await exhibitionController.removePaintingsFromExhibition(req, res, next);
+
+      expect(removePaintingsStub.calledWith(1, [])).to.be.true;
+    });
+
+    it('should handle missing io instance gracefully', async () => {
+      delete req.io;
+      removePaintingsStub.resolves();
+
+      await exhibitionController.removePaintingsFromExhibition(req, res, next);
+
+      expect(res.json.calledWith({ message: 'Removed' })).to.be.true;
+      expect(next.notCalled).to.be.true;
+    });
+
+    it('should handle database errors during removal', async () => {
+      const error = new Error('Database error');
+      removePaintingsStub.rejects(error);
+
+      await exhibitionController.removePaintingsFromExhibition(req, res, next);
+
+      expect(next.calledWith(error)).to.be.true;
+    });
+  });
+
+  describe('getAllAvailablePaintings', () => {
+    let getPaintingsStub;
+
+    beforeEach(() => {
+      getPaintingsStub = exhibitionServiceMock.getPaintingsWithAvailability;
+
+      req = {
+        user: { id: 42, role: 'curator' }
+      };
+      res = {
+        json: sinon.spy()
+      };
+      next = sinon.spy();
+    });
+
+    afterEach(() => {
+      sinon.restore();
+    });
+
+    it('should return paintings with availability for the user', async () => {
+      const mockPaintings = [
+        { id: 1, title: 'Starry Night' },
+        { id: 2, title: 'Mona Lisa' }
+      ];
+
+      getPaintingsStub.resolves(mockPaintings);
+
+      await exhibitionController.getAllAvailablePaintings(req, res, next);
+
+      expect(getPaintingsStub.calledWith(null, null, null, req.user)).to.be.true;
+      expect(res.json.calledWith(mockPaintings)).to.be.true;
+      expect(next.notCalled).to.be.true;
+    });
+
+    it('should call next with error if service throws', async () => {
+      const error = new Error('Something went wrong');
+      getPaintingsStub.rejects(error);
+
+      await exhibitionController.getAllAvailablePaintings(req, res, next);
+
+      expect(next.calledWith(error)).to.be.true;
+      expect(res.json.notCalled).to.be.true;
+    });
+  });
+
 });

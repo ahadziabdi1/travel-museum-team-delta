@@ -255,14 +255,16 @@ export const getAvailablePaintings = async (req, res, next) => {
 export const removePaintingsFromExhibition = async (req, res, next) => {
   try {
     const { painting_ids } = req.body;
-    await exhibitionService.removePaintingsFromExhibition(
-      parseInt(req.params.id, 10),
-      painting_ids
-    );
-    req.io.emit('paintingsRemoved', {
-      exhibitionId: req.params.id,
-      paintingIds: painting_ids
-    });
+    const exhibitionId = parseInt(req.params.id, 10);
+    await exhibitionService.removePaintingsFromExhibition(exhibitionId, painting_ids);
+    
+    if (req.io) {
+      req.io.emit('paintingsRemoved', {
+        exhibitionId: req.params.id,
+        paintingIds: painting_ids
+      });
+    }
+
     res.json({ message: 'Removed' });
   } catch (err) {
     next(err);
@@ -280,4 +282,3 @@ export const getAllAvailablePaintings = async (req, res, next) => {
     next(err);
   }
 };
-
