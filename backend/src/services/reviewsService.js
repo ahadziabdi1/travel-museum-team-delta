@@ -14,8 +14,9 @@ export const findAllReviews = async () => {
         logger.info(`Fetched ${reviews.length} reviews`);
         return reviews;
     } catch (error) {
-        logger.error(`Failed to fetch all reviews: ${error.message}`);
-        throw error;
+        const message = `Failed to fetch all reviews: ${error.message}`;
+        logger.error(message);
+        throw new Error(message);
     }
 };
 
@@ -30,8 +31,9 @@ export const findReviewById = async (id) => {
         }
         return review;
     } catch (error) {
-        logger.error(`Error fetching review ${id}: ${error.message}`);
-        throw error;
+        const message = `Error fetching review ${id}: ${error.message}`;
+        logger.error(message);
+        throw new Error(message);
     }
 };
 

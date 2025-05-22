@@ -84,8 +84,9 @@ export const getExhibitions = async (
         };
 
     } catch (error) {
-        logger.error(`Error fetching exhibitions: ${error.message}`, { stack: error.stack });
-        throw error;
+        const message = `Error fetching exhibitions: ${error.message}`;
+        logger.error(message);
+        throw new Error(message);
     }
 };
 
@@ -111,7 +112,7 @@ export const getExhibitionById = async (id) => {
 
         if (!exhibition) {
             logger.warn(`Exhibition not found: ID=${id}`);
-            throw new Error('Exhibition not found');
+            return null;
         }
 
         logger.info(`Exhibition fetched successfully: ID=${id}`);
@@ -129,8 +130,9 @@ export const getExhibitionById = async (id) => {
         };
 
     } catch (error) {
-        logger.error(`Error fetching exhibition by ID ${id}: ${error.message}`, { stack: error.stack });
-        throw error;
+        const message = `Error fetching exhibition by ID ${id}: ${error.message}`;
+        logger.error(message);
+        throw new Error(message);
     }
 };
 
@@ -207,8 +209,9 @@ export const createExhibition = async (exhibitionData) => {
         return fullExhibition;
 
     } catch (error) {
-        logger.error(`Error creating exhibition: ${error.message}`, { stack: error.stack });
-        throw error;
+        const message = `Error creating exhibition: ${error.message}`;
+        logger.error(message);
+        throw new Error(message);
     }
 };
 
@@ -286,8 +289,9 @@ export const updateExhibition = async (id, exhibitionData) => {
         return updatedExhibition;
 
     } catch (error) {
-        logger.error(`Error updating exhibition ID=${id}: ${error.message}`, { stack: error.stack });
-        throw error;
+        const message = `Error updating exhibition ID=${id}: ${error.message}`;
+        logger.error(message);
+        throw new Error(message);
     }
 };
 
@@ -319,8 +323,9 @@ export const publishExhibition = async (id) => {
         return exhibition;
 
     } catch (error) {
-        logger.error(`Error publishing exhibition ID=${id}: ${error.message}`, { stack: error.stack });
-        throw error;
+        const message = `Error publishing exhibition ID=${id}: ${error.message}`;
+        logger.error(message);
+        throw new Error(message);
     }
 };
 
@@ -338,8 +343,9 @@ export const deleteExhibition = async (id) => {
         logger.info(`Exhibition with ID ${id} deleted successfully`);
         return { message: 'Exhibition deleted successfully', id };
     } catch (error) {
-        logger.error(`Error deleting exhibition ${id}: ${error.message}`);
-        throw error;
+        const message = `Error deleting exhibition ${id}: ${error.message}`;
+        logger.error(message);
+        throw new Error(message);
     }
 };
 
@@ -363,8 +369,9 @@ export const addPaintingsToExhibition = async (exhibition_id, painting_ids) => {
         logger.info(`Paintings added successfully to exhibition ID=${exhibition_id}`);
 
     } catch (error) {
-        logger.error(`Error adding paintings to exhibition ID=${exhibition_id}: ${error.message}`, { stack: error.stack });
-        throw error;
+        const message = `Error adding paintings to exhibition ID=${exhibition_id}: ${error.message}`;
+        logger.error(message);
+        throw new Error(message);
     }
 };
 
@@ -403,8 +410,9 @@ export const getPaintingsByExhibition = async (exhibitionId, page = 1, limit = 6
         };
 
     } catch (error) {
-        logger.error(`Error fetching paintings for exhibition ID=${exhibitionId}: ${error.message}`, { stack: error.stack });
-        throw error;
+        const message = `Error fetching paintings for exhibition ID=${exhibitionId}: ${error.message}`;
+        logger.error(message);
+        throw new Error(message);
     }
 };
 
@@ -522,8 +530,9 @@ export async function getPaintingsWithAvailability(
         return { available, unavailable };
 
     } catch (error) {
-        logger.error(`Error fetching paintings with availability for exhibitionId=${exhibitionId}: ${error.message}`, { stack: error.stack });
-        throw error;
+        const message = `Error fetching paintings with availability for exhibitionId=${exhibitionId}: ${error.message}`;
+        logger.error(message);
+        throw new Error(message);
     }
 }
 
@@ -541,7 +550,8 @@ export const removePaintingsFromExhibition = async (exhibition_id, painting_ids)
 
         logger.info(`Paintings removed successfully from exhibition_id=${exhibition_id}`);
     } catch (error) {
-        logger.error(`Error removing paintings from exhibition_id=${exhibition_id}: ${error.message}`, { stack: error.stack });
-        throw error;
+        const message = `Error removing paintings from exhibition_id=${exhibition_id}: ${error.message}`;
+        logger.error(message);
+        throw new Error(message);
     }
 };
