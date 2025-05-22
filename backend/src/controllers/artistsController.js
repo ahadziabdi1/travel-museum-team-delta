@@ -1,6 +1,6 @@
 import * as artistService from '../services/artistsService.js';
-import { Op, fn, col } from 'sequelize';
 import { Artist, Painting } from '../models/index.js';
+import logger from '../services/loggerService.js';
 
 export const getArtists = async (req, res) => {
     try {
@@ -8,7 +8,7 @@ export const getArtists = async (req, res) => {
         const result = await artistService.getAllArtists(page, limit, search, nationality);
         return res.status(200).json(result);
     } catch (error) {
-        console.error('Error in getArtists:', error);
+        logger.error(`Error fetching artists: ${error.message}`, { stack: error.stack });
         return res.status(500).json({ error: error.message });
     }
 };
@@ -17,17 +17,13 @@ export const getArtistById = async (req, res) => {
     try {
         const artist = await artistService.getArtistById(req.params.id);
         if (!artist) {
+            logger.warn(`Artist not found: ID=${req.params.id}`);
             return res.status(404).json({ error: 'Artist not found' });
         }
-        // return res.status(200).json(artist);
-        res.json(artist)
+        return res.status(200).json(artist);
     } catch (error) {
-        // return res.status(500).json({ error: error.message });
-        if (error.message === 'Artist not found') {
-            res.status(404).json({ error: error.message });
-        } else {
-            res.status(500).json({ error: error.message });
-        }
+        logger.error(`Error fetching artist by ID ${req.params.id}: ${error.message}`, { stack: error.stack });
+        return res.status(error.status || 500).json({ error: error.message });
     }
 };
 
@@ -45,7 +41,6 @@ export const createArtist = async (req, res) => {
             artistPic_url: rawUrl
         } = req.body;
 
-        // Normalize values
         const cleanedData = {
             user_id,
             artist_name,
@@ -56,30 +51,26 @@ export const createArtist = async (req, res) => {
             artistPic_url: clean(rawUrl),
         };
 
-        // Handle uploaded file vs. URL
         if (req.file) {
             cleanedData.artistPic_url = `/uploads/${req.file.filename}`;
         }
 
         const { isValid, errors } = artistService.validateCreateArtist(cleanedData, req);
         if (!isValid) {
+            const message = Object.values(errors).join('; ');
+            logger.error(`Error creating artist: ${message}`);
             return res.status(422).json({ success: false, message: "Validation failed", errors });
         }
 
         const artist = await artistService.createArtist(cleanedData);
         req.io.emit("artist:created", artist);
-
         return res.status(201).json({ success: true, message: "Artist created successfully", data: artist });
 
     } catch (error) {
-        console.error("Error creating artist:", error);
-        if (error.status === 409) {
-            return res.status(409).json({ success: false, error: "Artist name must be unique" });
-        }
-        return res.status(500).json({ success: false, error: error.message });
+        logger.error(`Artist creation failed: ${error.message}`, { stack: error.stack });
+        return res.status(error.status || 500).json({ success: false, error: error.message });
     }
 };
-
 
 export const updateArtist = async (req, res) => {
     try {
@@ -96,6 +87,7 @@ export const updateArtist = async (req, res) => {
 
         const currentArtist = await artistService.getArtistById(id);
         if (!currentArtist) {
+            logger.warn(`Artist not found for update: ID=${id}`);
             return res.status(404).json({ error: 'Artist not found' });
         }
 
@@ -120,6 +112,8 @@ export const updateArtist = async (req, res) => {
 
         const { isValid, errors } = artistService.validateUpdateArtist(updateData);
         if (!isValid) {
+            const message = Object.values(errors).join('; ');
+            logger.error(`Error updating artist ID=${id}: ${message}`);
             return res.status(400).json({ errors });
         }
 
@@ -127,10 +121,8 @@ export const updateArtist = async (req, res) => {
         req.io.emit('artist:updated', updatedArtist);
         return res.status(200).json(updatedArtist);
     } catch (error) {
-        if (error.status) {
-            return res.status(error.status).json({ error: error.message });
-        }
-        return res.status(500).json({ error: error.message });
+        logger.error(`Artist update failed ID=${req.params.id}: ${error.message}`, { stack: error.stack });
+        return res.status(error.status || 500).json({ error: error.message });
     }
 };
 
@@ -140,24 +132,14 @@ export const getArtistsByUserId = async (req, res) => {
         const { page = 1, limit = 20 } = req.query;
 
         if (!user_id || isNaN(user_id)) {
-            return res.status(400).json({
-                success: false,
-                message: 'Valid user ID is required'
-            });
+            return res.status(400).json({ success: false, message: 'Valid user ID is required' });
         }
 
         const result = await artistService.getArtistsByUser(user_id, page, limit);
-        return res.status(200).json({
-            success: true,
-            data: result
-        });
+        return res.status(200).json({ success: true, data: result });
     } catch (error) {
-        console.error('Error in getArtistsByUserId:', error);
-        return res.status(500).json({
-            success: false,
-            message: 'Failed to fetch artists',
-            error: error.message
-        });
+        logger.error(`Error fetching artists by user ID=${req.params.user_id}: ${error.message}`, { stack: error.stack });
+        return res.status(500).json({ success: false, message: 'Failed to fetch artists', error: error.message });
     }
 };
 
@@ -170,18 +152,11 @@ export const deleteArtist = async (req, res) => {
         });
         return res.status(200).json({ success: true, message: 'Artist successfully deleted' });
     } catch (error) {
-        if (error.status) {
-            return res.status(error.status).json({
-                success: false,
-                message: error.message
-            });
-        }
-        return res.status(500).json({ error: error.message });
+        logger.error(`Error deleting artist ID=${req.params.id}: ${error.message}`, { stack: error.stack });
+        return res.status(error.status || 500).json({ success: false, message: error.message });
     }
 };
 
-
-// NEW DASHBOARD HANDLER
 export const getDashboardArtists = async (req, res) => {
     try {
         const { page = 1, limit = 20, search, nationality } = req.query;
@@ -193,9 +168,9 @@ export const getDashboardArtists = async (req, res) => {
             req.user
         );
         return res.status(200).json(result);
-    } catch (err) {
-        console.error("Dashboard artists error:", err);
-        return res.status(500).json({ error: err.message });
+    } catch (error) {
+        logger.error(`Error fetching dashboard artists: ${error.message}`, { stack: error.stack });
+        return res.status(500).json({ error: error.message });
     }
 };
 
@@ -204,7 +179,7 @@ export const getNationalities = async (req, res) => {
         const list = await artistService.getNationalities();
         res.status(200).json(list);
     } catch (error) {
-        console.error("Error in getNationalities:", error);
+        logger.error(`Error fetching nationalities: ${error.message}`, { stack: error.stack });
         res.status(500).json({ error: "Failed to load nationalities" });
     }
 };
@@ -224,7 +199,7 @@ export const getPaintingsByArtistId = async (req, res) => {
         });
         res.json(paintings);
     } catch (error) {
-        console.error('Error fetching paintings for artist:', error);
+        logger.error(`Error fetching paintings for artist ID=${id}: ${error.message}`, { stack: error.stack });
         res.status(500).json({ message: 'Failed to fetch paintings' });
     }
 };

@@ -13,7 +13,10 @@ export function useArtists() {
       setError("");
 
       try {
-        const params = { page, limit: pageSize, search, ...filters };
+        const cleanFilters = Object.fromEntries(
+          Object.entries(filters).filter(([, v]) => v !== undefined && v !== null && v !== "")
+        );
+        const params = { page, limit: pageSize, search, ...cleanFilters };        
         const { artists, pagination } = await fetchDashboardArtists(params);
         setArtists(artists);
         setTotal(pagination.totalItems);
