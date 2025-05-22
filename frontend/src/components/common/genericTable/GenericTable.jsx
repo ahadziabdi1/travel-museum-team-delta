@@ -19,9 +19,9 @@ export default function GenericTable({
   onDelete,
   renderExtraActions,
   actionsDisabled = false,
+  hideActionsColumn = false,
   rowKeyFn,
   onSort,
-  sortState,
   isLoading = false,
   error = "",
 }) {
@@ -61,41 +61,23 @@ export default function GenericTable({
           <tr>
             {columns.map(({ key, label, hiddenOnSmall }, idx) => {
               const hideClass = hiddenOnSmall ? "d-none d-md-table-cell" : "";
-              // first column
-              if (idx === 0) {
-                return (
-                  <th
-                    key={key}
-                    onClick={onSort ? () => onSort(key) : undefined}
-                    role={onSort ? "button" : undefined}
-                    className={`${hideClass} th-first`}
-                  >
-                    {label}
-                    {sortState?.key === key && (
-                      <span>{sortState.direction === "asc" ? " ↑" : " ↓"}</span>
-                    )}
-                  </th>
-                );
-              }
-              // middle columns
+              const safeKey = typeof key === "function" ? `col-${idx}` : key;
+
               return (
                 <th
-                  key={key}
-                  onClick={onSort ? () => onSort(key) : undefined}
-                  role={onSort ? "button" : undefined}
-                  className={`${hideClass} th-center`}
+                  key={safeKey}
+                  onClick={onSort && typeof key === "string" ? () => onSort(key) : undefined}
+                  role={onSort && typeof key === "string" ? "button" : undefined}
+                  className={`${hideClass} ${idx === 0 ? "th-first" : "th-center"}`}
                 >
                   {label}
-                  {sortState?.key === key && (
-                    <span>{sortState.direction === "asc" ? " ↑" : " ↓"}</span>
-                  )}
                 </th>
               );
             })}
-            {/* Actions header */}
-            <th className="th-last">Actions</th>
+            {!hideActionsColumn && <th className="th-last">Actions</th>}
           </tr>
         </thead>
+
 
         <tbody>
           {data.map((row, rowIdx) => {
@@ -104,17 +86,10 @@ export default function GenericTable({
               <tr key={rowKey} onDoubleClick={() => onEdit(row, true)}>
                 {columns.map(({ key, hiddenOnSmall, renderCell }, colIdx) => {
                   const hideClass = hiddenOnSmall ? "d-none d-md-table-cell" : "";
-                  // first cell
-                  if (colIdx === 0) {
-                    return (
-                      <td key={key} className={`${hideClass} td-first`}>
-                        {renderCell ? renderCell(row) : String(row[key] ?? "")}
-                      </td>
-                    );
-                  }
-                  // middle cells
+                  const cellKey = `row-${rowKey}-col-${colIdx}`;
+
                   return (
-                    <td key={key} className={`${hideClass} td-center`}>
+                    <td key={cellKey} className={`${hideClass} ${colIdx === 0 ? "td-first" : "td-center"}`}>
                       {(() => {
                         if (key === "damagedPic_url" && row[key]) {
                           return (
@@ -123,7 +98,6 @@ export default function GenericTable({
                               alt="Damage"
                               className="table-img"
                             />
-
                           );
                         }
                         return renderCell ? renderCell(row) : String(row[key] ?? "—");
@@ -132,47 +106,53 @@ export default function GenericTable({
                   );
                 })}
 
-                {/* Actions cell */}
-                <td className="td-last">
-                  {flag !== "logistics" && (
-                    <Button
-                      variant="outline-secondary"
-                      size="sm"
-                      className="me-2 rounded-2"
-                      onClick={() => onEdit(row)}
-                      disabled={actionsDisabled}
-                    >
-                      <IconImage iconClass="pencil-square" label="Edit" />
-                    </Button>
-                  )}
 
-                  {onBlock && (
-                    <Button
-                      variant={row.is_blocked ? "outline-success" : "outline-danger"}
-                      size="sm"
-                      className="me-2 rounded-2"
-                      onClick={() => onBlock(row)}
-                      disabled={actionsDisabled}
-                    >
-                      <IconImage
-                        iconClass={row.is_blocked ? "unlock" : "lock-fill"}
-                        label={row.is_blocked ? "Unblock" : "Block"}
-                      />
-                    </Button>
-                  )}
-                  {onDelete && (
-                    <Button
-                      variant="outline-danger"
-                      size="sm"
-                      className="rounded-2"
-                      onClick={() => onDelete(row)}
-                      disabled={actionsDisabled}
-                    >
-                      <IconImage iconClass="trash-fill" label="Delete" />
-                    </Button>
-                  )}
-                  {renderExtraActions?.(row, actionsDisabled)}
-                </td>
+                {/* Actions cell */}
+                {!hideActionsColumn && (
+                  <td className="td-last">
+                    {flag !== "logistics" && (
+                      <Button
+                        variant="outline-secondary"
+                        size="sm"
+                        className="me-2 rounded-2"
+                        onClick={() => onEdit(row)}
+                        disabled={actionsDisabled}
+                      >
+                        <IconImage iconClass="pencil-square" label="Edit" />
+                      </Button>
+                    )}
+
+                    {onBlock && (
+                      <Button
+                        variant={row.is_blocked ? "outline-success" : "outline-danger"}
+                        size="sm"
+                        className="me-2 rounded-2"
+                        onClick={() => onBlock(row)}
+                        disabled={actionsDisabled}
+                      >
+                        <IconImage
+                          iconClass={row.is_blocked ? "unlock" : "lock-fill"}
+                          label={row.is_blocked ? "Unblock" : "Block"}
+                        />
+                      </Button>
+                    )}
+
+                    {onDelete && (
+                      <Button
+                        variant="outline-danger"
+                        size="sm"
+                        className="rounded-2"
+                        onClick={() => onDelete(row)}
+                        disabled={actionsDisabled}
+                      >
+                        <IconImage iconClass="trash-fill" label="Delete" />
+                      </Button>
+                    )}
+
+                    {renderExtraActions?.(row, actionsDisabled)}
+                  </td>
+                )}
+
               </tr>
             );
           })}

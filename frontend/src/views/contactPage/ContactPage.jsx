@@ -112,7 +112,7 @@ const ContactSection = () => {
                 </Row>
             </div>
 
-            <div className="text-white py-5 border backgroundCustom">
+            <div className="text-white py-5 border bg-white">
                 <Container>
                     <Row className="text-center mb-5">
                         <Col>

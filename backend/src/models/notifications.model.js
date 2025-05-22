@@ -2,13 +2,19 @@ import { DataTypes } from 'sequelize';
 import sequelize from '../config/sequelize.js';
 
 const Notification = sequelize.define('Notification', {
-  notification_id: { type: DataTypes.INTEGER, primaryKey: true, autoIncrement: true },
-  sender_id: { type: DataTypes.INTEGER, allowNull: false },
+  id: { 
+    type: DataTypes.INTEGER,
+    primaryKey: true,
+    autoIncrement: true,
+    field: 'notification_id', 
+  },
+  sender_id: { type: DataTypes.INTEGER, allowNull: true },
   receiver_id: { type: DataTypes.INTEGER, allowNull: false },
-  title: { type: DataTypes.TEXT, allowNull: false },
+  name: { type: DataTypes.STRING, allowNull: false },
+  email: { type: DataTypes.STRING, allowNull: false },
+  title: { type: DataTypes.TEXT, allowNull: true },
   message: { type: DataTypes.TEXT, allowNull: false },
   read: { type: DataTypes.BOOLEAN, defaultValue: false },
-  reply: { type: DataTypes.TEXT, allowNull: true },
   replied: { type: DataTypes.BOOLEAN, defaultValue: false },
 }, {
   tableName: 'notifications',

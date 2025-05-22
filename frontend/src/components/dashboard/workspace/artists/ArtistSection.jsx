@@ -47,18 +47,19 @@ export default function ArtistSection() {
   // save (create or update) then re-fetch
   const handleSave = async (payload) => {
     const isEdit = !!selected?.artist_id;
+  
     if (isEdit) {
       await updateArtist(selected.artist_id, payload);
+      await fetchArtists(page, pageSize, filters, search);
     } else {
       await createArtist(payload);
+      setPage(1);
+      await fetchArtists(1, pageSize, filters, search);
     }
-    // re-load current page (or jump to last page on new)
-    const newTotal = isEdit ? total : total + 1;
-    const lastPage = isEdit ? page : Math.ceil(newTotal / pageSize);
-    setPage(lastPage);
-    await fetchArtists(lastPage, pageSize, filters, search);
+  
     dispatch(closeForm());
   };
+  
 
   const { handleEdit, handleDelete } = useTableActions("artists", {
     onDelete: () => fetchArtists(page, pageSize, filters, search),

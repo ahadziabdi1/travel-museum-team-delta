@@ -8,17 +8,18 @@ export default function SearchableSelect({
   onChange,
   placeholder,
   isDisabled = false,
-  className = ""
+  className = "",
+  hideLabel = false,
 }) {
-  const selected = options.find((o) => o.value === value) || null;
-
   return (
     <div className={`searchable-select-wrapper mb-3 ${className}`}>
-      {label && <label className="form-label fw-semibold mb-1">{label}</label>}
+      {!hideLabel && label && (
+        <label className="form-label fw-semibold mb-1">{label}</label>
+      )}
       <Select
         options={options}
-        value={selected}
-        onChange={(opt) => onChange(opt?.value)}
+        value={value || null} 
+        onChange={onChange} 
         isSearchable
         isDisabled={isDisabled}
         placeholder={placeholder || `Select ${label?.toLowerCase() || ""}`}

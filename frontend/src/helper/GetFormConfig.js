@@ -32,7 +32,7 @@ export function getFormConfig(flag, defaults = {}) {
           name: "role",
           label: "Role",
           type: "select",
-          options: ["visitor", "curator", "admin"],
+          options: ["visitor", "curator"],
           required: true,
           grid: 6,
         },
@@ -341,6 +341,51 @@ export function getFormConfig(flag, defaults = {}) {
             grid: 12
           }
         ];
+        case "notifications":
+  return [
+    {
+      name: "name",
+      label: "From",
+      type: "text",
+      disabled: true,
+      grid: 6,
+    },
+    {
+      name: "email",
+      label: "Email",
+      type: "text",
+      disabled: true,
+      grid: 6,
+    },
+    {
+      name: "title",
+      label: "Title",
+      type: "text",
+      disabled: true,
+      grid: 12,
+    },
+    {
+      name: "message",
+      label: "Message",
+      type: "textarea",
+      disabled: true,
+      grid: 12,
+    },
+    {
+      name: "createdAt",
+      label: "Received",
+      type: "text",
+      disabled: true,
+      grid: 6,
+    },
+    {
+      name: "reply",
+      label: "Reply",
+      type: "textarea", 
+      grid: 12,
+    },
+  ];
+
       
   
 

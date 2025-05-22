@@ -1,6 +1,7 @@
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
 import { Provider } from 'react-redux';
+import socket from "@/socket"; 
 import SocketProvider from './context/SocketProvider';
 import App from './App.jsx';
 import store from './store';
@@ -11,7 +12,7 @@ import './styles/index.css';
 createRoot(document.getElementById('root')).render(
   <StrictMode>
     <Provider store={store}>
-      <SocketProvider>
+      <SocketProvider value={socket}>
         <App />
       </SocketProvider>
     </Provider>

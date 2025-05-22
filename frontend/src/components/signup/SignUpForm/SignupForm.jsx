@@ -35,6 +35,7 @@ const SignUpForm = () => {
         const userData = { name, email, password };
         const response = await createUser(userData);
         clearForm();
+        toast.success('Registration successful! Please check your email for confirmation.');
         navigate('/confirm-code', { state: { email } });
       } catch (err) {
         // Assuming err.response.data.fields is an array of field names causing the conflict

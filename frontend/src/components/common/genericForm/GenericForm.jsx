@@ -7,6 +7,7 @@ import ComboInputGroup from "../comboInputGroup/ComboInputGroup";
 import { useFormState } from "@/hooks/useFormState";
 import { getFormConfig } from "@helper/GetFormConfig";
 import { toast } from "react-toastify";
+import SearchableSelect from "@common/SearchableSelect/SearchableSelect";
 import SectionTitle from "../sectionTitle/SectionTitle";
 
 export default function GenericForm({
@@ -22,14 +23,13 @@ export default function GenericForm({
   const singular = flag.endsWith("s") ? flag.slice(0, -1) : flag;
   const capital = singular[0].toUpperCase() + singular.slice(1);
   const recordId =
-  defaultValues?.[`${singular}_id`] ??
-  defaultValues?.painting_status_id ?? 
-  defaultValues?.id;
-const isNew = !recordId;
+    defaultValues?.[`${singular}_id`] ??
+    defaultValues?.painting_status_id ??
+    defaultValues?.id;
+  const isNew = !recordId;
 
   const isExhibition = flag === "exhibitions";
 
-  // 1) MEMOIZE initial formData
   const initial = useMemo(() => {
     const base = { ...defaultValues };
 
@@ -46,7 +46,6 @@ const isNew = !recordId;
       base.dimensions = "";
     }
 
-
     if (flag === "exhibitions") {
       if (base.start_date) {
         base.start_date = format(parseISO(base.start_date), "yyyy-MM-dd");
@@ -56,13 +55,11 @@ const isNew = !recordId;
       }
       base.museum_id = base.museum_id ?? defaultValues.museum_id ?? "";
     }
-
     return base;
   }, [flag, isNew, defaultValues]);
 
   const fields = useMemo(() => getFormConfig(flag, initial), [flag, initial]);
 
-  // dynamic select options
   const [dynOpts, setDynOpts] = useState({});
   useEffect(() => {
     fields.forEach((f) => {
@@ -79,13 +76,11 @@ const isNew = !recordId;
           setDynOpts((prev) =>
             deepEqual(prev[f.name], mapped) ? prev : { ...prev, [f.name]: mapped }
           );
-
         });
       }
     });
   }, [fields]);
 
-  // save handler
   const wrappedSave = async (payload) => {
     try {
       if (flag === "logistics") {
@@ -100,7 +95,6 @@ const isNew = !recordId;
         toast.success(isNew ? `${capital} created!` : `${capital} updated!`);
       }
       onCancel();
-      // After saving, refresh options if new combo input was entered obrisi mozda
       fields.forEach((f) => {
         if (f.type === "combo" && f.optionsFetcher) {
           const existingLabels = (dynOpts[f.name] || []).map((opt) => opt.label.toLowerCase());
@@ -120,17 +114,29 @@ const isNew = !recordId;
           }
         }
       });
-
     } catch (err) {
-      const msg =
-        err.response?.data?.error ||
-        err.response?.data?.message ||
-        err.message ||
-        "Save failed";
-      toast.error(msg);
+      if (err.response?.status === 400 || err.response?.status === 422) {
+        const errors = err.response?.data?.errors;
+      
+        if (errors && typeof errors === "object") {
+          Object.values(errors).forEach((message) => {
+            toast.error(message); // ✅ Only the error message
+          });
+        } else {
+          const msg = err.response?.data?.message || "Validation failed";
+          toast.error(msg);
+        }
+      } else {
+        const msg =
+          err.response?.data?.error ||
+          err.response?.data?.message ||
+          err.message ||
+          "Save failed";
+        toast.error(msg);
+      }
     }
   };
-
+  
   const {
     formData,
     isSubmitting,
@@ -139,7 +145,6 @@ const isNew = !recordId;
     handleSubmit
   } = useFormState(initial, wrappedSave, { buildPayload });
 
-  // determine file uploader fields
   let uploadField = "";
   let uploadUrl = "";
   if (flag === "users") {
@@ -159,7 +164,6 @@ const isNew = !recordId;
     uploadField = "damagedPic";
     uploadUrl = "damagedPic_url";
   }
-  
 
   const [previewUrl, setPreviewUrl] = useState("");
   const onImageChange = (file, url) => {
@@ -168,14 +172,11 @@ const isNew = !recordId;
     handleChange({
       target: {
         name: uploadUrl,
-        value: url || ""          
+        value: url || ""
       }
     });
   };
-  
-  
 
-  // split into rows of two
   const nonFile = fields.filter((f) => f.type !== "file" && f.type !== "textarea");
   const textareas = fields.filter((f) => f.type === "textarea");
   const rows = [];
@@ -191,7 +192,6 @@ const isNew = !recordId;
         </SectionTitle>
 
         <Form onSubmit={handleSubmit}>
-
           <div className="gf-row">
             {!isExhibition && (
               <div className="gf-col-left">
@@ -219,7 +219,6 @@ const isNew = !recordId;
                       f.name === "museum_id" &&
                       formData.role !== "curator";
 
-                    // boolean
                     if (isBool) {
                       return (
                         <div className="gf-input-col" key={f.name}>
@@ -274,7 +273,6 @@ const isNew = !recordId;
                       );
                     }
 
-                    // curator-only museum
                     if (museumLocked) {
                       return (
                         <div className="gf-input-col" key={f.name}>
@@ -297,8 +295,7 @@ const isNew = !recordId;
                           <Form.Group controlId={f.name}>
                             <Form.Label>{f.label}</Form.Label>
                             {readOnly ? (
-                              <Form.Control readOnly disabled value={formData[f.name] || ""} />
-
+                              <Form.Control readOnly disabled value={formData[f.name] ?? ""} />
                             ) : (
                               f.render({ formData, handleChange, name: f.name })
                             )}
@@ -323,7 +320,7 @@ const isNew = !recordId;
                               <ComboInputGroup
                                 name={f.name}
                                 label={f.label}
-                                value={formData[f.name] || ""}
+                                value={formData[f.name] ?? ""}
                                 onChange={handleChange}
                                 options={opts}
                                 disabled={readOnly}
@@ -351,23 +348,27 @@ const isNew = !recordId;
                                 readOnly
                                 disabled
                                 value={opts.find((o) => o.value === formData[f.name])?.label || ""}
-
                               />
                             ) : (
-                              <Form.Select
+                              <SearchableSelect className="searchable-select-wrap"
                                 name={f.name}
-                                value={formData[f.name] || ""}
-                                onChange={handleChange}
-                                disabled={readOnly}
+                                label={f.label}
+                                value={opts.find((o) => o.value === formData[f.name]) || null}
+                                onChange={(selected) => {
+                                  handleChange({
+                                    target: {
+                                      name: f.name,
+                                      value: selected?.value ?? "",
+                                    },
+                                  });
+                                }}
+                                options={opts}
+                                isDisabled={readOnly}
+                                isClearable={!f.required}
+                                placeholder={`Select ${f.label.toLowerCase()}`}
                                 required={!!f.required}
-                              >
-                                <option value="">— select {f.label.toLowerCase()} —</option>
-                                {opts.map((o) => (
-                                  <option key={o.value} value={o.value}>
-                                    {o.label}
-                                  </option>
-                                ))}
-                              </Form.Select>
+                                hideLabel={true}
+                              />
                             )}
                           </Form.Group>
                         </div>
@@ -381,7 +382,7 @@ const isNew = !recordId;
                           <Form.Control
                             name={f.name}
                             type={f.type}
-                            value={formData[f.name] || ""}
+                            value={formData[f.name] ?? ""}
                             onChange={handleChange}
                             disabled={readOnly}
                             required={!!f.required}
@@ -400,7 +401,7 @@ const isNew = !recordId;
                   <Form.Control
                     as="textarea"
                     name={f.name}
-                    value={formData[f.name] || ""}
+                    value={formData[f.name] ?? ""}
                     onChange={handleChange}
                     disabled={readOnly}
                     rows={4}
@@ -469,8 +470,6 @@ const isNew = !recordId;
                   )}
                 </div>
               )}
-
-
             </div>
           </div>
         </Form>

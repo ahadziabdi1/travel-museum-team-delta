@@ -13,6 +13,7 @@ import ArtistSection from "./artists/ArtistSection";
 import PaintingSection from "./paintings/PaintingSection";
 import ExhibitionSection from "./exhibition/ExhibitionSection";
 import DraftSection from "./drafts/DraftSection"
+import NotificationSection from "./notifications/NotificationSection";
 
 
 export default function Workspace() {
@@ -42,6 +43,8 @@ export default function Workspace() {
           {selected === "artists" && (<ArtistSection />)}
 
           {selected === "logistics" && (<LogisticSection />)}
+
+          {selected === "notifications" && (<NotificationSection />)}
         </Col>
       </Row>
     </Container>

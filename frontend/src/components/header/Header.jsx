@@ -1,5 +1,8 @@
+import { useEffect } from 'react';
 import { Button, Container, Dropdown, Image, Modal, Nav, Navbar } from 'react-bootstrap';
 import { Link, useNavigate, useLocation } from 'react-router-dom';
+import { getNotifications } from '@/api/NotificationsApi';
+import socket from '@/socket';
 import { useState } from 'react';
 import logo from '../../assets/images/logo.png';
 import { getCurrentUser, isLoggedIn } from '../../data/auth';
@@ -9,9 +12,38 @@ import API from '../../api/AxiosInstance';
 function Header() {
     const [showLogoutModal, setShowLogoutModal] = useState(false);
     const [expanded, setExpanded] = useState(false);
+    const user = getCurrentUser();
+    const [unreadCount, setUnreadCount] = useState(0);
+
+    useEffect(() => {
+        const loadUnreadCount = async () => {
+            try {
+                const { notifications = [] } = await getNotifications();
+                const unread = notifications.filter(n => !n.read);
+                setUnreadCount(unread.length);
+            } catch (err) {
+                console.error("Failed to fetch notifications", err);
+            }
+        };
+
+        if (user?.role === 'admin') {
+            loadUnreadCount();
+
+            socket.on('notificationCreated', loadUnreadCount);
+            socket.on('notificationRead', loadUnreadCount);
+            socket.on('notificationReplied', loadUnreadCount);
+
+            return () => {
+                socket.off('notificationCreated', loadUnreadCount);
+                socket.off('notificationRead', loadUnreadCount);
+                socket.off('notificationReplied', loadUnreadCount);
+            };
+        }
+    }, [user?.role]);
+
+
     const navigate = useNavigate();
     const location = useLocation();
-    const user = getCurrentUser();
     const loggedIn = isLoggedIn();
 
     const isActive = (path) => {
@@ -94,12 +126,19 @@ function Header() {
                                     as={Link}
                                     to="/dashboard"
                                     onClick={closeNav}
-                                    className={isActive('/dashboard') ? 'active' : 'text-dark'}
+                                    className={`position-relative ${isActive('/dashboard') ? 'active' : 'text-dark'}`}
                                 >
-                                    Dashboard
+                                    <span className="position-relative">
+                                        Dashboard
+                                        {user.role === 'admin' && unreadCount > 0 && (
+                                            <span className="notification-badge">
+                                                {unreadCount}
+                                            </span>
+                                        )}
+                                    </span>
                                 </Nav.Link>
-                            )}
 
+                            )}
                             <Nav.Link
                                 as={Link}
                                 to="/contact"
