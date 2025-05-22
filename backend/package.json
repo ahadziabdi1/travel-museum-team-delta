@@ -15,7 +15,7 @@
     "seed:undo:test": "npx sequelize-cli db:seed:undo:all --env test",
     "reset:test": "npm run seed:undo:test && npm run migrate:undo:test && npm run migrate:test && npm run seed:test",
     "build": "webpack --mode=production --config webpack.config.mjs",
-    "test": "mocha './src/test/**/*.js'"
+    "test": "mocha './src/tests/**/*.js'"
   },
   "keywords": [],
   "author": "",

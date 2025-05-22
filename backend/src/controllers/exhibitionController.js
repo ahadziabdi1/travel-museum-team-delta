@@ -148,7 +148,15 @@ export const publishExhibition = async (req, res, next) => {
     const published = await exhibitionService.publishExhibition(
       req.params.id
     );
-    req.io.emit('exhibitionPublished', published);
+
+    try {
+      if (req.io) {
+        req.io.emit('exhibitionPublished', published);
+      }
+    } catch (emitError) {
+      console.error('Failed to emit exhibitionPublished event:', emitError);
+    }
+
     res.json({ message: 'Published', exhibition: published });
   } catch (err) {
     next(err);
