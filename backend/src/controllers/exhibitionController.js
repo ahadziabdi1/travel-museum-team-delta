@@ -99,15 +99,47 @@ export const createExhibition = async (req, res) => {
 };
 
 export const updateExhibition = async (req, res, next) => {
+  const { id } = req.params;
+  const data = req.body;
+
+  if (!id) {
+    return res.status(400).json({ message: 'Exhibition ID is required' });
+  }
+
+  if (isNaN(parseInt(id))) {
+    return res.status(400).json({ message: 'Invalid ID format' });
+  }
+
   try {
-    const updated = await exhibitionService.updateExhibition(
-      req.params.id,
-      req.body
-    );
+    const updated = await exhibitionService.updateExhibition(id, data);
     req.io.emit('exhibitionUpdated', updated);
     res.json(updated);
   } catch (err) {
-    next(err);
+    const errorMapping = {
+      'Exhibition name cannot be empty.': 'Exhibition name cannot be empty',
+      'End date cannot be before start date.': 'End date cannot be before start date'
+    };
+
+    const errorMsg = errorMapping[err.message] || err.message;
+
+    const badRequestErrors = [
+      'Exhibition name cannot be empty',
+      'Exhibition description cannot be empty.',
+      'Exhibition start date cannot be empty.',
+      'Exhibition end date cannot be empty.',
+      'End date cannot be before start date',
+      'Cannot publish exhibition without at least one painting.'
+    ];
+
+    if (badRequestErrors.includes(errorMsg)) {
+      return res.status(400).json({ error: errorMsg });
+    }
+
+    if (err.message === 'Exhibition not found.') {
+      return res.status(404).json({ message: err.message });
+    }
+
+    return res.status(500).json({ message: err.message });
   }
 };
 

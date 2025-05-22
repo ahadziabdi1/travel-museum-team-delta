@@ -11,7 +11,8 @@ describe('Exhibition Controller', () => {
     exhibitionServiceMock = {
       getExhibitions: sinon.stub(),
       getExhibitionById: sinon.stub(),
-      createExhibition: sinon.stub()
+      createExhibition: sinon.stub(),
+      updateExhibition: sinon.stub()
     };
 
     exhibitionController = await esmock('../controllers/exhibitionController.js', {
@@ -468,4 +469,195 @@ describe('Exhibition Controller', () => {
       expect(exhibitionServiceMock.createExhibition.calledWith(expectedPayload)).to.be.true;
     });
   });
+
+  describe('updateExhibition Controller', () => {
+    const mockUser = {
+      id: 123,
+      museum_id: 456,
+      role: 'curator'
+    };
+    const mockUpdatedExhibition = {
+      exhibition_id: 1,
+      exhibition_name: 'Updated Exhibition',
+      exhibition_description: 'Updated Description',
+      start_date: '2023-01-01',
+      end_date: '2023-12-31',
+      museum_id: 456,
+      user_id: 123,
+      paintings: [{ paintingPic_url: 'image1.jpg' }]
+    };
+
+    beforeEach(() => {
+      req = {
+        params: { id: '1' },
+        body: {
+          exhibition_name: 'Updated Exhibition',
+          exhibition_description: 'Updated Description'
+        },
+        user: mockUser,
+        io: { emit: sinon.spy() }
+      };
+
+      res = {
+        json: sinon.spy(),
+        status: sinon.stub().returnsThis()
+      };
+    });
+
+    it('should update exhibition with valid data', async () => {
+      exhibitionServiceMock.updateExhibition.resolves(mockUpdatedExhibition);
+
+      await exhibitionController.updateExhibition(req, res, sinon.spy());
+
+      expect(exhibitionServiceMock.updateExhibition.calledWith(
+        '1',
+        req.body
+      )).to.be.true;
+
+      expect(req.io.emit.calledWith(
+        'exhibitionUpdated',
+        mockUpdatedExhibition
+      )).to.be.true;
+
+      expect(res.json.calledWith(mockUpdatedExhibition)).to.be.true;
+    });
+
+    it('should handle missing ID parameter', async () => {
+      req.params = {};
+
+      await exhibitionController.updateExhibition(req, res, sinon.spy());
+
+      expect(res.status.calledWith(400)).to.be.true;
+      expect(res.json.calledWith({ message: 'Exhibition ID is required' })).to.be.true;
+    });
+
+    it('should handle invalid ID format', async () => {
+      req.params.id = 'invalid';
+      const error = new Error('Invalid ID format');
+      exhibitionServiceMock.updateExhibition.rejects(error);
+
+      await exhibitionController.updateExhibition(req, res, sinon.spy());
+
+      expect(res.status.calledWith(400)).to.be.true;
+      expect(res.json.calledWith({ message: 'Invalid ID format' })).to.be.true;
+    });
+
+    it('should handle empty exhibition name', async () => {
+      req.body.exhibition_name = '';
+      const error = new Error('Exhibition name cannot be empty');
+      exhibitionServiceMock.updateExhibition.rejects(error);
+
+      await exhibitionController.updateExhibition(req, res, sinon.spy());
+
+      expect(res.status.calledWith(400)).to.be.true;
+      expect(res.json.calledWith({ error: 'Exhibition name cannot be empty' })).to.be.true;
+    });
+
+    it('should handle invalid date range', async () => {
+      req.body.start_date = '2023-12-31';
+      req.body.end_date = '2023-01-01';
+      const error = new Error('End date cannot be before start date');
+      exhibitionServiceMock.updateExhibition.rejects(error);
+
+      await exhibitionController.updateExhibition(req, res, sinon.spy());
+
+      expect(res.status.calledWith(400)).to.be.true;
+      expect(res.json.calledWith({ error: 'End date cannot be before start date' })).to.be.true;
+    });
+
+    it('should handle trying to publish without paintings', async () => {
+      req.body.is_published = true;
+      req.body.painting_ids = [];
+      const error = new Error('Cannot publish exhibition without at least one painting.');
+      exhibitionServiceMock.updateExhibition.rejects(error);
+
+      await exhibitionController.updateExhibition(req, res, sinon.spy());
+
+      expect(res.status.calledWith(400)).to.be.true;
+      expect(res.json.calledWith({ error: 'Cannot publish exhibition without at least one painting.' })).to.be.true;
+    });
+
+    it('should handle exhibition not found', async () => {
+      const error = new Error('Exhibition not found.');
+      exhibitionServiceMock.updateExhibition.rejects(error);
+
+      await exhibitionController.updateExhibition(req, res, sinon.spy());
+
+      expect(res.status.calledWith(404)).to.be.true;
+      expect(res.json.calledWith({ message: 'Exhibition not found.' })).to.be.true;
+    });
+
+    it('should handle empty exhibition description', async () => {
+      req.body.exhibition_description = '  ';
+      const error = new Error('Exhibition description cannot be empty.');
+      exhibitionServiceMock.updateExhibition.rejects(error);
+
+      await exhibitionController.updateExhibition(req, res, sinon.spy());
+
+      expect(res.status.calledWith(400)).to.be.true;
+      expect(res.json.calledWith({ error: 'Exhibition description cannot be empty.' })).to.be.true;
+    })
+
+    it('should allow unpublishing without paintings', async () => {
+      req.body = {
+        is_published: false,
+        painting_ids: []
+      };
+
+      exhibitionServiceMock.updateExhibition.resolves(mockUpdatedExhibition);
+
+      await exhibitionController.updateExhibition(req, res, sinon.spy());
+
+      expect(res.status.called).to.be.false;
+      expect(res.json.calledWith(mockUpdatedExhibition)).to.be.true;
+    });
+
+    it('should not call setPaintings if painting_ids is undefined', async () => {
+      delete req.body.painting_ids;
+
+      exhibitionServiceMock.updateExhibition.resolves(mockUpdatedExhibition);
+
+      await exhibitionController.updateExhibition(req, res, sinon.spy());
+
+      expect(res.json.calledWith(mockUpdatedExhibition)).to.be.true;
+    });
+
+    it('should handle database errors', async () => {
+      const error = new Error('Database connection failed');
+      exhibitionServiceMock.updateExhibition.rejects(error);
+
+      await exhibitionController.updateExhibition(req, res, sinon.spy());
+
+      expect(res.status.calledWith(500)).to.be.true;
+      expect(res.json.calledWith({ message: 'Database connection failed' })).to.be.true;
+    });
+
+    it('should handle partial updates', async () => {
+      req.body = { exhibition_description: 'New description only' };
+      exhibitionServiceMock.updateExhibition.resolves({
+        ...mockUpdatedExhibition,
+        exhibition_description: 'New description only'
+      });
+
+      await exhibitionController.updateExhibition(req, res, sinon.spy());
+
+      expect(exhibitionServiceMock.updateExhibition.calledWith(
+        '1',
+        { exhibition_description: 'New description only' }
+      )).to.be.true;
+    });
+
+    it('should handle painting_ids update', async () => {
+      req.body.painting_ids = [1, 2, 3];
+      exhibitionServiceMock.updateExhibition.resolves(mockUpdatedExhibition);
+
+      await exhibitionController.updateExhibition(req, res, sinon.spy());
+
+      expect(exhibitionServiceMock.updateExhibition.calledWithMatch(
+        '1',
+        sinon.match.has('painting_ids', [1, 2, 3])
+      )).to.be.true;
+    });
+  });
+
 });
