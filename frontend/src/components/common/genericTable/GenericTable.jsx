@@ -81,7 +81,8 @@ export default function GenericTable({
 
         <tbody>
           {data.map((row, rowIdx) => {
-            const rowKey = rowKeyFn ? rowKeyFn(row, rowIdx) : rowIdx;
+            const rawKey = rowKeyFn ? rowKeyFn(row, rowIdx) : rowIdx;
+            const rowKey = rawKey === undefined || rawKey === null || rawKey === '' ? `fallback-${rowIdx}` : rawKey;
             return (
               <tr key={rowKey} onDoubleClick={() => onEdit(row, true)}>
                 {columns.map(({ key, hiddenOnSmall, renderCell }, colIdx) => {
