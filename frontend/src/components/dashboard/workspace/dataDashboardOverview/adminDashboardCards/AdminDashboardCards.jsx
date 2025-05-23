@@ -4,7 +4,7 @@ import DashboardCard from "@/components/dashboard/workspace/dataDashboardOvervie
 
 export default function AdminDashboardCards({ stats }) {
     return (
-        <Row>
+        <Row className="pt-3">
             <Col md={6} lg={3}>
                 <DashboardCard icon="people" label="Users" value={stats.users} tabKey="users" />
             </Col>

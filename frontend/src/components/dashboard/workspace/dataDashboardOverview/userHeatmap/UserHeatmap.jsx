@@ -27,7 +27,7 @@ const UserHeatmap = ({ onDataLoaded }) => {
                 }));
 
                 setHeatmapData(formattedData);
-                if (onDataLoaded) onDataLoaded(formattedData);  
+                if (onDataLoaded) onDataLoaded(formattedData);
             } catch (error) {
                 console.error("Failed to load heatmap data:", error);
             } finally {
@@ -38,7 +38,7 @@ const UserHeatmap = ({ onDataLoaded }) => {
     }, [onDataLoaded]);
 
     const today = new Date();
-    const startDate = subDays(today, 30); 
+    const startDate = subDays(today, 30);
 
     if (loading) return <div className="p-4 text-center">Loading activity data...</div>;
 
@@ -61,24 +61,22 @@ const UserHeatmap = ({ onDataLoaded }) => {
                 })}
                 showMonthLabels={false}
                 showWeekdayLabels={true}
-                gutterSize={1}
+                gutterSize={0.5}
             />
 
             <ReactTooltip id="user-activity-tooltip" />
 
             <div className="d-flex justify-content-end">
                 <div className="d-flex align-items-center gap-2">
-                    <div className='dark-text'>Less</div>
+                    <div className='dark-text small'>Less</div>
                     <div className="rounded color-empty legend-square"></div>
                     <div className="rounded color-scale-1 legend-square"></div>
                     <div className="rounded color-scale-2 legend-square"></div>
                     <div className="rounded color-scale-3 legend-square"></div>
                     <div className="rounded color-scale-4 legend-square"></div>
-                    <div className='dark-text'>More</div>
+                    <div className='dark-text small'>More</div>
                 </div>
             </div>
-
-            <div className="text-end text-muted small mt-2">Last 30 days</div>
         </div>
     );
 };

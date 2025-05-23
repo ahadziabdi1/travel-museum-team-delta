@@ -116,3 +116,16 @@ export const getActiveUserTimestamps = async (req, res) => {
     res.status(500).json({ error: "Failed to load user activity timestamps" });
   }
 };
+
+export const getUserBlockStats = async (req, res) => {
+  try {
+    const excludeUserId = req.user?.user_id || req.user?.id;
+
+    const data = await statisticsService.getBlockedStatusStats(excludeUserId);
+
+    res.status(200).json({ success: true, data });
+  } catch (err) {
+    console.error("Blocked stats error:", err.message);
+    res.status(500).json({ success: false, message: "Failed to load blocked status statistics" });
+  }
+};

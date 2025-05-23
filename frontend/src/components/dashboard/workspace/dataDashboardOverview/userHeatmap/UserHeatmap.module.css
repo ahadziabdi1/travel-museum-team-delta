@@ -4,8 +4,8 @@
 }
 
 .heatmap-container .react-calendar-heatmap {
-    width: 350px !important;
-    height: 250px !important;
+    width: 250px !important;
+    max-height: 260px !important;
 }
 
 .heatmap-container .react-calendar-heatmap rect {
@@ -16,5 +16,9 @@
 }
 
 .heatmap-container .react-calendar-heatmap-weekday-labels text {
-    font-size: 7px !important;
+    font-size: 6px !important;
+}
+
+.react-calendar-heatmap rect:focus {
+    outline: none;
 }

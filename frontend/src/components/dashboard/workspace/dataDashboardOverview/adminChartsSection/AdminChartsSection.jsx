@@ -9,7 +9,8 @@ import { getUserMonthlyChart, getMostFavoritedPaintings, getAllExhibitions, getR
 import * as XLSX from "xlsx";
 import { Button } from 'react-bootstrap';
 import { BsDownload } from 'react-icons/bs';
-import UserHeatmap from "../userHeatmap/UserHeatmap";
+import UserHeatmap from "@components/dashboard/workspace/dataDashboardOverview/userHeatmap/UserHeatmap";
+import BlockedUsersChart from "@/components/dashboard/workspace/dataDashboardOverview/blockedUsersChart/BlockedUsersChart";
 
 function exportTotalUserOverview(data, selectedMetric) {
     const exportData = data.map((row) => ({
@@ -84,6 +85,30 @@ function exportActiveUsersToExcel(data) {
     XLSX.writeFile(workbook, "active-users.xlsx");
 }
 
+function exportBlockedUsersToExcel(data) {
+    if (!data) return;
+
+    const exportData = [
+        {
+            Role: 'Visitor',
+            Active: data.visitor.active,
+            Blocked: data.visitor.blocked,
+        },
+        {
+            Role: 'Curator',
+            Active: data.curator.active,
+            Blocked: data.curator.blocked,
+        },
+    ];
+
+    const worksheet = XLSX.utils.json_to_sheet(exportData);
+    const workbook = XLSX.utils.book_new();
+    XLSX.utils.book_append_sheet(workbook, worksheet, "Blocked Users");
+
+    XLSX.writeFile(workbook, "blocked-users.xlsx");
+}
+
+
 const metricOptions = [
     { value: "total", label: "Total Users" },
     { value: "visitor", label: "Users" },
@@ -103,6 +128,7 @@ export default function AdminChartsSection({ selectedMetric, onMetricChange, fil
     const [exhibitionRatingsData, setExhibitionRatingsData] = useState([]);
     const [curatorStatsData, setCuratorStatsData] = useState([]);
     const [userHeatmapData, setUserHeatmapData] = useState([]);
+    const [blockedUserStatsData, setBlockedUserStatsData] = useState(null);
 
     useEffect(() => {
         getUserMonthlyChart()
@@ -248,25 +274,20 @@ export default function AdminChartsSection({ selectedMetric, onMetricChange, fil
                 <Col md={6}>
                     <div className="p-3 border rounded bg-white shadow-sm" id="user-growth-chart-wrapper">
                         <div className="d-flex justify-content-between align-items-center mx-4 mb-4">
-                            <Card.Title className="mb-0 dark-text">Total User Overview</Card.Title>
+                            <Card.Title className="mb-0 dark-text">User Block Status by Role</Card.Title>
                             <div className="d-flex align-items-center gap-2">
-                                <DropdownFilter
-                                    label="Select Metric"
-                                    value={selectedMetric}
-                                    options={metricOptions}
-                                    onChange={onMetricChange}
-                                />
                                 <Button
                                     variant="secondary"
                                     className="download-btn display-flex align-items-center justify-content-center"
                                     size="lg"
-                                    onClick={() => exportTotalUserOverview(userGrowthData, selectedMetric)}
+                                    onClick={() => exportBlockedUsersToExcel(blockedUserStatsData)}
+                                    disabled={!blockedUserStatsData}
                                 >
                                     <BsDownload className="download-icon" />
                                 </Button>
                             </div>
                         </div>
-                        <UserGrowthChart selectedMetric={selectedMetric} chartData={userGrowthData} />
+                        <BlockedUsersChart onDataLoaded={setBlockedUserStatsData} />
                     </div>
                 </Col>
 
@@ -300,7 +321,7 @@ export default function AdminChartsSection({ selectedMetric, onMetricChange, fil
             </Row>
 
             <Row className="mt-4">
-                <Col md={6}>
+                <Col md={8}>
                     <div className="p-3 border rounded bg-white shadow-sm h-100">
                         <div className="d-flex justify-content-between align-items-center mx-4 mb-4">
                             <Card.Title className="mb-0 dark-text">
@@ -330,7 +351,7 @@ export default function AdminChartsSection({ selectedMetric, onMetricChange, fil
                     </div>
                 </Col>
 
-                <Col md={6}>
+                <Col md={4}>
                     <div className="p-3 border rounded bg-white shadow-sm h-100">
                         <div className="d-flex justify-content-between align-items-center mx-4 mb-4">
                             <Card.Title className="mb-0 dark-text">Top 5 Most Favorited Paintings</Card.Title>

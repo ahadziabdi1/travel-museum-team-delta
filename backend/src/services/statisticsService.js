@@ -147,3 +147,46 @@ export const getActiveUserTimestamps = async (excludeUserId) => {
     };
   });
 };
+
+export const getBlockedStatusStats = async (excludeUserId) => {
+  const primaryKey = 'user_id';
+
+  const whereClause = {
+    role: {
+      [Op.in]: ['visitor', 'curator'],
+    },
+  };
+
+  if (excludeUserId) {
+    whereClause[primaryKey] = { [Op.ne]: excludeUserId };
+  }
+
+  const statusCounts = await User.findAll({
+    attributes: [
+      'role',
+      'is_blocked',
+      [Sequelize.fn('COUNT', Sequelize.col(primaryKey)), 'count'],
+    ],
+    where: whereClause,
+    group: ['role', 'is_blocked'],
+    raw: true,
+  });
+
+  const result = {
+    visitor: { active: 0, blocked: 0 },
+    curator: { active: 0, blocked: 0 },
+  };
+
+  statusCounts.forEach(entry => {
+    const role = entry.role;
+    const status = entry.is_blocked ? 'blocked' : 'active';
+    const count = parseInt(entry.count, 10);
+
+    if (result[role]) {
+      result[role][status] += count;
+    }
+  });
+
+  return result;
+};
+

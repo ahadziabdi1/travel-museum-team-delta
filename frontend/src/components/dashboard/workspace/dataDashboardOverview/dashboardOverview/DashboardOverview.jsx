@@ -8,6 +8,7 @@ import AdminChartsSection from "@components/dashboard/workspace/dataDashboardOve
 import CuratorChartsSection from "@components/dashboard/workspace/dataDashboardOverview/curatorChartsSection/CuratorChartsSection";
 import { useSelector } from "react-redux";
 import { selectCurrentUser } from "@features/auth/AuthSlice";
+import PageTitle from "@/components/common/pageTitle/PageTitle";
 
 export default function DashboardOverview({ role }) {
   const user = useSelector(selectCurrentUser);
@@ -33,7 +34,9 @@ export default function DashboardOverview({ role }) {
     : globalStats;
 
   return (
-    <div>
+    <div className="p-2">
+      <PageTitle>Dashboard summary for {user?.name || "User"}</PageTitle>
+
       {r === "admin" && <AdminDashboardCards stats={safeGlobalStats} />}
       {r === "curator" && <CuratorDashboardCards stats={curatorStats} />}
 

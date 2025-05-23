@@ -4,7 +4,7 @@ import DashboardCard from "@/components/dashboard/workspace/dataDashboardOvervie
 
 export default function CuratorDashboardCards({ stats }) {
     return (
-        <Row>
+        <Row className="pt-3">
             <Col md={6} lg={4}>
                 <DashboardCard icon="easel" label="Exhibitions" value={stats.exhibitions} tabKey="exhibitions" />
             </Col>
