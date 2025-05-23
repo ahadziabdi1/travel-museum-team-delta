@@ -35,7 +35,8 @@ npx sequelize-cli db:seed --seed seeders/20250420-master-seeder.cjs
 🛠 Note: A master seeder was created to control the seeding order.
 
 Commands for unit tests:
-npm test
-npm run coverage
+npm test - for starting all tests at once
+npm run coverage - for checking coverage 
+npm run test:one (filename) - for running specific test script
 
 Command for starting backend "npm start"
