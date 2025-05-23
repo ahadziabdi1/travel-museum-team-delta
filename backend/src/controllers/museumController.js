@@ -25,8 +25,8 @@ export const getMuseumById = async (req, res) => {
     res.status(500).json({ message: 'Error retrieving museum', error: error.message });
   }
 };
+
 export const createMuseum = async (req, res) => {
-  // 1) pull everything from req.body, including lat/long and any pasted URL
   const {
     museum_name,
     museum_location,
@@ -39,12 +39,10 @@ export const createMuseum = async (req, res) => {
   } = req.body;
 
   try {
-    // 2) prefer uploaded file, else use pasted URL (or null)
     const museumPic_url = req.file
       ? `/uploads/${req.file.filename}`
       : (bodyPicUrl || null);
 
-    // 3) send all fields to the service
     const newMuseum = await museumService.createMuseum({
       museum_name,
       museum_location,
@@ -58,7 +56,6 @@ export const createMuseum = async (req, res) => {
     req.io?.emit('museumCreated', newMuseum);
     res.status(201).json(newMuseum);
   } catch (error) {
-    console.error("[CREATE MUSEUM ERROR]", error);
     if (error.message.includes('already exists')) {
       return res.status(400).json({ error: error.message });
     }
@@ -109,7 +106,6 @@ export const updateMuseum = async (req, res) => {
     }
     return res.status(404).json({ error: 'Museum not found' });
   } catch (error) {
-    console.error("[UPDATE MUSEUM ERROR]", error);
     if (error.message.includes('already exists')) {
       return res.status(400).json({ error: error.message });
     }
