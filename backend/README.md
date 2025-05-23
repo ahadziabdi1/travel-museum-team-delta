@@ -11,7 +11,7 @@ Backend server for the Travel Museum project, built using **Node.js**, **Express
 ```bash
 cd backend
 npm install
-npm install express sequelize jsonwebtoken dotenv multer socket.io express-validator bcryptjs nodemon webpack webpack-cli helmet body-parser cookie-parser axios --save-dev mocha chai sinon --save-dev proxyquire --save-dev esmock winston  
+npm install express sequelize jsonwebtoken dotenv multer socket.io express-validator bcryptjs nodemon webpack webpack-cli helmet body-parser cookie-parser axios --save-dev mocha chai sinon --save-dev proxyquire --save-dev esmock winston --save-dev c8@latest  
 
 Add a webpack.config.mjs file to enable ES6+ syntax compatibility in the backend.
 
@@ -36,5 +36,6 @@ npx sequelize-cli db:seed --seed seeders/20250420-master-seeder.cjs
 
 Commands for unit tests:
 npm test
+npm run coverage
 
 Command for starting backend "npm start"
