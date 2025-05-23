@@ -120,7 +120,7 @@ export default function GenericForm({
       
         if (errors && typeof errors === "object") {
           Object.values(errors).forEach((message) => {
-            toast.error(message); // ✅ Only the error message
+            toast.error(message); 
           });
         } else {
           const msg = err.response?.data?.message || "Validation failed";
@@ -204,6 +204,7 @@ export default function GenericForm({
                     handleChange({ target: { name: uploadUrl, value: "" } });
                   }}
                   readOnly={readOnly}
+                  allowUrl={flag !== "logistics"}
                 />
               </div>
             )}
@@ -213,7 +214,10 @@ export default function GenericForm({
                 <div className="gf-input-row" key={rowIdx}>
                   {pair.map((f) => {
                     const isBool =
-                      flag === "users" && (f.name === "is_verified" || f.name === "is_blocked");
+                    f.type === "boolean" || (
+                      flag === "users" &&
+                      (f.name === "is_verified" || f.name === "is_blocked")
+                    );
                     const museumLocked =
                       flag === "users" &&
                       f.name === "museum_id" &&

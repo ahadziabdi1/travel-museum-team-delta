@@ -1,74 +1,86 @@
 import paintingStatusService from '../services/paintingStatusService.js';
-import PaintingStatus from '../models/paintingStatus.model.js';
 
-const getStatusesByPaintingId = async (req, res, next) => {
-    try {
-        const { paintingId } = req.params;
-        const { page = 1, limit = 10, status } = req.query;
+const getStatusesByPaintingId = async (req, res) => {
+  try {
+    const { paintingId } = req.params;
+    const { page = 1, limit = 10, status } = req.query;
 
-        const { rows, count } = await paintingStatusService.getStatusesByPaintingId({
-            paintingId,
-            page: +page,
-            limit: +limit,
-            status,
-            user: req.user
-        });
+    const result = await paintingStatusService.getStatusesByPaintingId({
+      paintingId,
+      page: +page,
+      limit: +limit,
+      status,
+      user: req.user
+    });
 
-        res.json({ statuses: rows, total: count });
-    } catch (err) {
-        next(err);
-    }
+    res.status(200).json({
+      statuses: result.rows,
+      total: result.count
+    });
+  } catch (err) {
+    res.status(err.status || 500).json({
+      success: false,
+      message: err.message || 'Failed to fetch painting statuses'
+    });
+  }
 };
 
+const createStatusForPainting = async (req, res) => {
+  try {
+    const { paintingId } = req.params;
+    const { damagedPic_url: bodyPicUrl } = req.body;
 
-const createStatusForPainting = async (req, res, next) => {
-    try {
-        const { paintingId } = req.params;
-        const { status, location, is_damaged = false, in_exhibition = false, description } = req.body;
+    const damagedPic_url = req.file
+      ? `/uploads/${req.file.filename}`
+      : (bodyPicUrl || null);
+    
 
-        const damagedPic_url = req.file
-            ? `/uploads/${req.file.filename}`
-            : req.body.damagedPic_url;
+    const statusData = {
+      ...req.body,
+      damagedPic_url
+    };
 
+    const newStatus = await paintingStatusService.createStatusForPainting(paintingId, statusData);
 
-        if (!status || !location || !description || !damagedPic_url) {
-            return res.status(400).json({
-                error: true,
-                message: 'Missing required fields: status, location, description, or damagedPic_url',
-            });
-        }
-
-
-        const newStatus = await paintingStatusService.createStatusForPainting(paintingId, {
-            status,
-            location,
-            is_damaged,
-            in_exhibition,
-            description,
-            damagedPic_url,
-        });
-
-        res.status(201).json({ message: 'Status created', status: newStatus });
-    } catch (err) {
-        next(err);
+    res.status(201).json({
+      message: 'Status created successfully',
+      painting_status_id: newStatus.painting_status_id
+    });
+  } catch (err) {
+    if (err.status === 422 && err.details) {
+      return res.status(422).json({
+        success: false,
+        message: 'Validation failed',
+        errors: err.details
+      });
     }
+
+    res.status(err.status || 400).json({
+      success: false,
+      message: err.message || 'Failed to create status'
+    });
+  }
 };
 
-const deleteStatus = async (req, res, next) => {
-    try {
-      const { painting_status_id } = req.params; 
-      await PaintingStatus.destroy({ where: { painting_status_id } });
-  
-      res.json({ message: "Status deleted" });
-    } catch (err) {
-      next(err);
-    }
-  };
-  
+const deleteStatus = async (req, res) => {
+  try {
+    const { painting_status_id } = req.params;
+    const message = await paintingStatusService.deleteStatus(painting_status_id);
 
+    res.status(200).json({
+      message,
+      deletedStatusId: painting_status_id
+    });
+  } catch (err) {
+    res.status(err.status || 500).json({
+      success: false,
+      message: err.message || 'Failed to delete status'
+    });
+  }
+};
 
 export default {
-    getStatusesByPaintingId,
-    createStatusForPainting,
-    deleteStatus
+  getStatusesByPaintingId,
+  createStatusForPainting,
+  deleteStatus
 };

@@ -5,7 +5,7 @@ import { FaTrash } from "react-icons/fa";
 
 const BACKEND_ORIGIN = `${window.location.protocol}//${window.location.hostname}:5050`;
 
-export default function ImageUploader({ imageUrl, onImageChange, readOnly = false }) {
+export default function ImageUploader({ imageUrl, onImageChange, readOnly = false, allowUrl=true }) {
   const fileInputRef = useRef();
   const [src, setSrc] = useState("");
   const [showConfirm, setShowConfirm] = useState(false);
@@ -54,8 +54,7 @@ export default function ImageUploader({ imageUrl, onImageChange, readOnly = fals
           )}
         </div>
 
-        {/* only show URL input when there is no image */}
-        {!readOnly && !src && (
+        {!readOnly && !src && allowUrl && (
           <Form.Control
             type="text"
             placeholder="Paste image URL..."

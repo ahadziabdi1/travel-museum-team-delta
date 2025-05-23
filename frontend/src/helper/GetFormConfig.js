@@ -307,25 +307,17 @@ export function getFormConfig(flag, defaults = {}) {
           {
             name: "is_damaged",
             label: "Is Damaged?",
-            type: "select",
+            type: "boolean",
             required: true,
-            grid: 6,
-            optionsFetcher: () => Promise.resolve([
-              { value: true, label: "Yes" },
-              { value: false, label: "No" }
-            ])
+            grid: 6
           },
           {
             name: "in_exhibition",
             label: "In Exhibition?",
-            type: "select",
+            type: "boolean",
             required: true,
-            grid: 6,
-            optionsFetcher: () => Promise.resolve([
-              { value: true, label: "Yes" },
-              { value: false, label: "No" }
-            ])
-          },
+            grid: 6
+          },          
           {
             name: "description",
             label: "Description",

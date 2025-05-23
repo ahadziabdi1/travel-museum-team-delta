@@ -173,10 +173,6 @@ export default function LogisticsSection() {
               {selectedPainting && (
                 <>
                   <Form.Group className="mt-3">
-                    <Form.Label className="fw-semibold">Style</Form.Label>
-                    <Form.Control value={selectedPainting.style || "N/A"} disabled />
-                  </Form.Group>
-                  <Form.Group className="mt-3">
                     <Form.Label className="fw-semibold">Location</Form.Label>
                     <Form.Control value={selectedPainting.painting_location || "N/A"} disabled />
                   </Form.Group>
@@ -213,6 +209,7 @@ export default function LogisticsSection() {
             onCancel={() => dispatch(closeForm())}
             readOnly={readOnly}
             paintingId={selectedPaintingId}
+  
           />
         </div>
       )}

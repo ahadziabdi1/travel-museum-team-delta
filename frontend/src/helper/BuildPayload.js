@@ -117,15 +117,21 @@ export const buildLogisticsPayload = (data) => {
 
   formData.append("status", data.status);
   formData.append("location", data.location);
-  formData.append("is_damaged", data.is_damaged);
-  formData.append("in_exhibition", data.in_exhibition);
+  if (data.is_damaged !== undefined && data.is_damaged !== "") {
+    formData.append("is_damaged", data.is_damaged === "Yes" || data.is_damaged === true ? "true" : "false");
+  }
+  if (data.in_exhibition !== undefined && data.in_exhibition !== "") {
+    formData.append("in_exhibition", data.in_exhibition === "Yes" || data.in_exhibition === true ? "true" : "false");
+  }
   formData.append("description", data.description);
   
-  if (data.damagedPic instanceof File) {
-    formData.append("damagedPic", data.damagedPic);
-  } else {
-    formData.append("damagedPic_url", data.damagedPic); // fallback (already uploaded)
+  
+  if (data.damagedPicFile instanceof File) {
+    formData.append("damagedPic", data.damagedPicFile);
+  } else if (typeof data.damagedPic_url === "string" && data.damagedPic_url.trim()) {
+    formData.append("damagedPic_url", data.damagedPic_url.trim());
   }
-
+  console.log("📦 damagedPic typeof:", typeof data.damagedPic);
+console.log("📦 damagedPic value:", data.damagedPic);
   return formData;
 };
