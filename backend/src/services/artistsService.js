@@ -317,3 +317,15 @@ export const getNationalities = async () => {
     throw err;
   }
 };
+export const service = {
+  validateCreateArtist,
+  validateUpdateArtist,
+  getAllArtists,
+  getArtistById,
+  createArtist,
+  updateArtist,
+  deleteArtist,
+  getArtistsByUser,
+  getArtistsForDashboard,
+  getNationalities
+};
