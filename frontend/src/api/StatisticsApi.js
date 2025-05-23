@@ -41,3 +41,16 @@ export const getCuratorActivityHeatmap = async (curatorId) => {
   const res = await API.get(`/curators/${curatorId}/activity-heatmap`);
   return res.data;
 };
+
+export const getUserActivityHeatmap = async () => {
+  try {
+    const token = localStorage.getItem("token");
+    const response = await API.get("/statistics/chart/active-users/raw", {
+      headers: { Authorization: `Bearer ${token}` }
+    });
+    return response.data;
+  } catch (error) {
+    console.error("Error fetching user activity heatmap:", error);
+    throw error;
+  }
+};

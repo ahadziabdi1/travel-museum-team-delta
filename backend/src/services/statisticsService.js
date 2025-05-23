@@ -1,4 +1,5 @@
 import { User, Exhibition, Painting, Museum, Review, Artist } from "../models/index.js";
+import { subDays } from "date-fns";
 import { Sequelize, Op } from "sequelize";
 
 const countUsersByRole = async (excludeUserId) => {
@@ -29,7 +30,6 @@ const countUsersByRole = async (excludeUserId) => {
 
   return { total, byRole };
 };
-
 
 export const getStatisticsData = async (user) => {
   if (!user || !user.role) {
@@ -116,3 +116,34 @@ export async function getCuratorsStats() {
 
   return Promise.all(statsPromises);
 }
+
+export const getActiveUserTimestamps = async (excludeUserId) => {
+  const now = new Date();
+  const thirtyDaysAgo = subDays(now, 30);
+
+  const whereClause = {
+    updatedAt: { [Op.gte]: thirtyDaysAgo },
+    role: { [Op.in]: ["visitor", "curator"] },
+  };
+
+  if (excludeUserId) {
+    whereClause.user_id = { [Op.ne]: excludeUserId };
+  }
+
+  const events = await User.findAll({
+    attributes: ['user_id', 'role', 'updatedAt'],
+    where: whereClause,
+    raw: true,
+  });
+
+  return events.map(event => {
+    const timestamp = new Date(event.updatedAt);
+    return {
+      user_id: event.user_id,
+      role: event.role,
+      timestamp: timestamp.toISOString(),
+      dayOfWeek: timestamp.toLocaleString('en-US', { weekday: 'short' }),
+      hour: timestamp.getHours(),
+    };
+  });
+};

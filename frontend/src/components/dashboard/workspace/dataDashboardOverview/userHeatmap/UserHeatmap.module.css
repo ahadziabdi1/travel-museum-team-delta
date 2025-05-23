@@ -1,0 +1,20 @@
+.heatmap-container {
+    width: 350px;
+    height: 277px;
+}
+
+.heatmap-container .react-calendar-heatmap {
+    width: 350px !important;
+    height: 250px !important;
+}
+
+.heatmap-container .react-calendar-heatmap rect {
+    width: 9px !important;
+    height: 9px !important;
+    rx: 2px;
+    ry: 2px;
+}
+
+.heatmap-container .react-calendar-heatmap-weekday-labels text {
+    font-size: 7px !important;
+}

@@ -9,6 +9,7 @@ import { getUserMonthlyChart, getMostFavoritedPaintings, getAllExhibitions, getR
 import * as XLSX from "xlsx";
 import { Button } from 'react-bootstrap';
 import { BsDownload } from 'react-icons/bs';
+import UserHeatmap from "../userHeatmap/UserHeatmap";
 
 function exportTotalUserOverview(data, selectedMetric) {
     const exportData = data.map((row) => ({
@@ -68,6 +69,20 @@ function exportCuratorStatsToExcel(data, filter) {
     XLSX.writeFile(workbook, "curator-stats.xlsx");
 }
 
+function exportActiveUsersToExcel(data) {
+    if (!data || data.length === 0) return;
+
+    const exportData = data.map(({ date, count }) => ({
+        Date: date,
+        "Active Users": count,
+    }));
+
+    const worksheet = XLSX.utils.json_to_sheet(exportData);
+    const workbook = XLSX.utils.book_new();
+    XLSX.utils.book_append_sheet(workbook, worksheet, "Active Users");
+
+    XLSX.writeFile(workbook, "active-users.xlsx");
+}
 
 const metricOptions = [
     { value: "total", label: "Total Users" },
@@ -87,6 +102,7 @@ export default function AdminChartsSection({ selectedMetric, onMetricChange, fil
     const [favoritePaintingsData, setFavoritePaintingsData] = useState([]);
     const [exhibitionRatingsData, setExhibitionRatingsData] = useState([]);
     const [curatorStatsData, setCuratorStatsData] = useState([]);
+    const [userHeatmapData, setUserHeatmapData] = useState([]);
 
     useEffect(() => {
         getUserMonthlyChart()
@@ -182,6 +198,53 @@ export default function AdminChartsSection({ selectedMetric, onMetricChange, fil
     return (
         <>
             <Row>
+                <Col md={4}>
+                    <div className="p-3 border rounded bg-white shadow-sm" id="user-growth-chart-wrapper">
+                        <div className="d-flex justify-content-between align-items-center mx-4 mb-4">
+                            <Card.Title className="mb-0 dark-text">Active Users (Last 30 Days)</Card.Title>
+                            <div className="d-flex align-items-center gap-2">
+                                <Button
+                                    variant="secondary"
+                                    className="download-btn display-flex align-items-center justify-content-center"
+                                    size="lg"
+                                    onClick={() => exportActiveUsersToExcel(userHeatmapData)}
+                                    disabled={userHeatmapData.length === 0}
+                                >
+                                    <BsDownload className="download-icon" />
+                                </Button>
+                            </div>
+                        </div>
+                        <UserHeatmap onDataLoaded={setUserHeatmapData} />
+                    </div>
+                </Col>
+
+                <Col md={8}>
+                    <div className="p-3 border rounded bg-white shadow-sm" id="user-growth-chart-wrapper">
+                        <div className="d-flex justify-content-between align-items-center mx-4 mb-4">
+                            <Card.Title className="mb-0 dark-text">Total User Overview</Card.Title>
+                            <div className="d-flex align-items-center gap-2">
+                                <DropdownFilter
+                                    label="Select Metric"
+                                    value={selectedMetric}
+                                    options={metricOptions}
+                                    onChange={onMetricChange}
+                                />
+                                <Button
+                                    variant="secondary"
+                                    className="download-btn display-flex align-items-center justify-content-center"
+                                    size="lg"
+                                    onClick={() => exportTotalUserOverview(userGrowthData, selectedMetric)}
+                                >
+                                    <BsDownload className="download-icon" />
+                                </Button>
+                            </div>
+                        </div>
+                        <UserGrowthChart selectedMetric={selectedMetric} chartData={userGrowthData} />
+                    </div>
+                </Col>
+            </Row>
+
+            <Row className="mt-4">
                 <Col md={6}>
                     <div className="p-3 border rounded bg-white shadow-sm" id="user-growth-chart-wrapper">
                         <div className="d-flex justify-content-between align-items-center mx-4 mb-4">

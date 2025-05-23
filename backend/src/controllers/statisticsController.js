@@ -1,8 +1,7 @@
 import * as statisticsService from "../services/statisticsService.js";
 import User from "../models/users.model.js";
 import { Sequelize, Op } from "sequelize";
-import { startOfMonth, subMonths } from "date-fns";
-
+import { subMonths } from "date-fns";
 
 export const getStatistics = async (req, res) => {
   try {
@@ -38,7 +37,7 @@ export const getUserMonthlyChart = async (req, res) => {
 
     const whereClause = {
       createdAt: { [Op.gte]: sixMonthsAgo },
-      role: { [Op.in]: ["visitor", "curator"] }, 
+      role: { [Op.in]: ["visitor", "curator"] },
     };
 
     if (excludeUserId) {
@@ -106,3 +105,14 @@ export async function getCuratorsStats(req, res) {
     res.status(500).json({ success: false, message: error.message });
   }
 }
+
+export const getActiveUserTimestamps = async (req, res) => {
+  try {
+    const excludeUserId = req.user?.user_id || req.user?.id;
+    const data = await statisticsService.getActiveUserTimestamps(excludeUserId);
+    res.status(200).json(data);
+  } catch (err) {
+    console.error("User timestamp error:", err.message);
+    res.status(500).json({ error: "Failed to load user activity timestamps" });
+  }
+};

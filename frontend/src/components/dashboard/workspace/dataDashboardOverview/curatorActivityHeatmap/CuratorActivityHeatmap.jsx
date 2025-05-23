@@ -30,7 +30,7 @@ const CuratorActivityHeatmap = ({ curatorId, onDataReady }) => {
     const startDate = subDays(today, 180); // Last 6 months
 
     return (
-        <div className=" container my-4 bg-white dark:bg-gray-900 rounded-xl shadow-md heatmapSmall">
+        <div className="container my-4 bg-white dark:bg-gray-900 rounded-xl shadow-md heatmapSmall">
             <CalendarHeatmap
                 startDate={startDate}
                 endDate={today}

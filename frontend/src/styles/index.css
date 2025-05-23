@@ -40,7 +40,7 @@
 @import '../components/dashboard//workspace/exhibition/exhibitionForm/ExhibitionForm.module.css';
 @import '../views/landingPage/LandingPage.module.css';
 @import '../components/dashboard/workspace/dataDashboardOverview/curatorActivityHeatmap/CuratorActivityHeatmap.module.css';
-
+@import '../components/dashboard/workspace/dataDashboardOverview/userHeatmap/UserHeatmap.module.css';
 
 :root {
   --primary-background: #E4C59E;
@@ -173,4 +173,3 @@ body {
   border-color: var(--primary-accent) !important;
   color: var(--primary-light) !important;
 }
-

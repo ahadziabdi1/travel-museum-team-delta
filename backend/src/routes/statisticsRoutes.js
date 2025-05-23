@@ -5,7 +5,8 @@ import authMiddleware from '../middleware/authMiddleware.js';
 const router = express.Router();
 
 router.get('/counts', authMiddleware.hasToken, statisticsController.getStatistics);
-router.get("/user-monthly-chart", statisticsController.getUserMonthlyChart);
-router.get('/curators/stats', statisticsController.getCuratorsStats);
+router.get("/user-monthly-chart", authMiddleware.hasToken, statisticsController.getUserMonthlyChart);
+router.get('/curators/stats', authMiddleware.hasToken, statisticsController.getCuratorsStats);
+router.get("/chart/active-users/raw", authMiddleware.hasToken, statisticsController.getActiveUserTimestamps);
 
 export default router;
