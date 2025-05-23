@@ -111,3 +111,21 @@ export const exhibitionPayload = (formData) => {
     is_published: !!formData.is_published,
   };
 };
+
+export const buildLogisticsPayload = (data) => {
+  const formData = new FormData();
+
+  formData.append("status", data.status);
+  formData.append("location", data.location);
+  formData.append("is_damaged", data.is_damaged);
+  formData.append("in_exhibition", data.in_exhibition);
+  formData.append("description", data.description);
+  
+  if (data.damagedPic instanceof File) {
+    formData.append("damagedPic", data.damagedPic);
+  } else {
+    formData.append("damagedPic_url", data.damagedPic); // fallback (already uploaded)
+  }
+
+  return formData;
+};

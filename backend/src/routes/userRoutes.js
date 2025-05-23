@@ -9,13 +9,13 @@ router.post(
     '/',
     upload.single('profilePic'),
    (req, res, next) => {
-     console.log('>> HIT createUser PUBLIC ROUTE');
      return userController.createUser(req, res, next);
    }
   );
 
 router.get('/verify/:token', userController.verifyEmail);
 router.post('/verify-code', userController.verifyCode);
+
 
 router.post('/send-reset-code', userController.sendPasswordResetCode);  
 router.post('/verify-reset-code', userController.verifyPasswordResetCode);  

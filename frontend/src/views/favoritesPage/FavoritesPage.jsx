@@ -6,6 +6,8 @@ import { Card, Container, Row, Col, Spinner, Alert } from 'react-bootstrap';
 import PageTitle from '@/components/common/pageTitle/PageTitle';
 import { BsBookmarkFill, BsBookmark } from 'react-icons/bs';
 import PaginationComponent from '@/components/common/paginationComponent/PaginationComponent';
+import { normalizeUrl } from '@/utils/normalizeUrl';
+
 
 const FAVORITES_PER_PAGE = 20;
 
@@ -101,7 +103,7 @@ const FavoritesPage = () => {
                                     onClick={() => handleCardClick(painting.id)}
                                 >
                                     <Card.Img
-                                        src={painting.imageUrl}
+                                        src={normalizeUrl(painting.imageUrl)}
                                         alt={painting.title}
                                         className="position-absolute top-0 start-0 w-100 h-100 object-fit-cover"
                                     />

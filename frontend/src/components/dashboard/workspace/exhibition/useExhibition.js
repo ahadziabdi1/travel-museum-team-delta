@@ -24,7 +24,6 @@ export function useExhibitions() {
         if (filters.dateStatus && filters.dateStatus !== "all") {
           params.filter = filters.dateStatus;
         }
-        console.log("Fetching exhibitions with params:", params);
         const res = await getDashboardExhibitions(params);
         const { exhibitions: rows, totalExhibitions: count } = res.data;
 

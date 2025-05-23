@@ -8,27 +8,15 @@ import upload from '../middleware/multer.js';
 
 const router = express.Router();
 
-router.get(
-    '/painting/:paintingId/status',
-    //   auth.hasToken,
-    //   ensureRole('admin', 'curator'),
-    controller.getStatusesByPaintingId
-);
-
-router.post(
-    '/painting/:paintingId/status',
-    // auth.hasToken,
-    // ensureRole('admin', 'curator'),
-    upload.single('damagedPic'),
-    controller.createStatusForPainting
-);
-
+router.get('/painting/:paintingId/status', auth.hasToken, ensureRole('admin', 'curator'), controller.getStatusesByPaintingId);
+router.post('/painting/:paintingId/status', auth.hasToken, ensureRole('admin', 'curator'), upload.single('damagedPic'), controller.createStatusForPainting);
 router.delete(
-    '/:statusId',
-    // auth.hasToken,
-    // ensureRole('admin', 'curator'), 
-    // ensureAccess(PaintingStatus, 'statusId'),
+    '/:painting_status_id',
+    auth.hasToken,
+    ensureRole('admin', 'curator'),
+    ensureAccess(PaintingStatus, 'painting_status_id'),
     controller.deleteStatus
-);
+  );
+  
 
 export default router;

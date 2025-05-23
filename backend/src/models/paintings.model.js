@@ -19,7 +19,12 @@ const Painting = sequelize.define('Painting', {
 });
 
 Painting.associate = (models) => {
-  Painting.belongsTo(models.User, { foreignKey: 'user_id', as: 'createdBy' });
+  Painting.belongsTo(models.User, {
+    foreignKey: 'user_id',
+    targetKey: 'user_id',          
+    as: 'createdBy'
+  });
+  
   Painting.belongsTo(models.Artist, { foreignKey: 'artist_id', as: 'artist' });
 
   Painting.belongsToMany(models.Museum, {

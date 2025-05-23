@@ -4,6 +4,7 @@
 
 .icon-hover-effect {
   transition: transform 0.2s ease, color 0.2s ease;
+  cursor: pointer;
 }
 
 .icon-hover-effect:hover {

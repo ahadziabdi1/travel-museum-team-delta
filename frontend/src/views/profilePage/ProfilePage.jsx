@@ -6,6 +6,7 @@ import { useNavigate } from 'react-router-dom';
 import Title from '@/components/common/title/Title';
 import Button from '../../components/common/button/Button';
 import Label from '@/components/common/label/Label';
+import defaultProfileImage from '@/assets/images/defaultProfileImage.jpg';
 
 import styles from './ProfilePage.module.css';
 
@@ -52,7 +53,6 @@ const ProfilePage = () => {
       try {
         const profileRes = await getCurrentUser();
         const profileData = profileRes.data;
-        console.log('PROFILE DATA:', profileData);
 
         setProfile({
           name: profileData.data.name,
@@ -109,7 +109,7 @@ const ProfilePage = () => {
     setPasswordSuccess('');
 
     try {
-      const res = await changePassword(formData);
+      await changePassword(formData);
       setPasswordSuccess('Password changed successfully');
       setTimeout(handleClose, 1500);
     } catch (err) {
@@ -272,10 +272,12 @@ const ProfilePage = () => {
                   <Image
                     src={
                       newProfileImagePreview ||
-                      (profile.profilePic_url?.startsWith('http')
-                        ? profile.profilePic_url
-                        : `${API_BASE}${profile.profilePic_url}`
-                      ) || profileImage
+                      (profile.profilePic_url
+                        ? (profile.profilePic_url.startsWith('http')
+                          ? profile.profilePic_url
+                          : `${API_BASE}${profile.profilePic_url}`
+                        )
+                        : defaultProfileImage)
                     }
                     alt="Profile"
                     className="w-100 h-100 object-fit-cover"
@@ -384,30 +386,35 @@ const ProfilePage = () => {
         <Title className="custTitle text-center mb-5 fs-3 fs-sm-2 fs-md-1 pt-4">
           Recently Liked Paintings
         </Title>
-
         <Container>
           <Row className="g-4 justify-content-center">
-            {likedPaintings.map((painting) => (
-              <Col
-                key={painting.painting_id}
-                xs={10}
-                sm={6}
-                md={4}
-                lg={3}
-                className="d-flex justify-content-center"
-              >
-                <Card className="border-0 shadow-sm w-100 hover-zoom transition">
-                  <div className="ratio ratio-4x3">
-                    <Image
-                      src={painting.paintingPic_url}
-                      alt={painting.painting_title}
-                      fluid
-                      className="w-100 h-100 object-fit-cover rounded"
-                    />
-                  </div>
-                </Card>
-              </Col>
-            ))}
+            {likedPaintings.length === 0 ? (
+              <Label className="text-center text-muted">You haven't added any favorite paintings yet.</Label>
+            ) : (
+              <Row className="g-4 justify-content-center">
+                {likedPaintings.map((painting) => (
+                  <Col
+                    key={painting.painting_id}
+                    xs={10}
+                    sm={6}
+                    md={4}
+                    lg={3}
+                    className="d-flex justify-content-center"
+                  >
+                    <Card className="border-0 shadow-sm w-100 hover-zoom transition">
+                      <div className="ratio ratio-4x3">
+                        <Image
+                          src={painting.paintingPic_url}
+                          alt={painting.painting_title}
+                          fluid
+                          className="w-100 h-100 object-fit-cover rounded"
+                        />
+                      </div>
+                    </Card>
+                  </Col>
+                ))}
+              </Row>
+            )}
           </Row>
           <div className="d-flex justify-content-center mt-5">
             <Button href="/favorites" variant="brown" size="md" className="px-4 py-2 mb-4">

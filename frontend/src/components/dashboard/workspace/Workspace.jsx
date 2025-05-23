@@ -6,13 +6,14 @@ import { selectSelectedTab } from "@features/ui/UISelectors";
 import { selectCurrentUser } from "@features/auth/AuthSelectors";
 
 import DashboardOverview from "@components/dashboard/workspace/dataDashboardOverview/dashboardOverview/DashboardOverview";
-//import LogisticsPage from "./logistics/logisticsSection/Logistics";
+import LogisticSection from "./logistics/LogisticSection";
 import UserSection from "./users/UserSection";
 import MuseumSection from "./museums/MuseumSection";
 import ArtistSection from "./artists/ArtistSection";
 import PaintingSection from "./paintings/PaintingSection";
 import ExhibitionSection from "./exhibition/ExhibitionSection";
 import DraftSection from "./drafts/DraftSection"
+import NotificationSection from "./notifications/NotificationSection";
 
 
 export default function Workspace() {
@@ -40,6 +41,10 @@ export default function Workspace() {
           {selected === "paintings" && (<PaintingSection />)}
 
           {selected === "artists" && (<ArtistSection />)}
+
+          {selected === "logistics" && (<LogisticSection />)}
+
+          {selected === "notifications" && (<NotificationSection />)}
         </Col>
       </Row>
     </Container>

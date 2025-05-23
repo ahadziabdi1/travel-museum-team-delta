@@ -33,14 +33,14 @@ export default function UserSection() {
   const readOnly      = useSelector(selectFormReadOnly);
   const currentUser   = useSelector(selectCurrentUser);
 
-  // filters, search & pagination
-  const [filters, setFilters]   = useState({});
+  const [filters, setFilters] = useState({
+    role: "curator"
+  });
   const [search, setSearch]     = useState("");
   const [searchKey, setSearchKey] = useState(0);
   const [page, setPage]         = useState(1);
   const pageSize                = 10;
 
-  // state for block/unblock confirmation
   const [showBlockModal, setShowBlockModal] = useState(false);
   const [blockTarget, setBlockTarget]       = useState(null);
 
@@ -50,7 +50,6 @@ export default function UserSection() {
     fetchUsers(page, pageSize, filters, search);
   }, [page, filters, search, fetchUsers]);
 
-  // create / update
   const handleSave = async (payload) => {
     const isEdit = Boolean(selectedUser?.user_id);
     if (isEdit) {
@@ -63,12 +62,10 @@ export default function UserSection() {
     dispatch(closeForm());
   };
 
-  // edit + block/unblock
   const { handleEdit, handleToggleBlock } = useTableActions("users", {
     onBlock: () => fetchUsers(page, pageSize, filters, search),
   });
 
-  // when user clicks the block icon, open  modal
   const onBlockClick = (user) => {
     setBlockTarget(user);
     setShowBlockModal(true);
@@ -80,7 +77,6 @@ export default function UserSection() {
     setBlockTarget(null);
   };
 
-  // table config
   const { columns, data } = getTableConfig(
     "users",
     users,

@@ -1,20 +1,35 @@
 import paintingStatusService from '../services/paintingStatusService.js';
+import PaintingStatus from '../models/paintingStatus.model.js';
 
 const getStatusesByPaintingId = async (req, res, next) => {
     try {
         const { paintingId } = req.params;
-        const painting = await paintingStatusService.getStatusesByPaintingId(paintingId);
+        const { page = 1, limit = 10, status } = req.query;
 
-        res.json({ painting: painting.title, statuses: painting.statuses });
+        const { rows, count } = await paintingStatusService.getStatusesByPaintingId({
+            paintingId,
+            page: +page,
+            limit: +limit,
+            status,
+            user: req.user
+        });
+
+        res.json({ statuses: rows, total: count });
     } catch (err) {
         next(err);
     }
 };
 
+
 const createStatusForPainting = async (req, res, next) => {
     try {
         const { paintingId } = req.params;
-        const { status, location, is_damaged = false, in_exhibition = false, description, damagedPic_url } = req.body;
+        const { status, location, is_damaged = false, in_exhibition = false, description } = req.body;
+
+        const damagedPic_url = req.file
+            ? `/uploads/${req.file.filename}`
+            : req.body.damagedPic_url;
+
 
         if (!status || !location || !description || !damagedPic_url) {
             return res.status(400).json({
@@ -22,6 +37,7 @@ const createStatusForPainting = async (req, res, next) => {
                 message: 'Missing required fields: status, location, description, or damagedPic_url',
             });
         }
+
 
         const newStatus = await paintingStatusService.createStatusForPainting(paintingId, {
             status,
@@ -40,13 +56,16 @@ const createStatusForPainting = async (req, res, next) => {
 
 const deleteStatus = async (req, res, next) => {
     try {
-        const { statusId } = req.params;
-        const message = await paintingStatusService.deleteStatus(statusId);
-        res.json({ message });
+      const { painting_status_id } = req.params; 
+      await PaintingStatus.destroy({ where: { painting_status_id } });
+  
+      res.json({ message: "Status deleted" });
     } catch (err) {
-        next(err);
+      next(err);
     }
-};
+  };
+  
+
 
 export default {
     getStatusesByPaintingId,

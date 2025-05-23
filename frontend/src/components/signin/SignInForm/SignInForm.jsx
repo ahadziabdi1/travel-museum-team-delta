@@ -10,6 +10,7 @@ const SignInForm = () => {
   const [email, setEmail] = useState("");
   const [passwordVisible, setPasswordVisible] = useState(false);
   const [password, setPassword] = useState("");
+  const [rememberMe, setRememberMe] = useState(false);
   const navigate = useNavigate();
 
   const handleLogin = async (e) => {
@@ -24,6 +25,7 @@ const SignInForm = () => {
       const res = await API.post("/auth/login", {
         email,
         password,
+        rememberMe
       });
       console.log(res.data);
 
@@ -94,7 +96,13 @@ const SignInForm = () => {
         </Form.Group>
 
         <Form.Group className="d-flex justify-content-between align-items-center mb-2 w-100">
-          <Form.Check type="checkbox" label="Remember me" className="remember_me" />
+          <Form.Check 
+            type="checkbox" 
+            label="Remember me" 
+            className="remember_me"
+            checked={rememberMe}
+            onChange={(e) => setRememberMe(e.target.checked)} 
+          />
           <Link to="/forgot-password" className="text-decoration-none forgPassword">
             Forgot password?
           </Link>

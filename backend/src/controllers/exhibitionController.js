@@ -5,14 +5,20 @@ import db from '../models/index.js';
 
 export const getAllExhibitions = async (req, res) => {
   try {
-    const { page, limit, filter, search } = req.query;
+    const {
+      page = 1,
+      limit = 10,
+      filter = '',
+      search = '',
+    } = req.query;
+
     const result = await exhibitionService.getExhibitions({ page, limit, filter, search });
 
     res.json({
       exhibitions: result.exhibitions,
       totalExhibitions: result.totalExhibitions,
       totalPages: result.totalPages,
-      currentPage: page || 1,
+      currentPage: Number(page) || 1,
     });
   } catch (error) {
     res.status(500).json({ error: error.message });
@@ -21,41 +27,119 @@ export const getAllExhibitions = async (req, res) => {
 
 export const getExhibitionById = async (req, res) => {
   try {
+    if (!req.params.id) {
+      return res.status(400).json({ message: 'Exhibition ID is required' });
+    }
+
     const exhibition = await exhibitionService.getExhibitionById(req.params.id);
-    res.json(exhibition);
+
+    if (!exhibition) {
+      return res.status(404).json({ message: 'Exhibition not found' });
+    }
+
+    return res.json(exhibition);
   } catch (error) {
-    res.status(404).json({ message: error.message });
+    if (error.message.includes('Invalid ID format')) {
+      return res.status(400).json({ message: error.message });
+    }
+    if (error.message.includes('not found')) {
+      return res.status(404).json({ message: error.message });
+    }
+    return res.status(500).json({ message: error.message });
   }
 };
 
 export const createExhibition = async (req, res) => {
   try {
-    const user_id = req.user?.id;
-    const payloadWithUser = {
+    const payload = {
       ...req.body,
-      user_id,
+      user_id: req.user?.id,
       curator_museum_id: req.user?.museum_id,
       role: req.user?.role
     };
 
-    const exhibition = await exhibitionService.createExhibition(payloadWithUser);
+    const exhibition = await exhibitionService.createExhibition(payload);
 
-    res.status(201).json({ message: "Created successfully", data: exhibition });
-  } catch (err) {
-    res.status(500).json({ error: err.message || "Server error" });
+    return res.status(201).json({
+      message: "Created successfully",
+      data: exhibition
+    });
+
+  } catch (error) {
+    if (error.message === 'Missing required fields') {
+      return res.status(400).json({ error: error.message });
+    }
+    if (error.message === 'Invalid dates') {
+      return res.status(400).json({ error: error.message });
+    }
+    if (error.message === 'Database error') {
+      return res.status(500).json({ error: error.message });
+    }
+    if (error.message === 'Exhibition already exists') {
+      return res.status(409).json({ error: error.message });
+    }
+    if (error.message === 'Invalid painting_ids format') {
+      return res.status(400).json({ error: error.message });
+    }
+    if (error.message === 'Exhibition name cannot be empty') {
+      return res.status(400).json({ error: error.message });
+    }
+    if (error.message === 'Cannot publish exhibition without at least one painting.') {
+      return res.status(400).json({ error: error.message });
+    }
+    if (error.message === 'Start date cannot be after end date') {
+      return res.status(400).json({ error: error.message });
+    }
+    if (error.message === 'Unauthorized') {
+      return res.status(403).json({ error: error.message });
+    }
+
+    return res.status(500).json({ error: error.message || 'Server error' });
   }
 };
 
 export const updateExhibition = async (req, res, next) => {
+  const { id } = req.params;
+  const data = req.body;
+
+  if (!id) {
+    return res.status(400).json({ message: 'Exhibition ID is required' });
+  }
+
+  if (isNaN(parseInt(id))) {
+    return res.status(400).json({ message: 'Invalid ID format' });
+  }
+
   try {
-    const updated = await exhibitionService.updateExhibition(
-      req.params.id,
-      req.body
-    );
+    const updated = await exhibitionService.updateExhibition(id, data);
     req.io.emit('exhibitionUpdated', updated);
     res.json(updated);
   } catch (err) {
-    next(err);
+    const errorMapping = {
+      'Exhibition name cannot be empty.': 'Exhibition name cannot be empty',
+      'End date cannot be before start date.': 'End date cannot be before start date'
+    };
+
+    const errorMsg = errorMapping[err.message] || err.message;
+
+    const badRequestErrors = [
+      'Exhibition name cannot be empty',
+      'Exhibition description cannot be empty.',
+      'Exhibition start date cannot be empty.',
+      'Exhibition end date cannot be empty.',
+      'End date cannot be before start date',
+      'Cannot publish exhibition without at least one painting.'
+    ];
+
+    if (badRequestErrors.includes(errorMsg)) {
+      return res.status(400).json({ error: errorMsg });
+    }
+
+    if (err.message === 'Exhibition not found.') {
+      return res.status(404).json({ message: err.message });
+    }
+
+    return res.status(500).json({ message: err.message });
   }
 };
 
@@ -64,7 +148,15 @@ export const publishExhibition = async (req, res, next) => {
     const published = await exhibitionService.publishExhibition(
       req.params.id
     );
-    req.io.emit('exhibitionPublished', published);
+
+    try {
+      if (req.io) {
+        req.io.emit('exhibitionPublished', published);
+      }
+    } catch (emitError) {
+      console.error('Failed to emit exhibitionPublished event:', emitError);
+    }
+
     res.json({ message: 'Published', exhibition: published });
   } catch (err) {
     next(err);
@@ -122,7 +214,7 @@ export const getDashboardExhibitions = async (req, res, next) => {
     const { page, limit, filter, search, is_published } = req.query;
     const result = await exhibitionService.getExhibitions(
       { page, limit, filter, search, is_published },
-      req.user   // the service to scopes for curators
+      req.user
     );
     res.json({
       exhibitions: result.exhibitions,
@@ -135,14 +227,12 @@ export const getDashboardExhibitions = async (req, res, next) => {
   }
 };
 
-// controllers/exhibitionController.js
 export const getAvailablePaintings = async (req, res, next) => {
   try {
     const exhibitionId = req.params.id ? parseInt(req.params.id, 10) : null;
     const user = req.user;
     const { start_date, end_date, page = 1, limit = 24 } = req.query;
 
-    // load attached IDs if editing
     const attachedIds = [];
     if (exhibitionId) {
       const ex = await Exhibition.findByPk(exhibitionId, {
@@ -162,19 +252,19 @@ export const getAvailablePaintings = async (req, res, next) => {
   }
 };
 
-
-
 export const removePaintingsFromExhibition = async (req, res, next) => {
   try {
     const { painting_ids } = req.body;
-    await exhibitionService.removePaintingsFromExhibition(
-      parseInt(req.params.id, 10),
-      painting_ids
-    );
-    req.io.emit('paintingsRemoved', {
-      exhibitionId: req.params.id,
-      paintingIds: painting_ids
-    });
+    const exhibitionId = parseInt(req.params.id, 10);
+    await exhibitionService.removePaintingsFromExhibition(exhibitionId, painting_ids);
+
+    if (req.io) {
+      req.io.emit('paintingsRemoved', {
+        exhibitionId: req.params.id,
+        paintingIds: painting_ids
+      });
+    }
+
     res.json({ message: 'Removed' });
   } catch (err) {
     next(err);

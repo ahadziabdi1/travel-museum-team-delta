@@ -57,21 +57,21 @@ export default function PaintingSection() {
 
 
   const handleSave = async (values) => {
-    // PaintingForm already built the FormData for you
-    if (selected?.painting_id) {
+    const isEdit = !!selected?.painting_id;
+  
+    if (isEdit) {
       await updatePainting(selected.painting_id, values);
+      await fetchPaintings(page, pageSize, filters, search);
     } else {
       await createPainting(values);
+      setPage(1);
+      await fetchPaintings(1, pageSize, filters, search);
     }
-
-    // adjust page if new
-    const newTotal = selected ? total : total + 1;
-    const lastPage = selected ? page : Math.ceil(newTotal / pageSize);
-    setPage(lastPage);
-
-    await fetchPaintings(lastPage, pageSize, filters, search);
+  
     dispatch(closeForm());
   };
+  
+  
 
   const { handleEdit, handleDelete } = useTableActions("paintings", {
     onDelete: () => fetchPaintings(page, pageSize, filters, search),

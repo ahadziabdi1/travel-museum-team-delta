@@ -2,6 +2,7 @@ import React, { useState, useEffect, useRef, useCallback } from 'react';
 import { Carousel, Container, Row, Col } from 'react-bootstrap';
 import { Link } from 'react-router-dom';
 import { Card } from 'react-bootstrap';
+import { normalizeUrl } from '@/utils/normalizeUrl';
 
 const CustomCarousel = ({
   images,
@@ -56,7 +57,7 @@ const CustomCarousel = ({
                     {linkTo ? (
                       <Link to={linkTo} className="d-block w-100 h-100">
                         <img
-                          src={src}
+                          src={normalizeUrl(src)}
                           className={`img-fluid w-100 h-100 object-fit-cover ${className}`}
                           alt={`Slide ${idx + 1}`}
                           loading="lazy"

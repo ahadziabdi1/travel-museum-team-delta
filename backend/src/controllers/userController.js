@@ -1,6 +1,7 @@
 import userService from '../services/userService.js';
 import { sendMail } from '../services/mailService.js';
 import bcrypt from 'bcryptjs';
+import logger from '../services/loggerService.js';
 
 /** Register a new visitor or curator  */
 export async function createUser(req, res, next) {
@@ -45,7 +46,7 @@ export async function createUser(req, res, next) {
 
     try {
       await sendMail(obj.email, 'Verify your email - Art Museum App', greeting);
-      console.log('Verification email sent');
+      logger.info(`Verification email sent to ${obj.email}`);
     } catch (emailErr) {
       // log it, but do NOT re-throw
       console.error('Could not send verification email:', emailErr);
@@ -188,7 +189,7 @@ export async function verifyCode(req, res, next) {
   try {
     const { email, code } = req.body;
     const user = await userService.getUserByEmail(email);
-    console.log('User:', user);
+    logger.info('User:', user);
     if (!user || user.verificationToken !== code || new Date() > user.verificationTokenExpiry) {
       return res.status(400).json({ message: 'Invalid or expired codee..' });
     }
@@ -305,3 +306,5 @@ export async function resetPasswordWithCode(req, res, next) {
     next(err);
   }
 }
+
+

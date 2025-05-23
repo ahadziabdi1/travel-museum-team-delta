@@ -4,7 +4,8 @@ export function getSidebarLinks(role = "curator") {
     { name: "Dashboard", key: "dashboard", icon: "speedometer2" },
 
     // Users second, only for admin
-    ...(role === "admin" ? [{ name: "Users", key: "users", icon: "people" }] : []),
+    ...(role === "admin" ? [{ name: "Users", key: "users", icon: "people" },  { name: "Notifications", key: "notifications", icon: "bell" },] : []),
+    
 
     {
       name: "Exhibitions",
@@ -16,6 +17,7 @@ export function getSidebarLinks(role = "curator") {
     { name: "Logistics", key: "logistics", icon: "truck" },
     { name: "Artists", key: "artists", icon: "person-fill" },
     { name: "Museums", key: "museums", icon: "bank" },
+
   ];
 
 

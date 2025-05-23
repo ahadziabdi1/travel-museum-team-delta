@@ -7,6 +7,7 @@ import ComboInputGroup from "../comboInputGroup/ComboInputGroup";
 import { useFormState } from "@/hooks/useFormState";
 import { getFormConfig } from "@helper/GetFormConfig";
 import { toast } from "react-toastify";
+import SearchableSelect from "@common/SearchableSelect/SearchableSelect";
 import SectionTitle from "../sectionTitle/SectionTitle";
 
 export default function GenericForm({
@@ -21,10 +22,14 @@ export default function GenericForm({
 }) {
   const singular = flag.endsWith("s") ? flag.slice(0, -1) : flag;
   const capital = singular[0].toUpperCase() + singular.slice(1);
-  const isNew = !defaultValues?.[`${singular}_id`];
+  const recordId =
+    defaultValues?.[`${singular}_id`] ??
+    defaultValues?.painting_status_id ??
+    defaultValues?.id;
+  const isNew = !recordId;
+
   const isExhibition = flag === "exhibitions";
 
-  // 1) MEMOIZE initial formData
   const initial = useMemo(() => {
     const base = { ...defaultValues };
 
@@ -41,7 +46,6 @@ export default function GenericForm({
       base.dimensions = "";
     }
 
-
     if (flag === "exhibitions") {
       if (base.start_date) {
         base.start_date = format(parseISO(base.start_date), "yyyy-MM-dd");
@@ -51,13 +55,11 @@ export default function GenericForm({
       }
       base.museum_id = base.museum_id ?? defaultValues.museum_id ?? "";
     }
-
     return base;
   }, [flag, isNew, defaultValues]);
 
   const fields = useMemo(() => getFormConfig(flag, initial), [flag, initial]);
 
-  // dynamic select options
   const [dynOpts, setDynOpts] = useState({});
   useEffect(() => {
     fields.forEach((f) => {
@@ -74,15 +76,17 @@ export default function GenericForm({
           setDynOpts((prev) =>
             deepEqual(prev[f.name], mapped) ? prev : { ...prev, [f.name]: mapped }
           );
-
         });
       }
     });
   }, [fields]);
 
-  // save handler
   const wrappedSave = async (payload) => {
     try {
+      if (flag === "logistics") {
+        payload.is_damaged = payload.is_damaged === "true" || payload.is_damaged === true;
+        payload.in_exhibition = payload.in_exhibition === "true" || payload.in_exhibition === true;
+      }
       await onSave(payload);
       if (flag === "exhibitions") {
         const isDraft = payload.is_published === false;
@@ -91,7 +95,6 @@ export default function GenericForm({
         toast.success(isNew ? `${capital} created!` : `${capital} updated!`);
       }
       onCancel();
-      // After saving, refresh options if new combo input was entered obrisi mozda
       fields.forEach((f) => {
         if (f.type === "combo" && f.optionsFetcher) {
           const existingLabels = (dynOpts[f.name] || []).map((opt) => opt.label.toLowerCase());
@@ -111,17 +114,29 @@ export default function GenericForm({
           }
         }
       });
-
     } catch (err) {
-      const msg =
-        err.response?.data?.error ||
-        err.response?.data?.message ||
-        err.message ||
-        "Save failed";
-      toast.error(msg);
+      if (err.response?.status === 400 || err.response?.status === 422) {
+        const errors = err.response?.data?.errors;
+      
+        if (errors && typeof errors === "object") {
+          Object.values(errors).forEach((message) => {
+            toast.error(message); // ✅ Only the error message
+          });
+        } else {
+          const msg = err.response?.data?.message || "Validation failed";
+          toast.error(msg);
+        }
+      } else {
+        const msg =
+          err.response?.data?.error ||
+          err.response?.data?.message ||
+          err.message ||
+          "Save failed";
+        toast.error(msg);
+      }
     }
   };
-
+  
   const {
     formData,
     isSubmitting,
@@ -130,7 +145,6 @@ export default function GenericForm({
     handleSubmit
   } = useFormState(initial, wrappedSave, { buildPayload });
 
-  // determine file uploader fields
   let uploadField = "";
   let uploadUrl = "";
   if (flag === "users") {
@@ -146,15 +160,23 @@ export default function GenericForm({
     uploadField = "paintingPicFile";
     uploadUrl = "paintingPic_url";
   }
+  else if (flag === "logistics") {
+    uploadField = "damagedPic";
+    uploadUrl = "damagedPic_url";
+  }
 
   const [previewUrl, setPreviewUrl] = useState("");
   const onImageChange = (file, url) => {
     setPreviewUrl(url);
     handleFileChange(uploadField, file, url);
-    handleChange({ target: { name: uploadUrl, value: file ? "" : url || "" } });
+    handleChange({
+      target: {
+        name: uploadUrl,
+        value: url || ""
+      }
+    });
   };
 
-  // split into rows of two
   const nonFile = fields.filter((f) => f.type !== "file" && f.type !== "textarea");
   const textareas = fields.filter((f) => f.type === "textarea");
   const rows = [];
@@ -170,7 +192,6 @@ export default function GenericForm({
         </SectionTitle>
 
         <Form onSubmit={handleSubmit}>
-
           <div className="gf-row">
             {!isExhibition && (
               <div className="gf-col-left">
@@ -198,7 +219,6 @@ export default function GenericForm({
                       f.name === "museum_id" &&
                       formData.role !== "curator";
 
-                    // boolean
                     if (isBool) {
                       return (
                         <div className="gf-input-col" key={f.name}>
@@ -253,7 +273,6 @@ export default function GenericForm({
                       );
                     }
 
-                    // curator-only museum
                     if (museumLocked) {
                       return (
                         <div className="gf-input-col" key={f.name}>
@@ -276,8 +295,7 @@ export default function GenericForm({
                           <Form.Group controlId={f.name}>
                             <Form.Label>{f.label}</Form.Label>
                             {readOnly ? (
-                              <Form.Control readOnly disabled value={formData[f.name] || ""} />
-
+                              <Form.Control readOnly disabled value={formData[f.name] ?? ""} />
                             ) : (
                               f.render({ formData, handleChange, name: f.name })
                             )}
@@ -302,7 +320,7 @@ export default function GenericForm({
                               <ComboInputGroup
                                 name={f.name}
                                 label={f.label}
-                                value={formData[f.name] || ""}
+                                value={formData[f.name] ?? ""}
                                 onChange={handleChange}
                                 options={opts}
                                 disabled={readOnly}
@@ -330,23 +348,27 @@ export default function GenericForm({
                                 readOnly
                                 disabled
                                 value={opts.find((o) => o.value === formData[f.name])?.label || ""}
-
                               />
                             ) : (
-                              <Form.Select
+                              <SearchableSelect className="searchable-select-wrap"
                                 name={f.name}
-                                value={formData[f.name] || ""}
-                                onChange={handleChange}
-                                disabled={readOnly}
+                                label={f.label}
+                                value={opts.find((o) => o.value === formData[f.name]) || null}
+                                onChange={(selected) => {
+                                  handleChange({
+                                    target: {
+                                      name: f.name,
+                                      value: selected?.value ?? "",
+                                    },
+                                  });
+                                }}
+                                options={opts}
+                                isDisabled={readOnly}
+                                isClearable={!f.required}
+                                placeholder={`Select ${f.label.toLowerCase()}`}
                                 required={!!f.required}
-                              >
-                                <option value="">— select {f.label.toLowerCase()} —</option>
-                                {opts.map((o) => (
-                                  <option key={o.value} value={o.value}>
-                                    {o.label}
-                                  </option>
-                                ))}
-                              </Form.Select>
+                                hideLabel={true}
+                              />
                             )}
                           </Form.Group>
                         </div>
@@ -360,7 +382,7 @@ export default function GenericForm({
                           <Form.Control
                             name={f.name}
                             type={f.type}
-                            value={formData[f.name] || ""}
+                            value={formData[f.name] ?? ""}
                             onChange={handleChange}
                             disabled={readOnly}
                             required={!!f.required}
@@ -379,7 +401,7 @@ export default function GenericForm({
                   <Form.Control
                     as="textarea"
                     name={f.name}
-                    value={formData[f.name] || ""}
+                    value={formData[f.name] ?? ""}
                     onChange={handleChange}
                     disabled={readOnly}
                     rows={4}
@@ -448,8 +470,6 @@ export default function GenericForm({
                   )}
                 </div>
               )}
-
-
             </div>
           </div>
         </Form>
