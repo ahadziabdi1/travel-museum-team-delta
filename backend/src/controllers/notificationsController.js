@@ -12,7 +12,7 @@ export const getNotifications = async (req, res) => {
 
     res.json(result);
   } catch (err) {
-    console.error("Failed to fetch notifications:", err);
+    console.error(err);
     res.status(500).json({ message: "Failed to fetch notifications" });
   }
 };
