@@ -16,6 +16,7 @@
     "reset:test": "npm run seed:undo:test && npm run migrate:undo:test && npm run migrate:test && npm run seed:test",
     "build": "webpack --mode=production --config webpack.config.mjs",
     "test": "mocha './src/tests/**/*.js'",
+    "test:one": "node run-test.js",
     "coverage": "c8 mocha './src/tests/**/*.js'",
     "coverage:html": "c8 --reporter=html mocha './src/tests/**/*.js'",
     "coverage:ci": "c8 --check-coverage --lines 80 --branches 70 mocha './src/tests/**/*.js'",
