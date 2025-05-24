@@ -50,7 +50,7 @@ export const createPainting = async (req, res) => {
       });
     }
 
-    res.status(err.status || 400).json({
+    res.status(err.status || 500).json({
       success: false,
       message: err.message || 'Failed to create painting.'
     });
