@@ -56,7 +56,9 @@ export const createArtist = async (req, res) => {
     }
 
     const artist = await artistService.createArtist(cleanedData);
-    req.io.emit("artist:created", artist);
+    if (req.io && typeof req.io.emit === 'function') {
+      req.io.emit("artist:created", artist);
+    }
 
     res.status(201).json({ success: true, message: "Artist created successfully", data: artist });
   } catch (err) {
@@ -107,7 +109,9 @@ export const updateArtist = async (req, res) => {
     }
 
     const updatedArtist = await artistService.updateArtist(id, updateData);
-    req.io.emit('artist:updated', updatedArtist);
+    if (req.io && typeof req.io.emit === 'function') {
+      req.io.emit('artist:updated', updatedArtist);
+    }
     res.status(200).json(updatedArtist);
   } catch (err) {
     res.status(err.status || 500).json({ error: err.message });
@@ -133,10 +137,14 @@ export const getArtistsByUserId = async (req, res) => {
 export const deleteArtist = async (req, res) => {
   try {
     const artistData = await artistService.deleteArtist(req.params.id);
-    req.io.emit('artist:deleted', {
-      artist_id: req.params.id,
-      artist: artistData
-    });
+
+    if (req.io && typeof req.io.emit === 'function') {
+      req.io.emit('artist:deleted', {
+        artist_id: req.params.id,
+        artist: artistData
+      });
+    }
+
     res.status(200).json({ success: true, message: 'Artist successfully deleted' });
   } catch (err) {
     res.status(err.status || 500).json({ success: false, message: err.message });
