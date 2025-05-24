@@ -60,7 +60,6 @@ export const getMostFavoritedPaintings = async (req, res) => {
       data: result
     });
   } catch (error) {
-    console.error('Error:', error);
     res.status(500).json({
       success: false,
       error: 'Server error',

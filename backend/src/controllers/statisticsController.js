@@ -11,7 +11,6 @@ export const getStatistics = async (req, res) => {
 
     res.status(200).json(data);
   } catch (error) {
-    console.error("Statistics error:", error);
     res.status(500).json({ error: "Failed to load statistics" });
   }
 };
@@ -92,7 +91,6 @@ export const getUserMonthlyChart = async (req, res) => {
 
     res.status(200).json(result);
   } catch (error) {
-    console.error("Chart data error:", error.message);
     res.status(500).json({ error: "Failed to load chart data" });
   }
 };
@@ -112,7 +110,6 @@ export const getActiveUserTimestamps = async (req, res) => {
     const data = await statisticsService.getActiveUserTimestamps(excludeUserId);
     res.status(200).json(data);
   } catch (err) {
-    console.error("User timestamp error:", err.message);
     res.status(500).json({ error: "Failed to load user activity timestamps" });
   }
 };
@@ -125,7 +122,6 @@ export const getUserBlockStats = async (req, res) => {
 
     res.status(200).json({ success: true, data });
   } catch (err) {
-    console.error("Blocked stats error:", err.message);
     res.status(500).json({ success: false, message: "Failed to load blocked status statistics" });
   }
 };
@@ -136,7 +132,16 @@ export const getCuratorPaintingsFavoriteStats = async (req, res) => {
     const data = await statisticsService.getTopFavoritedPaintingsByCurator(curatorId);
     res.json({ success: true, data });
   } catch (error) {
-    console.error("Curator favorites error:", error);
     res.status(500).json({ success: false, message: error.message });
+  }
+};
+
+export const getCuratorActivityHeatmap = async (req, res) => {
+  try {
+    const curatorId = parseInt(req.params.id, 10);
+    const data = await statisticsService.getCuratorActivityHeatmapData(curatorId);
+    res.json(data);
+  } catch (error) {
+    res.status(500).json({ error: 'Server error' });
   }
 };

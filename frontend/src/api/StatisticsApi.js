@@ -38,7 +38,7 @@ export const getCuratorExhibitionStats = async (curatorId) => {
 };
 
 export const getCuratorActivityHeatmap = async (curatorId) => {
-  const res = await API.get(`/curators/${curatorId}/activity-heatmap`);
+  const res = await API.get(`/statistics/${curatorId}/activity-heatmap`);
   return res.data;
 };
 

@@ -19,7 +19,6 @@ import statisticsRoutes from './routes/statisticsRoutes.js'
 import authRoutes from './routes/authRoutes.js';
 import favoritesRoutes from './routes/favoritesRoutes.js';
 import paintingStatusRoutes from './routes/paintingStatusRoutes.js';
-import curatorRoutes from './routes/curatorRoutes.js';
 import notificationRoutes from './routes/notificationsRoutes.js';
 
 const app = express();
@@ -78,7 +77,6 @@ app.use('/api/artists', artistRoutes);
 app.use('/api/favorites', favoritesRoutes);
 app.use('/api/statistics', statisticsRoutes);
 app.use('/api/painting_status', paintingStatusRoutes);
-app.use('/api/curators', curatorRoutes);
 app.use('/api/notifications', notificationRoutes);
 
 app.get('/', (req, res) => {
