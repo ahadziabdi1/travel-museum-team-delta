@@ -9,5 +9,6 @@ router.get("/user-monthly-chart", authMiddleware.hasToken, statisticsController.
 router.get('/curators/stats', authMiddleware.hasToken, statisticsController.getCuratorsStats);
 router.get("/chart/active-users/raw", authMiddleware.hasToken, statisticsController.getActiveUserTimestamps);
 router.get('/users-block-stats', statisticsController.getUserBlockStats);
+router.get('/curator-favorites/:curatorId', authMiddleware.hasToken, statisticsController.getCuratorPaintingsFavoriteStats);
 
 export default router;

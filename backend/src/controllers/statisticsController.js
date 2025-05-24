@@ -129,3 +129,14 @@ export const getUserBlockStats = async (req, res) => {
     res.status(500).json({ success: false, message: "Failed to load blocked status statistics" });
   }
 };
+
+export const getCuratorPaintingsFavoriteStats = async (req, res) => {
+  try {
+    const { curatorId } = req.params;
+    const data = await statisticsService.getTopFavoritedPaintingsByCurator(curatorId);
+    res.json({ success: true, data });
+  } catch (error) {
+    console.error("Curator favorites error:", error);
+    res.status(500).json({ success: false, message: error.message });
+  }
+};

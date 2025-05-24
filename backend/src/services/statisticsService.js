@@ -1,4 +1,4 @@
-import { User, Exhibition, Painting, Museum, Review, Artist } from "../models/index.js";
+import { User, Exhibition, Painting, Museum, Review, Artist, Favorite } from "../models/index.js";
 import { subDays } from "date-fns";
 import { Sequelize, Op } from "sequelize";
 
@@ -188,5 +188,35 @@ export const getBlockedStatusStats = async (excludeUserId) => {
   });
 
   return result;
+};
+
+export const getTopFavoritedPaintingsByCurator = async (curatorId, limit = 5) => {
+  const paintings = await Painting.findAll({
+    where: { user_id: curatorId }, // Paintings created by this curator
+    attributes: [
+      'painting_id',
+      'painting_title',
+      [Sequelize.fn('COUNT', Sequelize.col('favoritedBy->Favorite.user_id')), 'favorite_count']
+    ],
+    include: [{
+      model: User,
+      as: 'favoritedBy',
+      attributes: [],
+      through: {
+        attributes: []
+      },
+      required: false
+    }],
+    group: ['Painting.painting_id'],
+    order: [[Sequelize.literal('favorite_count'), 'DESC']],
+    limit,
+    subQuery: false
+  });
+
+  return paintings.map(painting => ({
+    painting_id: painting.painting_id,
+    painting_title: painting.painting_title,
+    favorite_count: parseInt(painting.get('favorite_count')) || 0
+  }));
 };
 

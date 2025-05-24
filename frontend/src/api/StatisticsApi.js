@@ -62,3 +62,20 @@ export const getBlockedUserStats = async () => {
   });
   return res.data;
 };
+
+export const getCuratorMostFavoritedPaintings = async (curatorId) => {
+  try {
+    const token = localStorage.getItem("token");
+
+    const response = await API.get(`/statistics/curator-favorites/${curatorId}`, {
+      headers: {
+        Authorization: `Bearer ${token}`
+      }
+    });
+
+    return response.data;
+  } catch (error) {
+    console.error("Error fetching curator's most favorited paintings:", error);
+    throw error;
+  }
+};
