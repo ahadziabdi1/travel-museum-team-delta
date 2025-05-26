@@ -1,11 +1,12 @@
 import paintingStatusService from '../services/paintingStatusService.js';
+import PaintingStatus from '../models/paintingStatus.model.js';
 
 const getStatusesByPaintingId = async (req, res) => {
   try {
     const { paintingId } = req.params;
     const { page = 1, limit = 10, status } = req.query;
 
-    const result = await paintingStatusService.getStatusesByPaintingId({
+    const { rows, count } = await paintingStatusService.getStatusesByPaintingId({
       paintingId,
       page: +page,
       limit: +limit,
@@ -13,69 +14,50 @@ const getStatusesByPaintingId = async (req, res) => {
       user: req.user
     });
 
-    res.status(200).json({
-      statuses: result.rows,
-      total: result.count
-    });
+    return res.status(200).json({ statuses: rows, total: count });
   } catch (err) {
-    res.status(err.status || 500).json({
-      success: false,
-      message: err.message || 'Failed to fetch painting statuses'
-    });
+    const status = err.status || 500;
+    const message = err.message || 'Failed to fetch painting statuses';
+    return res.status(status).json({ success: false, message });
   }
 };
 
 const createStatusForPainting = async (req, res) => {
   try {
     const { paintingId } = req.params;
-    const { damagedPic_url: bodyPicUrl } = req.body;
+    const { status, location, is_damaged = false, in_exhibition = false, description } = req.body;
 
     const damagedPic_url = req.file
       ? `/uploads/${req.file.filename}`
-      : (bodyPicUrl || null);
-    
+      : req.body.damagedPic_url || null;
 
-    const statusData = {
-      ...req.body,
-      damagedPic_url
-    };
-
-    const newStatus = await paintingStatusService.createStatusForPainting(paintingId, statusData);
-
-    res.status(201).json({
-      message: 'Status created successfully',
-      painting_status_id: newStatus.painting_status_id
+    const newStatus = await paintingStatusService.createStatusForPainting(paintingId, {
+      status, location, is_damaged, in_exhibition, description, damagedPic_url
     });
+
+    return res.status(201).json({ message: 'Status created', painting_status_id: newStatus.painting_status_id });
   } catch (err) {
-    if (err.status === 422 && err.details) {
-      return res.status(422).json({
-        success: false,
-        message: 'Validation failed',
-        errors: err.details
-      });
+    const status = err.status || 400;
+    const message = err.message || 'Failed to create status';
+
+    if (status === 422 && typeof err.details === 'object') {
+      return res.status(422).json({ success: false, message, errors: err.details });
     }
 
-    res.status(err.status || 400).json({
-      success: false,
-      message: err.message || 'Failed to create status'
-    });
+    return res.status(status).json({ success: false, message });
   }
 };
 
 const deleteStatus = async (req, res) => {
   try {
     const { painting_status_id } = req.params;
-    const message = await paintingStatusService.deleteStatus(painting_status_id);
+    const result = await paintingStatusService.deleteStatus(painting_status_id);
 
-    res.status(200).json({
-      message,
-      deletedStatusId: painting_status_id
-    });
+    return res.status(200).json({ message: result, deletedStatusId: painting_status_id });
   } catch (err) {
-    res.status(err.status || 500).json({
-      success: false,
-      message: err.message || 'Failed to delete status'
-    });
+    const status = err?.status || 500;
+    const message = err?.message || 'Failed to delete status';
+    return res.status(status).json({ success: false, message });
   }
 };
 
