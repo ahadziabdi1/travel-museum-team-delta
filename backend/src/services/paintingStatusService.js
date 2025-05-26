@@ -38,7 +38,7 @@ const validateStatusData = (data) => {
 const normalizeBoolean = (value) => {
   if (value === true || value === 'true') return true;
   if (value === false || value === 'false') return false;
-  return undefined; // no fallback!
+  return undefined; 
 };
 
 const getStatusesByPaintingId = async ({ paintingId, page, limit, status, user }) => {
@@ -74,7 +74,14 @@ const getStatusesByPaintingId = async ({ paintingId, page, limit, status, user }
       where,
       offset,
       limit,
-      order: [['createdAt', 'DESC']]
+      order: [['createdAt', 'DESC']],
+      include: [
+        {
+          model: User,
+          as: 'createdByUser',
+          attributes: ['user_id', 'name', 'email']
+        }
+      ]
     });
 
     logger.info(`Fetched ${result.rows.length} statuses for painting ${paintingId}`);
@@ -85,7 +92,7 @@ const getStatusesByPaintingId = async ({ paintingId, page, limit, status, user }
   }
 };
 
-const createStatusForPainting = async (paintingId, statusData) => {
+const createStatusForPainting = async (paintingId, statusData, user) => {
   try {
     const normalizedData = {
       ...statusData,
@@ -131,7 +138,8 @@ const createStatusForPainting = async (paintingId, statusData) => {
       is_damaged,
       in_exhibition,
       description,
-      damagedPic_url
+      damagedPic_url,
+      created_by: user.id
     });
 
     logger.info(`Created new status ${newStatus.painting_status_id} for painting ${paintingId}`);

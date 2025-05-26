@@ -111,8 +111,18 @@ export function getTableConfig(flag, rawData, role = "admin", user = {}) {
         { label: "Location", key: "location" },
         { label: "Damaged", key: "is_damaged", format: (v) => (v ? "Yes" : "No") },
         { label: "In Exhibition", key: "in_exhibition", format: (v) => (v ? "Yes" : "No") },
-        { label: "Description", key: "description" },
-        { label: "Image", key: "damagedPic_url" }
+        {
+          label: "Added By",
+          key: "createdByUser",
+          renderCell: row =>
+            row.createdByUser?.username || row.createdByUser?.email || "—"
+        },
+        {
+          label: "Created",
+          key: "createdAt",
+          renderCell: row =>
+            row.createdAt ? format(parseISO(row.createdAt), "yyyy/MM/dd HH:mm") : "—"
+        }
       ];
       break;
 

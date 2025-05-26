@@ -131,7 +131,5 @@ export const buildLogisticsPayload = (data) => {
   } else if (typeof data.damagedPic_url === "string" && data.damagedPic_url.trim()) {
     formData.append("damagedPic_url", data.damagedPic_url.trim());
   }
-  console.log("📦 damagedPic typeof:", typeof data.damagedPic);
-console.log("📦 damagedPic value:", data.damagedPic);
   return formData;
 };

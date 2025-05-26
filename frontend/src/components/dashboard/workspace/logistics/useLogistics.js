@@ -12,7 +12,7 @@ export function useLogistics(paintingId) {
   const [error, setError] = useState("");
 
   const fetchStatuses = useCallback(
-    async ({ page = 1, limit = 5, status = "" } = {}) => {
+    async ({ page = 1, limit = 10, status = "" } = {}) => {
       if (!paintingId) return;
       setLoading(true);
       setError("");

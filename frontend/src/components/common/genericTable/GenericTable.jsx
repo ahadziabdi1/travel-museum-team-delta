@@ -108,7 +108,7 @@ export default function GenericTable({
                 })}
 
 
-                {/* Actions cell */}
+
                 {!hideActionsColumn && (
                   <td className="td-last">
                     {flag !== "logistics" && (

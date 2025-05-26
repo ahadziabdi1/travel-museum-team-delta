@@ -690,7 +690,7 @@ describe('paintingStatusController.deleteStatus', () => {
     });
 
     it('should default to 500 if error has no status in deleteStatus', async () => {
-        const error = { message: 'Missing status' }; // no status
+        const error = { message: 'Missing status' }; 
         sandbox.stub(paintingStatusService, 'deleteStatus').rejects(error);
 
         await paintingStatusController.deleteStatus(req, res);

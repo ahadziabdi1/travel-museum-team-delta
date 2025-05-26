@@ -20,16 +20,23 @@ const ConfirmCodePage = () => {
   }, [email, navigate]);
 
   const handleSubmit = async (e) => {
-    e.preventDefault();
-    try {
-      await verifyCode({ email, code });
-      toast.success('Email verified successfully!');
+  e.preventDefault();
+  try {
+    await verifyCode({ email, code });
+    toast.success('Email verified successfully! Redirecting...', {
+      autoClose: 2000 
+    });
+    setTimeout(() => {
       navigate('/signin');
-    } catch (err) {
-      console.error('Verification error:', err);
-      toast.error('Invalid or expired code.');
-    }
-  };
+    }, 2000);
+  } catch (err) {
+    console.error('Verification error:', err);
+    toast.error('Invalid or expired code.', {
+      autoClose: 3000
+    });
+  }
+};
+
 
   if (!email) return null;
 
@@ -70,6 +77,7 @@ const ConfirmCodePage = () => {
               <Button type="button" className="w-100 back_register mt-3" onClick={() => navigate('/signup')}>
                 Back
               </Button>
+              <ToastContainer position="top-right" autoClose={3000} theme="colored" />
             </Form>
           </Col>
         </Row>

@@ -10,6 +10,9 @@ import { toast } from "react-toastify";
 import SearchableSelect from "@common/SearchableSelect/SearchableSelect";
 import SectionTitle from "../sectionTitle/SectionTitle";
 
+
+
+
 export default function GenericForm({
   flag,
   defaultValues = {},
@@ -32,14 +35,19 @@ export default function GenericForm({
 
   const initial = useMemo(() => {
     const base = { ...defaultValues };
+    const defaultProfileImage = new URL("@/assets/images/defaultProfileImage.jpg", import.meta.url).href;
+
 
     if (flag === "users" && isNew) {
       Object.assign(base, {
         role: defaultValues.role ?? "visitor",
         is_verified: true,
         is_blocked: false,
-        failed_attempts: 0
+        failed_attempts: 0,
+        profilePic_url: defaultProfileImage
+        
       });
+      console.log("Default profile image:", defaultProfileImage);
     }
 
     if (flag === "paintings" && isNew) {

@@ -1,4 +1,4 @@
-import API from "./api";
+import API from "./AxiosInstance";
 // credentials should be an object like { email: "...", password: "..." }
 export const loginUser = async (credentials) => {
   // POST to /auth/login on your backend

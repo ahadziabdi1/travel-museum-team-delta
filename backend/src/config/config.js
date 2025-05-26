@@ -8,7 +8,7 @@ const config = {
   smtpPort: process.env.SMTP_PORT,
   smtpUser: process.env.SMTP_USER,
   smtpPass: process.env.SMTP_PASS,
-  jwtExpiration : process.env.JWT_EXPIRATION
+  jwtExpiration: process.env.JWT_EXPIRATION
 };
 
 export default config;

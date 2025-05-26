@@ -31,9 +31,13 @@ const createStatusForPainting = async (req, res) => {
       ? `/uploads/${req.file.filename}`
       : req.body.damagedPic_url || null;
 
-    const newStatus = await paintingStatusService.createStatusForPainting(paintingId, {
-      status, location, is_damaged, in_exhibition, description, damagedPic_url
-    });
+      const newStatus = await paintingStatusService.createStatusForPainting(
+        paintingId,
+        {
+          status, location, is_damaged, in_exhibition, description, damagedPic_url
+        },
+        req.user 
+      );
 
     return res.status(201).json({ message: 'Status created', painting_status_id: newStatus.painting_status_id });
   } catch (err) {

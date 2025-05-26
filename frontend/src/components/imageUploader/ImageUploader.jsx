@@ -5,16 +5,24 @@ import { FaTrash } from "react-icons/fa";
 
 const BACKEND_ORIGIN = `${window.location.protocol}//${window.location.hostname}:5050`;
 
-export default function ImageUploader({ imageUrl, onImageChange, readOnly = false, allowUrl=true }) {
+export default function ImageUploader({ imageUrl, onImageChange, readOnly = false, allowUrl = true }) {
   const fileInputRef = useRef();
   const [src, setSrc] = useState("");
   const [showConfirm, setShowConfirm] = useState(false);
 
   useEffect(() => {
     if (!imageUrl) return setSrc("");
-    const absolute = /^[a-zA-Z][a-zA-Z\d+\-.]*:/.test(imageUrl);
-    setSrc(absolute ? imageUrl : `${BACKEND_ORIGIN}${imageUrl}`);
+
+    const isAbsolute = /^[a-zA-Z][a-zA-Z\d+\-.]*:/.test(imageUrl);
+    const isPublic = imageUrl.startsWith("/assets/") || imageUrl.startsWith("/images/");
+
+    if (isAbsolute || isPublic) {
+      setSrc(imageUrl);
+    } else {
+      setSrc(`${BACKEND_ORIGIN}${imageUrl}`);
+    }
   }, [imageUrl]);
+
 
   const pickFile = () => { if (!readOnly) fileInputRef.current.click(); };
   const onSelect = e => {

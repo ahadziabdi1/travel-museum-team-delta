@@ -10,7 +10,8 @@ module.exports = {
         is_damaged: false,
         in_exhibition: true,
         description: 'Initial status',
-        damagedPic_url: '', 
+        damagedPic_url: '',
+        created_by: 1,
         createdAt: new Date(),
         updatedAt: new Date()
       },
@@ -22,6 +23,31 @@ module.exports = {
         in_exhibition: false,
         description: 'Corner scratched',
         damagedPic_url: '',
+        created_by: 1, 
+        createdAt: new Date(),
+        updatedAt: new Date()
+      },
+      {
+        painting_id: 1,
+        status: 'good',
+        location: 'Storage Room',
+        is_damaged: true,
+        in_exhibition: false,
+        description: 'Corner scratched',
+        damagedPic_url: '',
+        created_by: 1, 
+        createdAt: new Date(),
+        updatedAt: new Date()
+      },
+      {
+        painting_id: 1,
+        status: 'damaged',
+        location: 'Storage Room',
+        is_damaged: true,
+        in_exhibition: false,
+        description: 'Corner scratched',
+        damagedPic_url: '',
+        created_by: 2, 
         createdAt: new Date(),
         updatedAt: new Date()
       }

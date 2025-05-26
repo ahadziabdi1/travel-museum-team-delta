@@ -6,6 +6,7 @@ import { Link, useNavigate } from "react-router-dom";
 import { toast, ToastContainer } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
 
+
 const SignInForm = () => {
   const [email, setEmail] = useState("");
   const [passwordVisible, setPasswordVisible] = useState(false);
@@ -27,10 +28,9 @@ const SignInForm = () => {
         password,
         rememberMe
       });
-      console.log(res.data);
 
       const userData = res.data?.data;
-      console.log(userData);
+
       if (userData?.token) {
         // Check if the user is verified
         if (!userData.is_verified) {
@@ -51,10 +51,21 @@ const SignInForm = () => {
 
     } catch (err) {
       console.error(err);
-      setTimeout(() => {
-        toast.error("Invalid credentials or server error!");
-      }, 2000);
+
+      const status = err.response?.status;
+      const message = err.response?.data?.message || "Something went wrong";
+
+      if (status === 403) {
+        toast.error(message); 
+      } else if (status === 404 && message === "Invalid credentials") {
+        toast.warning("Invalid credentials! Please try again.");
+      } else if (status === 404 && message === "Invalid email") {
+        toast.warning("This email is not registered.");
+      } else {
+        toast.error("Server error or unexpected issue!");
+      }
     }
+
   };
   const handleGoogleLogin = () => {
     window.open("http://localhost:5050/api/auth/google", "_self");
@@ -96,12 +107,12 @@ const SignInForm = () => {
         </Form.Group>
 
         <Form.Group className="d-flex justify-content-between align-items-center mb-2 w-100">
-          <Form.Check 
-            type="checkbox" 
-            label="Remember me" 
+          <Form.Check
+            type="checkbox"
+            label="Remember me"
             className="remember_me"
             checked={rememberMe}
-            onChange={(e) => setRememberMe(e.target.checked)} 
+            onChange={(e) => setRememberMe(e.target.checked)}
           />
           <Link to="/forgot-password" className="text-decoration-none forgPassword">
             Forgot password?

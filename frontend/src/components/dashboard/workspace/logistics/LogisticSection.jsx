@@ -35,7 +35,7 @@ export default function LogisticsSection() {
 
   const [filters, setFilters] = useState({});
   const [page, setPage] = useState(1);
-  const pageSize = 5;
+  const pageSize = 10;
 
   const [exhibitionOptions, setExhibitionOptions] = useState([]);
   const [selectedExhibitionId, setSelectedExhibitionId] = useState("");
@@ -109,9 +109,8 @@ export default function LogisticsSection() {
 
   const handleSave = async (payload) => {
     await addStatus(payload);
-    const lastPage = Math.ceil((total + 1) / pageSize);
-    setPage(lastPage);
-    await fetchStatuses({ page: lastPage, limit: pageSize });
+    setPage(1);
+    await fetchStatuses({ page: 1, limit: pageSize });
     dispatch(closeForm());
   };
 
@@ -209,7 +208,7 @@ export default function LogisticsSection() {
             onCancel={() => dispatch(closeForm())}
             readOnly={readOnly}
             paintingId={selectedPaintingId}
-  
+
           />
         </div>
       )}

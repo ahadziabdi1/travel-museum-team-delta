@@ -6,6 +6,8 @@ import { validateEmail } from '@/data/ValidateEmail.js';
 import { Link, useNavigate } from 'react-router-dom';
 import { createUser } from '../../../api/UserApi.js';
 import { toast, ToastContainer } from 'react-toastify';
+import { checkPasswordPwned } from '../../../../../backend/src/utils/checkPwnedPassword.js'; 
+
 
 const SignUpForm = () => {
   const [email, setEmail] = useState('');
@@ -21,6 +23,7 @@ const SignUpForm = () => {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
+
     const emailError = validateEmail(email);
     setEmailError(emailError);
 
@@ -31,28 +34,36 @@ const SignUpForm = () => {
     setConfirmPasswordError(confirmError);
 
     if (!emailError && !passwordError && !confirmError) {
+      const isBreached = await checkPasswordPwned(password);
+
+      if (isBreached) {
+        toast.error('This password has appeared in data breaches. Please choose a more secure one.');
+        return;
+      }
+
       try {
         const userData = { name, email, password };
         const response = await createUser(userData);
         clearForm();
-        toast.success('Registration successful! Please check your email for confirmation.');
-        navigate('/confirm-code', { state: { email } });
+        toast.success('Registration successful! Please check your email for confirmation.', {
+          autoClose: 2000
+        });
+        setTimeout(() => {
+           navigate('/confirm-code', { state: { email } });
+        }, 1000);
       } catch (err) {
-        // Assuming err.response.data.fields is an array of field names causing the conflict
         const fieldsWithError = err?.response?.data?.fields || [];
-
-        // Create an object like { email: true, name: true }
         const errorsObj = {};
-        fieldsWithError.forEach(field => {
+        fieldsWithError.forEach((field) => {
           errorsObj[field] = true;
         });
 
         setServerErrors(errorsObj);
-
         toast.error('Registration failed. Please correct the highlighted fields.');
       }
     }
   };
+
 
   const handlePasswordChange = (e) => {
     setPassword(e.target.value);
