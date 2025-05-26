@@ -12,7 +12,7 @@ export const getNotifications = async (req, res) => {
 
     res.json(result);
   } catch (err) {
-    console.error("Failed to fetch notifications:", err);
+    console.error(err);
     res.status(500).json({ message: "Failed to fetch notifications" });
   }
 };
@@ -21,7 +21,7 @@ export const createNotification = async (req, res) => {
   try {
     const { name, email, title, message } = req.body;
 
-    const receiver_id = ADMIN_ID; 
+    const receiver_id = ADMIN_ID;
     const sender_id = req.user?.id || null;
     const notificationTitle = title || `Contact Form Message from ${name}`;
 
@@ -38,8 +38,11 @@ export const createNotification = async (req, res) => {
       ...notification.toJSON(),
       notification_id: notification.id,
     };
-    
-    req.io.to("admin-room").emit("notificationCreated", enrichedNotification);
+
+    if (req.io) {
+      req.io.to("admin-room").emit("notificationCreated", enrichedNotification);
+    }
+
 
     res.status(201).json(notification);
   } catch (err) {
@@ -54,9 +57,11 @@ export const markAsRead = async (req, res) => {
 
     await notificationService.markNotificationAsRead(notificationId);
 
-    req.io.emit('notificationRead', {
-      notification_id: notificationId,
-    });
+    if (req.io) {
+      req.io.emit('notificationRead', {
+        notification_id: notificationId,
+      });
+    }
 
     res.json({ message: 'Notification marked as read' });
   } catch (err) {
@@ -65,6 +70,7 @@ export const markAsRead = async (req, res) => {
   }
 };
 
+
 export const replyToNotification = async (req, res) => {
   try {
     const notificationId = req.params.notificationId;
@@ -72,7 +78,9 @@ export const replyToNotification = async (req, res) => {
 
     await notificationService.replyToNotification(notificationId, reply);
 
-    req.io.emit('notificationReplied', { notificationId, reply });
+    if (req.io) {
+      req.io.emit('notificationReplied', { notificationId, reply });
+    }
 
     res.json({ message: 'Reply saved successfully' });
   } catch (err) {
@@ -88,7 +96,6 @@ export const deleteNotification = async (req, res) => {
     await notificationService.deleteNotification(notificationId);
     res.json({ message: 'Notification deleted successfully' });
   } catch (err) {
-    console.error(err);
     if (err.message === 'Notification not found') {
       res.status(404).json({ message: err.message });
     } else {
