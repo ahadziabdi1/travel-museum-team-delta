@@ -42,7 +42,7 @@ export const createPainting = async (req, res) => {
       painting_id: newPainting.painting_id
     });
   } catch (err) {
-    if (err.status === 422 && err.details) {
+    if (err?.status === 422 && err.details) {
       return res.status(422).json({
         success: false,
         message: "Validation failed",
@@ -50,9 +50,12 @@ export const createPainting = async (req, res) => {
       });
     }
 
-    res.status(err.status || 500).json({
-      success: false,
-      message: err.message || 'Failed to create painting.'
+    const fallbackMessage = (err && typeof err === 'object' && err.message)
+      ? err.message
+      : (typeof err === 'string' ? err : 'Failed to create painting.');
+
+    res.status(err?.status || 500).json({
+      error: fallbackMessage
     });
   }
 };
@@ -94,11 +97,10 @@ export const updatePainting = async (req, res) => {
     };
 
     const updated = await paintingService.updatePainting(id, updatedPainting);
-
     req.io?.emit('paintingUpdated', updated);
-    return res.status(200).json(updated);
+    res.status(200).json(updated);
   } catch (err) {
-    if (err.status === 422 && err.details) {
+    if (err?.status === 422 && err.details) {
       return res.status(422).json({
         success: false,
         message: "Validation failed",
@@ -106,10 +108,7 @@ export const updatePainting = async (req, res) => {
       });
     }
 
-    res.status(err.status || 500).json({
-      success: false,
-      message: err.message || 'Internal server error'
-    });
+    res.status(err?.status || 500).json({ error: err?.message });
   }
 };
 
@@ -124,10 +123,11 @@ export const deletePainting = async (req, res) => {
       deletedPainting
     });
   } catch (err) {
-    res.status(err.status || 500).json({
-      success: false,
-      message: err.message || 'Failed to delete painting.'
-    });
+    const fallbackMessage = (err && typeof err === 'object' && err.message)
+      ? err.message
+      : (typeof err === 'string' ? err : 'Failed to delete painting.');
+
+    res.status(err?.status || 500).json({ error: fallbackMessage });
   }
 };
 
@@ -139,7 +139,11 @@ export const getAllPaintings = async (req, res) => {
     const result = await paintingService.getAllPaintings(page, limit, search);
     res.status(200).json(result);
   } catch (err) {
-    res.status(err.status || 500).json({ error: err.message });
+    const fallbackMessage = (err && typeof err === 'object' && err.message)
+      ? err.message
+      : (typeof err === 'string' ? err : 'Failed to fetch paintings');
+
+    res.status(err?.status || 500).json({ error: fallbackMessage });
   }
 };
 
@@ -154,9 +158,15 @@ export const getPaintingById = async (req, res) => {
     const painting = await paintingService.getPaintingById(parseInt(id));
     return res.status(200).json(painting);
   } catch (err) {
-    res.status(err.status || 500).json({
+    const fallbackMessage = (err && typeof err === 'object' && err.message)
+      ? err.message
+      : 'Error';
+
+    const status = err?.status || 500;
+
+    res.status(status).json({
       success: false,
-      message: err.message || "Failed to fetch painting"
+      message: fallbackMessage
     });
   }
 };
@@ -174,9 +184,16 @@ export const getPaintingsByUser = async (req, res) => {
     const paintings = await paintingService.getPaintingsByUser(userId);
     res.status(200).json(paintings);
   } catch (err) {
-    res.status(err.status || 500).json({
+    const fallbackMessage =
+      typeof err === 'string'
+        ? err
+        : (err && typeof err === 'object' && err.message)
+          ? err.message
+          : 'Server error while fetching paintings.';
+
+    res.status(err?.status || 500).json({
       success: false,
-      message: err.message || 'Server error while fetching paintings.'
+      message: fallbackMessage
     });
   }
 };
@@ -186,12 +203,20 @@ export const getDistinctStyles = async (req, res) => {
     const styles = await paintingService.getUniqueStyles();
     res.status(200).json(styles);
   } catch (err) {
-    res.status(err.status || 500).json({
+    const fallbackMessage =
+      typeof err === 'string'
+        ? err
+        : (err && typeof err === 'object' && err.message)
+          ? err.message
+          : 'Failed to fetch painting styles.';
+
+    res.status(err?.status || 500).json({
       success: false,
-      message: err.message || 'Failed to fetch painting styles.'
+      message: fallbackMessage
     });
   }
 };
+
 
 export const getPaintingsByStyle = async (req, res) => {
   try {
@@ -203,12 +228,20 @@ export const getPaintingsByStyle = async (req, res) => {
     const result = await paintingService.getPaintingsByStyle(page, limit, search, style);
     res.status(200).json(result);
   } catch (err) {
-    res.status(err.status || 500).json({
+    const fallbackMessage =
+      typeof err === 'string'
+        ? err
+        : (err && typeof err === 'object' && err.message)
+          ? err.message
+          : 'Failed to fetch paintings by style.';
+
+    res.status(err?.status || 500).json({
       success: false,
-      message: err.message || "Error fetching paintings by style"
+      message: fallbackMessage
     });
   }
 };
+
 
 export const getDashboardPaintings = async (req, res) => {
   const page = parseInt(req.query.page, 10) || 1;
@@ -234,9 +267,17 @@ export const getDashboardPaintings = async (req, res) => {
     );
     res.status(200).json(result);
   } catch (err) {
-    res.status(err.status || 500).json({
+    const fallbackMessage =
+      typeof err === 'string'
+        ? err
+        : (err && typeof err === 'object' && err.message)
+          ? err.message
+          : 'Failed to fetch dashboard paintings';
+
+    res.status(err?.status || 500).json({
       success: false,
-      message: err.message || "Failed to fetch dashboard paintings"
+      message: fallbackMessage
     });
   }
 };
+

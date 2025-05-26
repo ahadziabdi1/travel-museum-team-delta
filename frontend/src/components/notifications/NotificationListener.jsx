@@ -10,7 +10,6 @@ export default function NotificationListener() {
   const { handleMarkAsRead } = useNotifications();
   const interactedIds = useRef(new Set());
 
-  // 🧠 Allow manual triggers to prevent showing toast for manually opened
   useEffect(() => {
     const handler = (e) => {
       interactedIds.current.add(e.detail);
