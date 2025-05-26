@@ -1,0 +1,10 @@
+.download-btn {
+    border-color: var(--primary-accent) !important;
+    background-color: var(--primary-light) !important;
+    height: 53px;
+}
+
+.download-icon {
+    background-color: var(--primary-light) !important;
+    color: var(--primary-accent) !important;
+}

@@ -1,5 +1,3 @@
-// src/routes/userRouter.js
-
 import express from 'express';
 import * as userController from '../controllers/userController.js';
 import upload from '../middleware/multer.js';

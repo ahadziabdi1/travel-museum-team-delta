@@ -20,7 +20,8 @@ describe('Exhibition Controller', () => {
       addPaintingsToExhibition: sinon.stub(),
       getPaintingsByExhibition: sinon.stub(),
       getPaintingsWithAvailability: sinon.stub(),
-      removePaintingsFromExhibition: sinon.stub()
+      removePaintingsFromExhibition: sinon.stub(),
+      getCuratorExhibitionStats: sinon.stub()
     };
 
     exhibitionController = await esmock('../controllers/exhibitionController.js', {
@@ -1696,4 +1697,132 @@ describe('Exhibition Controller', () => {
     });
   });
 
+  describe('getCuratorExhibitionStats()', () => {
+    describe('with valid curator ID', () => {
+      beforeEach(() => {
+        req = { params: { curatorId: '123' } };
+        res = {
+          json: sinon.spy(),
+          status: sinon.stub().returnsThis()
+        };
+      });
+
+      it('should return statistics with total, published, unpublished, past, ongoing, and upcoming counts', async () => {
+        const mockStats = {
+          total: 10,
+          published: 7,
+          unpublished: 3,
+          past: 4,
+          ongoing: 2,
+          upcoming: 4
+        };
+        exhibitionServiceMock.getCuratorExhibitionStats.resolves(mockStats);
+
+        await exhibitionController.getCuratorExhibitionStats(req, res);
+
+        expect(exhibitionServiceMock.getCuratorExhibitionStats.calledWith(123)).to.be.true;
+        expect(res.json.calledWith(mockStats)).to.be.true;
+      });
+
+      it('should convert string ID to number before calling service', async () => {
+        req.params.curatorId = '456';
+        exhibitionServiceMock.getCuratorExhibitionStats.resolves({});
+
+        await exhibitionController.getCuratorExhibitionStats(req, res);
+
+        expect(exhibitionServiceMock.getCuratorExhibitionStats.calledWith(456)).to.be.true;
+      });
+    });
+
+    describe('with invalid curator ID', () => {
+      beforeEach(() => {
+        req = { params: {} };
+        res = {
+          json: sinon.spy(),
+          status: sinon.stub().returnsThis()
+        };
+      });
+
+      it('should return 400 status when curatorId is missing', async () => {
+        await exhibitionController.getCuratorExhibitionStats(req, res);
+
+        expect(res.status.calledWith(400)).to.be.true;
+        expect(res.json.calledWith({ error: 'Invalid curator ID' })).to.be.true;
+      });
+
+      it('should return 400 status when curatorId is not a number', async () => {
+        req.params.curatorId = 'not-a-number';
+
+        await exhibitionController.getCuratorExhibitionStats(req, res);
+
+        expect(res.status.calledWith(400)).to.be.true;
+        expect(res.json.calledWith({ error: 'Invalid curator ID' })).to.be.true;
+      });
+    });
+
+    describe('when service encounters error', () => {
+      beforeEach(() => {
+        req = { params: { curatorId: '123' } };
+        res = {
+          json: sinon.spy(),
+          status: sinon.stub().returnsThis()
+        };
+      });
+
+      it('should return 500 status with error message', async () => {
+        const error = new Error('Database connection failed');
+        exhibitionServiceMock.getCuratorExhibitionStats.rejects(error);
+
+        await exhibitionController.getCuratorExhibitionStats(req, res);
+
+        expect(res.status.calledWith(500)).to.be.true;
+        expect(res.json.calledWith({ error: 'Database connection failed' })).to.be.true;
+      });
+    });
+
+    describe('edge cases', () => {
+      it('should handle zero counts for all statistics', async () => {
+        req = { params: { curatorId: '789' } };
+        res = {
+          json: sinon.spy(),
+          status: sinon.stub().returnsThis()
+        };
+        const mockStats = {
+          total: 0,
+          published: 0,
+          unpublished: 0,
+          past: 0,
+          ongoing: 0,
+          upcoming: 0
+        };
+        exhibitionServiceMock.getCuratorExhibitionStats.resolves(mockStats);
+
+        await exhibitionController.getCuratorExhibitionStats(req, res);
+
+        expect(res.json.calledWith(mockStats)).to.be.true;
+      });
+
+      it('should handle very large curator ID values', async () => {
+        req = { params: { curatorId: '99999999999999999999' } };
+        res = {
+          json: sinon.spy(),
+          status: sinon.stub().returnsThis()
+        };
+        const mockStats = {
+          total: 1,
+          published: 1,
+          unpublished: 0,
+          past: 0,
+          ongoing: 1,
+          upcoming: 0
+        };
+        exhibitionServiceMock.getCuratorExhibitionStats.resolves(mockStats);
+
+        await exhibitionController.getCuratorExhibitionStats(req, res);
+
+        expect(exhibitionServiceMock.getCuratorExhibitionStats.calledWith(99999999999999999999)).to.be.true;
+        expect(res.json.calledWith(mockStats)).to.be.true;
+      });
+    });
+  });
 });

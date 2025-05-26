@@ -1,6 +1,7 @@
 import { check } from 'express-validator';
 import Favorite from '../models/favorites.model.js';
 import Painting from '../models/paintings.model.js';
+import { Sequelize } from 'sequelize';
 import logger from '../services/loggerService.js';
 
 // Validation middleware
@@ -189,3 +190,24 @@ export const removeFavoriteService = async ({ userId, paintingId }) => {
         throw error;
     }
 };
+
+export const getMostFavoritedPaintingsService = async () => {
+    const results = await Favorite.findAll({
+      attributes: [
+        'painting_id',
+        [Sequelize.fn('COUNT', Sequelize.col('Favorite.painting_id')), 'favoriteCount']
+      ],
+      include: [{
+        model: Painting,
+        attributes: ['painting_id', 'painting_title']
+      }],
+      group: ['Favorite.painting_id', 'Painting.painting_id'],
+      order: [[Sequelize.col('favoriteCount'), 'DESC']]
+    });
+  
+    return results.map(item => ({
+      painting_id: item.painting_id,
+      title: item.Painting?.painting_title || 'Unknown',
+      count: parseInt(item.get('favoriteCount'))
+    }));
+  };

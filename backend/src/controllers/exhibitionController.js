@@ -257,7 +257,7 @@ export const removePaintingsFromExhibition = async (req, res, next) => {
     const { painting_ids } = req.body;
     const exhibitionId = parseInt(req.params.id, 10);
     await exhibitionService.removePaintingsFromExhibition(exhibitionId, painting_ids);
-    
+
     if (req.io) {
       req.io.emit('paintingsRemoved', {
         exhibitionId: req.params.id,
@@ -280,5 +280,18 @@ export const getAllAvailablePaintings = async (req, res, next) => {
     res.json(paintings);
   } catch (err) {
     next(err);
+  }
+};
+
+export const getCuratorExhibitionStats = async (req, res) => {
+  try {
+    const curatorId = parseInt(req.params.curatorId, 10);
+    if (!curatorId) return res.status(400).json({ error: 'Invalid curator ID' });
+
+    const stats = await exhibitionService.getCuratorExhibitionStats(curatorId);
+
+    res.json(stats);
+  } catch (err) {
+    res.status(500).json({ error: err.message });
   }
 };

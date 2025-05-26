@@ -9,7 +9,6 @@ import session from 'express-session';
 import dotenv from 'dotenv';
 dotenv.config();
 import './utils/passport.js';
-
 import userRoutes from './routes/userRoutes.js';
 import paintingsRoutes from './routes/paintingsRoutes.js';
 import exhibitionRoutes from './routes/exhibitionsRoutes.js';
@@ -26,15 +25,14 @@ const app = express();
 
 // Google Auth 
 app.use(session({
-  secret: process.env.SESSION_SECRET, 
+  secret: process.env.SESSION_SECRET,
   resave: false,
   saveUninitialized: false,
   cookie: {
-    secure: false, 
+    secure: false,
     maxAge: 24 * 60 * 60 * 1000, // 1 day
   },
 }));
-
 
 // Passport middleware
 app.use(passport.initialize());

@@ -5,7 +5,7 @@ import { closeForm } from "@features/ui/UISlice";
 import { selectSelectedTab } from "@features/ui/UISelectors";
 import { selectCurrentUser } from "@features/auth/AuthSelectors";
 
-import DashboardOverview from "./dashboardOverview/DashboardOverview";
+import DashboardOverview from "@components/dashboard/workspace/dataDashboardOverview/dashboardOverview/DashboardOverview";
 import LogisticSection from "./logistics/LogisticSection";
 import UserSection from "./users/UserSection";
 import MuseumSection from "./museums/MuseumSection";

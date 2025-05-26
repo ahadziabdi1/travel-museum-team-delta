@@ -1,0 +1,20 @@
+.transition-bg {
+  transition: background-color 0.2s ease-in-out;
+}
+
+.transition-bg:hover {
+  background-color: #f8f9fa !important;
+}
+
+.transition-all {
+  transition: transform 0.25s ease, color 0.25s ease;
+}
+
+.transition-all:hover {
+  transform: scale(1.05);
+  color: var(--primary-accent) !important;
+}
+
+.text-accent-dark {
+  color: var(--accent-dark);
+}

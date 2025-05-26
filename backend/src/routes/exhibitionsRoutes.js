@@ -17,6 +17,7 @@ import {
   getAvailablePaintings,
   removePaintingsFromExhibition,
   getAllAvailablePaintings,
+  getCuratorExhibitionStats,
 } from '../controllers/exhibitionController.js';
 
 const router = express.Router();
@@ -59,5 +60,6 @@ router.delete('/:id/paintings', authMiddleware.hasToken, ensureRole('admin', 'cu
 router.get('/:id', getExhibitionById);
 router.put('/:id', authMiddleware.hasToken, ensureRole('admin', 'curator'), ensureAccess(Exhibition, 'id', { ownerField: 'user_id', museumField: 'museum_id' }), updateExhibition);
 router.delete('/:id', authMiddleware.hasToken, ensureRole('admin', 'curator'), ensureAccess(Exhibition, 'id', { ownerField: 'user_id', museumField: 'museum_id' }), deleteExhibition);
+router.get('/curator/:curatorId/stats', getCuratorExhibitionStats);
 
 export default router;

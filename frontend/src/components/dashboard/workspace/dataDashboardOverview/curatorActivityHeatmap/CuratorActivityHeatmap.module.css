@@ -1,0 +1,49 @@
+.color-empty {
+    fill: var(--primary-light);
+    background-color: #eee;
+}
+
+.color-scale-1 {
+    fill: var(--primary-background);
+    background-color: var(--primary-background);
+}
+
+.color-scale-2 {
+    fill: var( --second-background);
+    background-color: var(--second-background);
+}
+
+.color-scale-3 {
+    fill: var(--primary-accent);
+    background-color: var(--primary-accent);
+}
+
+.color-scale-4 {
+    fill: var(--accent-dark);
+    background-color: var(--accent-dark);
+}
+
+.heatmapSmall {
+    width: 1000px;
+    height: 320px;
+}
+
+.heatmapSmall .react-calendar-heatmap rect {
+    width: 8px !important;
+    height: 8px !important;
+    rx: 1 !important;
+    ry: 1 !important;
+}
+
+.heatmapSmall .react-calendar-heatmap {
+    font-size: 6px;
+}
+
+.heatmapSmall .react-calendar-heatmap text {
+    font-size: 6px;
+}
+
+.legend-square {
+    width: 20px;
+    height: 20px;
+}

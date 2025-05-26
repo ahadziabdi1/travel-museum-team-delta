@@ -22,6 +22,21 @@ module.exports = {
     const salt6 = await bcrypt.genSalt(10);
     const hash6 = await bcrypt.hash('password123', salt6);
 
+    const salt7 = await bcrypt.genSalt(10);
+    const hash7 = await bcrypt.hash('password123', salt7);
+
+    const salt8 = await bcrypt.genSalt(10);
+    const hash8 = await bcrypt.hash('password123', salt8);
+
+    const salt9 = await bcrypt.genSalt(10);
+    const hash9 = await bcrypt.hash('password123', salt9);
+
+    const salt10 = await bcrypt.genSalt(10);
+    const hash10 = await bcrypt.hash('password123', salt10);
+
+    const salt11 = await bcrypt.genSalt(10);
+    const hash11 = await bcrypt.hash('password123', salt11);
+
     await queryInterface.bulkInsert('users', [
       {
         name: 'Admin User',
@@ -148,7 +163,97 @@ module.exports = {
         verificationTokenExpiry: null,
         passwordResetCode: null,
         passwordResetCodeExpiry: null,
-        googleId : null
+        googleId: null
+      },
+      {
+        name: 'Visitor 6',
+        email: 'visitor6@example.com',
+        role: 'visitor',
+        pass_salt: salt7,
+        pass_hash: hash7,
+        profilePic_url: 'https://img.freepik.com/free-photo/happy-young-woman-standing-isolated-white-wall_171337-18037.jpg',
+        is_verified: true,
+        is_blocked: false,
+        museum_id: null,
+        createdAt: new Date(),
+        updatedAt: new Date(),
+        verificationToken: null,
+        verificationTokenExpiry: null,
+        passwordResetCode: null,
+        passwordResetCodeExpiry: null,
+        googleId: null
+      },
+      {
+        name: 'Visitor 7',
+        email: 'visitor7@example.com',
+        role: 'visitor',
+        pass_salt: salt8,
+        pass_hash: hash8,
+        profilePic_url: 'https://img.freepik.com/free-photo/young-woman-smiling-standing-isolated-white_171337-18385.jpg',
+        is_verified: true,
+        is_blocked: false,
+        museum_id: null,
+        createdAt: new Date(),
+        updatedAt: new Date(),
+        verificationToken: null,
+        verificationTokenExpiry: null,
+        passwordResetCode: null,
+        passwordResetCodeExpiry: null,
+        googleId: null
+      },
+      {
+        name: 'Visitor 8',
+        email: 'visitor8@example.com',
+        role: 'visitor',
+        pass_salt: salt9,
+        pass_hash: hash9,
+        profilePic_url: 'https://img.freepik.com/free-photo/smiling-young-woman-standing-isolated-white-wall_171337-18037.jpg',
+        is_verified: true,
+        is_blocked: false,
+        museum_id: null,
+        createdAt: new Date(),
+        updatedAt: new Date(),
+        verificationToken: null,
+        verificationTokenExpiry: null,
+        passwordResetCode: null,
+        passwordResetCodeExpiry: null,
+        googleId: null
+      },
+      {
+        name: 'Visitor 9',
+        email: 'visitor9@example.com',
+        role: 'visitor',
+        pass_salt: salt10,
+        pass_hash: hash10,
+        profilePic_url: 'https://img.freepik.com/free-photo/friendly-young-woman-standing-isolated-white-wall_171337-18037.jpg',
+        is_verified: true,
+        is_blocked: false,
+        museum_id: null,
+        createdAt: new Date(),
+        updatedAt: new Date(),
+        verificationToken: null,
+        verificationTokenExpiry: null,
+        passwordResetCode: null,
+        passwordResetCodeExpiry: null,
+        googleId: null
+      },
+      {
+        name: 'Visitor 10',
+        email: 'visitor10@example.com',
+        role: 'visitor',
+        pass_salt: salt11,
+        pass_hash: hash11,
+        profilePic_url: 'https://img.freepik.com/free-photo/smiling-young-woman-standing-isolated-white-wall_171337-18037.jpg',
+        is_verified: true,
+        is_blocked: false,
+        museum_id: null,
+        createdAt: new Date(),
+        updatedAt: new Date(),
+        verificationToken: null,
+        verificationTokenExpiry: null,
+        passwordResetCode: null,
+        passwordResetCodeExpiry: null,
+        googleId: null
       }
     ]);
   },
