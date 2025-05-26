@@ -84,7 +84,7 @@ export const replyToNotification = async (req, res) => {
 
     res.json({ message: 'Reply saved successfully' });
   } catch (err) {
-    // console.error(err);
+    console.error(err);
     res.status(500).json({ message: 'Failed to reply to notification' });
   }
 };
@@ -96,7 +96,6 @@ export const deleteNotification = async (req, res) => {
     await notificationService.deleteNotification(notificationId);
     res.json({ message: 'Notification deleted successfully' });
   } catch (err) {
-    console.error(err);
     if (err.message === 'Notification not found') {
       res.status(404).json({ message: err.message });
     } else {
