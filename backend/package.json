@@ -5,6 +5,7 @@
   "type": "module",
   "scripts": {
     "start": "nodemon",
+    "start:prod": "node ./dist/main.cjs",
     "dev": "webpack --mode=development && node ./dist/main.cjs",
     "migrate": "npx sequelize-cli db:migrate",
     "migrate:test": "npx sequelize-cli db:migrate --env test",
@@ -32,6 +33,7 @@
     "bcryptjs": "^3.0.2",
     "body-parser": "^2.2.0",
     "compression": "^1.8.0",
+    "connect-pg-simple": "^10.0.0",
     "cookie-parser": "^1.4.7",
     "cookie-session": "^2.1.0",
     "cors": "^2.8.5",
