@@ -35,7 +35,7 @@ const login = async (req, res) => {
       user.is_blocked = true;
 
       await notificationService.createNotification({
-        sender_id: null,
+        sender_id: user.user_id,
         receiver_id: user.user_id,
         name: user.name,
         email: user.email,
